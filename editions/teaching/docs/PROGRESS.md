@@ -10,7 +10,7 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | 01 | Introduction | `copied-not-edited` | [author](editorial/01.md) | [final review](reviews/01.md) |
 | 02 | Zorn's Lemma | `copied-not-edited` | [author](editorial/02.md) | [final review](reviews/02.md) |
 | 03 | Introduction, continued | `copied-not-edited` | [author](editorial/03.md) | [final review](reviews/03.md) |
-| 04 | Modules | `copied-not-edited` | [author](editorial/04.md) | [final review](reviews/04.md) |
+| 04 | Modules | `authoring` | [author](editorial/04.md) | [final review](reviews/04.md) |
 | 05 | Maximal Submodules | `copied-not-edited` | [author](editorial/05.md) | [final review](reviews/05.md) |
 | 06 | Simple and Semisimple Modules | `copied-not-edited` | [author](editorial/06.md) | [final review](reviews/06.md) |
 | 07 | Homomorphisms | `copied-not-edited` | [author](editorial/07.md) | [final review](reviews/07.md) |
@@ -37,3 +37,15 @@ Course-wide integration review remains pending: definitions/prerequisites,
 consistent hypotheses and notation, cross-lecture references, diagram style,
 combined build, and final rendered boundaries. Missing lecture 22 is outside
 this supplied 01-20 source set; do not invent additional source lectures.
+
+## Active coordination, 2026-10-26
+
+- Coordinator: `/root`, shared files and integration.
+- Pilot 04 author: `/root/author04`; final reviewer: `/root/reviewer`.
+- `/root/course_audit`: read-only course reconnaissance; does not approve lectures.
+- Pilot 04 must pass independent review before remaining lecture authoring starts.
+- Environment: `make doctor` passed; all 21 immutable source fingerprints and
+  193 source-page counts verified. This is environment/source verification only.
+- Rendering helper: `scripts/review_pdf.py`, run using the bundled Python with
+  Pillow, writes numbered page images and navigation sheets under `build/visual/`.
+  Rendering is not an approval; every frame still requires visual inspection.
