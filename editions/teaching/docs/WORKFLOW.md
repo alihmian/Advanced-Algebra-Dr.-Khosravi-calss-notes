@@ -99,6 +99,15 @@ reviewer rechecks the affected arguments and rendered frames. Repeat until
 `approved`, or honestly document why approval has not been reached. Later
 substantive changes reopen the affected review.
 
+For reproducible review/export, use these machine-readable report fields (with
+backticks around the values): `Status`, `Reviewer agent`, `Section SHA-256`,
+`PDF SHA-256`, and `Configuration SHA-256`. The editorial record similarly
+identifies `Author`. Run `python3 scripts/edition_status.py NN --fingerprint`
+after the final build to obtain the three fingerprints. Approval binds that
+exact source, PDF, and common configuration. Reviewer and author identities
+must differ. The hashes supplement, and never replace, mathematical and visual
+review evidence.
+
 Lecture statuses are `copied-not-edited`, `authoring`, `ready-for-review`,
 `changes-requested`, and `reviewed`. Review-record statuses are `not-started`,
 `in-review`, `changes-requested`, and `approved`. Only an approved independent
@@ -109,6 +118,9 @@ review permits `reviewed`.
 After approval, export `output/pdf/lecture-NN-teaching.pdf` and deliver its
 editorial and review records. Handoffs state actual coverage, mathematical
 decisions, proof/diagram additions, verification, and exact remaining work.
+Use `python3 scripts/edition_status.py NN --export` to check the approval and
+fingerprints, copy the reviewed PDF, and copy both records into `output/records/`.
+The helper refuses to export an unapproved or changed draft.
 
 The coordinator runs `make slides` for combined integration checks. Such builds
 may include work in progress and are not final publication. Check cross-lecture
