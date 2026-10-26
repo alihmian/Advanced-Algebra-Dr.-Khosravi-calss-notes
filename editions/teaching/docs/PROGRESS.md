@@ -7,10 +7,10 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 
 | Lecture | Topic | Status | Editorial record | Independent final review |
 | --- | --- | --- | --- | --- |
-| 01 | Introduction | `copied-not-edited` | [author](editorial/01.md) | [final review](reviews/01.md) |
-| 02 | Zorn's Lemma | `copied-not-edited` | [author](editorial/02.md) | [final review](reviews/02.md) |
-| 03 | Introduction, continued | `copied-not-edited` | [author](editorial/03.md) | [final review](reviews/03.md) |
-| 04 | Modules | `ready-for-review` | [author](editorial/04.md) | [final review](reviews/04.md) |
+| 01 | Introduction | `authoring` | [author](editorial/01.md) | [final review](reviews/01.md) |
+| 02 | Zorn's Lemma | `authoring` | [author](editorial/02.md) | [final review](reviews/02.md) |
+| 03 | Introduction, continued | `authoring` | [author](editorial/03.md) | [final review](reviews/03.md) |
+| 04 | Modules | `reviewed` | [author](editorial/04.md) | [final review](reviews/04.md) |
 | 05 | Maximal Submodules | `copied-not-edited` | [author](editorial/05.md) | [final review](reviews/05.md) |
 | 06 | Simple and Semisimple Modules | `copied-not-edited` | [author](editorial/06.md) | [final review](reviews/06.md) |
 | 07 | Homomorphisms | `copied-not-edited` | [author](editorial/07.md) | [final review](reviews/07.md) |
@@ -43,13 +43,11 @@ this supplied 01-20 source set; do not invent additional source lectures.
 - Coordinator: `/root`, shared files and integration.
 - Pilot 04 author: `/root/author04`; final reviewer: `/root/reviewer`.
 - `/root/course_audit`: read-only course reconnaissance; does not approve lectures.
-- Pilot 04 must pass independent review before remaining lecture authoring starts.
-- Pilot 04: complete author pass, 11 source pages, 33 content frames, four
-  editable proof diagrams; all 35 rendered PDF pages self-checked. Stable draft
-  is with `/root/reviewer`; author edits paused. This is not yet approval.
-- Next author assignments after pilot approval: 01 `/root`, 02
-  `/root/course_audit`, 03 `/root/author04`. Source-reading preparation is done;
-  lecture edits have not started.
+- Pilot 04 passed independent review: 11 source pages, 33 content frames, four
+  editable proof diagrams; all 35 rendered PDF pages independently inspected.
+  Exact reviewed draft exported to `output/pdf/lecture-04-teaching.pdf`.
+- Active author assignments: 01 `/root`, 02 `/root/course_audit`, 03
+  `/root/author04`. `/root/reviewer` reviews stable drafts in readiness order.
 - Environment: `make doctor` passed; all 21 immutable source fingerprints and
   193 source-page counts verified. This is environment/source verification only.
 - Rendering helper: `scripts/review_pdf.py`, run using the bundled Python with

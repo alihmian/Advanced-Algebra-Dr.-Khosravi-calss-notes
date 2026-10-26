@@ -1,557 +1,695 @@
 \section{مدول‌ها}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 1 | item: left and right module definition
-\begin{frame}{مدول چپ و مدول راست}
-    \label{lec04:module-definition}
-    \begin{definition}[مدول چپ]
-        فرض کنید $R$ حلقه‌ای دلخواه و $(M,+)$ گروهی آبلی باشد.
-        ضرب اسکالر $R\times M\to M$ را با $(r,m)\mapsto rm$ نشان می‌دهیم.
-        برای هر $r,s\in R$ و $m,m_1,m_2\in M$ فرض می‌کنیم:
-        \[
-        \begin{aligned}
-            r(m_1+m_2)&=rm_1+rm_2,\\
-            (r+s)m&=rm+sm,\\
-            (rs)m&=r(sm).
-        \end{aligned}
-        \]
-        در این صورت $M$ یک \textbf{$R$-مدول چپ} است.
-        مدول راست نیز به همین نحو تعریف می‌شود.
-    \end{definition}
+% Source: sources/lectures/04 Module.pdf | PDF page: 1 | item: general left and right actions
+% Editorial: L04-E01 (general actions distinguished from unital modules).
+\begin{frame}{مدول: ساختار جمعی و عمل حلقه}
+\label{lec04:module-definition}
+\begin{definition}[مدول چپ، در حالت عام]
+فرض کنید $R$ حلقه‌ای شرکت‌پذیر و $(M,+)$ گروهی آبلی باشد.
+عمل $R\times M\to M$، با نماد $(r,m)\mapsto rm$، باید داشته باشد:
+\[
+\begin{aligned}
+r(m+m')&=rm+rm',& (r+s)m&=rm+sm,\\
+(rs)m&=r(sm) &&(r,s\in R,\ m,m'\in M).
+\end{aligned}
+\]
+در این تعریف، وجود یک در $R$ و شرط $1m=m$ فرض نشده‌اند.
+\end{definition}
+در مدول راست، عمل $M\times R\to M$ است و برای $m,n\in M$ و $r,s\in R$:
+\[
+(m+n)r=mr+nr,\quad m(r+s)=mr+ms,\quad (mr)s=m(rs).
+\]
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 1 | item: unitary module and first two examples
-\begin{frame}{مدول یکانی و نمونه‌های نخست}
-    \label{lec04:unitary-module}
-    \begin{definition}[مدول چپ یکانی]
-        اگر $R$ حلقه‌ای یکدار و $M$ یک $R$-مدول چپ باشد و
-        \[
-            1m=m\qquad(\forall m\in M),
-        \]
-        آنگاه $M$ را \textbf{یکانی} می‌نامیم.
-    \end{definition}
-    \begin{example}
-        هر فضای برداری بر میدان $F$ یک $F$-مدول چپ یکانی است.
-    \end{example}
-    \begin{example}
-        هر حلقهٔ $R$ با عمل $r\cdot s=rs$ یک $R$-مدول چپ است.
-    \end{example}
+% Source: sources/lectures/04 Module.pdf | PDF page: 1 | item: unital module and regular module examples
+% Editorial: L04-E01.
+\begin{frame}{مدول یکانی و دو نمونهٔ بنیادی}
+\label{lec04:unitary-module}
+\begin{definition}[مدول یکانی]
+اگر $R$ یکدار باشد، مدول چپ $M$ را یکانی می‌نامیم هرگاه
+\[
+1_Rm=m\qquad(m\in M).
+\]
+یکداربودن حلقه، به‌تنهایی این شرط را برای یک عمل دلخواه تضمین نمی‌کند.
+\end{definition}
+\begin{example}
+هر فضای برداری بر میدان $F$ یک $F$-مدول یکانی است.
+هر حلقهٔ $R$ با عمل $r\cdot s=rs$ یک مدول چپ روی خودش است؛
+اگر $R$ یکدار باشد، این مدول نیز یکانی است.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 1-2 | item: abelian groups as Z-modules
-\begin{frame}{گروه‌های آبلی به‌عنوان مدول}
-    \label{lec04:abelian-z-module}
-    \begin{example}
-        هر گروه آبلی $(A,+)$ یک $\mathbb Z$-مدول چپ است، با عمل
-        \[
-            n\cdot a=
-            \begin{cases}
-                \underbrace{a+\cdots+a}_{n\text{ بار}} & n>0,\\[3pt]
-                0 & n=0,\\[3pt]
-                -\underbrace{(a+\cdots+a)}_{-n\text{ بار}} & n<0.
-            \end{cases}
-        \]
-    \end{example}
-    \begin{example}
-        هر گروه آبلی $(M,+)$ با تعریف زیر یک $R$-مدول می‌شود:
-        \[
-            rm=0\qquad(\forall r\in R,\ \forall m\in M).
-        \]
-    \end{example}
+% Source: sources/lectures/04 Module.pdf | PDF page: 1-2 | item: abelian groups and zero action
+% Editorial: L04-E01.
+\begin{frame}{گروه آبلی: عمل صحیح و عمل صفر}
+\label{lec04:abelian-z-module}
+هر گروه آبلی $A$ با عمل زیر یک $\mathbb Z$-مدول یکانی می‌شود:
+\[
+n\cdot a=
+\begin{cases}
+\underbrace{a+\cdots+a}_{n\text{ بار}}&n>0,\\
+0&n=0,\\
+-\underbrace{(a+\cdots+a)}_{-n\text{ بار}}&n<0.
+\end{cases}
+\]
+\begin{example}[عمل صفر]
+برای هر حلقهٔ $R$ و هر گروه آبلی $M$، عمل $rm=0$ سه اصل مدول را دارد.
+اگر $R$ یکدار باشد، این عمل فقط برای $M=0$ یکانی است.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 2 | item: further examples and the Z over R question
-\begin{frame}{نمونه‌ها و یک پرسش}
-    \label{lec04:scalar-examples}
-    \begin{example}
-        $\mathbb R[x]$ با ضرب معمول اسکالر یک $\mathbb R$-مدول چپ است.
-    \end{example}
-    \begin{example}
-        $\mathbb R$ با ضرب معمول اعداد صحیح یک $\mathbb Z$-مدول است.
-    \end{example}
-    \begin{exercise}
-        $\mathbb Z$ به‌عنوان $\mathbb R$-مدول؟
-    \end{exercise}
+% Source: sources/lectures/04 Module.pdf | PDF page: 2 | item: scalar examples and exercise
+% Editorial: L04-E02 (specify the action and preserve the intended question).
+\begin{frame}{نمونه‌ها: حلقهٔ اسکالر و عمل را مشخص کنید}
+\label{lec04:scalar-examples}
+\begin{example}
+$\mathbb R[x]$ با ضرب چندجمله‌ای در عدد حقیقی، یک $\mathbb R$-مدول یکانی است.
+$\mathbb R$ با ضرب اعداد صحیح در اعداد حقیقی، یک $\mathbb Z$-مدول یکانی است.
+\end{example}
+\begin{exercise}
+آیا $\mathbb Z$ با ضرب معمول اعداد، یک $\mathbb R$-مدول است؟
+آیا می‌توان روی گروه جمعی $\mathbb Z$ عملی دلخواه تعریف کرد که
+آن را یک $\mathbb R$-مدول \textbf{یکانی} کند؟ تفاوت این پرسش با عمل صفر چیست؟
+\end{exercise}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 2 | item: commutative rings and restriction of scalars
-\begin{frame}{تغییر سمت عمل و تغییر حلقهٔ اسکالر}
-    \label{lec04:restriction-scalars}
-    \begin{remark}
-        اگر $R$ جابجایی باشد، هر $R$-مدول چپ را با تعریف
-        \[
-            m\cdot r:=rm
-        \]
-        می‌توان یک $R$-مدول راست در نظر گرفت.
-        آیا شرط جابجایی لازم بود؟
-    \end{remark}
-    \begin{remark}
-        اگر $\varphi:R\to S$ هم‌ریختی حلقه‌ای و $M$ یک $S$-مدول چپ باشد،
-        با تعریف
-        \[
-            r\cdot m:=\varphi(r)m
-        \]
-        $M$ یک $R$-مدول چپ نیز هست.
-    \end{remark}
+% Source: sources/lectures/04 Module.pdf | PDF page: 2 | item: commutative ring action and restriction of scalars
+% Editorial: L04-E03 (identity-preserving restriction and explicit associativity check).
+\begin{frame}{تغییر سمت عمل و محدودکردن اسکالرها}
+\label{lec04:restriction-scalars}
+اگر $R$ جابجایی باشد، از یک مدول چپ با تعریف $m\cdot r:=rm$ مدول راست می‌سازیم:
+\[
+(m\cdot r)\cdot s=s(rm)=(sr)m=(rs)m=m\cdot(rs).
+\]
+\begin{exercise}
+در این ساخت، جابجایی کجا به کار رفت؟ آیا برای یک مدول خاص می‌توان آن را ضعیف‌تر کرد؟
+\end{exercise}
+اگر $\varphi:R\to S$ هم‌ریختی حلقه‌ها و $M$ یک $S$-مدول باشد، تعریف
+\[
+r\cdot m:=\varphi(r)m
+\]
+آن را یک $R$-مدول می‌کند؛ زیرا $\varphi(rs)m=\varphi(r)(\varphi(s)m)$.
+اگر عمل $S$ یکانی و $\varphi(1_R)=1_S$ باشد، عمل جدید نیز یکانی است.
 \end{frame}
 
 % Source: sources/lectures/04 Module.pdf | PDF page: 2-3 | item: submodule and trivial examples
-\begin{frame}{زیرمدول}
-    \label{lec04:submodule}
-    \begin{definition}
-        فرض کنید $M$ یک $R$-مدول چپ باشد.
-        زیرگروه $(N,+)$ از $(M,+)$ را \textbf{زیرمدول} $M$ می‌نامیم هرگاه
-        \[
-            rn\in N\qquad(\forall r\in R,\ \forall n\in N).
-        \]
-    \end{definition}
-    \begin{example}
-        $\{0\}$ و $M$ زیرمدول‌های بدیهی $M$ هستند.
-    \end{example}
+% Editorial: L04-E04 (usable closure criterion and zero identities).
+\begin{frame}{زیرمدول و معیار بسته‌بودن}
+\label{lec04:submodule}
+\begin{definition}
+برای یک مدول چپ $M$، زیرگروه جمعی $N\subseteq M$ زیرمدول است هرگاه
+\[
+rn\in N\qquad(r\in R,\ n\in N).
+\]
+می‌نویسیم $N\leq M$.
+\end{definition}
+برای بررسی کافی است $0\in N$ و برای $n,n'\in N$ و $r\in R$،
+\[
+n-n'\in N,\qquad rn\in N.
+\]
+از اصول مدول و حذف جمعی، $r0=0$، $0m=0$ و $r(-m)=-(rm)$.
+بنابراین $0$ و $M$ همواره زیرمدول‌اند.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 3 | item: quotient module and verification questions
-\begin{frame}{مدول خارج‌قسمتی}
-    \label{lec04:quotient-module}
-    \begin{definition}
-        اگر $N$ زیرمدول $M$ باشد، $N$ زیرگروهی نرمال از گروه آبلی $M$ است.
-        همدسته‌های $M/N$ گروهی جمعی تشکیل می‌دهند. تعریف می‌کنیم:
-        \[
-            r(m+N):=rm+N.
-        \]
-        با این عمل، $M/N$ یک $R$-مدول چپ می‌شود.
-    \end{definition}
-    \begin{exercise}
-        چرا این عمل، $M/N$ را به مدول تبدیل می‌کند؟
-        آیا این ساخت برای هر زیرمدول صحیح است؟
-    \end{exercise}
+% Source: sources/lectures/04 Module.pdf | PDF page: 3 | item: quotient module and verification exercise
+% Editorial: L04-E05 (essential well-definedness before use).
+\begin{frame}{مدول خارج‌قسمتی: چرا عمل خوش‌تعریف است؟}
+\label{lec04:quotient-module}
+اگر $N\leq M$، گروه آبلی $M/N$ را با عمل زیر در نظر می‌گیریم:
+\[
+r(m+N):=rm+N.
+\]
+\textbf{استقلال از نماینده.} اگر $m+N=m'+N$، آنگاه
+\[
+m-m'\in N\ \Longrightarrow\ r(m-m')\in N
+\ \Longrightarrow\ rm+N=rm'+N.
+\]
+پس عمل خوش‌تعریف است. اصول عمل از اصول $M$ به همدسته‌ها منتقل می‌شوند.
+\begin{exercise}
+دو توزیع‌پذیری و شرکت‌پذیری را روی همدسته‌ها بنویسید.
+اگر $M$ یکانی باشد، چرا $M/N$ نیز یکانی است؟ آیا $N=M$ مجاز است؟
+\end{exercise}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 3 | item: module homomorphisms and related types
+% Source: sources/lectures/04 Module.pdf | PDF page: 3 | item: module maps and types
+% Editorial: L04-E06 (definitions of map types explicit).
 \begin{frame}{هم‌ریختی مدول‌ها}
-    \label{lec04:module-homomorphism}
-    \begin{definition}
-        برای دو $R$-مدول چپ $M_1$ و $M_2$، نگاشت
-        $\varphi:M_1\to M_2$ یک \textbf{$R$-هم‌ریختی} است هرگاه
-        \[
-        \begin{aligned}
-            \varphi(m+m')&=\varphi(m)+\varphi(m')
-                &&(m,m'\in M_1),\\
-            \varphi(rm)&=r\varphi(m)
-                &&(r\in R,\ m\in M_1).
-        \end{aligned}
-        \]
-        به همین نحو، $R$-تک‌ریختی، $R$-بروریختی و $R$-یکریختی
-        تعریف می‌شوند.
-    \end{definition}
-    \begin{exercise}
-        نشان دهید $\ker\varphi$ زیرمدول $M_1$ و
-        $\operatorname{Im}\varphi$ زیرمدول $M_2$ است.
-    \end{exercise}
+\label{lec04:module-homomorphism}
+\begin{definition}
+برای دو مدول چپ $M,M'$ روی $R$، نگاشت $f:M\to M'$، $R$-خطی است هرگاه
+\[
+f(m+n)=f(m)+f(n),\qquad f(rm)=rf(m).
+\]
+هم‌ریختی یک‌به‌یک را \textbf{تک‌ریختی}، هم‌ریختی پوشا را \textbf{بروریختی}
+و هم‌ریختی دوسویی را \textbf{یکریختی} می‌نامیم.
+\end{definition}
+\[
+\ker f=\{m\in M:f(m)=0\},\qquad
+\operatorname{Im}f=\{f(m):m\in M\}.
+\]
+\textbf{نمونهٔ بنیادی.} نگاشت $q:M\to M/N$، $m\mapsto m+N$،
+خطی و پوشاست و $\ker q=N$.
+\end{frame}
+
+% Source: sources/lectures/04 Module.pdf | PDF page: 3-4 | item: kernel/image exercise needed for first isomorphism
+% Editorial: L04-E06 (minimal essential verification of prerequisite).
+\begin{frame}{هسته و تصویر: زیرمدول‌های طبیعی یک نگاشت}
+\label{lec04:kernel-image}
+برای $f:M\to M'$ خطی، هر دو مجموعهٔ $\ker f$ و $\operatorname{Im}f$ زیرمدول‌اند.
+\begin{proof}
+هر دو شامل صفرند. اگر $x,y\in\ker f$، آنگاه
+\[
+f(x-y)=0,\qquad f(rx)=rf(x)=0.
+\]
+در تصویر نیز برای $x,y\in M$ داریم
+\[
+f(x)-f(y)=f(x-y),\qquad rf(x)=f(rx).
+\]
+پس هر دو مجموعه تحت تفاضل و ضرب اسکالر بسته‌اند.
+\end{proof}
+\begin{exercise}
+چرا $f$ یک‌به‌یک است اگر و تنها اگر $\ker f=0$؟
+نشان دهید وارون یک هم‌ریختی دوسویی نیز $R$-خطی است.
+\end{exercise}
 \end{frame}
 
 % Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: first isomorphism theorem
-\begin{frame}{قضیهٔ اول یکریختی مدول‌ها}
-    \label{lec04:first-isomorphism}
-    \begin{theorem}
-        اگر $\varphi:M\to M'$ یک $R$-هم‌ریختی باشد، آنگاه
-        \[
-            \frac{M}{\ker\varphi}\modulecong\operatorname{Im}\varphi.
-        \]
-    \end{theorem}
+% Editorial: L04-E07 (construction, proof and factorization diagram).
+\begin{frame}{قضیهٔ اول یکریختی: حذف هسته}
+\label{lec04:first-isomorphism}
+\begin{theorem}
+برای هر $R$-هم‌ریختی $f:M\to M'$، نگاشت زیر یک یکریختی مدولی است:
+\[
+\bar f:M/\ker f\longrightarrow\operatorname{Im}f,
+\qquad m+\ker f\longmapsto f(m).
+\]
+\end{theorem}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node (a) at (0,1) {$M$};
+\node (b) at (5,1) {$\operatorname{Im}f$};
+\node (c) at (0,-.65) {$M/\ker f$};
+\draw[->>] (a) -- node[above] {$f$} (b);
+\draw[->>] (a) -- node[left] {$q$} (c);
+\draw[->] (c) -- node[below right] {$\bar f\;\cong$} (b);
+\end{tikzpicture}
+\end{LTR}
+\[
+\bar f\,q=f\qquad\text{(با محدودکردن هم‌دامنهٔ $f$ به تصویر).}
+\]
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: second isomorphism theorem and the map given in its proof
-\begin{frame}{قضیهٔ دوم یکریختی مدول‌ها}
-    \label{lec04:second-isomorphism}
-    \begin{theorem}
-        اگر $N$ و $K$ دو زیرمدول از $R$-مدول $M$ باشند، آنگاه
-        \[
-            \frac{N+K}{N}\modulecong\frac{K}{N\cap K}.
-        \]
-    \end{theorem}
-    \textbf{نگاشت مورد استفاده در اثبات.}
-    \[
-        \varphi:K\longrightarrow\frac{N+K}{N},
-        \qquad k\longmapsto k+N.
-    \]
+% Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: first isomorphism theorem
+% Editorial: L04-E07 (essential proof supplied).
+\begin{frame}{اثبات قضیهٔ اول: از همدسته به تصویر}
+\label{lec04:first-isomorphism-proof}
+\begin{proof}
+اگر $m+\ker f=n+\ker f$، آنگاه $m-n\in\ker f$؛ پس $f(m)=f(n)$.
+بنابراین $\bar f$ خوش‌تعریف است و از خطی‌بودن $f$ داریم
+\[
+\bar f((m+\ker f)+(n+\ker f))=f(m)+f(n),
+\]
+\[
+\bar f(r(m+\ker f))=rf(m).
+\]
+هر عنصر تصویر به‌شکل $f(m)$ است، پس $\bar f$ پوشاست. همچنین
+\[
+\bar f(m+\ker f)=0
+\ \Longrightarrow\ m\in\ker f
+\ \Longrightarrow\ m+\ker f=0.
+\]
+پس $\bar f$ یک‌به‌یک و در نتیجه یکریختی است.
+\end{proof}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: intersection of submodules
-\begin{frame}{اشتراک زیرمدول‌ها}
-    \label{lec04:intersection-submodules}
-    \begin{lemma}
-        اگر $\{M_i\}_{i\in I}$ خانواده‌ای از زیرمدول‌های $R$-مدول $M$ باشد،
-        آنگاه
-        \[
-            \bigcap_{i\in I}M_i
-        \]
-        نیز زیرمدول $M$ است.
-    \end{lemma}
+% Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: second isomorphism and its given map
+% Editorial: L04-E08 (define the sum before use and complete map argument).
+\begin{frame}{قضیهٔ دوم یکریختی: افزودن یک زیرمدول}
+\label{lec04:second-isomorphism}
+برای $N,K\leq M$، مجموعهٔ $N+K=\{n+k:n\in N,\ k\in K\}$ زیرمدول است:
+تفاضل و ضرب اسکالر، هر مؤلفه را در همان زیرمدول نگه می‌دارند.
+\begin{theorem}
+\[
+K/(N\cap K)\modulecong(N+K)/N,
+\qquad k+(N\cap K)\longmapsto k+N.
+\]
+\end{theorem}
+\textbf{ساخت نگاشت.} $g:K\to(N+K)/N$ را با $g(k)=k+N$ تعریف می‌کنیم.
+این نگاشت خطی است و
+\[
+g(K)=(N+K)/N,\qquad\ker g=N\cap K.
+\]
+پوشایی از $n+k+N=k+N$ و تساوی هسته از $k+N=N\iff k\in N$ است.
+قضیهٔ اول، نتیجه را می‌دهد.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 5 | item: generated submodule, empty set, cyclic and finite generation
-\begin{frame}{زیرمدول تولیدشده}
-    \label{lec04:generated-submodule}
-    \begin{definition}
-        اگر $X\subseteq M$، کوچکترین زیرمدول $M$ که شامل $X$ باشد،
-        \textbf{زیرمدول تولیدشده توسط $X$} نام دارد و با
-        $\langle X\rangle$ نشان داده می‌شود.
-        \[
-            \langle\varnothing\rangle=\{0\},\qquad
-            \langle\{a\}\rangle=\langle a\rangle.
-        \]
-        زیرمدول $\langle a\rangle$ را \textbf{دوری} می‌نامیم.
-        اگر $X$ متناهی باشد، $\langle X\rangle$ با تولید متناهی است.
-    \end{definition}
-    \begin{lemma}
-        \[
-            \langle X\rangle=
-            \bigcap_{\substack{N\leq M\\X\subseteq N}}N.
-        \]
-    \end{lemma}
+% Source: sources/lectures/04 Module.pdf | PDF page: 4 | item: map in second-isomorphism proof
+% Editorial: L04-E08 (typed inclusion/quotient diagram).
+\begin{frame}{نمودار قضیهٔ دوم: دو راه تا یک همدسته}
+\label{lec04:second-isomorphism-diagram}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node (k) at (0,1.6) {$K$};
+\node (s) at (5.3,1.6) {$N+K$};
+\node (qk) at (0,-.3) {$K/(N\cap K)$};
+\node (qs) at (5.3,-.3) {$(N+K)/N$};
+\draw[->] (k) -- node[above] {$\iota$} (s);
+\draw[->>] (k) -- node[left] {$q_K$} (qk);
+\draw[->>] (s) -- node[right] {$q_N$} (qs);
+\draw[->] (qk) -- node[below] {$\bar g\;\cong$} (qs);
+\end{tikzpicture}
+\end{LTR}
+\[
+q_N\iota(k)=k+N=\bar gq_K(k).
+\]
+زیرمدول $N\cap K$ دقیقاً آن بخش از $K$ است که در خارج‌قسمت بر $N$ صفر می‌شود.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 5 | item: cyclic examples in Z and Z_30
+% Source: sources/lectures/04 Module.pdf | PDF page: 4-5 | item: intersections and generated submodule
+% Editorial: L04-E09 (empty intersection and existence of smallest submodule).
+\begin{frame}{اشتراک: ساخت کوچک‌ترین زیرمدول}
+\label{lec04:intersection-submodules}
+\begin{lemma}
+اشتراک هر خانواده از زیرمدول‌های $M$، زیرمدول $M$ است.
+\end{lemma}
+\begin{proof}
+صفر در همهٔ آن‌هاست؛ تفاضل و ضرب اسکالر نیز در تک‌تک زیرمدول‌ها می‌مانند،
+پس در اشتراک می‌مانند. اشتراک خانوادهٔ تهی در اینجا خود $M$ است.
+\end{proof}
+\begin{definition}
+برای $X\subseteq M$، زیرمدول تولیدشده توسط $X$ عبارت است از
+\[
+\langle X\rangle=
+\bigcap_{\substack{N\leq M\\X\subseteq N}}N.
+\]
+خانوادهٔ بالا ناتهی است چون $M$ را دارد؛ اشتراک شامل $X$ است و در هر
+زیرمدول شامل $X$ قرار دارد. پس کوچک‌ترین چنین زیرمدولی است.
+\end{definition}
+\end{frame}
+
+% Source: sources/lectures/04 Module.pdf | PDF page: 5 | item: empty, cyclic and finite generation
+% Editorial: L04-E09.
+\begin{frame}{دوری و با تولید متناهی}
+\label{lec04:generated-submodule}
+\label{lec04:finite-generation}
+\[
+\langle\varnothing\rangle=0,\qquad
+\langle a\rangle:=\langle\{a\}\rangle.
+\]
+\begin{definition}
+مدول $M$ \textbf{دوری} است اگر $M=\langle a\rangle$ برای یک $a\in M$.
+مدول $M$ \textbf{با تولید متناهی} است اگر $M=\langle X\rangle$ برای یک
+مجموعهٔ متناهی $X\subseteq M$.
+\end{definition}
+\begin{remark}
+برای $N\leq M$ نیز همین تعریف را به کار می‌بریم:
+$N=\langle a_1,\ldots,a_n\rangle$ یعنی $N$ یک زیرمدول با تولید متناهی است.
+مدول صفر دوری است: $0=\langle0\rangle$.
+\end{remark}
+\end{frame}
+
+% Source: sources/lectures/04 Module.pdf | PDF page: 5 | item: cyclic examples
+% Editorial: L04-E10 (retain source-audited generator 6 and clarify coefficient ring).
 \begin{frame}{نمونه‌های زیرمدول دوری}
-    \label{lec04:cyclic-examples}
-    \begin{example}
-        در $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول،
-        \[
-            \langle n\rangle=n\mathbb Z.
-        \]
-    \end{example}
-    \begin{example}
-        در $\mathbb Z_{30}$ به‌عنوان $\mathbb Z$-مدول،
-        \[
-            \langle\overline5\rangle=
-            \{\overline0,\overline5,\overline{10},\overline{15},\overline{20},\overline{25}\},
-        \]
-        \[
-            \langle\overline6\rangle=
-            \{\overline0,\overline6,\overline{12},\overline{18},\overline{24}\}.
-        \]
-    \end{example}
+\label{lec04:cyclic-examples}
+در این نمونه‌ها، حلقهٔ اسکالر $\mathbb Z$ و عمل، عمل معمول صحیح است.
+\begin{example}
+در $\mathbb Z$ داریم $\langle n\rangle=n\mathbb Z$؛ زیرا تمام مضرب‌های صحیح
+$n$ یک زیرگروه‌اند و هر زیرگروه شامل $n$ آن‌ها را در بر می‌گیرد.
+\end{example}
+\begin{example}
+در $\mathbb Z_{30}$ داریم
+\[
+\langle\overline5\rangle=
+\{\overline0,\overline5,\overline{10},\overline{15},\overline{20},\overline{25}\},
+\]
+\[
+\langle\overline6\rangle=
+\{\overline0,\overline6,\overline{12},\overline{18},\overline{24}\}.
+\]
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 5 | item: finite generation of submodules and cyclic submodules
-\begin{frame}{زیرمدول با تولید متناهی}
-    \label{lec04:finite-generation}
-    \begin{remark}
-        اگر $N\leq M$ و مجموعهٔ متناهی $X\subseteq N$ وجود داشته باشد که
-        \[
-            N=\langle X\rangle,
-        \]
-        آنگاه $N$ یک زیرمدول با تولید متناهی است.
-        اگر $X$ تک‌عضوی باشد، $N$ دوری است و می‌نویسیم $N=\langle a\rangle$.
-    \end{remark}
+% Source: sources/lectures/04 Module.pdf | PDF page: 5-6 | item: Ra versus generated cyclic submodule
+% Editorial: L04-E11; editorially resolves L04-Q01.
+\begin{frame}{در عمل عام، آیا $\langle a\rangle=Ra$؟}
+\label{lec04:ra-versus-generated}
+برای هر حلقهٔ شرکت‌پذیر و هر مدول چپ، $Ra=\{ra:r\in R\}$ زیرمدول است:
+\[
+ra-sa=(r-s)a,\qquad t(ra)=(tr)a.
+\]
+اما لزوماً شامل $a$ نیست. صورت همواره درست چنین است:
+\[
+\boxed{\langle a\rangle=Ra+\mathbb Za
+=\{ra+na:r\in R,\ n\in\mathbb Z\}.}
+\]
+\textbf{دلیل.} سمت راست یک زیرگروه شامل $a$ است و تحت اسکالر بسته است، چون
+\[
+t(ra+na)=(tr+nt)a.
+\]
+هر زیرمدول شامل $a$، تمام $ra$ و $na$ را دارد؛ پس این مجموعه کوچک‌ترین است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 5-6 | item: Ra and the formula for a generated cyclic submodule
-\begin{frame}{مقایسهٔ دو زیرمدول}
-    \label{lec04:ra-versus-generated}
-    \begin{definition}
-        فرض کنید $R$ حلقه‌ای جابجایی و یکدار و $M$ یک $R$-مدول باشد.
-        برای $a\in M$، مجموعهٔ زیر یک زیرمدول $M$ است:
-        \[
-            Ra=\{ra\mid r\in R\}.
-        \]
-    \end{definition}
-    \begin{remark}
-        آیا همواره $\langle a\rangle=Ra$؟ در حالت کلی:
-        \[
-            \langle a\rangle=\{ra+na\mid r\in R,\ n\in\mathbb Z\}.
-        \]
-    \end{remark}
-    % AMBIGUITY[L04-Q01]: primary, PDF pages 5-6; unitary action is an explicit provisional working assumption, not a resolved reading.
-    \textbf{خوانش موقت:} اگر $M$ یکانی باشد، $\langle a\rangle=Ra$.
-    فرض یکانی‌بودن در این عبارت منبع صریح نیست. \lr{[L04-Q01]}
+% Source: sources/lectures/04 Module.pdf | PDF page: 6 | item: nonunital ring example
+% Editorial: L04-E11; keep general/nonunital example before default transition.
+\begin{frame}{چرا شرط یکانی مهم است؟}
+\label{lec04:nonunital-example}
+\begin{example}[حلقهٔ غیریکدار منبع]
+حلقهٔ $R=5\mathbb Z$ با ضرب معمول را در نظر بگیرید.
+گروه $\mathbb Z$ با همین ضرب یک $R$-مدول است. برای $a=3$:
+\[
+Ra=15\mathbb Z,\qquad
+\langle3\rangle=15\mathbb Z+3\mathbb Z=3\mathbb Z.
+\]
+\end{example}
+\begin{example}[حلقهٔ یکدار، عمل غیریکانی]
+اگر روی $M=\mathbb Z$، عمل $R=\mathbb Z$ را صفر بگیریم، آنگاه
+\[
+R\cdot1=0,\qquad \langle1\rangle=\mathbb Z.
+\]
+پس یکداربودن حلقه به‌تنهایی برای $\langle a\rangle=Ra$ کافی نیست.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 6 | item: nonunital example, convention and epimorphism
-\begin{frame}{مثالی با حلقهٔ غیریکدار}
-    \label{lec04:nonunital-example}
-    \begin{example}
-        حلقهٔ غیریکدار $R=(5\mathbb Z,+,\cdot)$ را در نظر بگیرید.
-        $\mathbb Z$ با ضرب معمول یک $R$-مدول است. برای $a=3$ داریم:
-        \[
-            Ra=15\mathbb Z,\qquad \langle3\rangle=3\mathbb Z.
-        \]
-    \end{example}
-    در ادامهٔ این بحث، حلقه‌ها جابجایی و یکدار فرض می‌شوند.
-    \begin{remark}
-        نگاشت زیر یک $R$-بروریختی است:
-        \[
-            \varphi:R\longrightarrow Ra,\qquad r\longmapsto ra.
-        \]
-    \end{remark}
+% Source: sources/lectures/04 Module.pdf | PDF page: 6, 11 | item: convention transition and unitary cyclic generation
+% Editorial: L04-E12 (announce global default; unnecessary commutativity removed with proofs).
+\begin{frame}{قرارداد ادامهٔ درس: حلقهٔ یکدار، مدول یکانی چپ}
+\label{lec04:unital-convention}
+\begin{block}{از اینجا به بعد، مگر آنکه خلاف آن تصریح شود}
+حلقه‌ها شرکت‌پذیر و یکدارند، مدول‌ها \textbf{چپ و یکانی} هستند،
+و هم‌ریختی حلقه‌ها یک را حفظ می‌کند.
+جابجایی حلقه فقط با فرض صریح به کار می‌رود.
+\end{block}
+اکنون $a=1_Ra\in Ra$؛ پس
+\[
+\langle a\rangle=Ra.
+\]
+برای هر $X\subseteq M$ نیز
+\[
+\langle X\rangle=
+\left\{\sum_{j=1}^{n}r_jx_j:
+ n\geq0,\ r_j\in R,\ x_j\in X\right\}.
+\]
+این مجموعه شامل $X$ و تحت تفاضل و اسکالر بسته است؛ هر زیرمدول شامل $X$
+آن را دارد. مجموع تهی برابر صفر است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 6 | item: structure theorem for cyclic unitary modules
+% Source: sources/lectures/04 Module.pdf | PDF page: 6 | item: cyclic module structure theorem
+% Editorial: L04-E13; editorially resolves L04-Q02/Q03 with a in M and cosets.
 \begin{frame}{ساختار مدول‌های دوری}
-    \label{lec04:cyclic-structure}
-    \begin{theorem}
-        فرض کنید $R$ حلقه‌ای یکدار و $M$ یک $R$-مدول یکانی باشد.
-        $M$ دوری است اگر و تنها اگر برای یک ایده‌آل چپ $I$ از $R$،
-        \[
-            M\modulecong R/I.
-        \]
-        اگر $M=\langle a\rangle$، می‌توان گرفت:
-        \[
-            I=\operatorname{Ann}_R(a)=\{r\in R\mid ra=0\}.
-        \]
-    \end{theorem}
+\label{lec04:cyclic-structure}
+\begin{theorem}
+مدول یکانی چپ $M$ دوری است اگر و تنها اگر برای یک ایده‌آل \textbf{چپ}
+$I\leq {}_RR$،
+\[
+M\modulecong R/I.
+\]
+اگر $M=Ra$، می‌توان گرفت
+\[
+I=\operatorname{Ann}_R(a)=\{r\in R:ra=0\}.
+\]
+\end{theorem}
+در اینجا $R/I$ یک \textbf{مدول خارج‌قسمتی} است.
+برای ساخت حلقهٔ خارج‌قسمتی، دوطرفه‌بودن $I$ لازم است؛ اینجا لازم نیست.
+حالت $M=0$ با $I=R$ نیز در قضیه مجاز است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 6-7 | item: forward proof of cyclic module structure theorem
-% AMBIGUITY[L04-Q02]: page 6 bottom literally says a in R; use a in M provisionally and preserve the question in its PDF.
-\begin{frame}{اثبات قضیهٔ ساختار: نگاشت طبیعی}
-    \label{lec04:cyclic-proof-forward}
-    \textbf{خوانش موقت:} مولد را عضو $M$ می‌گیریم؛ در منبع $a\in R$
-    نوشته شده است. \lr{[L04-Q02]}
-
-    \begin{proof}
-        اگر $M$ دوری باشد، چون $R$ یکدار و $M$ یکانی است،
-        برای یک $a\in M$ داریم $M=Ra$.
-        نگاشت
-        \[
-            \varphi:R\longrightarrow M=Ra,\qquad r\longmapsto ra
-        \]
-        یک $R$-بروریختی است. بنابراین
-        \[
-            R/\ker\varphi\modulecong\operatorname{Im}\varphi=M.
-        \]
-        همچنین
-        \[
-            \ker\varphi=\operatorname{Ann}_R(a).
-        \]
-    \end{proof}
+% Source: sources/lectures/04 Module.pdf | PDF page: 6-7 | item: forward proof of cyclic structure
+% Editorial: L04-E13 (linearity, sidedness and quotient construction explicit).
+\begin{frame}{مدول دوری: نگاشت از حلقه به مولد}
+\label{lec04:cyclic-proof-forward}
+اگر $M=Ra$ برای $a\in M$، نگاشت $f_a:R\to M$ را با $f_a(r)=ra$ بسازید.
+این نگاشت پوشاست و
+\[
+f_a(r+s)=ra+sa,\qquad f_a(tr)=(tr)a=t(ra)=tf_a(r).
+\]
+پس $R$-خطی است و هستهٔ آن ایده‌آلی چپ است:
+\[
+I=\operatorname{Ann}_R(a),\qquad r\in I\ \Longrightarrow\ (tr)a=t(ra)=0.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node (r) at (0,1) {$R$};
+\node (m) at (4.7,1) {$M=Ra$};
+\node (q) at (0,-.6) {$R/I$};
+\draw[->>] (r) -- node[above] {$f_a:\ r\mapsto ra$} (m);
+\draw[->>] (r) -- node[left] {$q$} (q);
+\draw[->] (q) -- node[below right] {$\bar f_a:\ r+I\mapsto ra$} (m);
+\end{tikzpicture}
+\end{LTR}
+قضیهٔ اول می‌گوید $\bar f_a$ یکریختی است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 7 | item: converse proof of cyclic module structure theorem
-% AMBIGUITY[L04-Q03]: source writes phi(r) for an R/I-domain map; evaluations on cosets are provisional notation, not a recorded user resolution.
-\begin{frame}{اثبات قضیهٔ ساختار: جهت عکس}
-    \label{lec04:cyclic-proof-converse}
-    \textbf{خوانش موقت:} در نمادگذاری نگاشت، $\varphi(r+I)$ به‌جای
-    $\varphi(r)$ نوشته می‌شود. \lr{[L04-Q03]}
-
-    \begin{proof}
-        اگر $I$ ایده‌آلی چپ از $R$ و $M\modulecong R/I$ باشد،
-        یک $R$-یکریختی $\varphi:R/I\to M$ در نظر می‌گیریم.
-        با قرار دادن $a=\varphi(1+I)$ داریم:
-        \[
-            \varphi(r+I)=\varphi\bigl(r(1+I)\bigr)
-            =r\varphi(1+I)=ra.
-        \]
-        پس $M$ توسط $\{a\}$ تولید می‌شود و دوری است.
-    \end{proof}
+% Source: sources/lectures/04 Module.pdf | PDF page: 7 | item: converse proof of cyclic structure
+% Editorial: L04-E13.
+\begin{frame}{جهت عکس: تصویر همدستهٔ یک، یک مولد است}
+\label{lec04:cyclic-proof-converse}
+\begin{proof}
+فرض کنید $I$ ایده‌آلی چپ و $\varphi:R/I\to M$ یک یکریختی مدولی باشد.
+عنصر
+\[
+a=\varphi(1_R+I)\in M
+\]
+را انتخاب می‌کنیم. هر همدسته $r+I$ از $1_R+I$ تولید می‌شود:
+\[
+r+I=r(1_R+I).
+\]
+بنابراین
+\[
+\varphi(r+I)=\varphi(r(1_R+I))=r\varphi(1_R+I)=ra.
+\]
+چون $\varphi$ پوشاست، هر عنصر $M$ به‌شکل $ra$ است؛ پس $M=Ra=\langle a\rangle$.
+\end{proof}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 7 | item: sum of submodules and generated union
-\begin{frame}{مجموع زیرمدول‌ها}
-    \label{lec04:sum-submodules}
-    \begin{definition}
-        اگر $\{M_i\}_{i\in I}$ خانواده‌ای از زیرمدول‌های $R$-مدول $M$ باشد،
-        مجموع آن‌ها را چنین تعریف می‌کنیم:
-        \[
-            \sum_{i\in I}M_i=
-            \left\{a_1+\cdots+a_n\ \middle|\
-            n\in\mathbb N,\ a_j\in M_{i_j}\right\}.
-        \]
-    \end{definition}
-    \begin{lemma}
-        \[
-            \sum_{i\in I}M_i=
-            \left\langle\bigcup_{i\in I}M_i\right\rangle.
-        \]
-    \end{lemma}
+% Source: sources/lectures/04 Module.pdf | PDF page: 7 | item: arbitrary sums and generated union
+% Editorial: L04-E14 (finite support and empty family included; proof completed).
+\begin{frame}{مجموع زیرمدول‌ها: فقط جمع‌های متناهی}
+\label{lec04:sum-submodules}
+برای خانوادهٔ زیرمدول‌های $\{M_i\}_{i\in I}$ از یک مدول $M$ تعریف می‌کنیم:
+\[
+S:=\sum_{i\in I}M_i=
+\left\{\sum_{i\in F}m_i:F\subseteq I\text{ متناهی},\ m_i\in M_i\right\}.
+\]
+مجموع تهی صفر است؛ پس اگر $I=\varnothing$، آنگاه $S=0$.
+\begin{lemma}
+$S$ زیرمدول است و $S=\left\langle\bigcup_{i\in I}M_i\right\rangle$.
+\end{lemma}
+\begin{proof}
+دو جمع متناهی را با افزودن مؤلفه‌های صفر روی اجتماع اندیس‌هایشان بنویسید؛
+تفاضلشان باز چنین جمعی است. ضرب اسکالر نیز مؤلفه‌به‌مؤلفه انجام می‌شود.
+$S$ همهٔ $M_i$ها را دارد و هر زیرمدول شامل آن‌ها تمام این جمع‌ها را دارد.
+\end{proof}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 8 | item: direct product and coordinatewise operations
-\begin{frame}{حاصل‌ضرب مستقیم مدول‌ها}
-    \label{lec04:direct-product}
-    \begin{definition}
-        فرض کنید $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌ها باشد.
-        خانواده‌های $(m_i)_{i\in I}$ را در نظر می‌گیریم که $m_i\in M_i$.
-        عملیات را مؤلفه‌به‌مؤلفه تعریف می‌کنیم:
-        \[
-            (m_i)_{i\in I}+(m_i')_{i\in I}
-            =(m_i+m_i')_{i\in I},
-        \]
-        \[
-            r(m_i)_{i\in I}=(rm_i)_{i\in I}.
-        \]
-        مدول حاصل، \textbf{حاصل‌ضرب مستقیم} مدول‌های $M_i$ نام دارد:
-        \[
-            \prod_{i\in I}M_i.
-        \]
-    \end{definition}
+% Source: sources/lectures/04 Module.pdf | PDF page: 8 | item: direct product and coordinate operations
+% Editorial: L04-E15 (distinguish arbitrary modules from submodules of one ambient module).
+\begin{frame}{حاصل‌ضرب مستقیم: خانواده‌ای از مدول‌ها}
+\label{lec04:direct-product}
+اکنون $M_i$ها مدول‌های دلخواه‌اند؛ لازم نیست از پیش زیرمدول یک مدول مشترک باشند.
+\begin{definition}
+\[
+P=\prod_{i\in I}M_i=\{(m_i)_{i\in I}:m_i\in M_i\}.
+\]
+جمع و عمل، مؤلفه‌به‌مؤلفه‌اند:
+\[
+(m_i)+(n_i)=(m_i+n_i),\qquad r(m_i)=(rm_i).
+\]
+اصول مدول در هر مؤلفه برقرارند؛ پس $P$ یک مدول است.
+\end{definition}
+\begin{remark}
+هر مؤلفهٔ $m_i$ می‌تواند ناصفر باشد. برای خانوادهٔ تهی، حاصل‌ضرب یک عنصر دارد
+و همان مدول صفر است.
+\end{remark}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 8 | item: external direct sum and the finite index case
-\begin{frame}{حاصل‌جمع مستقیم مدول‌ها}
-    \label{lec04:external-direct-sum}
-    \begin{definition}
-        خانواده‌هایی از $\prod_{i\in I}M_i$ که فقط تعداد متناهی از
-        مؤلفه‌های آن‌ها ناصفر است، یک $R$-مدول تشکیل می‌دهند.
-        آن را \textbf{حاصل‌جمع مستقیم} می‌نامیم و با نماد
-        \[
-            \bigoplus_{i\in I}M_i
-        \]
-        نشان می‌دهیم.
-    \end{definition}
-    \[
-        \bigoplus_{i\in I}M_i\leq\prod_{i\in I}M_i.
-    \]
-    اگر $I$ متناهی باشد،
-    \[
-        \bigoplus_{i\in I}M_i=\prod_{i\in I}M_i.
-    \]
+% Source: sources/lectures/04 Module.pdf | PDF page: 8 | item: external direct sum and finite case
+% Editorial: L04-E15 (finite-support closure and strict infinite example).
+\begin{frame}{حاصل‌جمع مستقیم: تکیه‌گاه متناهی}
+\label{lec04:external-direct-sum}
+\begin{definition}
+تکیه‌گاه $(m_i)$ مجموعهٔ $\{i:m_i\ne0\}$ است. حاصل‌جمع مستقیم خارجی برابر است با
+\[
+D=\bigoplus_{i\in I}M_i
+=\{(m_i)\in\prod_{i\in I}M_i:\text{تکیه‌گاه متناهی است}\}.
+\]
+\end{definition}
+تکیه‌گاه تفاضل دو خانواده در اجتماع دو تکیه‌گاه و تکیه‌گاه $r(m_i)$ در
+تکیه‌گاه $(m_i)$ قرار دارد؛ پس $D\leq P$.
+اگر $I$ متناهی باشد، $D=P$. در حالت نامتناهی لزوماً چنین نیست:
+\[
+(1,1,1,\ldots)\in\prod_{n\geq1}\mathbb Z,
+\qquad(1,1,1,\ldots)\notin\bigoplus_{n\geq1}\mathbb Z.
+\]
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 9 | item: natural surjection from the external direct sum
-\begin{frame}{نگاشت طبیعی از جمع مستقیم}
-    \label{lec04:natural-sum-map}
-    فرض کنید $\{M_i\}_{i\in I}$ خانواده‌ای از زیرمدول‌های $R$-مدول $M$ باشد.
-    با تعریف
-    \[
-        \varphi:\bigoplus_{i\in I}M_i\longrightarrow\sum_{i\in I}M_i,
-        \qquad (m_i)_{i\in I}\longmapsto\sum_{i\in I}m_i,
-    \]
-    یک $R$-هم‌ریختی پوشا به دست می‌آید. بنابراین
-    \[
-        \sum_{i\in I}M_i\modulecong
-        \frac{\bigoplus_{i\in I}M_i}{\ker\varphi}.
-    \]
+% Source: sources/lectures/04 Module.pdf | PDF page: 9 | item: natural sum map
+% Editorial: L04-E16 (well-definedness, surjectivity and inclusions made explicit).
+\begin{frame}{از جمع خارجی به مجموع داخل یک مدول}
+\label{lec04:natural-sum-map}
+دوباره فرض کنید $M_i\leq M$ و $S=\sum_iM_i$. نگاشت طبیعی
+\[
+\sigma:D=\bigoplus_{i\in I}M_i\longrightarrow S,
+\qquad(m_i)\longmapsto\sum_i m_i
+\]
+خوش‌تعریف است، چون تکیه‌گاه متناهی است؛ خطی‌بودن از جمع و عمل مؤلفه‌ای می‌آید.
+هر عنصر $S$ یک جمع متناهی است، پس $\sigma$ پوشاست.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node (a) at (0,1) {$M_i$};
+\node (b) at (4.8,1) {$D=\bigoplus_jM_j$};
+\node (c) at (4.8,-.7) {$S\leq M$};
+\draw[->] (a) -- node[above] {$\varepsilon_i$} (b);
+\draw[->>] (b) -- node[right] {$\sigma$} (c);
+\draw[->] (a) -- node[below left] {$\iota_i$} (c);
+\end{tikzpicture}
+\end{LTR}
+$\varepsilon_i(m)$ فقط در مؤلفهٔ $i$ برابر $m$ است؛ پس $\sigma\varepsilon_i=\iota_i$.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 9 | item: trivial kernel and unique finite-sum representations
-\begin{frame}{هسته و یکتایی نمایش}
-    \label{lec04:kernel-uniqueness}
-    برای نگاشت طبیعی $\varphi$، شرط $\ker\varphi=\{0\}$ معادل
-    یکتایی نمایش عناصر مجموع است.
-    به بیان دیگر، برای اندیس‌های متمایز $i_1,\ldots,i_k$ و $m_{i_j}\in M_{i_j}$،
-    \[
-        m_{i_1}+\cdots+m_{i_k}=0
-        \quad\Longrightarrow\quad
-        m_{i_j}=0\qquad(1\leq j\leq k).
-    \]
-    % AMBIGUITY[L04-Q04]: page 9 lowercase m_j is read as submodules M_j provisionally.
-    \medskip
-    \textbf{خوانش موقت:} با خواندن $M_j$ به‌جای $m_j$ در عبارت منبع،
-    شرط بالا معادل است با \lr{[L04-Q04]}
-    \[
-        M_i\cap\sum_{\substack{j\in I\\j\ne i}}M_j=\{0\}
-        \qquad(\forall i\in I).
-    \]
+% Source: sources/lectures/04 Module.pdf | PDF page: 9 | item: quotient by kernel and uniqueness
+% Editorial: L04-E17 (precise coordinate uniqueness, not a literal sequence of summands).
+\begin{frame}{هستهٔ نگاشت مجموع و یکتایی مؤلفه‌ها}
+\label{lec04:kernel-uniqueness}
+قضیهٔ اول یکریختی می‌دهد
+\[
+S\modulecong D/\ker\sigma,\qquad
+\ker\sigma=\{(m_i)\in D:\sum_i m_i=0\}.
+\]
+پس $\sigma$ یکریختی است اگر و تنها اگر هر رابطهٔ متناهی
+\[
+\sum_{i\in F}m_i=0\qquad(m_i\in M_i)
+\]
+همهٔ مؤلفه‌هایش صفر باشند.
+\textbf{چرا این همان یکتایی است؟} اگر دو خانوادهٔ با تکیه‌گاه متناهی، مجموع برابر داشته باشند،
+تفاضل آن‌ها در هسته است. برعکس، یک عضو هسته دو نمایش برای صفر می‌دهد.
+\begin{block}{معنای یکتایی}
+مؤلفهٔ متعلق به هر $M_i$ یکتا است؛ ترتیب نوشتن جمع یا افزودن جملهٔ صفر اهمیتی ندارد.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 9-10 | item: internal direct sum definition
-\begin{frame}{مجموع مستقیم داخلی}
-    \label{lec04:internal-direct-sum}
-    \begin{definition}[\lr{Internal direct sum}]
-        فرض کنید $\{M_i\}_{i\in I}$ خانواده‌ای از زیرمدول‌های $R$-مدول $M$ باشد.
-        $M$ را \textbf{مجموع مستقیم داخلی} این زیرمدول‌ها می‌نامیم هرگاه
-        \[
-            M=\sum_{i\in I}M_i
-        \]
-        و هر عنصر $M$، نمایش یکتایی به‌صورت مجموع متناهی از
-        عناصر زیرمدول‌های $M_i$ داشته باشد.
-        در این صورت می‌نویسیم:
-        \[
-            M=\bigoplus_{i\in I}M_i.
-        \]
-    \end{definition}
+% Source: sources/lectures/04 Module.pdf | PDF page: 9-10 | item: internal direct sum
+% Editorial: L04-E17.
+\begin{frame}{مجموع مستقیم داخلی: تولید به‌علاوهٔ یکتایی}
+\label{lec04:internal-direct-sum}
+\begin{definition}
+برای زیرمدول‌های $M_i\leq M$، می‌نویسیم
+\[
+M=\bigoplus_{i\in I}M_i
+\]
+هرگاه $M=\sum_iM_i$ و هر عنصر $M$ دارای یک خانوادهٔ مؤلفه‌های یکتای
+$(m_i)$ با تکیه‌گاه متناهی باشد که $m=\sum_i m_i$.
+\end{definition}
+این یعنی نگاشت طبیعی
+\[
+\sigma:\bigoplus_{i\in I}M_i\longrightarrow M
+\]
+یک یکریختی است. سمت چپ، ساخت خارجی از خانواده‌هاست؛ سمت راست، مدول محیط.
+این دو به‌طور طبیعی یکریخت‌اند؛ نوشتن مجموع داخلی قراردادی برای همین ساختار است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 10 | item: direct-sum criterion
-% AMBIGUITY[L04-Q04]: the source omits spanning; the hypothesis M=sum M_i is explicitly provisional.
-\begin{frame}{معیار مجموع مستقیم}
-    \label{lec04:direct-sum-criterion}
-    \textbf{فرض موقت افزوده‌شده:} $M=\sum_{i\in I}M_i$.
-    این فرض در صورت نتیجهٔ دست‌نویس صریح نیست. \lr{[L04-Q04]}
-
-    \begin{corollary}[صورت موقت]
-        برای خانوادهٔ زیرمدول‌های $\{M_i\}_{i\in I}$ از $M$، با فرض بالا،
-        دو گزارهٔ زیر معادل‌اند:
-        \[
-            M=\bigoplus_{i\in I}M_i,
-        \]
-        \[
-            M_i\cap\sum_{\substack{j\in I\\j\ne i}}M_j=\{0\}
-            \qquad(\forall i\in I).
-        \]
-    \end{corollary}
+% Source: sources/lectures/04 Module.pdf | PDF page: 9-10 | item: direct-sum criterion
+% Editorial: L04-E18; editorially resolves L04-Q04.
+\begin{frame}{معیار مجموع مستقیم: دو شرط مستقل}
+\label{lec04:direct-sum-criterion}
+\begin{theorem}
+برای خانوادهٔ زیرمدول‌های $M_i\leq M$، شرط $M=\bigoplus_iM_i$ معادل است با:
+\[
+\boxed{M=\sum_iM_i}
+\qquad\text{و}\qquad
+\boxed{M_i\cap\sum_{j\ne i}M_j=0\quad(\forall i\in I).}
+\]
+\end{theorem}
+شرط اول، \textbf{تولید} و شرط دوم، \textbf{استقلال زیرمدول‌ها} را بیان می‌کند.
+\begin{example}
+در $M=\mathbb Z^2$، خانوادهٔ تک‌عضوی $M_1=\mathbb Z\times\{0\}$ شرط دوم
+را دارد، اما مجموعش تمام $M$ نیست. پس شرط تولید را نمی‌توان حذف کرد.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 10 | item: direct sum implies zero intersections
-% AMBIGUITY[L04-Q04]: proof belongs to the explicitly provisional criterion.
-\begin{frame}{اثبات معیار: اشتراک صفر}
-    \label{lec04:direct-sum-proof-intersection}
-    \textbf{اثباتِ صورت موقت.} \lr{[L04-Q04]}
-    فرض کنید $M=\bigoplus_{i\in I}M_i$ و
-    \[
-        a\in M_i\cap\sum_{\substack{j\in I\\j\ne i}}M_j.
-    \]
-    در این صورت، برای اندیس‌هایی غیر از $i$،
-    \[
-        a=m_i=m_{t_1}+\cdots+m_{t_k}.
-    \]
-    بنابراین
-    \[
-        m_i-m_{t_1}-\cdots-m_{t_k}=0+0+\cdots+0.
-    \]
-    از یکتایی نمایش نتیجه می‌شود $a=m_i=0$.
-    \hfill$\qed$
+% Source: sources/lectures/04 Module.pdf | PDF page: 10 | item: internal direct sum implies zero intersections
+% Editorial: L04-E18 (finite distinct indices and empty sum covered).
+\begin{frame}{اثبات معیار: یکتایی، اشتراک را صفر می‌کند}
+\label{lec04:direct-sum-proof-intersection}
+\begin{proof}
+فرض کنید $M=\bigoplus_iM_i$. شرط تولید در تعریف است.
+اگر $a\in M_i\cap\sum_{j\ne i}M_j$، برای یک مجموعهٔ متناهی
+$F\subseteq I\setminus\{i\}$ داریم
+\[
+a=\sum_{j\in F}m_j\qquad(m_j\in M_j).
+\]
+در نتیجه یک رابطهٔ متناهی با مؤلفه‌های واقع در زیرمدول‌های متمایز داریم:
+\[
+a-\sum_{j\in F}m_j=0.
+\]
+از یکتایی مؤلفه‌های صفر، مؤلفهٔ $i$ یعنی $a$ صفر است.
+پس $M_i\cap\sum_{j\ne i}M_j=0$.
+\end{proof}
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 10-11 | item: zero intersections imply unique representation
-% AMBIGUITY[L04-Q04]: proof uses the provisional spanning hypothesis recorded with the criterion.
-\begin{frame}{اثبات معیار: یکتایی نمایش}
-    \label{lec04:direct-sum-proof-uniqueness}
-    \textbf{ادامهٔ اثباتِ صورت موقت.} \lr{[L04-Q04]}
-    برعکس، فرض کنید شرط اشتراک صفر برقرار باشد و یک عنصر دو نمایش داشته باشد:
-    \[
-        m_{t_1}+\cdots+m_{t_k}=m'_{s_1}+\cdots+m'_{s_r}.
-    \]
-    با یکی‌گرفتن اندیس‌ها داریم:
-    \[
-        m_{t_1}-m'_{t_1}
-        =(m'_{t_2}-m_{t_2})+\cdots+(m'_{t_k}-m_{t_k}).
-    \]
-    طرف چپ عضو $M_{t_1}$ و طرف راست عضو
-    $\sum_{j\ne t_1}M_j$ است؛ پس هر دو صفرند و
-    $m_{t_1}=m'_{t_1}$. همین استدلال برای بقیهٔ مؤلفه‌ها برقرار است.
-    در نتیجه نمایش یکتا است و با فرض تولید، $M=\bigoplus_{i\in I}M_i$.
-    \hfill$\qed$
+% Source: sources/lectures/04 Module.pdf | PDF page: 10-11 | item: converse proof of direct-sum criterion
+% Editorial: L04-E18 (pad coordinates by zero and prove uniqueness).
+\begin{frame}{اثبات معیار: اشتراک صفر، مؤلفه‌ها را یکتا می‌کند}
+\label{lec04:direct-sum-proof-uniqueness}
+\begin{proof}
+فرض کنید هر دو شرط معیار برقرار باشند. شرط تولید، وجود نمایش را می‌دهد.
+دو نمایش یک عنصر را با افزودن مؤلفه‌های صفر روی یک مجموعهٔ متناهی $F$ بنویسید:
+\[
+\sum_{i\in F}m_i=\sum_{i\in F}m'_i.
+\]
+برای هر $i\in F$،
+\[
+m_i-m'_i=\sum_{j\in F\setminus\{i\}}(m'_j-m_j)
+\in M_i\cap\sum_{j\ne i}M_j=0.
+\]
+پس $m_i=m'_i$ برای همهٔ $i$؛ مؤلفه‌ها یکتایند و
+$M=\bigoplus_iM_i$.
+\end{proof}
+اگر خانواده تهی باشد، شرط تولید دقیقاً $M=0$ است و نتیجه همچنان برقرار است.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 11 | item: generating set as sum of cyclic submodules
+% Source: sources/lectures/04 Module.pdf | PDF page: 11 | item: generators as sum of cyclic submodules
+% Editorial: L04-E19 (proof by minimality; no commutativity needed).
 \begin{frame}{مجموعهٔ مولد و مجموع زیرمدول‌های دوری}
-    \label{lec04:generating-set-sum}
-    \begin{remark}
-        فرض کنید $R$ حلقه‌ای جابجایی و یکدار و $M$ یک $R$-مدول یکانی باشد.
-        اگر $X$ مجموعه‌ای مولد برای $M$ باشد، آنگاه
-        \[
-            M=\sum_{x\in X}Rx.
-        \]
-    \end{remark}
+\label{lec04:generating-set-sum}
+\begin{corollary}
+برای مدول یکانی چپ $M$ و $X\subseteq M$،
+\[
+\langle X\rangle=\sum_{x\in X}Rx.
+\]
+بنابراین اگر $X$ مولد $M$ باشد، $M=\sum_{x\in X}Rx$.
+\end{corollary}
+\begin{proof}
+هر $Rx=\langle x\rangle$ در $\langle X\rangle$ قرار دارد، پس مجموعشان نیز در آن است.
+از طرف دیگر، مجموع این زیرمدول‌ها شامل همهٔ $x\in X$ است، چون $x=1_Rx$؛
+پس شامل کوچک‌ترین زیرمدول دربرگیرندهٔ $X$ است.
+\end{proof}
+این مجموع لزوماً مستقیم نیست؛ مولدبودن، یکتایی مؤلفه‌ها را تضمین نمی‌کند.
 \end{frame}
 
-% Source: sources/lectures/04 Module.pdf | PDF page: 11 | item: maximal submodule definition and pZ example
-\begin{frame}{زیرمدول ماکسیمال}
-    \label{lec04:maximal-submodule}
-    \begin{definition}
-        زیرمدول $N$ از $R$-مدول $M$ را \textbf{ماکسیمال} می‌نامیم هرگاه
-        $N\neq M$ و برای هر زیرمدول $K$ از $M$،
-        \[
-            N\subseteq K\subseteq M
-            \quad\Longrightarrow\quad K=N\ \text{یا}\ K=M.
-        \]
-    \end{definition}
-    \begin{example}
-        در $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول، اگر $p$ عددی اول باشد،
-        $N=p\mathbb Z$ یک زیرمدول ماکسیمال است.
-    \end{example}
+% Source: sources/lectures/04 Module.pdf | PDF page: 11 | item: maximal submodule and pZ example
+% Editorial: L04-E20 (properness and short verification without future module theory).
+\begin{frame}{زیرمدول ماکسیمال: مرز یک زیرمدول سره}
+\label{lec04:maximal-submodule}
+\begin{definition}
+زیرمدول $N\leq M$ ماکسیمال است هرگاه $N\ne M$ و برای هر $K\leq M$،
+\[
+N\subseteq K\subseteq M\ \Longrightarrow\ K=N\ \text{یا}\ K=M.
+\]
+\end{definition}
+\begin{example}
+اگر $p$ عددی اول باشد، $p\mathbb Z$ در $\mathbb Z$ ماکسیمال است.
+اگر $p\mathbb Z\subsetneq K$، عددی $k\in K\setminus p\mathbb Z$ بگیرید.
+چون $\gcd(k,p)=1$، اعدادی $u,v\in\mathbb Z$ وجود دارند که
+\[
+uk+vp=1\in K.
+\]
+پس $K=\mathbb Z$؛ همچنین $p\mathbb Z\ne\mathbb Z$ چون $p$ واحد نیست.
+\end{example}
 \end{frame}
 
 % Legacy introductory comments preserved verbatim; audited replacements appear above.
