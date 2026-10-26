@@ -1,264 +1,603 @@
 \section{لم زورن و ایده‌آل‌های اول}
 
-\begin{frame}[t]{وجود ایده‌آل اول مینیمال}
-    \begin{theorem}
-        فرض کنید $R$ حلقه‌ای جابجایی و یکدار باشد و $I$ ایده‌آلی سره از $R$ باشد. در این صورت \textbf{ایده‌آل اول} $P$ وجود دارد که شامل $I$ است و به‌علاوه هیچ ایده‌آل اولی بین $I$ و $P$ وجود ندارد.
-    \end{theorem}
-    \textbf{اثبات.}
-    فرض کنید
-    \[
-        \mathcal{A} = \left\{ Q \;\middle|\; I \subseteq Q,\; Q \in Spec(R) \right\}.
-    \]
-    توجه کنید که $\mathcal{A} \ne \emptyset$.
-
-    رابطه‌ی $\leq$ را عکس شمول در نظر می‌گیریم یعنی $B \leq C \Leftrightarrow C \subseteq B$، که رابطه‌ای جزئاً مرتب بر $\mathcal{A}$ است.
-
-    فرض کنید $\mathcal{T}$ یک زنجیر در $\mathcal{A}$ باشد. ثابت می‌کنیم که $\mathcal{T}$ در $\mathcal{A}$ کران بالا دارد. بگذارید
-    \[
-        \mathcal{L} = \bigcap_{B \in \mathcal{T}} B.
-    \]
-
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 1 | item: minimal prime over a proper ideal; reverse inclusion order
+% Editorial: L02-E01 (local hypotheses, nonempty poset, empty-chain case).
+% Dependency: lec01:maximal-over-ideal, lec01:nonzero-spectrum.
+\begin{frame}{ایده‌آل اول مینیمال روی یک ایده‌آل}
+\label{lec02:minimal-prime-existence}
+در این جلسه، حلقه‌ها \textbf{جابجایی و یکدار} و هم‌ریختی‌های حلقه حافظ یک‌اند.
+\begin{theorem}
+اگر $I\lneq R$ ایده‌آل باشد، ایده‌آل اولی $P\supseteq I$ وجود دارد که
+برای هر ایده‌آل اول $Q$،
+\[
+I\subseteq Q\subseteq P\quad\Longrightarrow\quad Q=P.
+\]
+\end{theorem}
+\textbf{ساخت مجموعهٔ مرتب.} قرار دهید
+\[
+\mathcal A=\{Q\in\operatorname{Spec}(R):I\subseteq Q\},
+\qquad B\preceq C\ \Longleftrightarrow\ C\subseteq B.
+\]
+طبق قضیهٔ جلسهٔ ۱ دربارهٔ وجود ایده‌آل ماکسیمال شامل $I$، این مجموعه ناتهی است.
+در ترتیب عکس شمول، یک عضو ماکسیمال همان اولِ مینیمالِ مطلوب است.
 \end{frame}
 
-\begin{frame}[t]{اول بودن کران زنجیر}
-    در این صورت $\mathcal{L} $ کران بالای $\mathcal{T}$ است. نشان می‌دهیم که $\mathcal{L}  \in \mathcal{A}$ است.
-
-    اگر $ab \in \mathcal{L} $ و $a \notin \mathcal{L} $، آنگاه:
-    \[
-        \exists B \in \mathcal{T}; \quad  a \notin B.
-    \]
-    اما در این صورت
-    \[
-        \forall C \in \mathcal{T}; \quad b \in C.
-    \]
-    در نتیجه \(b \in \mathcal{L}\) و لذا \(\mathcal{L} \in \mathcal{A}\).
-    پس شرایط لم زورن برقرار است، لذا \(\mathcal{A}\) دارای عنصری ماکسیمال مانند \(P\) است.
-    مفهوم ماکسیمال بودن در این شرایط...
-    \hfill
-    \(\qed\)
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 1-2 | item: intersection of a prime chain is prime
+% Editorial: L02-E02 (complete the omitted two-case chain comparison).
+\begin{frame}{کران زنجیر: چرا اشتراک، اول می‌ماند؟}
+\label{lec02:prime-chain-intersection}
+برای زنجیر ناتهی $\mathcal T\subseteq\mathcal A$ بگذارید
+\[
+L=\bigcap_{Q\in\mathcal T}Q.
+\]
+اشتراک ایده‌آل‌ها ایده‌آل است؛ $I\subseteq L$ و چون $L$ در یک عضو سرهٔ زنجیر
+مشمول است، $L\ne R$.
+\begin{proof}[اول بودن]
+اگر $ab\in L$ و $a\notin L$، عضوی $B\in\mathcal T$ هست که $a\notin B$؛ پس $b\in B$.
+برای هر $C\in\mathcal T$ دو حالت داریم:
+\[
+\begin{array}{ll}
+B\subseteq C:& b\in B\subseteq C,\\[2pt]
+C\subseteq B:& a\notin C,\ ab\in C\ \Longrightarrow\ b\in C.
+\end{array}
+\]
+در هر دو حالت $b\in C$، پس $b\in L$ و $L$ اول است.
+\end{proof}
 \end{frame}
 
-
-
-\begin{frame}[t]{ایده‌آل‌های اول مینیمال}
-    \begin{definition}
-        ایده‌آل $P$ در قضیه‌ی قبل را یک \textbf{ایده‌آل اول مینیمال $I$} نامیده و با $Min(I)$ نمایش می‌دهند.
-    \end{definition}
-    \begin{exercise}
-        فرض کنید $R$ حلقه‌ای جابجایی و یکدار باشد و $I$ ایده‌آلی از $R$ باشد    بعلاوه فرض کنید  $I \subseteq P$   موجود است که $I \subseteq P$. ثابت کنید ایده‌آل اول مینیمالی از \(I\) مانند \(Q\) وجود دارد که  $I \subseteq Q \subseteq P$.
-
-    \end{exercise}
-
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 1-2 | item: Zorn conclusion and minimal-prime definition
+% Editorial: L02-E03 (Min denotes the set; explain order and bound).
+\begin{frame}{از کران زنجیر تا اول مینیمال}
+\label{lec02:minimal-prime-conclusion}
+برای هر $Q\in\mathcal T$ داریم $L\subseteq Q$؛ یعنی $Q\preceq L$.
+پس $L\in\mathcal A$ کران بالای زنجیر در \textbf{ترتیب عکس شمول} است.
+زنجیر تهی نیز به علت ناتهی بودن $\mathcal A$ کران بالا دارد.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (i) at (0,0) {$I$};
+\node (l) at (2,0) {$L$};
+\node (q2) at (4.5,0) {$Q_2$};
+\node (q1) at (4.5,1.1) {$Q_1$};
+\draw[->] (i)--node[below] {$\subseteq$}(l);
+\draw[->] (l)--node[below] {$\subseteq$}(q2);
+\draw[->] (q2)--node[right] {$\subseteq$}(q1);
+\draw[->] (l)--node[above left] {$\subseteq$}(q1);
+\end{tikzpicture}
+\end{LTR}
+لم زورن عضوی ماکسیمال $P$ در $(\mathcal A,\preceq)$ می‌دهد؛
+پس اگر $I\subseteq Q\subseteq P$ و $Q$ اول باشد، $P\preceq Q$ و $Q=P$.
+مجموعهٔ همهٔ این اول‌ها را با $\operatorname{Min}(I)$ نشان می‌دهیم:
+\[
+P\in\operatorname{Min}(I),\qquad\operatorname{Min}(I)\ne\varnothing.
+\]
 \end{frame}
 
-\begin{frame}[t]{انقباض و توسیع ایده‌آل‌ها}
-    \begin{remark}
-
-        \begin{itemize}
-            \item اگر $\varphi: R \to S$ یک هم‌ریختی حلقه‌ای باشد و $I$ ایده‌آلی از $S$، آنگاه $\varphi^{-1}(I)$ ایده‌آلی از $R$ است.
-            \item اگر $J$ ایده‌آلی از $R$ باشد،لزوما \(\varphi(J)\) ایده‌آل  \(S\) نیست.
-            \item $\varphi^{-1}(I) = I^c$ را \textbf{انقباض  \LTRfootnote{contraction} $I$} و $\varphi(J)S = J^e$ ({ ایده‌آل تولید شده توسط \(\varphi(J)\)}) را \textbf{ توسیع  \LTRfootnote{extension} $J$} گویند.
-        \end{itemize}
-
-    \end{remark}
-
-
-
-    \begin{theorem}
-        اگر $P \in Spec(S)$ آنگاه $P^c \in Spec(R)$.
-    \end{theorem}
-
-    \begin{proof}
-        اگر $ab \in P^c$ ولی $a \notin P^c$، آنگاه $b \in P^c$.
-        \(\qed\)
-    \end{proof}
-
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 2 | item: interval-minimal-prime exercise
+% Editorial: L02-E03 (restore the prime hypothesis in the malformed copied exercise).
+\begin{frame}{تمرین: اول مینیمال درون یک اول معین}
+\label{lec02:minimal-prime-exercise}
+\begin{exercise}
+فرض کنید $I$ ایده‌آلی از حلقهٔ جابجایی و یکدار $R$ و
+$P\in\operatorname{Spec}(R)$ باشد، به‌طوری‌که $I\subseteq P$.
+ثابت کنید ایده‌آل اولی $Q$ وجود دارد که
+\[
+I\subseteq Q\subseteq P,\qquad Q\in\operatorname{Min}(I).
+\]
+\end{exercise}
+صورت تمرین، ایده‌آل اولِ بالایی $P$ را از ابتدا مشخص می‌کند؛
+باید یک عضو مینیمالِ روی $I$ را \textbf{درون همین $P$} پیدا کرد.
 \end{frame}
 
-\begin{frame}[t]{قضیهٔ اجتناب از ایده‌آل‌های اول}
-    \begin{theorem}[\lr{Prime Avoidance Theorem}]
-        فرض کنید $P_1, \dots, P_n$ (\(n \geq 2\)) ایده‌آل‌هایی از حلقه جابجایی و یک‌دار $R$ باشند، به‌طوری‌که حداقل $n-2$ تا از آن‌ها اول باشند. فرض کنید $I \subseteq R$ زیرمجموعه‌ای باشد که تحت جمع و ضرب بسته است و $I \subseteq \bigcup_{i=1}^n P_i$. در این صورت، $\exists\, 1 \le t \le n$ چنان‌که $I \subseteq P_t$.
-
-    \end{theorem}
-
-
-    \textbf{اثبات.}
-
-    \textbf{ با استقرا بر $n$ حکم ثابت می‌شود.}
-
-    \textbf{پایه:} اگر $n = 2$، فرض کنیم $I \subseteq P_1 \cup P_2$ ولی $I \not\subseteq P_1$ و $I \not\subseteq P_2$، آنگاه $\exists\, x \in I \setminus P_1$ و $\exists\, y \in I \setminus P_2$. چون $x+y \in I$ ولی $x+y \notin P_1 \cup P_2$، تناقض.
-
-    \textbf{گام استقرا:} فرض کنید حکم برای $n = k$ برقرار است.
-    حال $n = k+1$ را در نظر بگیرید.
-
-    فرض کنید $I \subseteq \bigcup_{i=1}^{k+1} P_i$
-    و حداقل
-    \(k-1\)
-    تا از
-    \(P_i\)
-    ها اولند.
-    با برهان خلف فرض کنید حکم صحیح نباشد، پس
-    \[
-        \forall 1 \le j \le k+1; \quad I \not\subseteq \bigcup_{\substack{i=1\\i \ne j}}^{k+1} P_i
-    \]
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 2 | item: contraction and extension of ideals
+% Editorial: L02-E04 (commutative scope, finite-sum meaning of extension).
+\begin{frame}{انقباض و توسیع ایده‌آل‌ها}
+\label{lec02:contraction-extension}
+برای هم‌ریختی $\varphi:R\to S$ میان حلقه‌های جابجایی و یکدار:
+\begin{definition}
+انقباضِ ایده‌آل $K\subseteq S$ و توسیعِ ایده‌آل $J\subseteq R$ عبارت‌اند از
+\[
+K^c=\varphi^{-1}(K),\qquad
+J^e=S\varphi(J)=
+\left\{\sum_{t=1}^{n}s_t\varphi(a_t):s_t\in S,\ a_t\in J\right\}.
+\]
+در توسیع، جمع‌ها متناهی‌اند و جمع تهی، صفر است.
+\end{definition}
 \end{frame}
 
-\begin{frame}[t]{ساخت عنصر خارج از اجتماع}
-    برای هر $j$، عضوی $a_j \in I$ موجود است که $$a_j \notin \bigcup_{\substack{i=1\\i \ne j}}^{k+1} P_i$$
-    از آنجا که
-    $$I \subseteq \bigcup_{i=1}^{k+1} P_i$$
-    پس
-    به ازای هر
-    \(1 \le j \le k+1\)
-    بایستی
-    \(a_j \in P_j\). ضمناً فرض کنید که
-    \(P_{k+1}\)
-    اول باشد.
-    حال عنصر
-    \[
-        b = a_1 a_2 \cdots a_k + a_{k+1}
-    \]
-    را در نظر بگیرید.
-    نشان می‌دهیم
-    $$b \notin \bigcup_{i=1}^{k+1} P_i$$
-
-\end{frame}
-\begin{frame}[t]{تکمیل برهان اجتناب}
-
-    \begin{itemize}
-        \item
-              از آنجا که
-              \(a_{k+1} \in P_{k+1}\)، اگر
-              \(b\in P_{k+1}\)
-              در این صورت
-              \[a_1a_2\cdots a_k = b - a_{k+1} \in P_{k+1}\]
-              و از آنجا که
-              \(P_{k+1}\)
-              اول است، حداقل یک
-              $1 \le j \le k$
-              وجود دارد که
-              \(a_j \in P_{k+1}\)، تناقض.
-        \item به همین ترتیب، به ازای \(1 \le j \le k\) از آنجا که
-              \(a_{j} \in P_{j}\)
-              و
-              \( P_{j}\)
-              یک ایده‌آل است
-              \(a_1 a_2 \cdots a_k \in P_{j}\)
-              ، اگر
-              \(b\in P_{k+1}\)
-              در این صورت
-              \(a_{k+1}  = b - a_1a_2\cdots a_k  \in P_{k+1}\)، تناقض.
-    \end{itemize}
-
-    پس داریم $b \in I$ ولی $b \notin \bigcup_{i=1}^{k+1} P_i$، که این با فرض اولیه $$I \subseteq \bigcup_{i=1}^{k+1} P_i$$ در تناقض است.
-
-    \bigskip
-    \textbf{در نتیجه:} باید $I \subseteq P_t$ برای یک $1 \le t \le k+1$ باشد.
-    \hfill
-    \(\qed\)
-\end{frame}
-\begin{frame}[t]{رادیکال پوچ و رادیکال جیکبسون}
-    \begin{definition}[رادیکال پوچ $R$]
-        اگه $R$
-        یک حلقه باشد، در این صورت
-        رادیکال‌ پوچ
-        حلقه
-        $R$
-        یا
-        نیل‌رادیکال $R$
-        به صورت زیر تعریف می‌شود:
-        $$nil(R) = \bigcap_{P \in Spec(R)} P$$
-
-    \end{definition}
-
-    \begin{definition}[جیکبسون رادیکال  $R$]
-        اگه $R$
-        یک حلقه باشد، در این صورت
-        جیکبسون رادیکال $R$
-        به صورت زیر تعریف می‌شود:
-        $$\mathcal{J}(R) = \bigcap_{M \in Max(R)} M$$
-
-    \end{definition}
-
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 2 | item: contraction is an ideal; image need not be an ideal
+% Editorial: L02-E04 (closure and a concrete image counterexample).
+\begin{frame}{چرا تصویر با توسیع تفاوت دارد؟}
+\label{lec02:extension-versus-image}
+\textbf{انقباض.} اگر $a,b\in K^c$ و $r\in R$، آنگاه
+\[
+\varphi(a-b)=\varphi(a)-\varphi(b)\in K,
+\qquad\varphi(ra)=\varphi(r)\varphi(a)\in K.
+\]
+پس $a-b,ra\in K^c$؛ همچنین $0\in K^c$.
+\par\smallskip
+\textbf{توسیع.} مجموع‌های متناهیِ تعریف $J^e$ تحت تفاضل و ضرب به‌وسیلهٔ
+اعضای $S$ بسته‌اند. این ایده‌آل شامل $\varphi(J)$ است و هر ایده‌آلِ شاملِ
+$\varphi(J)$ همهٔ آن مجموع‌ها را در بر دارد؛ پس کوچک‌ترینِ آن‌هاست.
+\begin{remark}
+$\varphi(J)$ به‌تنهایی لزوماً ایده‌آل $S$ نیست؛ مثلاً برای شمول
+$\mathbb Z\hookrightarrow\mathbb Q$، تصویرِ ایده‌آل $J=\mathbb Z$، ایده‌آل $\mathbb Q$ نیست.
+\end{remark}
 \end{frame}
 
-
-\begin{frame}[t]{رادیکال پوچ و عناصر پوچ‌توان}
-    \begin{remark}
-        اگر $R$ حلقه‌ای جابجایی و یکدار باشد،
-        از آنجا که $Max(R) \subseteq Spec(R)$ داریم:
-        \[
-            nil(R) \subseteq \mathcal{J}(R)
-        \]
-    \end{remark}
-
-    \begin{theorem}
-        اگر $R$ حلقه‌ای جابجایی و یکدار باشد، در این صورت
-        $$nil(R) = \{ x \in R \mid \exists n \in \mathbb{N} ; \; x^n = 0 \} = R \text{ مجموعهٔ عناصر پوچ‌توان  } $$
-
-    \end{theorem}
-
-    \textbf{اثبات.}
-    فرض کنید $x^n = 0 $، در این صورت
-    $x^n = 0 \in P$
-    برای هر $P \in Spec(R)$.
-    از آنجا که
-    \(P\)
-    اول است،
-    آنگاه $x \in P$ برای هر $P \in Spec(R)$، پس:
-    \[
-        x \in \bigcap_{P \in Spec(R)} P = nil(R)
-    \]
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 3 | item: contraction of a prime ideal
+% Editorial: L02-E05 (properness and every implication made explicit).
+\begin{frame}{انقباضِ ایده‌آل اول، اول است}
+\label{lec02:prime-contraction}
+\begin{theorem}
+اگر $P\in\operatorname{Spec}(S)$، آنگاه $P^c\in\operatorname{Spec}(R)$.
+\end{theorem}
+\begin{proof}
+چون $\varphi(1_R)=1_S\notin P$، داریم $1_R\notin P^c$؛ پس $P^c$ سره است.
+اگر $ab\in P^c$ و $a\notin P^c$، آنگاه
+\[
+\varphi(a)\varphi(b)=\varphi(ab)\in P,\qquad\varphi(a)\notin P.
+\]
+اول بودن $P$ می‌دهد $\varphi(b)\in P$، یعنی $b\in P^c$.
+\end{proof}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (r) at (0,0) {$R$};
+\node (s) at (4,0) {$S$};
+\node (pc) at (0,-1.1) {$P^c=\varphi^{-1}(P)$};
+\node (p) at (4,-1.1) {$P$};
+\draw[->] (r)--node[above] {$\varphi$}(s);
+\draw[->] (pc)--node[below] {$\varphi|_{P^c}$}(p);
+\draw[->] (pc)--node[left] {$\subseteq$}(r);
+\draw[->] (p)--node[right] {$\subseteq$}(s);
+\end{tikzpicture}
+\end{LTR}
 \end{frame}
 
-\begin{frame}[t]{توصیف رادیکال پوچ؛ ادامهٔ اثبات}
-    بنابراین:
-    \[
-        R \text{مجموعهٔ عناصر پوچ‌توان } \subseteq nil(R)
-    \]
-    حال
-    اگر $x \in nil(R)$، آنگاه $x \in P$ برای هر $P \in Spec(R)$.
-    فرض کنیم $\forall n,\ x^n \ne 0$.
-    بگذارید:
-    \[
-        S = \{x^n \mid n \in \mathbb{N} \cup \{0\} \}
-    \]
-    $S$
-    بستهُ ضربی است و
-    $0 \notin S$.
-    پس
-    \(\{0\} \cap S = \emptyset\). بنابراین ایده‌آل اول
-    $Q$
-    موجود است که
-    \(\{0\} \subseteq Q\)
-    و
-    $S \cap Q = \emptyset$
-    پس
-    \[
-        x \notin Q \implies x \notin nil(R)
-    \]
-    که تناقض است،ٔ پس وجود دارد \(n\) که \(x^n = 0\).
-
-    \hfill
-    \(\qed\)
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 3 | item: prime avoidance theorem with addition/multiplication-closed subset
+% Editorial: L02-E06 (retain the source's stronger subset scope, announce induction).
+\begin{frame}{قضیهٔ اجتناب از ایده‌آل‌های اول}
+\label{lec02:prime-avoidance}
+\begin{theorem}[اجتناب از اول‌ها]
+فرض کنید $P_1,\ldots,P_n$، $n\ge2$، ایده‌آل‌های $R$ باشند و
+دست‌کم $n-2$ تای آن‌ها اول باشند.
+اگر $T\subseteq R$ تحت جمع و ضرب بسته باشد، آنگاه
+\[
+T\subseteq\bigcup_{i=1}^{n}P_i
+\quad\Longrightarrow\quad
+\exists j\in\{1,\ldots,n\}:T\subseteq P_j.
+\]
+\end{theorem}
+لازم نیست $T$ ایده‌آل یا شامل یک باشد؛ در برهان فقط جمع و ضربِ اعضای آن لازم است.
+اگر $T=\varnothing$، نتیجه روشن است. برای حالت دیگر، بر تعداد ایده‌آل‌ها استقرا می‌کنیم.
 \end{frame}
 
-
-\begin{frame}[t]{تمرین‌هایی دربارهٔ رادیکال‌ها}
-    \begin{exercise}
-        فرض کنید
-        \(R\)
-        حلقه‌ای جابجایی و یکدار است، در این صورت:
-        $$x \in \mathcal{J}(R) \iff \forall y \in R, \text{ یکه است } R \text{ در } \ 1 - xy  $$
-    \end{exercise}
-
-    \begin{exercise}
-        فرض کنید
-        \(R\)
-        حلقه‌ای جابجایی و یکدار است، در این صورت
-        \[
-            \frac{R}{nil(R)}
-        \]
-        هیچ عنصر پوچ‌توان ناصفری ندارد.
-    \end{exercise}
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 3 | item: base case of prime avoidance
+% Editorial: L02-E06 (justify opposite membership and both contradictions).
+\begin{frame}{اجتناب: پایهٔ استقرا با دو ایده‌آل}
+\label{lec02:avoidance-base}
+فرض کنید $T\subseteq P_1\cup P_2$، ولی $T$ در هیچ‌یک مشمول نباشد.
+انتخاب کنید
+\[
+x\in T\setminus P_1,\qquad y\in T\setminus P_2.
+\]
+از پوشش مفروض نتیجه می‌شود $x\in P_2$ و $y\in P_1$.
+از بسته‌بودن $T$ تحت جمع، $x+y\in T$؛ اما
+\[
+\begin{array}{ll}
+x+y\in P_1&\Longrightarrow\ x=(x+y)-y\in P_1,\\[2pt]
+x+y\in P_2&\Longrightarrow\ y=(x+y)-x\in P_2.
+\end{array}
+\]
+هر دو ناممکن‌اند؛ پس $x+y\notin P_1\cup P_2$، خلاف پوششِ $T$.
+در این مرحله، اول بودن هیچ‌یک از دو ایده‌آل لازم نبود.
 \end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 3-4 | item: induction and choice of a_j avoiding all other ideals
+% Editorial: L02-E07 (justify irredundancy, suppressing a missing inference).
+\begin{frame}{اجتناب: حذف پوشش‌های کوچک‌تر}
+\label{lec02:avoidance-induction}
+فرض کنید $n\ge3$ و حکم برای $n-1$ ایده‌آل ثابت باشد.
+به خلاف حکم، $T\subseteq\bigcup_{i=1}^{n}P_i$ ولی $T\nsubseteq P_i$ برای هر $i$.
+اگر با حذف $P_j$ هنوز $T$ پوشیده شود، در آن $n-1$ ایده‌آل
+دست‌کم $n-3$ اول وجود دارد؛ فرض استقرا تناقض می‌دهد. پس
+\[
+T\nsubseteq\bigcup_{i\ne j}P_i\qquad(1\le j\le n).
+\]
+بنابراین برای هر $j$ می‌توان انتخاب کرد
+\[
+a_j\in T\setminus\bigcup_{i\ne j}P_i.
+\]
+چون $a_j\in T\subseteq\bigcup_iP_i$، داریم
+\[
+a_j\in P_j,\qquad a_j\notin P_i\quad(i\ne j).
+\]
+با تغییر شماره‌ها، $P_n$ را اول می‌گیریم؛ دست‌کم یک ایده‌آل اول وجود دارد.
+\end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 4 | item: construct b=a_1...a_{n-1}+a_n and exclude every ideal
+% Editorial: L02-E08 (correct final indices and explain product/sum roles).
+\begin{frame}{اجتناب: یک عنصر بیرون از همهٔ ایده‌آل‌ها}
+\label{lec02:avoidance-construction}
+قرار دهید
+\[
+u=a_1\cdots a_{n-1},\qquad b=u+a_n\in T.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (u) at (0,0) {$u\in P_j$};
+\node (a) at (5,0) {$a_n\notin P_j$};
+\node (b) at (2.5,-1) {$b=u+a_n\notin P_j\quad(j<n)$};
+\draw[->] (u)--(b);
+\draw[->] (a)--(b);
+\end{tikzpicture}
+\end{LTR}
+\textbf{برای $j<n$:} چون $a_j\in P_j$، داریم $u\in P_j$ ولی $a_n\notin P_j$؛
+پس $b\in P_j$ مستلزم $a_n=b-u\in P_j$ است؛ تناقض.
+\par\smallskip
+\textbf{برای $j=n$:} همهٔ $a_1,\ldots,a_{n-1}$ بیرونِ اولِ $P_n$ هستند؛
+پس $u\notin P_n$. از $a_n\in P_n$، نتیجه می‌شود $b\notin P_n$.
+بنابراین $b\in T\setminus\bigcup_iP_i$؛ تناقض، و استقرا کامل است.
+\end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 4 | item: nilradical and Jacobson radical definitions
+% Editorial: L02-E09 (commutative setting and consistent notation).
+\begin{frame}{دو رادیکال در حلقهٔ جابجایی}
+\label{lec02:radical-definitions}
+\begin{definition}
+\textbf{رادیکال پوچ} و \textbf{رادیکال جیکوبسن} حلقهٔ جابجایی و یکدار $R$ را تعریف می‌کنیم:
+\[
+\operatorname{nil}(R)=\bigcap_{P\in\operatorname{Spec}(R)}P,
+\qquad
+J(R)=\bigcap_{\mathfrak m\in\operatorname{Max}(R)}\mathfrak m.
+\]
+\end{definition}
+هر دو ایده‌آل‌اند، چون اشتراک ایده‌آل‌ها ایده‌آل است.
+چون هر ایده‌آل ماکسیمال اول است، اشتراک روی همهٔ اول‌ها کوچک‌تر است:
+\[
+\operatorname{nil}(R)\subseteq J(R).
+\]
+نماد $\mathcal J(R)$ نیز برای $J(R)$ به کار می‌رود.
+در جلسهٔ ۱۵، رادیکال جیکوبسن را برای حلقه‌های ناجابجایی بررسی می‌کنیم.
+\end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 5 | item: nilradical equals nilpotent elements; first inclusion
+% Editorial: L02-E10 (quantifier n>=1 and explicit induction through primality).
+\begin{frame}{رادیکال پوچ و عناصر پوچ‌توان}
+\label{lec02:nilradical-theorem}
+\begin{theorem}
+برای هر حلقهٔ جابجایی و یکدار $R$،
+\[
+\operatorname{nil}(R)=\{x\in R:\exists n\ge1,\ x^n=0\}.
+\]
+\end{theorem}
+\textbf{جهت اول.} اگر $x^n=0$ و $P$ اول باشد، آنگاه $x^n\in P$.
+از اول بودن، $x\in P$؛ زیرا با تکرارِ
+\[
+x^k=x\,x^{k-1}\in P
+\quad\Longrightarrow\quad x\in P\ \text{یا}\ x^{k-1}\in P
+\]
+سرانجام به $x\in P$ می‌رسیم. این برای هر $P$ برقرار است؛ پس
+\[
+x\in\bigcap_{P\in\operatorname{Spec}(R)}P=\operatorname{nil}(R).
+\]
+\end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 5 | item: nonnilpotent element and prime disjoint from its powers
+% Editorial: L02-E11 (use earlier prime-disjointness theorem, not localization).
+% Dependency: lec01:prime-disjoint-multiplicative-set (proved in lec01:prime-disjoint-chain and lec01:prime-disjoint-proof).
+\begin{frame}{جهت عکس: ساخت اولی که عنصر را در بر نگیرد}
+\label{lec02:nilradical-proof-converse}
+فرض کنید $x$ پوچ‌توان نباشد؛ یعنی $x^n\ne0$ برای هر $n\ge1$.
+مجموعهٔ
+\[
+S=\{1,x,x^2,x^3,\ldots\}
+\]
+بستهٔ ضربی است و $0\notin S$.
+قضیهٔ جلسهٔ ۱ دربارهٔ وجود اولِ جدا از مجموعهٔ بستهٔ ضربی، با ایده‌آل $(0)$، می‌دهد
+\[
+\exists Q\in\operatorname{Spec}(R):Q\cap S=\varnothing.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (s) at (0,0) {$0\notin S$};
+\node (q) at (3,0) {$Q\cap S=\varnothing$};
+\node (x) at (6,0) {$x\notin Q$};
+\draw[->] (s)--node[above] {\scriptsize Zorn}(q);
+\draw[->] (q)--node[above] {$x\in S$}(x);
+\end{tikzpicture}
+\end{LTR}
+پس $x\notin\operatorname{nil}(R)$.
+با عکس نقیض، هر عضوِ رادیکال پوچ، پوچ‌توان است و دو مجموعه برابرند.
+\end{frame}
+
+% Source: sources/lectures/02 Zorns Lemma.pdf | PDF page: 5 | item: two source exercises
+% Editorial: L02-E12 (preserve exercises, with explicit commutative unital scope).
+\begin{frame}{تمرین‌هایی دربارهٔ رادیکال‌ها}
+\label{lec02:radical-exercises}
+فرض کنید $R$ حلقه‌ای جابجایی و یکدار باشد.
+\begin{exercise}
+برای $x\in R$ ثابت کنید
+\[
+x\in J(R)\quad\Longleftrightarrow\quad
+\forall y\in R:\ 1-xy\in R^\times,
+\]
+که $R^\times$ مجموعهٔ اعضای وارون‌پذیرِ $R$ است.
+\end{exercise}
+\begin{exercise}
+ثابت کنید حلقهٔ خارج‌قسمتیِ
+\[
+R/\operatorname{nil}(R)
+\]
+هیچ عنصر پوچ‌توان ناصفری ندارد.
+\end{exercise}
+\end{frame}
+
+% Legacy active draft preserved verbatim as comments; audited teaching frames appear above.
+% \section{لم زورن و ایده‌آل‌های اول}
+% 
+% \begin{frame}[t]{وجود ایده‌آل اول مینیمال}
+%     \begin{theorem}
+%         فرض کنید $R$ حلقه‌ای جابجایی و یکدار باشد و $I$ ایده‌آلی سره از $R$ باشد. در این صورت \textbf{ایده‌آل اول} $P$ وجود دارد که شامل $I$ است و به‌علاوه هیچ ایده‌آل اولی بین $I$ و $P$ وجود ندارد.
+%     \end{theorem}
+%     \textbf{اثبات.}
+%     فرض کنید
+%     \[
+%         \mathcal{A} = \left\{ Q \;\middle|\; I \subseteq Q,\; Q \in Spec(R) \right\}.
+%     \]
+%     توجه کنید که $\mathcal{A} \ne \emptyset$.
+% 
+%     رابطه‌ی $\leq$ را عکس شمول در نظر می‌گیریم یعنی $B \leq C \Leftrightarrow C \subseteq B$، که رابطه‌ای جزئاً مرتب بر $\mathcal{A}$ است.
+% 
+%     فرض کنید $\mathcal{T}$ یک زنجیر در $\mathcal{A}$ باشد. ثابت می‌کنیم که $\mathcal{T}$ در $\mathcal{A}$ کران بالا دارد. بگذارید
+%     \[
+%         \mathcal{L} = \bigcap_{B \in \mathcal{T}} B.
+%     \]
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{اول بودن کران زنجیر}
+%     در این صورت $\mathcal{L} $ کران بالای $\mathcal{T}$ است. نشان می‌دهیم که $\mathcal{L}  \in \mathcal{A}$ است.
+% 
+%     اگر $ab \in \mathcal{L} $ و $a \notin \mathcal{L} $، آنگاه:
+%     \[
+%         \exists B \in \mathcal{T}; \quad  a \notin B.
+%     \]
+%     اما در این صورت
+%     \[
+%         \forall C \in \mathcal{T}; \quad b \in C.
+%     \]
+%     در نتیجه \(b \in \mathcal{L}\) و لذا \(\mathcal{L} \in \mathcal{A}\).
+%     پس شرایط لم زورن برقرار است، لذا \(\mathcal{A}\) دارای عنصری ماکسیمال مانند \(P\) است.
+%     مفهوم ماکسیمال بودن در این شرایط...
+%     \hfill
+%     \(\qed\)
+% \end{frame}
+% 
+% 
+% 
+% \begin{frame}[t]{ایده‌آل‌های اول مینیمال}
+%     \begin{definition}
+%         ایده‌آل $P$ در قضیه‌ی قبل را یک \textbf{ایده‌آل اول مینیمال $I$} نامیده و با $Min(I)$ نمایش می‌دهند.
+%     \end{definition}
+%     \begin{exercise}
+%         فرض کنید $R$ حلقه‌ای جابجایی و یکدار باشد و $I$ ایده‌آلی از $R$ باشد    بعلاوه فرض کنید  $I \subseteq P$   موجود است که $I \subseteq P$. ثابت کنید ایده‌آل اول مینیمالی از \(I\) مانند \(Q\) وجود دارد که  $I \subseteq Q \subseteq P$.
+% 
+%     \end{exercise}
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{انقباض و توسیع ایده‌آل‌ها}
+%     \begin{remark}
+% 
+%         \begin{itemize}
+%             \item اگر $\varphi: R \to S$ یک هم‌ریختی حلقه‌ای باشد و $I$ ایده‌آلی از $S$، آنگاه $\varphi^{-1}(I)$ ایده‌آلی از $R$ است.
+%             \item اگر $J$ ایده‌آلی از $R$ باشد،لزوما \(\varphi(J)\) ایده‌آل  \(S\) نیست.
+%             \item $\varphi^{-1}(I) = I^c$ را \textbf{انقباض  \LTRfootnote{contraction} $I$} و $\varphi(J)S = J^e$ ({ ایده‌آل تولید شده توسط \(\varphi(J)\)}) را \textbf{ توسیع  \LTRfootnote{extension} $J$} گویند.
+%         \end{itemize}
+% 
+%     \end{remark}
+% 
+% 
+% 
+%     \begin{theorem}
+%         اگر $P \in Spec(S)$ آنگاه $P^c \in Spec(R)$.
+%     \end{theorem}
+% 
+%     \begin{proof}
+%         اگر $ab \in P^c$ ولی $a \notin P^c$، آنگاه $b \in P^c$.
+%         \(\qed\)
+%     \end{proof}
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{قضیهٔ اجتناب از ایده‌آل‌های اول}
+%     \begin{theorem}[\lr{Prime Avoidance Theorem}]
+%         فرض کنید $P_1, \dots, P_n$ (\(n \geq 2\)) ایده‌آل‌هایی از حلقه جابجایی و یک‌دار $R$ باشند، به‌طوری‌که حداقل $n-2$ تا از آن‌ها اول باشند. فرض کنید $I \subseteq R$ زیرمجموعه‌ای باشد که تحت جمع و ضرب بسته است و $I \subseteq \bigcup_{i=1}^n P_i$. در این صورت، $\exists\, 1 \le t \le n$ چنان‌که $I \subseteq P_t$.
+% 
+%     \end{theorem}
+% 
+% 
+%     \textbf{اثبات.}
+% 
+%     \textbf{ با استقرا بر $n$ حکم ثابت می‌شود.}
+% 
+%     \textbf{پایه:} اگر $n = 2$، فرض کنیم $I \subseteq P_1 \cup P_2$ ولی $I \not\subseteq P_1$ و $I \not\subseteq P_2$، آنگاه $\exists\, x \in I \setminus P_1$ و $\exists\, y \in I \setminus P_2$. چون $x+y \in I$ ولی $x+y \notin P_1 \cup P_2$، تناقض.
+% 
+%     \textbf{گام استقرا:} فرض کنید حکم برای $n = k$ برقرار است.
+%     حال $n = k+1$ را در نظر بگیرید.
+% 
+%     فرض کنید $I \subseteq \bigcup_{i=1}^{k+1} P_i$
+%     و حداقل
+%     \(k-1\)
+%     تا از
+%     \(P_i\)
+%     ها اولند.
+%     با برهان خلف فرض کنید حکم صحیح نباشد، پس
+%     \[
+%         \forall 1 \le j \le k+1; \quad I \not\subseteq \bigcup_{\substack{i=1\\i \ne j}}^{k+1} P_i
+%     \]
+% \end{frame}
+% 
+% \begin{frame}[t]{ساخت عنصر خارج از اجتماع}
+%     برای هر $j$، عضوی $a_j \in I$ موجود است که $$a_j \notin \bigcup_{\substack{i=1\\i \ne j}}^{k+1} P_i$$
+%     از آنجا که
+%     $$I \subseteq \bigcup_{i=1}^{k+1} P_i$$
+%     پس
+%     به ازای هر
+%     \(1 \le j \le k+1\)
+%     بایستی
+%     \(a_j \in P_j\). ضمناً فرض کنید که
+%     \(P_{k+1}\)
+%     اول باشد.
+%     حال عنصر
+%     \[
+%         b = a_1 a_2 \cdots a_k + a_{k+1}
+%     \]
+%     را در نظر بگیرید.
+%     نشان می‌دهیم
+%     $$b \notin \bigcup_{i=1}^{k+1} P_i$$
+% 
+% \end{frame}
+% \begin{frame}[t]{تکمیل برهان اجتناب}
+% 
+%     \begin{itemize}
+%         \item
+%               از آنجا که
+%               \(a_{k+1} \in P_{k+1}\)، اگر
+%               \(b\in P_{k+1}\)
+%               در این صورت
+%               \[a_1a_2\cdots a_k = b - a_{k+1} \in P_{k+1}\]
+%               و از آنجا که
+%               \(P_{k+1}\)
+%               اول است، حداقل یک
+%               $1 \le j \le k$
+%               وجود دارد که
+%               \(a_j \in P_{k+1}\)، تناقض.
+%         \item به همین ترتیب، به ازای \(1 \le j \le k\) از آنجا که
+%               \(a_{j} \in P_{j}\)
+%               و
+%               \( P_{j}\)
+%               یک ایده‌آل است
+%               \(a_1 a_2 \cdots a_k \in P_{j}\)
+%               ، اگر
+%               \(b\in P_{k+1}\)
+%               در این صورت
+%               \(a_{k+1}  = b - a_1a_2\cdots a_k  \in P_{k+1}\)، تناقض.
+%     \end{itemize}
+% 
+%     پس داریم $b \in I$ ولی $b \notin \bigcup_{i=1}^{k+1} P_i$، که این با فرض اولیه $$I \subseteq \bigcup_{i=1}^{k+1} P_i$$ در تناقض است.
+% 
+%     \bigskip
+%     \textbf{در نتیجه:} باید $I \subseteq P_t$ برای یک $1 \le t \le k+1$ باشد.
+%     \hfill
+%     \(\qed\)
+% \end{frame}
+% \begin{frame}[t]{رادیکال پوچ و رادیکال جیکبسون}
+%     \begin{definition}[رادیکال پوچ $R$]
+%         اگه $R$
+%         یک حلقه باشد، در این صورت
+%         رادیکال‌ پوچ
+%         حلقه
+%         $R$
+%         یا
+%         نیل‌رادیکال $R$
+%         به صورت زیر تعریف می‌شود:
+%         $$nil(R) = \bigcap_{P \in Spec(R)} P$$
+% 
+%     \end{definition}
+% 
+%     \begin{definition}[جیکبسون رادیکال  $R$]
+%         اگه $R$
+%         یک حلقه باشد، در این صورت
+%         جیکبسون رادیکال $R$
+%         به صورت زیر تعریف می‌شود:
+%         $$\mathcal{J}(R) = \bigcap_{M \in Max(R)} M$$
+% 
+%     \end{definition}
+% 
+% \end{frame}
+% 
+% 
+% \begin{frame}[t]{رادیکال پوچ و عناصر پوچ‌توان}
+%     \begin{remark}
+%         اگر $R$ حلقه‌ای جابجایی و یکدار باشد،
+%         از آنجا که $Max(R) \subseteq Spec(R)$ داریم:
+%         \[
+%             nil(R) \subseteq \mathcal{J}(R)
+%         \]
+%     \end{remark}
+% 
+%     \begin{theorem}
+%         اگر $R$ حلقه‌ای جابجایی و یکدار باشد، در این صورت
+%         $$nil(R) = \{ x \in R \mid \exists n \in \mathbb{N} ; \; x^n = 0 \} = R \text{ مجموعهٔ عناصر پوچ‌توان  } $$
+% 
+%     \end{theorem}
+% 
+%     \textbf{اثبات.}
+%     فرض کنید $x^n = 0 $، در این صورت
+%     $x^n = 0 \in P$
+%     برای هر $P \in Spec(R)$.
+%     از آنجا که
+%     \(P\)
+%     اول است،
+%     آنگاه $x \in P$ برای هر $P \in Spec(R)$، پس:
+%     \[
+%         x \in \bigcap_{P \in Spec(R)} P = nil(R)
+%     \]
+% \end{frame}
+% 
+% \begin{frame}[t]{توصیف رادیکال پوچ؛ ادامهٔ اثبات}
+%     بنابراین:
+%     \[
+%         R \text{مجموعهٔ عناصر پوچ‌توان } \subseteq nil(R)
+%     \]
+%     حال
+%     اگر $x \in nil(R)$، آنگاه $x \in P$ برای هر $P \in Spec(R)$.
+%     فرض کنیم $\forall n,\ x^n \ne 0$.
+%     بگذارید:
+%     \[
+%         S = \{x^n \mid n \in \mathbb{N} \cup \{0\} \}
+%     \]
+%     $S$
+%     بستهُ ضربی است و
+%     $0 \notin S$.
+%     پس
+%     \(\{0\} \cap S = \emptyset\). بنابراین ایده‌آل اول
+%     $Q$
+%     موجود است که
+%     \(\{0\} \subseteq Q\)
+%     و
+%     $S \cap Q = \emptyset$
+%     پس
+%     \[
+%         x \notin Q \implies x \notin nil(R)
+%     \]
+%     که تناقض است،ٔ پس وجود دارد \(n\) که \(x^n = 0\).
+% 
+%     \hfill
+%     \(\qed\)
+% \end{frame}
+% 
+% 
+% \begin{frame}[t]{تمرین‌هایی دربارهٔ رادیکال‌ها}
+%     \begin{exercise}
+%         فرض کنید
+%         \(R\)
+%         حلقه‌ای جابجایی و یکدار است، در این صورت:
+%         $$x \in \mathcal{J}(R) \iff \forall y \in R, \text{ یکه است } R \text{ در } \ 1 - xy  $$
+%     \end{exercise}
+% 
+%     \begin{exercise}
+%         فرض کنید
+%         \(R\)
+%         حلقه‌ای جابجایی و یکدار است، در این صورت
+%         \[
+%             \frac{R}{nil(R)}
+%         \]
+%         هیچ عنصر پوچ‌توان ناصفری ندارد.
+%     \end{exercise}
+% \end{frame}

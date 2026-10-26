@@ -8,11 +8,11 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | Lecture | Topic | Status | Editorial record | Independent final review |
 | --- | --- | --- | --- | --- |
 | 01 | Introduction | `authoring` | [author](editorial/01.md) | [final review](reviews/01.md) |
-| 02 | Zorn's Lemma | `authoring` | [author](editorial/02.md) | [final review](reviews/02.md) |
-| 03 | Introduction, continued | `authoring` | [author](editorial/03.md) | [final review](reviews/03.md) |
+| 02 | Zorn's Lemma | `reviewed` | [author](editorial/02.md) | [final review](reviews/02.md) |
+| 03 | Introduction, continued | `reviewed` | [author](editorial/03.md) | [final review](reviews/03.md) |
 | 04 | Modules | `reviewed` | [author](editorial/04.md) | [final review](reviews/04.md) |
-| 05 | Maximal Submodules | `copied-not-edited` | [author](editorial/05.md) | [final review](reviews/05.md) |
-| 06 | Simple and Semisimple Modules | `copied-not-edited` | [author](editorial/06.md) | [final review](reviews/06.md) |
+| 05 | Maximal Submodules | `authoring` | [author](editorial/05.md) | [final review](reviews/05.md) |
+| 06 | Simple and Semisimple Modules | `authoring` | [author](editorial/06.md) | [final review](reviews/06.md) |
 | 07 | Homomorphisms | `copied-not-edited` | [author](editorial/07.md) | [final review](reviews/07.md) |
 | 08 | Direct Sums | `copied-not-edited` | [author](editorial/08.md) | [final review](reviews/08.md) |
 | 09 | Free Modules | `copied-not-edited` | [author](editorial/09.md) | [final review](reviews/09.md) |
@@ -46,8 +46,12 @@ this supplied 01-20 source set; do not invent additional source lectures.
 - Pilot 04 passed independent review: 11 source pages, 33 content frames, four
   editable proof diagrams; all 35 rendered PDF pages independently inspected.
   Exact reviewed draft exported to `output/pdf/lecture-04-teaching.pdf`.
-- Active author assignments: 01 `/root`, 02 `/root/course_audit`, 03
-  `/root/author04`. `/root/reviewer` reviews stable drafts in readiness order.
+- Reviewed and exported: 02 (17 PDF pages), 03 (18 PDF pages, one wording
+  correction independently rechecked), 04 (35 PDF pages). Exact hashes are in
+  their separate review records and checked by the export helper.
+- Active authors: 01 `/root` (final all-page visual self-check), 05
+  `/root/course_audit`, 06 `/root/author04`. `/root/reviewer` reviews stable
+  drafts in readiness order. Usage interruption did not constitute approval.
 - Environment: `make doctor` passed; all 21 immutable source fingerprints and
   193 source-page counts verified. This is environment/source verification only.
 - Rendering helper: `scripts/review_pdf.py`, run using the bundled Python with

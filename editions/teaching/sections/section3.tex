@@ -1,227 +1,571 @@
 \section{حلقه‌های موضعی}
 
-\begin{frame}[t]{حلقه‌های موضعی}
-    \begin{exercise}
-        فرض کنید \( R \) حلقه‌ای جابجایی و یکدار است. ثابت کنید موارد زیر معادلند:
-        \begin{enumerate}
-            \item \( R \) فقط یک ایده‌آل اول دارد.
-            \item هر عنصر  \( R \) یا یکه است یا عنصری پوچتوان است.
-            \item \( \dfrac{R}{nil(R)} \) یک میدان است.
-        \end{enumerate}
-    \end{exercise}
-
-    \begin{definition}
-        حلقه‌ای را که دقیقا یک ایده‌آل ماکسیمال داشته باشد را یک
-        \textbf{حلقهُ موضعی}
-        نامند.
-    \end{definition}
-
-
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: opening quotient carry-over and local-ring setting
+% Editorial: L03-E01 (scope, nonzero condition and retained carry-over).
+\begin{frame}{حلقه‌های موضعی: قرارداد و یادآوری}
+\label{lec03:setting}
+\begin{block}{فرض‌های این جلسه}
+در این جلسه، $R$ حلقه‌ای \textbf{جابجایی، یکدار و ناصفر} است.
+ایده‌آل ماکسیمال و ایده‌آل اول همواره سره‌اند؛ $R^\times$ مجموعهٔ یکه‌ها، یعنی عناصر وارون‌پذیر است.
+\end{block}
+\begin{example}[یادآوری همدسته‌ها در آغاز منبع]
+\[
+\mathbb Z/4\mathbb Z=
+\{4\mathbb Z,\ 1+4\mathbb Z,\ 2+4\mathbb Z,\ 3+4\mathbb Z\}.
+\]
+این حلقه چهار عنصر دارد؛ داشتن تعداد متناهی عنصر به‌تنهایی به معنای میدان‌بودن نیست:
+\[
+\overline2\ne\overline0,\qquad\overline2^2=\overline0.
+\]
+\end{example}
 \end{frame}
 
-\begin{frame}[t]{نمونه‌های حلقه‌های موضعی}
-    \begin{example}
-        میدان
-        \(\mathbb{F} \)
-        یک حلقهُ موضعی است،
-        چرا که در هر میدان ایده‌آل نابدیهی وجود ندارد.
-    \end{example}
-
-    \begin{example}
-        اگر
-        \(p\)
-        عددی اول باشد،‌ در این صورت حلقه های زیر نیز موضعی هستند
-        \[\frac{\mathbb{Z}}{p\mathbb{Z}}, \quad\frac{\mathbb{Z}}{p^2\mathbb{Z}}, \quad\frac{\mathbb{Z}}{p^3\mathbb{Z}}, \quad\cdots,\quad \frac{\mathbb{Z}}{p^n\mathbb{Z}}\]
-    \end{example}
-
-
-    \begin{example}
-        حلقهُ
-        \(\mathbb{C}[[x]]\)،
-        یعنی مجموعهٔ تمام عناصر
-        \(\Sigma_{i=0}^{+\infty} c_ix^i\)
-        که در آن
-        \(c_i \in \mathbb{C}\)
-        است، با ضرب معمولی موضعی است.
-    \end{example}
-
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: unique-prime/nilpotent/field exercise
+% Editorial: L03-E02 (nonzero hypothesis and nilradical recall; exercise preserved).
+\begin{frame}{تمرین آغازین: فقط یک ایده‌آل اول}
+\label{lec03:unique-prime-exercise}
+از جلسهٔ قبل یادآوری می‌کنیم:
+\[
+\operatorname{nil}(R)=\{a\in R:\exists n\geq1,\ a^n=0\}
+=\bigcap_{\mathfrak p\in\operatorname{Spec}(R)}\mathfrak p.
+\]
+\begin{exercise}
+برای حلقهٔ جابجایی یکدار $R\ne0$، ثابت کنید موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $R$ دقیقاً یک ایده‌آل اول دارد.
+\item هر عنصر $R$ یا یکه است یا پوچتوان.
+\item $R/\operatorname{nil}(R)$ یک میدان است.
+\end{enumerate}
+\end{exercise}
+قید $R\ne0$ ضروری است: در حلقهٔ صفر، شرط دوم برقرار است ولی ایده‌آل اولی وجود ندارد.
 \end{frame}
 
-\begin{frame}[t]{یک حلقهٔ موضعی در اعداد گویا}
-    \begin{example}
-        حلقه زیر:
-        \[
-            R = \left\{ \frac{m}{n} \in \mathbb{Q} \mid \text{ فرد است } n \right\}
-        \]
-        حلقه‌ای موضعی است چرا که تنها ایده‌آل ماکسیمال آن ایده‌آل زیر است:
-        \[
-            \mathfrak{m} = \left\{ \frac{m}{n} \in R \mid \text{ زوج است } m \right\}
-        \]
-    \end{example}
-
-
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1-2 | item: local definition and nonunits in the unique maximal ideal
+% Editorial: L03-E03 (maximal replaces copied erroneous prime; prerequisite from lec01:maximal-over-ideal).
+\begin{frame}{حلقهٔ موضعی و تنها ایده‌آل ماکسیمال آن}
+\label{lec03:local-definition}
+\begin{definition}
+حلقهٔ $R$ \textbf{موضعی} است اگر دقیقاً یک ایده‌آل ماکسیمال $\mathfrak m$ داشته باشد.
+می‌نویسیم $(R,\mathfrak m)$.
+\end{definition}
+\begin{lemma}
+در حلقهٔ موضعی $(R,\mathfrak m)$،
+\[
+a\in R^\times\quad\Longleftrightarrow\quad a\notin\mathfrak m.
+\]
+\end{lemma}
+\begin{proof}
+اگر $a\in\mathfrak m$ یکه باشد، $1=a^{-1}a\in\mathfrak m$؛ تناقض. پس ایده‌آل سره یکه ندارد.
+برعکس، اگر $a$ یکه نباشد، $(a)\ne R$؛ قضیهٔ وجود ایده‌آل ماکسیمال
+آن را در یک ایده‌آل ماکسیمال قرار می‌دهد. به یکتایی، آن ایده‌آل $\mathfrak m$ است.
+\end{proof}
 \end{frame}
 
-\begin{frame}[t]{معیار یکه بودن در حلقهٔ موضعی}
-    \begin{theorem}
-        \(R\)
-        حلقه ای موضعی است اگر و تنها اگر برای هر
-        \(r\in R\)
-        عنصر
-        \(r\)
-        یا
-        \(1-r\)
-        عنصری یکه باشد.
-    \end{theorem}
-
-    \textbf{اثبات.}
-    اگر
-    \(R\)
-    حلقه‌ای
-    موضعی باشد،‌ فقط یک ایده‌آل اول مانند
-    \(m\)
-    دارد، از طرفی هر عنصر
-    \(a \notin m\)
-    عنصری یکه است زیرا
-    \(m \subsetneq m + (a) = R\).
-    لذا اگر
-    \(r \in R\)
-    از آنجا که
-    \(r \notin m\)
-    یا
-    \(1-r \notin m\)، پس
-    \(r \)
-    یا
-    \(1-r \)
-    یکه است.
-
-    حال، اگر
-    \(M\)
-    و
-    \(M'\)
-    دو ایده‌آل ماکسیمال
-    \(R\)
-    باشند؛ فرض کنید
-    \(a \in M' \setminus M\)
-    پس
-    \[
-        R = M + (a) \implies \exists m \in M, \exists r \in R; \quad 1 = m + ra \implies m = 1 - ra
-    \]
-    از طرفی
-    \[
-        a \in M' \implies ra \in M' \implies \text{ یکه است } 1 - ra
-    \]
-    پس
-    \(m \in M\)
-    عنصری یکه بوده، که در تناقض با ماکسیمال بودن
-    \(M\)
-    است.
-\hfill \(\qed\)
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: fields and prime-power quotient examples
+% Editorial: L03-E04 (verify all n and identify the maximal ideal).
+\begin{frame}{نمونه‌های متناهی: میدان و پیمانهٔ توان عدد اول}
+\label{lec03:finite-examples}
+\begin{example}
+هر میدان $F$ موضعی است: تنها ایده‌آل سرهٔ آن $0$ است.
+\end{example}
+\begin{example}
+اگر $p$ اول و $n\geq1$، حلقهٔ $R=\mathbb Z/p^n\mathbb Z$ موضعی است و
+\[
+\mathfrak m=p\mathbb Z/p^n\mathbb Z.
+\]
+اگر $p\nmid a$، از بزو $ua+vp^n=1$؛ پس $\overline a$ یکه است.
+اگر $p\mid a$، تصویر $\overline a$ در میدان $\mathbb Z/p\mathbb Z$ صفر است؛
+پس یکه نیست. بنابراین همهٔ نایک‌ها دقیقاً در ایده‌آل $\mathfrak m$ هستند.
+هر ایده‌آل سره زیرمجموعهٔ $\mathfrak m$ است؛ پس $\mathfrak m$ تنها ایده‌آل ماکسیمال است.
+\end{example}
+برای $n=1$، $\mathfrak m=0$ و خود حلقه یک میدان است.
 \end{frame}
 
-\begin{frame}[t]{نتایج معیار حلقهٔ موضعی}
-    \begin{corollary}
-        \(\mathbb{R}[x]\)
-        حلقه ای موضعی نیست،‌ چرا که
-        \(x\)
-        و
-        \(1-x\)
-        هر دو غیر یکه هستند.
-    \end{corollary}
-
-    \begin{corollary}
-        \begin{enumerate}
-            \item فرض کنید
-                  \(R\)
-                  یک حلقه و
-                  \(\mathfrak{m}  \neq (1)\)
-                  ایده‌آلی از
-                  \(R\)
-                  باشد، به طوری که هر
-                  \(x \in R \setminus \mathfrak{m}\)
-                  یکه‌ای از
-                  \(R\)
-                  باشد. در این صورت
-                  \(R\)
-                  موضعی است و
-                  \(\mathfrak{m}\)
-                  ایده‌آل ماکسیمال آن است.
-                  \label{part1}
-            \item \(R\)
-                  یک حلقه و
-                  \(\mathfrak{m}\)
-                  ایده‌آل ماکسیمال
-                  \(R\)
-                  باشد، به طوری که به ازای هر عنصر
-                  \(m \in \mathfrak{m}\)،
-                  \(1+m\)
-                  یکه‌ای در
-                  \(R\)
-                  باشد. در این صورت
-                  \(R\)
-                  موضعی است.
-                  \label{part2}
-        \end{enumerate}
-    \end{corollary}
-
-
-    \textbf{اثبات قسمت ۲.}
-    اگر
-    \(a \in R \setminus \mathfrak{m}\)
-    در این صورت
-    \(\mathfrak{m} + (a) = R\)
-    پس
-    \[
-        \exists t \in \mathfrak{m}, \exists r \in R; \quad t + ra = 1 \implies ra = 1 - t = 1 + (-t) \implies ra \text{ یکه } \implies a \text{ یکه }
-    \]
-    بنابر
-    قسمت
-    1
-    حلقهُ
-    \(R\)
-    موضعی است.
-    \hfill \(\qed\)
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: formal power series example and geometric inverse annotation
+% Editorial: L03-E05 (define formal multiplication and construct inverse before asserting locality).
+\begin{frame}{سری توانی صوری: معیار وارون‌پذیری}
+\label{lec03:formal-series-units}
+در $\mathbb C[[x]]$، جمع و ضرب به‌صورت صوری‌اند؛ برای ضرب داریم
+\[
+\left(\sum_{i\geq0}c_ix^i\right)\left(\sum_{j\geq0}d_jx^j\right)
+=\sum_{n\geq0}\left(\sum_{i=0}^{n}c_i d_{n-i}\right)x^n.
+\]
+هر ضریب فقط یک جمع متناهی است؛ هیچ فرض همگرایی نداریم.
+\begin{lemma}
+سری $f=\sum_{i\geq0}c_ix^i$ یکه است اگر و تنها اگر $c_0\ne0$.
+\end{lemma}
+\textbf{ساخت وارون.} اگر $c_0\ne0$، ضرایب $g$ را بازگشتی بگیرید:
+\[
+d_0=c_0^{-1},\qquad
+d_n=-c_0^{-1}\sum_{i=1}^{n}c_i d_{n-i}\quad(n\geq1).
+\]
+آنگاه ضریب ثابت $fg$ برابر $1$ و سایر ضرایب صفرند؛ پس $fg=1$.
+برعکس، اگر $fg=1$، از ضریب ثابت $c_0d_0=1$، در نتیجه $c_0\ne0$.
 \end{frame}
 
-\begin{frame}[t]{اجتماع ایده‌آل‌های ماکسیمال}
-    \begin{definition}
-        \[
-            \mathcal{N}(R) = \bigcup_{M \in Max(R)} M
-        \]
-    \end{definition}
-
-
-    \begin{remark}
-        اجتماع 3 ایده‌آل ممکن است یک ایده‌آل نباشد. مثل \( \mathbb{Z}_2 \times \mathbb{Z}_2 \).
-    \end{remark}
-
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: C[[x]] maximal ideal and (1-x) inverse
+% Editorial: L03-E05 (quotient diagram explains maximality).
+\begin{frame}{سری‌های با جملهٔ ثابت صفر: تنها ایده‌آل ماکسیمال}
+\label{lec03:formal-series-local}
+نگاشت جملهٔ ثابت، $\epsilon(f)=c_0$، هم‌ریختی حلقه‌ای پوشاست و
+\[
+\ker\epsilon=x\mathbb C[[x]]=\mathfrak m.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1) {$\mathbb C[[x]]$};
+\node (b) at (5,1) {$\mathbb C$};
+\node (c) at (0,-.7) {$\mathbb C[[x]]/(x)$};
+\draw[->>] (a) -- node[above] {$\epsilon:\ f\mapsto c_0$} (b);
+\draw[->>] (a) -- node[left] {$q$} (c);
+\draw[->] (c) -- node[below right] {$\bar\epsilon\;\cong$} (b);
+\end{tikzpicture}
+\end{LTR}
+پس $\mathfrak m$ ماکسیمال است. معیار ضرایب می‌گوید تمام عناصر بیرون آن یکه‌اند؛
+بنابراین ایده‌آل سرهٔ دیگری بیرون آن نیست و حلقه موضعی است.
+\[
+(1-x)\sum_{i\geq0}x^i=1\qquad\text{(همانی صوریِ حاشیهٔ منبع).}
+\]
 \end{frame}
 
-\begin{frame}[t]{توصیف حلقهٔ موضعی با رادیکال}
-    \begin{theorem}
-        موارد زیر هم‌ارزند:
-        \begin{enumerate}
-            \item \(\mathcal{N}(R) = \mathcal{J}(R)\)
-            \item \(\mathcal{N}(R)\) یک ایده‌آل از \(R\) است.
-            \item \(R\) موضعی است.
-        \end{enumerate}
-    \end{theorem}
-
-    \textbf{اثبات.}
-
-        \begin{itemize}
-            \item (1) $\Leftarrow$ (2):  واضح\(\checkmark\)
-            \item (3) $\Leftarrow$ (1): واضح\( \checkmark\)
-            \item (2) $\Leftarrow$ (3): اگر \( M \subsetneq \mathcal{N}(R) \) و \( M \) ماکسیمال باشد، آنگاه اگر \( R \) موضعی نباشد،
-                  \( \mathcal{J}(R) = \mathcal{N}(R) = R\).
-                  از طرفی
-                  \(R = \mathcal{J}(R) \subseteq M \subseteq R\)،
-                  بنابر این
-                  \(M = R\)،
-                  که در تناقض با ماکسیمال بودن
-                  \(M\)
-                  است.
-        \end{itemize}
-
-        \hfill \(\qed\)
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: odd-denominator rational ring and even-numerator ideal
+% Editorial: L03-E06 (representation independence, closure and units).
+\begin{frame}{حلقه‌ای موضعی در اعداد گویا}
+\label{lec03:odd-denominator-ring}
+\[
+A=\left\{\frac ab\in\mathbb Q:a,b\in\mathbb Z,\ b\text{ فرد}\right\},\qquad
+\mathfrak m=\left\{\frac ab\in A:a\text{ زوج},\ b\text{ فرد}\right\}.
+\]
+\textbf{معنا مستقل از نمایش است.} اگر $a/b=c/d$ و $b,d$ فرد باشند،
+از $ad=bc$، زوج‌وفردبودن $a$ و $c$ یکسان است.
+مخرج جمع و ضرب دو عضو باز فرد است؛ پس $A$ زیرحلقه‌ای از $\mathbb Q$ است.
+\[
+\frac ab\in A^\times\quad\Longleftrightarrow\quad a\text{ فرد است}.
+\]
+اگر $a$ فرد باشد، $b/a\in A$ وارون آن است.
+اگر $a$ زوج باشد، تساوی $ac=bd$ با $b,d$ فرد ممکن نیست؛ پس وارون ندارد.
+بنابراین $\mathfrak m$ دقیقاً مجموعهٔ نایک‌هاست.
 \end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 | item: maximal ideal in the rational example
+% Editorial: L03-E06 (residue map verifies ideal/maximality and useful quotient diagram).
+\begin{frame}{باقیماندهٔ پیمانهٔ دو در حلقهٔ گویا}
+\label{lec03:rational-residue-map}
+نگاشت زیر خوش‌تعریف، پوشا و حافظ جمع و ضرب است:
+\[
+\rho:A\to\mathbb F_2,\qquad \frac ab\longmapsto\overline a.
+\]
+زیرا هر مخرج فرد در $\mathbb F_2$ برابر $1$ است؛ و از $ad=bc$،
+$\overline a=\overline c$ به دست می‌آید. هستهٔ آن $\mathfrak m$ است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1) {$A$};
+\node (b) at (4.8,1) {$\mathbb F_2$};
+\node (c) at (0,-.65) {$A/\mathfrak m$};
+\draw[->>] (a) -- node[above] {$\rho$} (b);
+\draw[->>] (a) -- node[left] {$q$} (c);
+\draw[->] (c) -- node[below right] {$\bar\rho\;\cong$} (b);
+\end{tikzpicture}
+\end{LTR}
+پس $\mathfrak m$ ماکسیمال است. هر ایده‌آل سره فقط نایک دارد و در $\mathfrak m$ قرار می‌گیرد؛
+بنابراین $A$ موضعی است.
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 1 bottom, 2 top | item: local-ring unit criterion and forward proof
+% Editorial: L03-E07 (nonzero hypothesis and maximal-versus-prime correction).
+\begin{frame}{معیار حلقهٔ موضعی: $r$ یا $1-r$}
+\label{lec03:unit-criterion}
+\begin{theorem}
+برای حلقهٔ جابجایی یکدار $R\ne0$، موارد زیر معادل‌اند:
+\[
+R\text{ موضعی است}
+\quad\Longleftrightarrow\quad
+\forall r\in R:\quad r\in R^\times\ \text{یا}\ 1-r\in R^\times.
+\]
+\end{theorem}
+\begin{proof}[جهت مستقیم]
+اگر $(R,\mathfrak m)$ موضعی باشد، $r$ و $1-r$ هم‌زمان در $\mathfrak m$ نیستند؛
+وگرنه $1=r+(1-r)\in\mathfrak m$.
+پس دست‌کم یکی بیرون $\mathfrak m$ است و به لم پیشین، یکه است.
+\end{proof}
+موضعی‌بودن به معنای یکتایی ایده‌آل \textbf{ماکسیمال} است؛ یکتایی ایده‌آل اول،
+فرض قوی‌تری بود که در تمرین آغازین بررسی شد.
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 2 | item: converse of local-ring unit criterion
+% Editorial: L03-E07 (existence and contradiction fully justified).
+\begin{frame}{اثبات جهت عکس: دو ماکسیمال، دو نایک می‌سازند}
+\label{lec03:unit-criterion-converse}
+\begin{proof}
+چون $R\ne0$، قضیهٔ وجود، دست‌کم یک ایده‌آل ماکسیمال می‌دهد.
+فرض کنید دو ایده‌آل ماکسیمال متمایز $\mathfrak m,\mathfrak n$ وجود داشته باشند.
+عنصری $a\in\mathfrak n\setminus\mathfrak m$ بگیرید؛ وجود آن از ماکسیمال‌بودن و تمایز است.
+\[
+\mathfrak m+(a)=R
+\ \Longrightarrow\ 1=t+sa
+\quad(t\in\mathfrak m,\ s\in R).
+\]
+اکنون $sa\in\mathfrak n$ یکه نیست و $1-sa=t\in\mathfrak m$ نیز یکه نیست.
+این با فرض «$r$ یا $1-r$ یکه است» برای $r=sa$ تناقض دارد.
+پس ایده‌آل ماکسیمال یکتا و $R$ موضعی است.
+\end{proof}
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 2 | item: R[x] consequence and proper ideal criterion
+% Editorial: L03-E08 (complete proper-ideal criterion proof).
+\begin{frame}{دو کاربرد معیار موضعی‌بودن}
+\label{lec03:proper-ideal-criterion}
+\begin{example}
+$\mathbb R[x]$ موضعی نیست: $x$ و $1-x$ هر دو درجهٔ یک دارند و یکه نیستند؛
+زیرا درجهٔ حاصل‌ضرب دو چندجمله‌ای ناصفر جمع درجه‌هایشان است.
+\end{example}
+\begin{corollary}
+اگر $\mathfrak a\ne R$ ایده‌آلی باشد و هر عنصر $R\setminus\mathfrak a$ یکه باشد،
+$R$ موضعی است و تنها ایده‌آل ماکسیمال آن $\mathfrak a$ است.
+\end{corollary}
+\begin{proof}
+هر ایده‌آل سره $I$ فقط نایک دارد؛ پس $I\subseteq\mathfrak a$.
+خود $\mathfrak a$ سره و شامل تمام ایده‌آل‌های سره است؛ در نتیجه ماکسیمال و یکتاست.
+\end{proof}
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 2 | item: 1+m criterion with maximal m and proof
+% Editorial: L03-E09 (commutativity in product-unit inference explicit).
+\begin{frame}{معیار دوم: اگر تمام عناصر $1+\mathfrak m$ یکه باشند}
+\label{lec03:one-plus-maximal-criterion}
+\begin{corollary}
+اگر $\mathfrak m$ یک ایده‌آل ماکسیمال و هر عضو $1+\mathfrak m$ یکه باشد،
+$R$ موضعی است.
+\end{corollary}
+\begin{proof}
+اگر $a\notin\mathfrak m$، از $\mathfrak m+(a)=R$ داریم
+\[
+t+sa=1\qquad(t\in\mathfrak m,\ s\in R).
+\]
+پس $sa=1-t\in1+\mathfrak m$ یکه است. اگر $u=(sa)^{-1}$، از جابجایی
+\[
+a(su)=(sa)u=1
+\]
+و $a$ یکه است. اکنون معیار ایده‌آل سرهٔ اسلاید قبل را برای $\mathfrak m$ به کار می‌بریم.
+\end{proof}
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 2 bottom, 3 | item: union of maximal ideals and Jacobson radical comparison
+% Editorial: L03-E10 (define the union distinctly from nilradical; nonunits characterization).
+\begin{frame}{اجتماع ماکسیمال‌ها: همهٔ نایک‌ها}
+\label{lec03:union-maximals}
+\begin{definition}
+\[
+\mathcal N(R):=\bigcup_{\mathfrak m\in\operatorname{Max}(R)}\mathfrak m,
+\qquad
+\mathcal J(R):=\bigcap_{\mathfrak m\in\operatorname{Max}(R)}\mathfrak m.
+\]
+$\mathcal J(R)$ رادیکال جاکوبسن است؛ نماد $\mathcal N(R)$ را با $\operatorname{nil}(R)$ اشتباه نگیرید.
+این دو مجموعه در برخی حلقه‌ها ممکن است برابر باشند.
+\end{definition}
+\begin{lemma}
+$\mathcal N(R)=R\setminus R^\times$.
+\end{lemma}
+\begin{proof}
+هیچ ایده‌آل سره‌ای یکه ندارد. برعکس، اگر $a$ نایک باشد، $(a)$ سره است و در
+یک ایده‌آل ماکسیمال قرار دارد. پس $a\in\mathcal N(R)$.
+\end{proof}
+در نتیجه $1\notin\mathcal N(R)$؛ اما این مجموعه لزوماً ایده‌آل نیست.
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 2 bottom | item: union of three ideals in Z2 x Z2 need not be ideal
+% Editorial: L03-E11 (make all three proper ideals and failure of closure explicit; editable diagram).
+\begin{frame}{اجتماع سه ایده‌آل، لزوماً ایده‌آل نیست}
+\label{lec03:union-counterexample}
+در $R=\mathbb F_2\times\mathbb F_2$، سه ایده‌آل سره عبارت‌اند از
+\[
+0,\qquad I=\mathbb F_2\times0,\qquad J=0\times\mathbb F_2.
+\]
+اجتماع آن‌ها برابر $\{(0,0),(1,0),(0,1)\}$ است، اما تحت جمع بسته نیست:
+\[
+(1,0)+(0,1)=(1,1)\notin I\cup J.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\draw[gray] (0,0) rectangle (4,1.5);
+\fill[blue!70!black] (0,0) circle (2pt) node[below] {$(0,0)$};
+\fill[blue!70!black] (4,0) circle (2pt) node[below] {$(1,0)$};
+\fill[blue!70!black] (0,1.5) circle (2pt) node[above] {$(0,1)$};
+\draw[red,thick] (4,1.5) circle (3pt) node[above] {$(1,1)$};
+\draw[->,red] (4.3,.25) to[bend right=30] node[right] {$+(0,1)$} (4.3,1.2);
+\end{tikzpicture}
+\end{LTR}
+$I,J$ هر دو ماکسیمال‌اند؛ پس این مثال، ایده‌آل‌نبودن $\mathcal N(R)$ را نیز نشان می‌دهد.
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 3 | item: equivalence union=intersection, union ideal, local
+% Editorial: L03-E12 (repair direction labels and supply valid proof).
+\begin{frame}{توصیف نهایی حلقهٔ موضعی با اجتماع ماکسیمال‌ها}
+\label{lec03:radical-characterization}
+\begin{theorem}
+برای حلقهٔ جابجایی یکدار $R\ne0$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $\mathcal N(R)=\mathcal J(R)$؛
+\item $\mathcal N(R)$ یک ایده‌آل است؛
+\item $R$ موضعی است.
+\end{enumerate}
+\end{theorem}
+\textbf{(۱) $\Rightarrow$ (۲).} اشتراک ایده‌آل‌ها یک ایده‌آل است.
+
+\medskip
+\textbf{(۳) $\Rightarrow$ (۱).} اگر فقط یک ماکسیمال $\mathfrak m$ وجود داشته باشد،
+\[
+\mathcal N(R)=\mathfrak m=\mathcal J(R).
+\]
+\end{frame}
+
+% Source: sources/lectures/03  Introduction.pdf | PDF page: 3 | item: union ideal implies locality
+% Editorial: L03-E12 (maximality argument completes the cycle).
+\begin{frame}{اثبات حلقهٔ باقی‌مانده: از اجتماع به یکتایی}
+\label{lec03:union-ideal-implies-local}
+\textbf{(۲) $\Rightarrow$ (۳).} فرض کنید $\mathcal N(R)$ ایده‌آل باشد.
+چون $1$ یکه است، $1\notin\mathcal N(R)$؛ پس این ایده‌آل سره است.
+برای هر $\mathfrak m\in\operatorname{Max}(R)$،
+\[
+\mathfrak m\subseteq\mathcal N(R)\subsetneq R.
+\]
+ماکسیمال‌بودن $\mathfrak m$ می‌دهد $\mathfrak m=\mathcal N(R)$.
+از طرفی چون $R\ne0$، دست‌کم یک ایده‌آل ماکسیمال وجود دارد؛
+پس همهٔ ماکسیمال‌ها برابرند و $R$ موضعی است.
+\begin{block}{آنچه معیار می‌گوید}
+حلقه موضعی است دقیقاً هنگامی که نایک‌های آن یک ایده‌آل تشکیل دهند؛
+آن ایده‌آل، تنها ایده‌آل ماکسیمال حلقه است.
+\end{block}
+\end{frame}
+
+% Frozen baseline draft preserved as historical editorial evidence.
+% \section{حلقه‌های موضعی}
+% 
+% \begin{frame}[t]{حلقه‌های موضعی}
+%     \begin{exercise}
+%         فرض کنید \( R \) حلقه‌ای جابجایی و یکدار است. ثابت کنید موارد زیر معادلند:
+%         \begin{enumerate}
+%             \item \( R \) فقط یک ایده‌آل اول دارد.
+%             \item هر عنصر  \( R \) یا یکه است یا عنصری پوچتوان است.
+%             \item \( \dfrac{R}{nil(R)} \) یک میدان است.
+%         \end{enumerate}
+%     \end{exercise}
+% 
+%     \begin{definition}
+%         حلقه‌ای را که دقیقا یک ایده‌آل ماکسیمال داشته باشد را یک
+%         \textbf{حلقهُ موضعی}
+%         نامند.
+%     \end{definition}
+% 
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{نمونه‌های حلقه‌های موضعی}
+%     \begin{example}
+%         میدان
+%         \(\mathbb{F} \)
+%         یک حلقهُ موضعی است،
+%         چرا که در هر میدان ایده‌آل نابدیهی وجود ندارد.
+%     \end{example}
+% 
+%     \begin{example}
+%         اگر
+%         \(p\)
+%         عددی اول باشد،‌ در این صورت حلقه های زیر نیز موضعی هستند
+%         \[\frac{\mathbb{Z}}{p\mathbb{Z}}, \quad\frac{\mathbb{Z}}{p^2\mathbb{Z}}, \quad\frac{\mathbb{Z}}{p^3\mathbb{Z}}, \quad\cdots,\quad \frac{\mathbb{Z}}{p^n\mathbb{Z}}\]
+%     \end{example}
+% 
+% 
+%     \begin{example}
+%         حلقهُ
+%         \(\mathbb{C}[[x]]\)،
+%         یعنی مجموعهٔ تمام عناصر
+%         \(\Sigma_{i=0}^{+\infty} c_ix^i\)
+%         که در آن
+%         \(c_i \in \mathbb{C}\)
+%         است، با ضرب معمولی موضعی است.
+%     \end{example}
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{یک حلقهٔ موضعی در اعداد گویا}
+%     \begin{example}
+%         حلقه زیر:
+%         \[
+%             R = \left\{ \frac{m}{n} \in \mathbb{Q} \mid \text{ فرد است } n \right\}
+%         \]
+%         حلقه‌ای موضعی است چرا که تنها ایده‌آل ماکسیمال آن ایده‌آل زیر است:
+%         \[
+%             \mathfrak{m} = \left\{ \frac{m}{n} \in R \mid \text{ زوج است } m \right\}
+%         \]
+%     \end{example}
+% 
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{معیار یکه بودن در حلقهٔ موضعی}
+%     \begin{theorem}
+%         \(R\)
+%         حلقه ای موضعی است اگر و تنها اگر برای هر
+%         \(r\in R\)
+%         عنصر
+%         \(r\)
+%         یا
+%         \(1-r\)
+%         عنصری یکه باشد.
+%     \end{theorem}
+% 
+%     \textbf{اثبات.}
+%     اگر
+%     \(R\)
+%     حلقه‌ای
+%     موضعی باشد،‌ فقط یک ایده‌آل اول مانند
+%     \(m\)
+%     دارد، از طرفی هر عنصر
+%     \(a \notin m\)
+%     عنصری یکه است زیرا
+%     \(m \subsetneq m + (a) = R\).
+%     لذا اگر
+%     \(r \in R\)
+%     از آنجا که
+%     \(r \notin m\)
+%     یا
+%     \(1-r \notin m\)، پس
+%     \(r \)
+%     یا
+%     \(1-r \)
+%     یکه است.
+% 
+%     حال، اگر
+%     \(M\)
+%     و
+%     \(M'\)
+%     دو ایده‌آل ماکسیمال
+%     \(R\)
+%     باشند؛ فرض کنید
+%     \(a \in M' \setminus M\)
+%     پس
+%     \[
+%         R = M + (a) \implies \exists m \in M, \exists r \in R; \quad 1 = m + ra \implies m = 1 - ra
+%     \]
+%     از طرفی
+%     \[
+%         a \in M' \implies ra \in M' \implies \text{ یکه است } 1 - ra
+%     \]
+%     پس
+%     \(m \in M\)
+%     عنصری یکه بوده، که در تناقض با ماکسیمال بودن
+%     \(M\)
+%     است.
+% \hfill \(\qed\)
+% \end{frame}
+% 
+% \begin{frame}[t]{نتایج معیار حلقهٔ موضعی}
+%     \begin{corollary}
+%         \(\mathbb{R}[x]\)
+%         حلقه ای موضعی نیست،‌ چرا که
+%         \(x\)
+%         و
+%         \(1-x\)
+%         هر دو غیر یکه هستند.
+%     \end{corollary}
+% 
+%     \begin{corollary}
+%         \begin{enumerate}
+%             \item فرض کنید
+%                   \(R\)
+%                   یک حلقه و
+%                   \(\mathfrak{m}  \neq (1)\)
+%                   ایده‌آلی از
+%                   \(R\)
+%                   باشد، به طوری که هر
+%                   \(x \in R \setminus \mathfrak{m}\)
+%                   یکه‌ای از
+%                   \(R\)
+%                   باشد. در این صورت
+%                   \(R\)
+%                   موضعی است و
+%                   \(\mathfrak{m}\)
+%                   ایده‌آل ماکسیمال آن است.
+%                   \label{part1}
+%             \item \(R\)
+%                   یک حلقه و
+%                   \(\mathfrak{m}\)
+%                   ایده‌آل ماکسیمال
+%                   \(R\)
+%                   باشد، به طوری که به ازای هر عنصر
+%                   \(m \in \mathfrak{m}\)،
+%                   \(1+m\)
+%                   یکه‌ای در
+%                   \(R\)
+%                   باشد. در این صورت
+%                   \(R\)
+%                   موضعی است.
+%                   \label{part2}
+%         \end{enumerate}
+%     \end{corollary}
+% 
+% 
+%     \textbf{اثبات قسمت ۲.}
+%     اگر
+%     \(a \in R \setminus \mathfrak{m}\)
+%     در این صورت
+%     \(\mathfrak{m} + (a) = R\)
+%     پس
+%     \[
+%         \exists t \in \mathfrak{m}, \exists r \in R; \quad t + ra = 1 \implies ra = 1 - t = 1 + (-t) \implies ra \text{ یکه } \implies a \text{ یکه }
+%     \]
+%     بنابر
+%     قسمت
+%     1
+%     حلقهُ
+%     \(R\)
+%     موضعی است.
+%     \hfill \(\qed\)
+% \end{frame}
+% 
+% \begin{frame}[t]{اجتماع ایده‌آل‌های ماکسیمال}
+%     \begin{definition}
+%         \[
+%             \mathcal{N}(R) = \bigcup_{M \in Max(R)} M
+%         \]
+%     \end{definition}
+% 
+% 
+%     \begin{remark}
+%         اجتماع 3 ایده‌آل ممکن است یک ایده‌آل نباشد. مثل \( \mathbb{Z}_2 \times \mathbb{Z}_2 \).
+%     \end{remark}
+% 
+% \end{frame}
+% 
+% \begin{frame}[t]{توصیف حلقهٔ موضعی با رادیکال}
+%     \begin{theorem}
+%         موارد زیر هم‌ارزند:
+%         \begin{enumerate}
+%             \item \(\mathcal{N}(R) = \mathcal{J}(R)\)
+%             \item \(\mathcal{N}(R)\) یک ایده‌آل از \(R\) است.
+%             \item \(R\) موضعی است.
+%         \end{enumerate}
+%     \end{theorem}
+% 
+%     \textbf{اثبات.}
+% 
+%         \begin{itemize}
+%             \item (1) $\Leftarrow$ (2):  واضح\(\checkmark\)
+%             \item (3) $\Leftarrow$ (1): واضح\( \checkmark\)
+%             \item (2) $\Leftarrow$ (3): اگر \( M \subsetneq \mathcal{N}(R) \) و \( M \) ماکسیمال باشد، آنگاه اگر \( R \) موضعی نباشد،
+%                   \( \mathcal{J}(R) = \mathcal{N}(R) = R\).
+%                   از طرفی
+%                   \(R = \mathcal{J}(R) \subseteq M \subseteq R\)،
+%                   بنابر این
+%                   \(M = R\)،
+%                   که در تناقض با ماکسیمال بودن
+%                   \(M\)
+%                   است.
+%         \end{itemize}
+% 
+%         \hfill \(\qed\)
+% \end{frame}
