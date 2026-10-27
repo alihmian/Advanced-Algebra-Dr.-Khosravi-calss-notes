@@ -1,461 +1,1043 @@
 \section{مدول‌های نوتری و آرتینی: ادامه}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: finite generation/cogeneration examples
-\begin{frame}[t]{تولید و هم‌تولید متناهی}
-    \label{lec11:fg-fc-examples}
-    \begin{example}
-        $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول با تولید متناهی است،
-        ولی متناهیاً هم‌تولیدشده نیست.
-        \[
-            \bigcap_{\substack{p\ \text{اول}}}p\mathbb Z=0.
-        \]
-        \textbf{پرسشِ جزوه:} این اشتراک چگونه ادعای دوم را نشان می‌دهد؟
-    \end{example}
-    \begin{example}
-        $\mathbb Z_{p^\infty}$ متناهیاً هم‌تولیدشده است،
-        ولی با تولید متناهی نیست.
-    \end{example}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: finite generation/cogeneration; integer example and source question
+% Editorial: L11-E01 (recall finite cogeneration and retain the integer exercise).
+% Dependencies: lec10:finite-generation-family, lec10:finite-cogeneration.
+\begin{frame}{تولید و هم‌تولید متناهی}
+\label{lec11:fg-fc-examples}
+در این جلسه، حلقه‌ها یکدار و مدول‌ها چپ و یکانی‌اند؛ جابجایی فرض نشده است.
+\par\smallskip
+\textbf{یادآوری.} $M$ متناهیاً هم‌تولیدشده است اگر برای هر خانوادهٔ زیرمدول‌ها،
+\[
+\bigcap_{i\in I}N_i=0
+\quad\Longrightarrow\quad
+\exists\,J\subseteq I:\quad |J|<\infty,\qquad\bigcap_{i\in J}N_i=0.
+\]
+اشتراکِ خانوادهٔ تهی را $M$ می‌گیریم؛ پس مدول صفر نیز این خاصیت را دارد.
+\begin{example}
+$\mathbb Z$ به‌عنوان $\mathbb Z$-مدول با تولید متناهی است، ولی متناهیاً هم‌تولیدشده نیست.
+\[
+\bigcap_{\substack{p\ \text{اول}}}p\mathbb Z=0.
+\]
+\textbf{تمرین جزوه.} چرا این اشتراک، ادعای دوم را نشان می‌دهد؟
+\end{example}
+\end{frame}
+
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: Prüfer example
+% Editorial: L11-E02 (justify the stated example by bounded orders and the common order-p subgroup).
+% Dependencies: lec10:prufer-definition.
+\begin{frame}{مثال پروفر: هم‌تولید متناهی، بدون تولید متناهی}
+\label{lec11:prufer-example}
+برای عدد اول $p$، در گروه پروفر بنویسید
+\[
+P=\mathbb Z_{p^\infty}=\bigcup_{n\ge1}P_n,
+\qquad P_n=\langle 1/p^n+\mathbb Z\rangle\subseteq\mathbb Q/\mathbb Z.
+\]
+هر مجموعهٔ متناهی از عناصر $P$ در یک $P_n$ قرار دارد. پس زیرگروهی که تولید می‌کند
+نیز در $P_n\ne P$ است؛ بنابراین $P$ با تولید متناهی نیست.
+\par\smallskip
+هر زیرگروهِ ناصفرِ $H\le P$ عنصری $z=a/p^k+\mathbb Z$ دارد که $p\nmid a$.
+عنصر $p^{k-1}z=a/p+\mathbb Z$ در $H$ است و زیرگروه $P_1$ را تولید می‌کند؛
+پس $P_1\subseteq H$.
+\par\smallskip
+اگر اشتراکِ خانواده‌ای از زیرگروه‌های $P$ صفر باشد، همهٔ اعضا ناصفر نیستند؛
+وگرنه اشتراک شامل $P_1\ne0$ می‌شد. پس یک عضو صفر است و همان تک‌عضو کافی است.
+در نتیجه $P$ متناهیاً هم‌تولیدشده است.
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: three equivalent Artinian conditions
-\begin{frame}[t]{معیارهای آرتینی بودن}
-    \label{lec11:artinian-criteria}
-    \begin{theorem}
-        برای هر $R$-مدول $M$، موارد زیر معادل‌اند:
-        \begin{enumerate}
-            \item $M$ آرتینی است.
-            \item هر مدول خارج‌قسمتی $M$ متناهیاً هم‌تولیدشده است.
-            \item هر مجموعهٔ ناتهی از زیرمدول‌های $M$ دارای عنصر مینیمال است.
-        \end{enumerate}
-    \end{theorem}
+% Editorial: L11-E03 (quantify arbitrary families; empty intersection convention explicit).
+\begin{frame}{معیارهای آرتینی بودن}
+\label{lec11:artinian-criteria}
+\begin{theorem}
+برای هر مدول $M$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $M$ آرتینی است؛ یعنی هر زنجیرهٔ نزولیِ زیرمدول‌های آن متوقف می‌شود.
+\item برای هر $N\le M$، مدول $M/N$ متناهیاً هم‌تولیدشده است.
+\item هر مجموعهٔ ناتهی از زیرمدول‌های $M$، عضوی مینیمال نسبت به شمول دارد.
+\end{enumerate}
+\end{theorem}
+عضو مینیمال لزوماً کوچک‌ترین عضو نیست: در شرط سوم، زیرمدولِ کوچک‌تری
+\textbf{در همان مجموعه} وجود ندارد.
+\par\smallskip
+مدول صفر نیز هر سه شرط را دارد. خانوادهٔ زیرمدول‌ها در تعریف هم‌تولید متناهی
+می‌تواند مجموعهٔ شاخصِ دلخواه داشته باشد.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: Artinian implies finitely cogenerated quotients, initial setup
-% AMBIGUITY[L11-Q01]: selection of finite intersections for arbitrary I is not explicit in the source; proof completion withheld.
-\begin{frame}[t]{خارج‌قسمت‌های متناهیاً هم‌تولیدشده}
-    \label{lec11:artinian-to-fc}
-    \textbf{آغاز اثباتِ شرط ۱ به شرط ۲.}
-    فرض کنید $M$ آرتینی و $N\leqslant M$ باشد. برای خانواده‌ای از زیرمدول‌های $M/N$،
-    \[
-        \bigcap_{i\in I}\frac{M_i}{N}=0
-        \quad\Longrightarrow\quad
-        \bigcap_{i\in I}M_i=N.
-    \]
-    باید زیرمجموعه‌ای متناهی $J\subseteq I$ پیدا کنیم که
-    \[
-        \bigcap_{i\in J}M_i=N.
-    \]
-    \begin{tblock}{یادداشت پیش‌نویس}
-        انتخاب اشتراک‌های متناهی در ادامهٔ اثباتِ جزوه نیازمند روشن‌سازی است.
-        این گام با شناسهٔ \lr{L11-Q01} صریحاً به بررسی بعدی موکول شده است.
-    \end{tblock}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: Artinian implies finitely cogenerated quotients
+% Editorial: L11-E04 (Q01: all finite intersections, no enumeration of an arbitrary index set).
+\begin{frame}{از شرط نزولی به یک اشتراک متناهی}
+\label{lec11:artinian-to-fc}
+\textbf{شرط ۱ به شرط ۲.} فرض کنید $M$ آرتینی و $N\le M$ باشد. هر زیرمدولِ $M/N$
+به شکل $M_i/N$ است، با $N\le M_i\le M$. اگر
+\[
+\bigcap_{i\in I}(M_i/N)=0,
+\qquad\text{آنگاه}\qquad\bigcap_{i\in I}M_i=N.
+\]
+خانوادهٔ ناتهیِ تمام اشتراک‌های متناهی را در نظر بگیرید:
+\[
+\mathcal F=\left\{\bigcap_{i\in F}M_i:\ F\subseteq I,\ |F|<\infty\right\},
+\qquad\bigcap_{i\in\varnothing}M_i=M.
+\]
+این خانواده عضوی مینیمال دارد: اگر هیچ عضوی مینیمال نباشد، با انتخاب پی‌درپیِ عضوِ
+سره کوچک‌تر، یک زنجیرهٔ نزولیِ نامتوقف ساخته می‌شود؛ خلاف آرتینی بودن.
+\par\smallskip
+پس برای یک $F_0\subseteq I$ متناهی، $B=\bigcap_{i\in F_0}M_i$ در $\mathcal F$ مینیمال است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: finitely cogenerated quotients imply minimal condition, descending selection
-\begin{frame}[t]{یافتن زیرمدول مینیمال}
-    \label{lec11:fc-to-minimal-chain}
-    \textbf{شرط ۲ به شرط ۳.}
-    خانواده‌ای ناتهی از زیرمدول‌های $M$ را در نظر بگیرید و $M_1$ را از آن انتخاب کنید.
-    اگر مینیمال باشد، کار تمام است؛ در غیر این صورت عضوی مانند
-    $M_2\subsetneq M_1$ در همان خانواده وجود دارد.
-
-    اگر این فرایند پایان نیابد، زنجیره‌ای به شکل
-    \[
-        M_1\supsetneq M_2\supsetneq M_3\supsetneq\cdots
-    \]
-    به‌دست می‌آید. قرار دهید
-    \[
-        N=\bigcap_{i\geqslant1}M_i\leqslant M.
-    \]
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: completion of finite intersection selection
+% Editorial: L11-E04 (minimality forces equality with the entire intersection).
+\begin{frame}{چرا همان اشتراک متناهی کافی است؟}
+\label{lec11:artinian-finite-intersection}
+برای هر $j\in I$، زیرمدول $B\cap M_j$ نیز یک اشتراک متناهی است و در $B$ قرار دارد.
+از مینیمال بودنِ $B$ در $\mathcal F$ نتیجه می‌شود
+\[
+B\cap M_j=B\quad(j\in I).
+\]
+بنابراین $B\subseteq M_j$ برای هر $j$ و
+\[
+N\subseteq B\subseteq\bigcap_{j\in I}M_j=N.
+\]
+پس $B=N$ و $\bigcap_{i\in F_0}(M_i/N)=0$؛ یعنی $M/N$ متناهیاً هم‌تولیدشده است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$B\cap M_j$};\node(b)at(3,0){$B$};\node(c)at(6,0){$M$};
+\draw[->](a)--node[above]{$\subseteq$}(b);
+\draw[->](b)--node[above]{$\subseteq$}(c);
+\draw[<->,bend right=25](a)to node[below]{$B\cap M_j=B$}(b);
+\end{tikzpicture}
+\end{LTR}
+اگر $I$ تهی باشد، فرضِ آغازین $M/N=0$ می‌دهد و $F_0=\varnothing$ کافی است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: contradiction in quotient, minimal condition implies DCC
-\begin{frame}[t]{پایان اثبات معیار آرتینی}
-    \label{lec11:fc-to-minimal-end}
-    در $M/N$ داریم
-    \[
-        \bigcap_{i\geqslant1}\frac{M_i}{N}=0.
-    \]
-    چون $M/N$ متناهیاً هم‌تولیدشده است و زنجیره تودرتو است، برای یک $k$ داریم
-    \[
-        \bigcap_{i=1}^{k}\frac{M_i}{N}=0
-        \quad\Longrightarrow\quad M_k=N.
-    \]
-    در نتیجه $N=M_k=M_{k+1}=\cdots$؛ این با سره بودن شمول‌ها تناقض دارد.
-    پس فرایند انتخاب پایان می‌یابد و یک عضو مینیمال به‌دست می‌آید.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: finitely cogenerated quotients imply minimal condition
+% Editorial: L11-E05 (a countable chain is constructed here, not assumed for the arbitrary family).
+\begin{frame}{از خارج‌قسمت‌ها به شرط مینیمال}
+\label{lec11:fc-to-minimal-chain}
+\textbf{شرط ۲ به شرط ۳.} اگر خانوادهٔ ناتهیِ $\mathcal A$ هیچ عضو مینیمالی نداشته باشد،
+از آن اعضایی برمی‌گزینیم با
+\[
+M_1\supsetneq M_2\supsetneq M_3\supsetneq\cdots,
+\qquad N=\bigcap_{n\ge1}M_n.
+\]
+در $M/N$ اشتراکِ $M_n/N$ها صفر است. هم‌تولید متناهی، اشتراکی متناهی با مقدار صفر می‌دهد.
+چون زنجیره تودرتو است، برای بزرگ‌ترین اندیسِ انتخاب‌شده، مانند $k$، داریم
+\[
+M_k/N=0\quad\Longrightarrow\quad M_k=N.
+\]
+اما $N\subseteq M_{k+1}\subsetneq M_k=N$ تناقض است. پس $\mathcal A$ عضو مینیمال دارد.
+\par\smallskip
+اشتراکِ انتخاب‌شده تهی نیست: در غیر این صورت $M/N=0$ و $N=M$،
+که از همان ابتدا با زنجیرهٔ سره ناسازگار است.
+\end{frame}
 
-    \medskip
-    \textbf{شرط ۳ به شرط ۱:} در جزوه روشن دانسته شده است.
-    \hfill\(\qed\)
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: minimal condition implies DCC
+% Editorial: L11-E05 (complete the omitted implication).
+\begin{frame}{از عضو مینیمال به توقف زنجیره}
+\label{lec11:fc-to-minimal-end}
+\textbf{شرط ۳ به شرط ۱.} زنجیرهٔ نزولیِ دلخواهی بگیرید:
+\[
+M_1\supseteq M_2\supseteq\cdots.
+\]
+مجموعهٔ $\{M_n:n\ge1\}$ ناتهی است؛ پس عضوی مینیمال، مانند $M_k$، دارد.
+برای هر $n\ge k$، $M_n\subseteq M_k$ و هر دو در این مجموعه‌اند. مینیمال بودن می‌دهد
+\[
+M_n=M_k\qquad(n\ge k).
+\]
+بنابراین زنجیره متوقف می‌شود و $M$ آرتینی است.\hfill$\square$
+\par\medskip
+از این پس می‌توانیم برای مدول آرتینی از \textbf{شرط مینیمال} استفاده کنیم.
+در برهانِ شرط ۱ به ۲، وجودِ عضو مینیمال مستقیماً از شرط نزولی ثابت شد؛
+هیچ دوری در استدلال وجود ندارد.
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 2-3 | item: Noetherian extension criterion and forward implication
-\begin{frame}[t]{نوتری بودن زیرمدول و خارج‌قسمت}
-    \label{lec11:noetherian-extension}
-    \begin{theorem}
-        اگر $N\leqslant M$، آنگاه $M$ نوتری است اگر و تنها اگر
-        $N$ و $M/N$ نوتری باشند.
-    \end{theorem}
-    \textbf{اثباتِ جهت مستقیم.}
-    هر زنجیرهٔ صعودی از زیرمدول‌های $N$، زنجیره‌ای از زیرمدول‌های $M$ نیز هست؛
-    پس از نوتری بودنِ $M$ متوقف می‌شود.
-
-    همچنین هر زنجیرهٔ صعودی در $M/N$ به شکل
-    \[
-        \frac{M_1}{N}\subseteq\frac{M_2}{N}\subseteq\frac{M_3}{N}\subseteq\cdots
-    \]
-    است. زنجیرهٔ متناظر در $M$ متوقف می‌شود و در نتیجه زنجیرهٔ خارج‌قسمت‌ها نیز متوقف می‌شود.
+% Editorial: L11-E06 (preimages of quotient chains and containment conditions explicit).
+\begin{frame}{نوتری بودن زیرمدول و خارج‌قسمت}
+\label{lec11:noetherian-extension}
+\begin{theorem}
+اگر $N\le M$، آنگاه $M$ نوتری است اگر و تنها اگر $N$ و $M/N$ نوتری باشند.
+\end{theorem}
+\textbf{جهت مستقیم.} هر زنجیرهٔ صعودی در $N$، زنجیره‌ای در $M$ است؛ پس متوقف می‌شود.
+\par\smallskip
+برای نگاشت خارج‌قسمت $q:M\to M/N$، اگر $U_1\subseteq U_2\subseteq\cdots$ در $M/N$ باشد،
+پیش‌تصویرها زنجیره‌ای صعودی در $M$ می‌سازند:
+\[
+q^{-1}(U_1)\subseteq q^{-1}(U_2)\subseteq\cdots.
+\]
+این زنجیره متوقف می‌شود. چون $q$ پوشاست، $q(q^{-1}(U_i))=U_i$؛
+پس زنجیرهٔ $U_i$ها نیز متوقف می‌شود.
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: converse Noetherian extension, quotient generators
-\begin{frame}[t]{جهت عکس معیار نوتری: مولدهای خارج‌قسمت}
-    \label{lec11:noetherian-extension-quotient}
-    فرض کنید $N$ و $M/N$ نوتری باشند. ثابت می‌کنیم هر زیرمدول
-    $K\leqslant M$ با تولید متناهی است.
-
-    چون $(K+N)/N$ زیرمدولی از $M/N$ است، با تولید متناهی است.
-    با قضیهٔ دوم یکریختی،
-    \[
-        \frac{K+N}{N}\cong\frac{K}{K\cap N}.
-    \]
-    بنابراین می‌توان نوشت
-    \[
-        \frac{K}{K\cap N}
-        =\bigl\langle k_1+(K\cap N),\ldots,k_\ell+(K\cap N)\bigr\rangle,
-    \]
-    و در نتیجه
-    \[
-        K=\langle k_1,\ldots,k_\ell\rangle+(K\cap N).
-    \]
+% Editorial: L11-E07 (explicit second-isomorphism map and lift of generators).
+% Dependencies: lec10:noetherian-criteria, lec04:second-isomorphism.
+\begin{frame}{جهت عکس: مولدهای خارج‌قسمت را بالا می‌بریم}
+\label{lec11:noetherian-extension-quotient}
+فرض کنید $N$ و $M/N$ نوتری باشند و $K\le M$. چون $(K+N)/N\le M/N$، این مدول با تولید متناهی است.
+قضیهٔ دوم یکریختی می‌دهد
+\[
+\theta:K/(K\cap N)\xrightarrow{\ \sim\ }(K+N)/N,
+\qquad k+(K\cap N)\longmapsto k+N.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$K$};\node(b)at(5,1){$K+N$};
+\node(c)at(0,-.6){$K/(K\cap N)$};\node(d)at(5,-.6){$(K+N)/N$};
+\draw[->](a)--node[above]{$\text{inclusion}$}(b);
+\draw[->](a)--node[left]{$q_K$}(c);\draw[->](b)--node[right]{$q_N$}(d);
+\draw[->](c)--node[above]{$\theta\ (\sim)$}(d);
+\end{tikzpicture}
+\end{LTR}
+مولدها را به $k_1,\ldots,k_\ell\in K$ بالا ببرید. برای هر $k\in K$، ضرایبی $r_i\in R$ وجود دارند با
+\[
+k-\sum_{i=1}^{\ell}r_i k_i\in K\cap N.
+\]
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: converse Noetherian extension, generators of intersection
-\begin{frame}[t]{جهت عکس معیار نوتری: مولدهای زیرمدول}
-    \label{lec11:noetherian-extension-generators}
-    از $K\cap N\leqslant N$ و نوتری بودنِ $N$ نتیجه می‌شود
-    \[
-        K\cap N=\langle n_1,\ldots,n_m\rangle.
-    \]
-    پس
-    \[
-        K=\langle n_1,\ldots,n_m,k_1,\ldots,k_\ell\rangle.
-    \]
-    بنابراین هر زیرمدول $K$ با تولید متناهی است و $M$ نوتری است.
-    \hfill\(\qed\)
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: generators of intersection complete Noetherian converse
+% Editorial: L11-E07 (show the combined generating set, including empty/zero cases).
+\begin{frame}{جهت عکس: مولدهای اشتراک را اضافه می‌کنیم}
+\label{lec11:noetherian-extension-generators}
+از $K\cap N\le N$ و نوتری بودنِ $N$،
+\[
+K\cap N=\langle n_1,\ldots,n_m\rangle.
+\]
+پس رابطهٔ صفحهٔ قبل برای هر $k\in K$ می‌دهد
+\[
+k=\sum_{i=1}^{\ell}r_i k_i+\sum_{j=1}^{m}s_j n_j,
+\qquad r_i,s_j\in R.
+\]
+تمام این مولدها در $K$ هستند؛ بنابراین
+\[
+K=\langle k_1,\ldots,k_\ell,n_1,\ldots,n_m\rangle.
+\]
+هر زیرمدول $K$ با تولید متناهی است. از معیار جلسهٔ ۱۰، $M$ نوتری است.\hfill$\square$
+\par\smallskip
+اگر اشتراک یا خارج‌قسمت صفر باشد، فهرست مولدهای مربوط را تهی می‌گیریم؛ همان استدلال برقرار است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: Artinian submodule/quotient direction
-\begin{frame}[t]{آرتینی بودن زیرمدول و خارج‌قسمت}
-    \label{lec11:artinian-inheritance}
-    \begin{theorem}
-        اگر $M$ آرتینی و $N\leqslant M$ باشد، $N$ و $M/N$ آرتینی‌اند.
-    \end{theorem}
-    \textbf{اثبات.} همان استدلال جهت مستقیمِ قضیهٔ نوتری،
-    این بار برای زنجیره‌های نزولی، برقرار است.
-    \hfill\(\qed\)
-
-    \medskip
-    عکس این قضیه نیز برقرار است. برای اثبات آن، ابتدا لم صفحهٔ بعد را در نظر می‌گیریم.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: Artinian inheritance
+% Editorial: L11-E08 (justify both descending-chain transfers).
+\begin{frame}{آرتینی بودن به زیرمدول و خارج‌قسمت منتقل می‌شود}
+\label{lec11:artinian-inheritance}
+\begin{theorem}
+اگر $M$ آرتینی و $N\le M$ باشد، $N$ و $M/N$ آرتینی‌اند.
+\end{theorem}
+\textbf{اثبات.} هر زنجیرهٔ نزولی از زیرمدول‌های $N$، زنجیره‌ای در $M$ است و متوقف می‌شود.
+برای زنجیرهٔ نزولیِ $U_i$ها در $M/N$ نیز پیش‌تصویرها در $M$ نزولی‌اند:
+\[
+U_1\supseteq U_2\supseteq\cdots
+\quad\Longrightarrow\quad
+q^{-1}(U_1)\supseteq q^{-1}(U_2)\supseteq\cdots.
+\]
+توقف پیش‌تصویرها و پوشاییِ $q$، توقف $U_i$ها را می‌دهد.\hfill$\square$
+\par\medskip
+برای جهت عکس، باید توقفِ جمع‌ها با $N$ و اشتراک‌ها با $N$ را به توقف خودِ زیرمدول‌ها تبدیل کنیم.
+لم بعد دقیقاً این گام را توجیه می‌کند.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma, statement
-\begin{frame}[t]{لمی دربارهٔ جمع و اشتراک زیرمدول‌ها}
-    \label{lec11:modular-lemma}
-    \begin{lemma}
-        فرض کنید $N_1,N_2,N_3$ زیرمدول‌های $M$ باشند و
-        \[
-            N_2\subseteq N_1,\qquad
-            N_1+N_3=N_2+N_3,\qquad
-            N_1\cap N_3=N_2\cap N_3.
-        \]
-        آنگاه $N_1=N_2$.
-    \end{lemma}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma
+% Editorial: L11-E09 (modular law is used only under containment, never unrestricted distributivity).
+\begin{frame}{لم جمع و اشتراک: فرضِ شمول ضروری است}
+\label{lec11:modular-lemma}
+\begin{lemma}
+برای زیرمدول‌های $N_1,N_2,N_3\le M$، اگر
+\[
+N_2\subseteq N_1,\qquad N_1+N_3=N_2+N_3,
+\qquad N_1\cap N_3=N_2\cap N_3,
+\]
+آنگاه $N_1=N_2$.
+\end{lemma}
+\textbf{هویت مورد استفاده.} از $N_2\subseteq N_1$ داریم
+\[
+N_1\cap(N_2+N_3)=N_2+(N_1\cap N_3).
+\]
+اگر $x\in N_1\cap(N_2+N_3)$، بنویسید $x=y+z$ با $y\in N_2$ و $z\in N_3$.
+چون $x,y\in N_1$، داریم $z=x-y\in N_1\cap N_3$. شمولِ عکس نیز مستقیم است.
+این هویت به همان فرضِ $N_2\subseteq N_1$ متکی است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma, proof
-\begin{frame}[t]{اثبات لم جمع و اشتراک}
-    \label{lec11:modular-lemma-proof}
-    با استفاده از فرض‌ها، مطابق محاسبهٔ جزوه داریم
-    \[
-        \begin{aligned}
-            N_1
-            &=N_1\cap(N_1+N_3)\\
-            &=N_1\cap(N_2+N_3)\\
-            &=(N_1\cap N_2)+(N_1\cap N_3)\\
-            &=N_2+(N_2\cap N_3)\\
-            &=N_2.
-        \end{aligned}
-    \]
-    \hfill\(\qed\)
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma proof
+% Editorial: L11-E09 (all equalities justified by the hypotheses).
+\begin{frame}{اثبات لم جمع و اشتراک}
+\label{lec11:modular-lemma-proof}
+با فرض‌های لم و هویتِ صفحهٔ قبل،
+\[
+\begin{aligned}
+N_1
+&=N_1\cap(N_1+N_3)\\
+&=N_1\cap(N_2+N_3)\\
+&=N_2+(N_1\cap N_3)\\
+&=N_2+(N_2\cap N_3)=N_2.
+\end{aligned}
+\]
+\textbf{معنای لم.} اگر دو زیرمدولِ تودرتو، هم در اشتراک با $N_3$ و هم پس از افزودنِ $N_3$
+یکسان باشند، خودشان نیز یکسان‌اند.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: converse Artinian extension, induced chains
-% AMBIGUITY[L11-Q02]: weak induced inclusions are a provisional correction of the strict source symbols.
-% AMBIGUITY[L11-Q03]: Artinian replaces the two source occurrences of Noetherian provisionally; no user resolution is claimed.
-\begin{frame}[t]{آرتینی بودن مدول از زیرمدول و خارج‌قسمت}
-    \label{lec11:artinian-extension-pending}
-    \begin{theorem}
-        اگر $N\leqslant M$ و $N$ و $M/N$ آرتینی باشند، آنگاه $M$ آرتینی است.
-    \end{theorem}
-    \textbf{صورت موقت اثبات: \lr{L11-Q02} و \lr{L11-Q03}.}
-    زنجیره‌ای نزولی از زیرمدول‌های $M$ را در نظر بگیرید. زنجیره‌های القایی عبارت‌اند از
-    \[
-        \begin{gathered}
-            M_1+N\supseteq M_2+N\supseteq\cdots,\\
-            \frac{M_1+N}{N}\supseteq\frac{M_2+N}{N}\supseteq\cdots,\\
-            M_1\cap N\supseteq M_2\cap N\supseteq\cdots.
-        \end{gathered}
-    \]
-    \textbf{اصلاح موقت:} شمول‌ها غیرسره نوشته شده‌اند؛ در جزوه سره‌اند.
-    همچنین در ادامه از فرض آرتینی بودن استفاده می‌شود؛ جزوه در دو محل «نوتری» نوشته است.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: Artinian extension converse
+% Editorial: L11-E10 (Q02/Q03: weak induced inclusions and Artinian hypotheses).
+\begin{frame}{جهت عکس معیار آرتینی}
+\label{lec11:artinian-extension}
+\label{lec11:artinian-extension-pending}
+\begin{theorem}
+اگر $N\le M$، آنگاه $M$ آرتینی است اگر و تنها اگر $N$ و $M/N$ آرتینی باشند.
+\end{theorem}
+جهت مستقیم ثابت شد. برای عکس، $N$ و $M/N$ را آرتینی فرض کنید و زنجیرهٔ دلخواهِ
+\[
+M_1\supseteq M_2\supseteq\cdots
+\]
+را در $M$ بگیرید. دو زنجیرهٔ نزولی داریم:
+\[
+\frac{M_1+N}{N}\supseteq\frac{M_2+N}{N}\supseteq\cdots\quad\text{در }M/N,
+\]
+\[
+M_1\cap N\supseteq M_2\cap N\supseteq\cdots\quad\text{در }N.
+\]
+شمول‌ها لزوماً سره نیستند؛ فقط نزولی بودن برای استفاده از شرط آرتینی لازم است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: stabilization of sum/quotient and intersection chains
-% AMBIGUITY[L11-Q02], AMBIGUITY[L11-Q03]: source proof transcribed with explicitly provisional weak inclusions and Artinian hypotheses.
-\begin{frame}[t]{توقف زنجیره‌های القایی: صورت موقت}
-    \label{lec11:artinian-extension-stabilization}
-    \textbf{ادامهٔ صورت موقت: \lr{L11-Q02} و \lr{L11-Q03}.}
-    از آرتینی بودنِ $M/N$، شاخصی مانند $k$ وجود دارد که برای هر $i\geqslant0$،
-    \[
-        \frac{M_k+N}{N}=\frac{M_{k+i}+N}{N}
-        \quad\Longrightarrow\quad M_k+N=M_{k+i}+N.
-    \]
-    همچنین از آرتینی بودنِ $N$، شاخصی مانند $t$ وجود دارد که برای هر $j\geqslant0$،
-    \[
-        M_t\cap N=M_{t+j}\cap N.
-    \]
-    بنابراین $k$ و $t$ به‌ترتیب شاخص‌های توقف زنجیرهٔ خارج‌قسمت‌ها و زنجیرهٔ اشتراک‌ها هستند.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: common stabilization index
+% Editorial: L11-E10 (same index for both chains, quotient equality reflected in preimages).
+\begin{frame}{دو زنجیره را در یک اندیس متوقف می‌کنیم}
+\label{lec11:artinian-extension-stabilization}
+از آرتینی بودنِ $M/N$، برای یک $k$، خارج‌قسمت‌های زنجیره از اندیس $k$ ثابت‌اند.
+پیش‌تصویر تحت $q:M\to M/N$ می‌دهد
+\[
+M_t+N=M_k+N\qquad(t\ge k).
+\]
+از آرتینی بودنِ $N$ نیز برای یک $u$ داریم
+\[
+M_t\cap N=M_u\cap N\qquad(t\ge u).
+\]
+با انتخاب $s=\max\{k,u\}$، برای هر $t\ge s$،
+\[
+M_t\subseteq M_s,\qquad
+M_t+N=M_s+N,\qquad M_t\cap N=M_s\cap N.
+\]
+پس لمِ جمع و اشتراک، با $(N_1,N_2,N_3)=(M_s,M_t,N)$، می‌دهد $M_t=M_s$.
+بنابراین زنجیره متوقف می‌شود و $M$ آرتینی است.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: final modular-lemma step after stabilization
-% AMBIGUITY[L11-Q02], AMBIGUITY[L11-Q03]: continuation of the explicitly provisional corrected proof.
-\begin{frame}[t]{گام پایانی پس از توقف دو زنجیره}
-    \label{lec11:artinian-extension-end}
-    \textbf{ادامهٔ صورت موقت: \lr{L11-Q02} و \lr{L11-Q03}.}
-    برای $s\geqslant\max\{k,t\}$ و هر $i\geqslant0$ داریم
-    \[
-        \begin{aligned}
-            M_s+N&=M_{s+i}+N,\\
-            M_s\cap N&=M_{s+i}\cap N,\\
-            M_{s+i}&\subseteq M_s.
-        \end{aligned}
-    \]
-    از لم قبل، $M_s=M_{s+i}$ و زنجیره متوقف می‌شود؛ در نتیجه $M$ آرتینی است.
-    \hfill\(\qed\)
-
-    \medskip
-    اصلاح‌های این اثبات در پروندهٔ پرسش‌ها باز و ثبت‌شده باقی مانده‌اند.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: relation between stabilized sums, intersections and modules
+% Editorial: L11-E11 (editable diagram of the two induced chains; no exact-sequence terminology required).
+\begin{frame}{نقش لم در تصویر زنجیره}
+\label{lec11:artinian-extension-end}
+برای $t\ge s$، نمودارِ نگاشت‌های زیر را داریم؛ پیکان‌های عمودی شمول‌اند:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$M_t\cap N$};\node(b)at(3.6,1){$M_t$};\node(c)at(8,1){$(M_t+N)/N$};
+\node(d)at(0,-1){$M_s\cap N$};\node(e)at(3.6,-1){$M_s$};\node(f)at(8,-1){$(M_s+N)/N$};
+\draw[->](a)--node[above]{$\text{inclusion}$}(b);
+\draw[->](b)--node[above]{$x\mapsto x+N$}(c);
+\draw[->](d)--node[below]{$\text{inclusion}$}(e);
+\draw[->](e)--node[below]{$x\mapsto x+N$}(f);
+\draw[->](a)--node[left]{$=$}(d);
+\draw[->](b)--node[right]{$\subseteq$}(e);
+\draw[->](c)--node[right]{$=$}(f);
+\end{tikzpicture}
+\end{LTR}
+هر دو مسیر از $M_t$ به خارج‌قسمتِ پایین، $x$ را به $x+N$ می‌فرستند.
+برابریِ بیرونی‌ها، همراهِ تودرتو بودنِ $M_t\subseteq M_s$، همان فرض‌های لم را فراهم می‌کند.
+\par\smallskip
+در این برهان، توقفِ زنجیره‌های \textbf{نزولی} از آرتینی بودن می‌آید؛ نوتری بودن کافی نیست.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: direct sum criterion, statement
-\begin{frame}[t]{شرایط زنجیری برای جمع مستقیم}
-    \label{lec11:direct-sum-criterion}
-    \begin{theorem}
-        اگر $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌های ناصفر باشد،
-        آنگاه جمع مستقیم
-        \[
-            \bigoplus_{i\in I}M_i
-        \]
-        نوتری \textup{(آرتینی)} است اگر و تنها اگر $I$ متناهی باشد
-        و هر $M_i$ نوتری \textup{(آرتینی)} باشد.
-    \end{theorem}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: direct sum criterion statement
+% Editorial: L11-E12 (nonzero summands, empty family and canonical embeddings explicit).
+\begin{frame}{شرایط زنجیری برای جمع مستقیم}
+\label{lec11:direct-sum-criterion}
+\begin{theorem}
+اگر $\{M_i\}_{i\in I}$ خانواده‌ای از مدول‌های \textbf{ناصفر} باشد،
+\[
+\bigoplus_{i\in I}M_i
+\]
+نوتری \textup{(آرتینی)} است اگر و تنها اگر $I$ متناهی باشد و هر $M_i$ نوتری \textup{(آرتینی)} باشد.
+\end{theorem}
+هر $M_i$ را با تصویرِ تزریقِ طبیعیِ آن در جمع مستقیم یکی می‌گیریم.
+اگر جمع مستقیم نوتری \textup{(آرتینی)} باشد، هر $M_i$ نیز این خاصیت را دارد؛
+زیرا زیرمدول آن است.
+\par\smallskip
+خانوادهٔ تهی، جمع مستقیمِ صفر دارد و در صورتِ متناهیِ قضیه منظور شده است.
+اگر مؤلفه‌های صفر مجاز باشند، شرطِ درست «متناهی بودنِ تعدادِ مؤلفه‌های ناصفر» است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 5-6 | item: infinite direct-sum chains
-\begin{frame}[t]{چرا مجموعهٔ شاخص‌ها باید متناهی باشد؟}
-    \label{lec11:direct-sum-infinite}
-    اگر $I$ نامتناهی باشد، با حذف پی‌درپیِ شاخص‌های متمایز، زنجیرهٔ
-    \[
-        \bigoplus_{i\in I}M_i
-        \supsetneq\bigoplus_{i\in I\setminus\{i_1\}}M_i
-        \supsetneq\bigoplus_{i\in I\setminus\{i_1,i_2\}}M_i
-        \supsetneq\cdots
-    \]
-    متوقف نمی‌شود؛ پس جمع مستقیم آرتینی نیست.
-
-    همچنین زنجیرهٔ
-    \[
-        \{0\}\subsetneq M_{i_1}
-        \subsetneq M_{i_1}\oplus M_{i_2}
-        \subsetneq M_{i_1}\oplus M_{i_2}\oplus M_{i_3}
-        \subsetneq\cdots
-    \]
-    متوقف نمی‌شود؛ پس جمع مستقیم نوتری نیست.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 5-6 | item: strict infinite direct-sum chains
+% Editorial: L11-E13 (strictness witnessed by a nonzero coordinate).
+\begin{frame}{مؤلفه‌های ناصفرِ نامتناهی مانعِ توقف‌اند}
+\label{lec11:direct-sum-infinite}
+اگر $I$ نامتناهی باشد، اندیس‌های متمایزِ $i_1,i_2,\ldots$ را برگزینید و قرار دهید
+\[
+A_n=\bigoplus_{j=1}^{n}M_{i_j},\qquad
+D_n=\bigoplus_{i\in I\setminus\{i_1,\ldots,i_n\}}M_i,
+\qquad A_0=0,\ D_0=\bigoplus_{i\in I}M_i.
+\]
+آن‌گاه
+\[
+A_0\subsetneq A_1\subsetneq A_2\subsetneq\cdots,
+\qquad D_0\supsetneq D_1\supsetneq D_2\supsetneq\cdots.
+\]
+در گام $n$، یک عنصر ناصفر از مؤلفهٔ $M_{i_n}$ در $A_n$ هست ولی در $A_{n-1}$ نیست؛
+همین عنصر در $D_{n-1}$ هست ولی در $D_n$ نیست.
+\par\smallskip
+پس هیچ‌یک از دو زنجیره متوقف نمی‌شود: جمع مستقیم نه نوتری است و نه آرتینی.
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 6 | item: finite direct-sum converse
-\begin{frame}[t]{جمع مستقیم متناهی}
-    \label{lec11:direct-sum-finite}
-    \textbf{جهت عکس.}
-    اگر $I$ متناهی و هر $M_i$ نوتری \textup{(آرتینی)} باشد، از
-    \[
-        \frac{M_1\oplus M_2}{M_1}\cong M_2
-    \]
-    و قضیهٔ زیرمدول و خارج‌قسمت نتیجه می‌شود $M_1\oplus M_2$
-    نوتری \textup{(آرتینی)} است.
-
-    با تکرار این استدلال،
-    \[
-        \bigoplus_{i=1}^{k}M_i
-        =\left(\bigoplus_{i=1}^{k-1}M_i\right)\oplus M_k
-    \]
-    نیز نوتری \textup{(آرتینی)} است.
-    \hfill\(\qed\)
+% Editorial: L11-E14 (explicit projection and quotient, induction including zero).
+\begin{frame}{جمع مستقیم متناهی}
+\label{lec11:direct-sum-finite}
+اگر $M_1,M_2$ هر دو نوتری \textup{(آرتینی)} باشند، تصویر مؤلفه‌ای
+\[
+\pi_2:M_1\oplus M_2\longrightarrow M_2,\qquad (x,y)\longmapsto y
+\]
+خطی و پوشاست و هسته‌اش $M_1\oplus0$ است. پس
+\[
+(M_1\oplus M_2)/(M_1\oplus0)\modulecong M_2.
+\]
+از معیارِ زیرمدول و خارج‌قسمت، $M_1\oplus M_2$ نیز نوتری \textup{(آرتینی)} است.
+با استقرا همین نتیجه برای هر جمع مستقیم متناهی برقرار است.
+\par\smallskip
+پایه‌های استقرا: جمعِ تهی صفر است و هر دو شرط زنجیری را دارد؛
+جمعِ تک‌عضوی همان مدول داده‌شده است. این، جهت عکسِ قضیه را کامل می‌کند.\hfill$\square$
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 6 | item: finite sum of submodules criterion
-\begin{frame}[t]{مجموع متناهی زیرمدول‌ها}
-    \label{lec11:finite-sum-criterion}
-    \begin{theorem}
-        فرض کنید $M=\sum_{i\in I}M_i$، که $I$ متناهی و هر $M_i$
-        زیرمدولی از $M$ است. آنگاه $M$ نوتری \textup{(آرتینی)} است
-        اگر و تنها اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد.
-    \end{theorem}
-    \textbf{جهت مستقیم.}
-    چون $M_i\leqslant M$، از نوتری \textup{(آرتینی)} بودنِ $M$،
-    نوتری \textup{(آرتینی)} بودنِ هر $M_i$ نتیجه می‌شود.
+% Editorial: L11-E15 (distinguish external direct sum and ordinary internal sum).
+\begin{frame}{مجموع متناهیِ زیرمدول‌ها}
+\label{lec11:finite-sum-criterion}
+\begin{theorem}
+اگر $M=M_1+\cdots+M_n$ و هر $M_i\le M$، آنگاه $M$ نوتری \textup{(آرتینی)} است
+اگر و تنها اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد.
+\end{theorem}
+جهت مستقیم از انتقالِ خاصیت به زیرمدول‌ها نتیجه می‌شود.
+برای عکس، جمع مستقیمِ \textbf{خارجیِ} $D=\bigoplus_{i=1}^nM_i$ را در نظر بگیرید و تعریف کنید
+\[
+f:D\longrightarrow M,\qquad (m_1,\ldots,m_n)\longmapsto\sum_{i=1}^n m_i.
+\]
+نگاشت $f$ جمع و ضرب اسکالر را حفظ می‌کند و از $M=\sum_iM_i$ پوشاست.
+لزومی ندارد نمایشِ یک عنصرِ $M$ به صورت مجموع یکتا باشد؛ این امر مانعِ تعریفِ $f$ روی \textbf{چندتایی‌ها} نیست.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 6-7 | item: epimorphism from external direct sum onto submodule sum
-\begin{frame}[t]{همریختی از جمع مستقیم به مجموع}
-    \label{lec11:finite-sum-epimorphism}
-    \textbf{جهت عکس.}
-    اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد، نگاشت
-    \[
-        \begin{aligned}
-            \varphi:\bigoplus_{i=1}^{n}M_i&\longrightarrow\sum_{i=1}^{n}M_i,\\
-            (m_1,\ldots,m_n)&\longmapsto m_1+\cdots+m_n
-        \end{aligned}
-    \]
-    یک همریختی پوشاست. بنابراین
-    \[
-        \frac{\bigoplus_{i=1}^{n}M_i}{\ker\varphi}
-        \cong\sum_{i=1}^{n}M_i.
-    \]
-    جمع مستقیم متناهی، و در نتیجه خارج‌قسمت آن، نوتری \textup{(آرتینی)} است.
-    \hfill\(\qed\)
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 6-7 | item: quotient by the kernel of the natural sum map
+% Editorial: L11-E15 (factorization diagram and quotient transfer).
+\begin{frame}{مجموع، خارج‌قسمتی از جمع مستقیم است}
+\label{lec11:finite-sum-epimorphism}
+از قضیهٔ اول یکریختی، نگاشتِ $f$ به یکریختیِ زیر تجزیه می‌شود:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$D=\bigoplus_{i=1}^nM_i$};\node(b)at(6,1){$M=\sum_{i=1}^nM_i$};
+\node(c)at(0,-1){$D/\ker f$};
+\draw[->](a)--node[above]{$f$}(b);\draw[->](a)--node[left]{$q$}(c);
+\draw[->](c)--node[below right]{$\bar f\ (\sim)$}(b);
+\end{tikzpicture}
+\end{LTR}
+اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد، $D$ نیز از قضیهٔ جمع مستقیمِ متناهی چنین است.
+این خاصیت به خارج‌قسمت $D/\ker f$ و در نتیجه به $M$ منتقل می‌شود.\hfill$\square$
+\par\smallskip
+برای $n=0$ نیز $D=M=0$ و همین نتیجه برقرار است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: semisimple-module three-way equivalence
-\begin{frame}[t]{شرایط زنجیری برای مدول نیمه‌ساده}
-    \label{lec11:semisimple-criterion}
-    \begin{theorem}
-        اگر $M$ یک $R$-مدول نیمه‌ساده باشد، موارد زیر معادل‌اند:
-        \begin{enumerate}
-            \item $M$ با تولید متناهی است.
-            \item $M$ آرتینی است.
-            \item $M$ نوتری است.
-        \end{enumerate}
-    \end{theorem}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: semisimple-module three-way criterion
+% Editorial: L11-E16 (state the decomposition and nonzero convention before the proof).
+% Dependencies: lec06:semisimple-equivalences.
+\begin{frame}{شرایط زنجیری برای مدول نیمه‌ساده}
+\label{lec11:semisimple-criterion}
+\begin{theorem}
+برای مدول نیمه‌سادهٔ $M$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $M$ با تولید متناهی است.
+\item $M$ آرتینی است.
+\item $M$ نوتری است.
+\end{enumerate}
+\end{theorem}
+از جلسهٔ ۶، تجزیه‌ای $M=\bigoplus_{i\in I}S_i$ داریم که هر $S_i$ ساده است.
+مدول ساده ناصفر است و تنها زیرمدول‌هایش صفر و خودش هستند؛ پس نوتری و آرتینی است.
+\par\smallskip
+مدول صفر، با تجزیهٔ تهی، در این قضیه نیز منظور شده است.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: finite supports, explicit source exercise “why?” retained
-\begin{frame}[t]{تولید متناهی در مدول نیمه‌ساده}
-    \label{lec11:semisimple-finite-support}
-    \textbf{شرط ۱ به شرط ۲.}
-    از نیمه‌ساده بودن و تولید متناهی داریم
-    \[
-        M=\bigoplus_{i\in I}M_i,
-        \qquad M_i\ \text{ساده},
-        \qquad M=\langle\alpha_1,\ldots,\alpha_k\rangle.
-    \]
-    جزوه در اینجا متناهی بودنِ $I$ را نتیجه می‌گیرد و می‌پرسد: \textbf{چرا؟}
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: finite-support argument after source “why?” hint
+% Editorial: L11-E17 (complete the essential finite-support step rather than leave the theorem conditional).
+\begin{frame}{چرا تولید متناهی تعداد مؤلفه‌ها را محدود می‌کند؟}
+\label{lec11:semisimple-finite-support}
+\textbf{شرط ۱ به شرط ۲.} فرض کنید $M=\langle a_1,\ldots,a_k\rangle$.
+هر $a_j$ در جمع مستقیم، تکیه‌گاهِ متناهی دارد. پس
+\[
+J=\bigcup_{j=1}^k\operatorname{supp}(a_j)\subseteq I
+\]
+متناهی است. همهٔ مولدها در $\bigoplus_{i\in J}S_i$ هستند؛ چون این یک زیرمدول است،
+\[
+M=\langle a_1,\ldots,a_k\rangle\subseteq\bigoplus_{i\in J}S_i\subseteq M.
+\]
+اگر $i\in I\setminus J$ باشد، عنصر ناصفری از $S_i$ مؤلفهٔ $i$امِ ناصفر دارد؛
+ولی هر عنصرِ جمعِ روی $J$، مؤلفهٔ $i$امِ صفر دارد. تناقض؛ پس $I=J$ متناهی است.
+\par\smallskip
+بنابراین $M$ جمع مستقیمی متناهی از مدول‌های ساده است و آرتینی \textup{(و نوتری)} است.
 
-    \medskip
-    \textbf{راهنمای خود جزوه:}
-    هر $\alpha_j$ مجموعی متناهی از عناصر ناصفرِ تعدادی از $M_i$هاست؛
-    اندیس‌های ظاهرشده را در نظر بگیرید.
-
-    \medskip
-    هر $M_i$ ساده و در نتیجه نوتری و آرتینی است. با متناهی بودنِ $I$،
-    $M$ نیز نوتری و آرتینی خواهد بود.
 \end{frame}
 
 % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: Artinian implies Noetherian, Noetherian implies finitely generated
-\begin{frame}[t]{پایان معیار مدول نیمه‌ساده}
-    \label{lec11:semisimple-end}
-    \textbf{شرط ۲ به شرط ۳.}
-    از
-    \[
-        M=\bigoplus_{i\in I}M_i\quad(M_i\ \text{ساده})
-    \]
-    و آرتینی بودنِ $M$، با قضیهٔ جمع مستقیم نتیجه می‌شود $I$ متناهی است.
-    پس $M$ نوتری است.
+% Editorial: L11-E16 (explicit earlier dependencies, no finite-length theorem used).
+\begin{frame}{پایان معیار مدول نیمه‌ساده}
+\label{lec11:semisimple-end}
+\textbf{شرط ۲ به شرط ۳.} اگر $M=\bigoplus_{i\in I}S_i$ آرتینی باشد،
+از معیار جمع مستقیم و ناصفر بودنِ $S_i$ها، $I$ متناهی است.
+هر $S_i$ نوتری است؛ پس $M$ نیز نوتری است.
+\par\medskip
+\textbf{شرط ۳ به شرط ۱.} طبق معیار نوتری بودن در جلسهٔ ۱۰، هر زیرمدولِ $M$ با تولید متناهی است؛
+به‌ویژه خودِ $M$ با تولید متناهی است.\hfill$\square$
 
-    \medskip
-    \textbf{شرط ۳ به شرط ۱.}
-    این نتیجه با قضیهٔ معیار نوتری بودن روشن است.
-    \hfill\(\qed\)
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: nonzero Artinian module has simple submodule; source gives only a descending-chain sketch
-\begin{frame}[t]{وجود زیرمدول ساده}
-    \label{lec11:artinian-simple-submodule}
-    \begin{theorem}
-        هر $R$-مدول آرتینی ناصفر حداقل یک زیرمدول ساده دارد.
-    \end{theorem}
-    \textbf{طرح اثباتِ جزوه.}
-    اگر مدول ساده نباشد، با انتخاب زیرمدول‌های ناصفرِ سره،
-    زنجیره‌ای نزولی ساخته می‌شود:
-    \[
-        M_1\supsetneq M_2\supsetneq M_3\supsetneq\cdots.
-    \]
-    آرتینی بودن مانع ادامهٔ نامتناهی این فرایند است؛ زیرمدول ناصفری که
-    دیگر زیرمدول ناصفرِ سره ندارد، ساده است.
-    \hfill\(\qed\)
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: every nonzero Artinian module has a simple submodule
+% Editorial: L11-E18 (apply the minimal condition to NONZERO submodules).
+\begin{frame}{وجود زیرمدول ساده در مدول آرتینی ناصفر}
+\label{lec11:artinian-simple-submodule}
+\begin{theorem}
+هر مدول آرتینیِ ناصفر، حداقل یک زیرمدول ساده دارد.
+\end{theorem}
+\textbf{اثبات.} برای $M\ne0$، مجموعهٔ
+\[
+\mathcal A=\{L\le M:L\ne0\}
+\]
+ناتهی است، زیرا $M\in\mathcal A$. از شرط مینیمال، عضوی مینیمال مانند $S$ دارد.
+\par\smallskip
+اگر $0\ne T\le S$، آن‌گاه $T\in\mathcal A$ و $T\subseteq S$؛ پس از مینیمال بودن، $T=S$.
+بنابراین تنها زیرمدول‌های $S$، صفر و خودش هستند و $S\ne0$؛ یعنی $S$ ساده است.\hfill$\square$
+\par\smallskip
+قیدِ «ناصفر» در تعریفِ $\mathcal A$ ضروری است؛ در خانوادهٔ همهٔ زیرمدول‌ها،
+مدول صفر همیشه عضو مینیمال است و نتیجهٔ مطلوب را نمی‌دهد.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: regular-module vs all finitely generated modules, statement
-% AMBIGUITY[L11-Q04]: unital left modules are an explicit provisional working assumption, not a resolved source convention.
-\begin{frame}[t]{مدول‌های با تولید متناهی روی حلقه}
-    \label{lec11:regular-module-criterion-pending}
-    \begin{tblock}{فرض موقت: مدول‌ها چپ و یکانی‌اند؛ \lr{L11-Q04}}
-        اگر $R$ حلقه‌ای یکدار باشد، موارد زیر معادل‌اند:
-        \begin{enumerate}
-            \item $R$ به‌عنوان $R$-مدول چپ نوتری \textup{(آرتینی)} است.
-            \item هر $R$-مدول چپ یکانی با تولید متناهی نوتری \textup{(آرتینی)} است.
-        \end{enumerate}
-    \end{tblock}
-    قید یکانی بودن، انتخاب موقتِ این پیش‌نویس است؛ در صورت دست‌نویس صریح نیست.
-    این پرسش در پروندهٔ جداگانه باز باقی مانده است.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: regular module vs finitely generated modules
+% Editorial: L11-E19 (Q04: explicit unital left-module setting; no provisional qualification).
+\begin{frame}{از مدول منظم به همهٔ مدول‌های با تولید متناهی}
+\label{lec11:regular-module-criterion}
+\label{lec11:regular-module-criterion-pending}
+\begin{theorem}
+برای حلقهٔ یکدارِ $R$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item مدول منظمِ چپِ ${}_RR$ نوتری \textup{(آرتینی)} است.
+\item هر $R$-مدولِ چپِ یکانیِ با تولید متناهی، نوتری \textup{(آرتینی)} است.
+\end{enumerate}
+\end{theorem}
+یکانی بودن همان قراردادِ جاریِ درس است. در اثبات، مولدهای $M$ با ضرایبِ سمت چپ ترکیب می‌شوند.
+\par\smallskip
+\textbf{شرط ۲ به شرط ۱.} خودِ ${}_RR$ با یک مولد تولید می‌شود:
+\[
+R=R1_R=\langle1_R\rangle.
+\]
+پس شرط ۲ مستقیماً شرط ۱ را نتیجه می‌دهد؛ حتی اگر $R=0$ باشد.
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: free-module epimorphism proof and reverse via R=(1)
-% AMBIGUITY[L11-Q04]: source proof under the visibly provisional unital-left-module convention.
-\begin{frame}[t]{طرح اثبات با خارج‌قسمت مدول آزاد}
-    \label{lec11:regular-module-proof-pending}
-    \textbf{با فرض موقتِ یکانی بودن: \lr{L11-Q04}.}
-    برای $M=\langle m_1,\ldots,m_n\rangle$ نگاشت
-    \[
-        \begin{aligned}
-            \varphi:R^n&\longrightarrow M,\\
-            (r_1,\ldots,r_n)&\longmapsto r_1m_1+\cdots+r_nm_n
-        \end{aligned}
-    \]
-    یک همریختی پوشاست و
-    \[
-        M\cong R^n/\ker\varphi.
-    \]
-    از نوتری \textup{(آرتینی)} بودنِ $R$، همین خاصیت برای $R^n$
-    و سپس خارج‌قسمت آن نتیجه می‌شود.
-
-    \medskip
-    برای عکس، جزوه از $R=(1)$ استفاده می‌کند.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: finite free-module surjection proof
+% Editorial: L11-E19 (prove linearity and surjectivity, then transfer through quotient).
+\begin{frame}{اثبات با پوششِ آزادِ متناهی}
+\label{lec11:regular-module-proof}
+\label{lec11:regular-module-proof-pending}
+\textbf{شرط ۱ به شرط ۲.} اگر $M=\langle m_1,\ldots,m_n\rangle$، تعریف کنید
+\[
+f:R^n\longrightarrow M,\qquad (r_1,\ldots,r_n)\longmapsto\sum_{i=1}^n r_i m_i.
+\]
+این نگاشت جمع را حفظ می‌کند و برای $a\in R$،
+\[
+f(a(r_i)_i)=\sum_i(ar_i)m_i=a\sum_i r_i m_i=a f((r_i)_i).
+\]
+از تعریفِ مولدها، هر عنصرِ $M$ چنین ترکیبِ خطی‌ای است؛ پس $f$ پوشاست و
+\[
+M\modulecong R^n/\ker f.
+\]
+اگر ${}_RR$ نوتری \textup{(آرتینی)} باشد، $R^n$ از قضیهٔ جمع مستقیمِ متناهی همین خاصیت را دارد؛
+خارج‌قسمت آن و در نتیجه $M$ نیز چنین است. برای $n=0$، $M=0$ است.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: simple submodule over left Artinian ring, final theorem and proof
-% AMBIGUITY[L11-Q04]: explicit unital-left-module convention is a provisional working assumption; source says arbitrary nonzero R-module.
-\begin{frame}[t]{زیرمدول ساده بر حلقهٔ آرتینی}
-    \label{lec11:left-artinian-simple-pending}
-    \begin{tblock}{با فرض موقتِ یکانی بودن: \lr{L11-Q04}}
-        اگر $R$ یکدار و به‌عنوان $R$-مدول چپ آرتینی باشد، هر $R$-مدول چپ
-        یکانیِ ناصفر $M$ حداقل یک زیرمدول ساده دارد.
-    \end{tblock}
-    \textbf{طرح اثباتِ جزوه با این فرض موقت.}
-    برای $0\ne x\in M$، زیرمدول $N=Rx$ ناصفر و با تولید متناهی است.
-    پس $N$ آرتینی است و بنابر قضیهٔ قبل یک زیرمدول ساده دارد.
-    \hfill\(\qed\)
-
-    \medskip
-    یکانی بودن در دست‌نویس تصریح نشده؛ انتخاب موقت در پروندهٔ پرسش‌ها ثبت شده است.
+% Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: simple submodule over a left Artinian ring
+% Editorial: L11-E20 (Q04: Rx is nonzero by 1x=x; explicit quotient map and conclusion).
+\begin{frame}{زیرمدول ساده بر حلقهٔ آرتینیِ چپ}
+\label{lec11:left-artinian-simple}
+\label{lec11:left-artinian-simple-pending}
+\begin{theorem}
+اگر ${}_RR$ آرتینی باشد، هر $R$-مدولِ چپِ یکانیِ ناصفر $M$، یک زیرمدول ساده دارد.
+\end{theorem}
+\textbf{اثبات.} عنصری $0\ne x\in M$ برگزینید. زیرمدول دوریِ $Rx$ ناصفر است،
+زیرا $x=1_Rx\in Rx$. نگاشت
+\[
+R\longrightarrow Rx,\qquad r\longmapsto rx
+\]
+خطی و پوشاست؛ پس $Rx$ خارج‌قسمتی از مدول آرتینیِ ${}_RR$ و در نتیجه آرتینی است.
+از قضیهٔ وجود زیرمدول ساده، $Rx$ زیرمدولی ساده مانند $S$ دارد و
+\[
+0\ne S\subseteq Rx\subseteq M.
+\]
+پس $S$ زیرمدولی ساده از $M$ است.\hfill$\square$
+اگر $R=0$، هیچ مدول یکانیِ ناصفری وجود ندارد و صورت قضیه تهی است.
 \end{frame}
+
+% ===== Frozen baseline draft preserved verbatim as comments =====
+% \section{مدول‌های نوتری و آرتینی: ادامه}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: finite generation/cogeneration examples
+% \begin{frame}[t]{تولید و هم‌تولید متناهی}
+%     \label{lec11:fg-fc-examples}
+%     \begin{example}
+%         $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول با تولید متناهی است،
+%         ولی متناهیاً هم‌تولیدشده نیست.
+%         \[
+%             \bigcap_{\substack{p\ \text{اول}}}p\mathbb Z=0.
+%         \]
+%         \textbf{پرسشِ جزوه:} این اشتراک چگونه ادعای دوم را نشان می‌دهد؟
+%     \end{example}
+%     \begin{example}
+%         $\mathbb Z_{p^\infty}$ متناهیاً هم‌تولیدشده است،
+%         ولی با تولید متناهی نیست.
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: three equivalent Artinian conditions
+% \begin{frame}[t]{معیارهای آرتینی بودن}
+%     \label{lec11:artinian-criteria}
+%     \begin{theorem}
+%         برای هر $R$-مدول $M$، موارد زیر معادل‌اند:
+%         \begin{enumerate}
+%             \item $M$ آرتینی است.
+%             \item هر مدول خارج‌قسمتی $M$ متناهیاً هم‌تولیدشده است.
+%             \item هر مجموعهٔ ناتهی از زیرمدول‌های $M$ دارای عنصر مینیمال است.
+%         \end{enumerate}
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 1 | item: Artinian implies finitely cogenerated quotients, initial setup
+% % AMBIGUITY[L11-Q01]: selection of finite intersections for arbitrary I is not explicit in the source; proof completion withheld.
+% \begin{frame}[t]{خارج‌قسمت‌های متناهیاً هم‌تولیدشده}
+%     \label{lec11:artinian-to-fc}
+%     \textbf{آغاز اثباتِ شرط ۱ به شرط ۲.}
+%     فرض کنید $M$ آرتینی و $N\leqslant M$ باشد. برای خانواده‌ای از زیرمدول‌های $M/N$،
+%     \[
+%         \bigcap_{i\in I}\frac{M_i}{N}=0
+%         \quad\Longrightarrow\quad
+%         \bigcap_{i\in I}M_i=N.
+%     \]
+%     باید زیرمجموعه‌ای متناهی $J\subseteq I$ پیدا کنیم که
+%     \[
+%         \bigcap_{i\in J}M_i=N.
+%     \]
+%     \begin{tblock}{یادداشت پیش‌نویس}
+%         انتخاب اشتراک‌های متناهی در ادامهٔ اثباتِ جزوه نیازمند روشن‌سازی است.
+%         این گام با شناسهٔ \lr{L11-Q01} صریحاً به بررسی بعدی موکول شده است.
+%     \end{tblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: finitely cogenerated quotients imply minimal condition, descending selection
+% \begin{frame}[t]{یافتن زیرمدول مینیمال}
+%     \label{lec11:fc-to-minimal-chain}
+%     \textbf{شرط ۲ به شرط ۳.}
+%     خانواده‌ای ناتهی از زیرمدول‌های $M$ را در نظر بگیرید و $M_1$ را از آن انتخاب کنید.
+%     اگر مینیمال باشد، کار تمام است؛ در غیر این صورت عضوی مانند
+%     $M_2\subsetneq M_1$ در همان خانواده وجود دارد.
+% 
+%     اگر این فرایند پایان نیابد، زنجیره‌ای به شکل
+%     \[
+%         M_1\supsetneq M_2\supsetneq M_3\supsetneq\cdots
+%     \]
+%     به‌دست می‌آید. قرار دهید
+%     \[
+%         N=\bigcap_{i\geqslant1}M_i\leqslant M.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 2 | item: contradiction in quotient, minimal condition implies DCC
+% \begin{frame}[t]{پایان اثبات معیار آرتینی}
+%     \label{lec11:fc-to-minimal-end}
+%     در $M/N$ داریم
+%     \[
+%         \bigcap_{i\geqslant1}\frac{M_i}{N}=0.
+%     \]
+%     چون $M/N$ متناهیاً هم‌تولیدشده است و زنجیره تودرتو است، برای یک $k$ داریم
+%     \[
+%         \bigcap_{i=1}^{k}\frac{M_i}{N}=0
+%         \quad\Longrightarrow\quad M_k=N.
+%     \]
+%     در نتیجه $N=M_k=M_{k+1}=\cdots$؛ این با سره بودن شمول‌ها تناقض دارد.
+%     پس فرایند انتخاب پایان می‌یابد و یک عضو مینیمال به‌دست می‌آید.
+% 
+%     \medskip
+%     \textbf{شرط ۳ به شرط ۱:} در جزوه روشن دانسته شده است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 2-3 | item: Noetherian extension criterion and forward implication
+% \begin{frame}[t]{نوتری بودن زیرمدول و خارج‌قسمت}
+%     \label{lec11:noetherian-extension}
+%     \begin{theorem}
+%         اگر $N\leqslant M$، آنگاه $M$ نوتری است اگر و تنها اگر
+%         $N$ و $M/N$ نوتری باشند.
+%     \end{theorem}
+%     \textbf{اثباتِ جهت مستقیم.}
+%     هر زنجیرهٔ صعودی از زیرمدول‌های $N$، زنجیره‌ای از زیرمدول‌های $M$ نیز هست؛
+%     پس از نوتری بودنِ $M$ متوقف می‌شود.
+% 
+%     همچنین هر زنجیرهٔ صعودی در $M/N$ به شکل
+%     \[
+%         \frac{M_1}{N}\subseteq\frac{M_2}{N}\subseteq\frac{M_3}{N}\subseteq\cdots
+%     \]
+%     است. زنجیرهٔ متناظر در $M$ متوقف می‌شود و در نتیجه زنجیرهٔ خارج‌قسمت‌ها نیز متوقف می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: converse Noetherian extension, quotient generators
+% \begin{frame}[t]{جهت عکس معیار نوتری: مولدهای خارج‌قسمت}
+%     \label{lec11:noetherian-extension-quotient}
+%     فرض کنید $N$ و $M/N$ نوتری باشند. ثابت می‌کنیم هر زیرمدول
+%     $K\leqslant M$ با تولید متناهی است.
+% 
+%     چون $(K+N)/N$ زیرمدولی از $M/N$ است، با تولید متناهی است.
+%     با قضیهٔ دوم یکریختی،
+%     \[
+%         \frac{K+N}{N}\cong\frac{K}{K\cap N}.
+%     \]
+%     بنابراین می‌توان نوشت
+%     \[
+%         \frac{K}{K\cap N}
+%         =\bigl\langle k_1+(K\cap N),\ldots,k_\ell+(K\cap N)\bigr\rangle,
+%     \]
+%     و در نتیجه
+%     \[
+%         K=\langle k_1,\ldots,k_\ell\rangle+(K\cap N).
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: converse Noetherian extension, generators of intersection
+% \begin{frame}[t]{جهت عکس معیار نوتری: مولدهای زیرمدول}
+%     \label{lec11:noetherian-extension-generators}
+%     از $K\cap N\leqslant N$ و نوتری بودنِ $N$ نتیجه می‌شود
+%     \[
+%         K\cap N=\langle n_1,\ldots,n_m\rangle.
+%     \]
+%     پس
+%     \[
+%         K=\langle n_1,\ldots,n_m,k_1,\ldots,k_\ell\rangle.
+%     \]
+%     بنابراین هر زیرمدول $K$ با تولید متناهی است و $M$ نوتری است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 3 | item: Artinian submodule/quotient direction
+% \begin{frame}[t]{آرتینی بودن زیرمدول و خارج‌قسمت}
+%     \label{lec11:artinian-inheritance}
+%     \begin{theorem}
+%         اگر $M$ آرتینی و $N\leqslant M$ باشد، $N$ و $M/N$ آرتینی‌اند.
+%     \end{theorem}
+%     \textbf{اثبات.} همان استدلال جهت مستقیمِ قضیهٔ نوتری،
+%     این بار برای زنجیره‌های نزولی، برقرار است.
+%     \hfill\(\qed\)
+% 
+%     \medskip
+%     عکس این قضیه نیز برقرار است. برای اثبات آن، ابتدا لم صفحهٔ بعد را در نظر می‌گیریم.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma, statement
+% \begin{frame}[t]{لمی دربارهٔ جمع و اشتراک زیرمدول‌ها}
+%     \label{lec11:modular-lemma}
+%     \begin{lemma}
+%         فرض کنید $N_1,N_2,N_3$ زیرمدول‌های $M$ باشند و
+%         \[
+%             N_2\subseteq N_1,\qquad
+%             N_1+N_3=N_2+N_3,\qquad
+%             N_1\cap N_3=N_2\cap N_3.
+%         \]
+%         آنگاه $N_1=N_2$.
+%     \end{lemma}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 4 | item: modular lemma, proof
+% \begin{frame}[t]{اثبات لم جمع و اشتراک}
+%     \label{lec11:modular-lemma-proof}
+%     با استفاده از فرض‌ها، مطابق محاسبهٔ جزوه داریم
+%     \[
+%         \begin{aligned}
+%             N_1
+%             &=N_1\cap(N_1+N_3)\\
+%             &=N_1\cap(N_2+N_3)\\
+%             &=(N_1\cap N_2)+(N_1\cap N_3)\\
+%             &=N_2+(N_2\cap N_3)\\
+%             &=N_2.
+%         \end{aligned}
+%     \]
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: converse Artinian extension, induced chains
+% % AMBIGUITY[L11-Q02]: weak induced inclusions are a provisional correction of the strict source symbols.
+% % AMBIGUITY[L11-Q03]: Artinian replaces the two source occurrences of Noetherian provisionally; no user resolution is claimed.
+% \begin{frame}[t]{آرتینی بودن مدول از زیرمدول و خارج‌قسمت}
+%     \label{lec11:artinian-extension-pending}
+%     \begin{theorem}
+%         اگر $N\leqslant M$ و $N$ و $M/N$ آرتینی باشند، آنگاه $M$ آرتینی است.
+%     \end{theorem}
+%     \textbf{صورت موقت اثبات: \lr{L11-Q02} و \lr{L11-Q03}.}
+%     زنجیره‌ای نزولی از زیرمدول‌های $M$ را در نظر بگیرید. زنجیره‌های القایی عبارت‌اند از
+%     \[
+%         \begin{gathered}
+%             M_1+N\supseteq M_2+N\supseteq\cdots,\\
+%             \frac{M_1+N}{N}\supseteq\frac{M_2+N}{N}\supseteq\cdots,\\
+%             M_1\cap N\supseteq M_2\cap N\supseteq\cdots.
+%         \end{gathered}
+%     \]
+%     \textbf{اصلاح موقت:} شمول‌ها غیرسره نوشته شده‌اند؛ در جزوه سره‌اند.
+%     همچنین در ادامه از فرض آرتینی بودن استفاده می‌شود؛ جزوه در دو محل «نوتری» نوشته است.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 4-5 | item: stabilization of sum/quotient and intersection chains
+% % AMBIGUITY[L11-Q02], AMBIGUITY[L11-Q03]: source proof transcribed with explicitly provisional weak inclusions and Artinian hypotheses.
+% \begin{frame}[t]{توقف زنجیره‌های القایی: صورت موقت}
+%     \label{lec11:artinian-extension-stabilization}
+%     \textbf{ادامهٔ صورت موقت: \lr{L11-Q02} و \lr{L11-Q03}.}
+%     از آرتینی بودنِ $M/N$، شاخصی مانند $k$ وجود دارد که برای هر $i\geqslant0$،
+%     \[
+%         \frac{M_k+N}{N}=\frac{M_{k+i}+N}{N}
+%         \quad\Longrightarrow\quad M_k+N=M_{k+i}+N.
+%     \]
+%     همچنین از آرتینی بودنِ $N$، شاخصی مانند $t$ وجود دارد که برای هر $j\geqslant0$،
+%     \[
+%         M_t\cap N=M_{t+j}\cap N.
+%     \]
+%     بنابراین $k$ و $t$ به‌ترتیب شاخص‌های توقف زنجیرهٔ خارج‌قسمت‌ها و زنجیرهٔ اشتراک‌ها هستند.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: final modular-lemma step after stabilization
+% % AMBIGUITY[L11-Q02], AMBIGUITY[L11-Q03]: continuation of the explicitly provisional corrected proof.
+% \begin{frame}[t]{گام پایانی پس از توقف دو زنجیره}
+%     \label{lec11:artinian-extension-end}
+%     \textbf{ادامهٔ صورت موقت: \lr{L11-Q02} و \lr{L11-Q03}.}
+%     برای $s\geqslant\max\{k,t\}$ و هر $i\geqslant0$ داریم
+%     \[
+%         \begin{aligned}
+%             M_s+N&=M_{s+i}+N,\\
+%             M_s\cap N&=M_{s+i}\cap N,\\
+%             M_{s+i}&\subseteq M_s.
+%         \end{aligned}
+%     \]
+%     از لم قبل، $M_s=M_{s+i}$ و زنجیره متوقف می‌شود؛ در نتیجه $M$ آرتینی است.
+%     \hfill\(\qed\)
+% 
+%     \medskip
+%     اصلاح‌های این اثبات در پروندهٔ پرسش‌ها باز و ثبت‌شده باقی مانده‌اند.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 5 | item: direct sum criterion, statement
+% \begin{frame}[t]{شرایط زنجیری برای جمع مستقیم}
+%     \label{lec11:direct-sum-criterion}
+%     \begin{theorem}
+%         اگر $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌های ناصفر باشد،
+%         آنگاه جمع مستقیم
+%         \[
+%             \bigoplus_{i\in I}M_i
+%         \]
+%         نوتری \textup{(آرتینی)} است اگر و تنها اگر $I$ متناهی باشد
+%         و هر $M_i$ نوتری \textup{(آرتینی)} باشد.
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 5-6 | item: infinite direct-sum chains
+% \begin{frame}[t]{چرا مجموعهٔ شاخص‌ها باید متناهی باشد؟}
+%     \label{lec11:direct-sum-infinite}
+%     اگر $I$ نامتناهی باشد، با حذف پی‌درپیِ شاخص‌های متمایز، زنجیرهٔ
+%     \[
+%         \bigoplus_{i\in I}M_i
+%         \supsetneq\bigoplus_{i\in I\setminus\{i_1\}}M_i
+%         \supsetneq\bigoplus_{i\in I\setminus\{i_1,i_2\}}M_i
+%         \supsetneq\cdots
+%     \]
+%     متوقف نمی‌شود؛ پس جمع مستقیم آرتینی نیست.
+% 
+%     همچنین زنجیرهٔ
+%     \[
+%         \{0\}\subsetneq M_{i_1}
+%         \subsetneq M_{i_1}\oplus M_{i_2}
+%         \subsetneq M_{i_1}\oplus M_{i_2}\oplus M_{i_3}
+%         \subsetneq\cdots
+%     \]
+%     متوقف نمی‌شود؛ پس جمع مستقیم نوتری نیست.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 6 | item: finite direct-sum converse
+% \begin{frame}[t]{جمع مستقیم متناهی}
+%     \label{lec11:direct-sum-finite}
+%     \textbf{جهت عکس.}
+%     اگر $I$ متناهی و هر $M_i$ نوتری \textup{(آرتینی)} باشد، از
+%     \[
+%         \frac{M_1\oplus M_2}{M_1}\cong M_2
+%     \]
+%     و قضیهٔ زیرمدول و خارج‌قسمت نتیجه می‌شود $M_1\oplus M_2$
+%     نوتری \textup{(آرتینی)} است.
+% 
+%     با تکرار این استدلال،
+%     \[
+%         \bigoplus_{i=1}^{k}M_i
+%         =\left(\bigoplus_{i=1}^{k-1}M_i\right)\oplus M_k
+%     \]
+%     نیز نوتری \textup{(آرتینی)} است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 6 | item: finite sum of submodules criterion
+% \begin{frame}[t]{مجموع متناهی زیرمدول‌ها}
+%     \label{lec11:finite-sum-criterion}
+%     \begin{theorem}
+%         فرض کنید $M=\sum_{i\in I}M_i$، که $I$ متناهی و هر $M_i$
+%         زیرمدولی از $M$ است. آنگاه $M$ نوتری \textup{(آرتینی)} است
+%         اگر و تنها اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد.
+%     \end{theorem}
+%     \textbf{جهت مستقیم.}
+%     چون $M_i\leqslant M$، از نوتری \textup{(آرتینی)} بودنِ $M$،
+%     نوتری \textup{(آرتینی)} بودنِ هر $M_i$ نتیجه می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF pages: 6-7 | item: epimorphism from external direct sum onto submodule sum
+% \begin{frame}[t]{همریختی از جمع مستقیم به مجموع}
+%     \label{lec11:finite-sum-epimorphism}
+%     \textbf{جهت عکس.}
+%     اگر هر $M_i$ نوتری \textup{(آرتینی)} باشد، نگاشت
+%     \[
+%         \begin{aligned}
+%             \varphi:\bigoplus_{i=1}^{n}M_i&\longrightarrow\sum_{i=1}^{n}M_i,\\
+%             (m_1,\ldots,m_n)&\longmapsto m_1+\cdots+m_n
+%         \end{aligned}
+%     \]
+%     یک همریختی پوشاست. بنابراین
+%     \[
+%         \frac{\bigoplus_{i=1}^{n}M_i}{\ker\varphi}
+%         \cong\sum_{i=1}^{n}M_i.
+%     \]
+%     جمع مستقیم متناهی، و در نتیجه خارج‌قسمت آن، نوتری \textup{(آرتینی)} است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: semisimple-module three-way equivalence
+% \begin{frame}[t]{شرایط زنجیری برای مدول نیمه‌ساده}
+%     \label{lec11:semisimple-criterion}
+%     \begin{theorem}
+%         اگر $M$ یک $R$-مدول نیمه‌ساده باشد، موارد زیر معادل‌اند:
+%         \begin{enumerate}
+%             \item $M$ با تولید متناهی است.
+%             \item $M$ آرتینی است.
+%             \item $M$ نوتری است.
+%         \end{enumerate}
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: finite supports, explicit source exercise “why?” retained
+% \begin{frame}[t]{تولید متناهی در مدول نیمه‌ساده}
+%     \label{lec11:semisimple-finite-support}
+%     \textbf{شرط ۱ به شرط ۲.}
+%     از نیمه‌ساده بودن و تولید متناهی داریم
+%     \[
+%         M=\bigoplus_{i\in I}M_i,
+%         \qquad M_i\ \text{ساده},
+%         \qquad M=\langle\alpha_1,\ldots,\alpha_k\rangle.
+%     \]
+%     جزوه در اینجا متناهی بودنِ $I$ را نتیجه می‌گیرد و می‌پرسد: \textbf{چرا؟}
+% 
+%     \medskip
+%     \textbf{راهنمای خود جزوه:}
+%     هر $\alpha_j$ مجموعی متناهی از عناصر ناصفرِ تعدادی از $M_i$هاست؛
+%     اندیس‌های ظاهرشده را در نظر بگیرید.
+% 
+%     \medskip
+%     هر $M_i$ ساده و در نتیجه نوتری و آرتینی است. با متناهی بودنِ $I$،
+%     $M$ نیز نوتری و آرتینی خواهد بود.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 7 | item: Artinian implies Noetherian, Noetherian implies finitely generated
+% \begin{frame}[t]{پایان معیار مدول نیمه‌ساده}
+%     \label{lec11:semisimple-end}
+%     \textbf{شرط ۲ به شرط ۳.}
+%     از
+%     \[
+%         M=\bigoplus_{i\in I}M_i\quad(M_i\ \text{ساده})
+%     \]
+%     و آرتینی بودنِ $M$، با قضیهٔ جمع مستقیم نتیجه می‌شود $I$ متناهی است.
+%     پس $M$ نوتری است.
+% 
+%     \medskip
+%     \textbf{شرط ۳ به شرط ۱.}
+%     این نتیجه با قضیهٔ معیار نوتری بودن روشن است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: nonzero Artinian module has simple submodule; source gives only a descending-chain sketch
+% \begin{frame}[t]{وجود زیرمدول ساده}
+%     \label{lec11:artinian-simple-submodule}
+%     \begin{theorem}
+%         هر $R$-مدول آرتینی ناصفر حداقل یک زیرمدول ساده دارد.
+%     \end{theorem}
+%     \textbf{طرح اثباتِ جزوه.}
+%     اگر مدول ساده نباشد، با انتخاب زیرمدول‌های ناصفرِ سره،
+%     زنجیره‌ای نزولی ساخته می‌شود:
+%     \[
+%         M_1\supsetneq M_2\supsetneq M_3\supsetneq\cdots.
+%     \]
+%     آرتینی بودن مانع ادامهٔ نامتناهی این فرایند است؛ زیرمدول ناصفری که
+%     دیگر زیرمدول ناصفرِ سره ندارد، ساده است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: regular-module vs all finitely generated modules, statement
+% % AMBIGUITY[L11-Q04]: unital left modules are an explicit provisional working assumption, not a resolved source convention.
+% \begin{frame}[t]{مدول‌های با تولید متناهی روی حلقه}
+%     \label{lec11:regular-module-criterion-pending}
+%     \begin{tblock}{فرض موقت: مدول‌ها چپ و یکانی‌اند؛ \lr{L11-Q04}}
+%         اگر $R$ حلقه‌ای یکدار باشد، موارد زیر معادل‌اند:
+%         \begin{enumerate}
+%             \item $R$ به‌عنوان $R$-مدول چپ نوتری \textup{(آرتینی)} است.
+%             \item هر $R$-مدول چپ یکانی با تولید متناهی نوتری \textup{(آرتینی)} است.
+%         \end{enumerate}
+%     \end{tblock}
+%     قید یکانی بودن، انتخاب موقتِ این پیش‌نویس است؛ در صورت دست‌نویس صریح نیست.
+%     این پرسش در پروندهٔ جداگانه باز باقی مانده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: free-module epimorphism proof and reverse via R=(1)
+% % AMBIGUITY[L11-Q04]: source proof under the visibly provisional unital-left-module convention.
+% \begin{frame}[t]{طرح اثبات با خارج‌قسمت مدول آزاد}
+%     \label{lec11:regular-module-proof-pending}
+%     \textbf{با فرض موقتِ یکانی بودن: \lr{L11-Q04}.}
+%     برای $M=\langle m_1,\ldots,m_n\rangle$ نگاشت
+%     \[
+%         \begin{aligned}
+%             \varphi:R^n&\longrightarrow M,\\
+%             (r_1,\ldots,r_n)&\longmapsto r_1m_1+\cdots+r_nm_n
+%         \end{aligned}
+%     \]
+%     یک همریختی پوشاست و
+%     \[
+%         M\cong R^n/\ker\varphi.
+%     \]
+%     از نوتری \textup{(آرتینی)} بودنِ $R$، همین خاصیت برای $R^n$
+%     و سپس خارج‌قسمت آن نتیجه می‌شود.
+% 
+%     \medskip
+%     برای عکس، جزوه از $R=(1)$ استفاده می‌کند.
+% \end{frame}
+% 
+% % Source: sources/lectures/11 Notherian and Artinian modules (2).pdf | PDF page: 8 | item: simple submodule over left Artinian ring, final theorem and proof
+% % AMBIGUITY[L11-Q04]: explicit unital-left-module convention is a provisional working assumption; source says arbitrary nonzero R-module.
+% \begin{frame}[t]{زیرمدول ساده بر حلقهٔ آرتینی}
+%     \label{lec11:left-artinian-simple-pending}
+%     \begin{tblock}{با فرض موقتِ یکانی بودن: \lr{L11-Q04}}
+%         اگر $R$ یکدار و به‌عنوان $R$-مدول چپ آرتینی باشد، هر $R$-مدول چپ
+%         یکانیِ ناصفر $M$ حداقل یک زیرمدول ساده دارد.
+%     \end{tblock}
+%     \textbf{طرح اثباتِ جزوه با این فرض موقت.}
+%     برای $0\ne x\in M$، زیرمدول $N=Rx$ ناصفر و با تولید متناهی است.
+%     پس $N$ آرتینی است و بنابر قضیهٔ قبل یک زیرمدول ساده دارد.
+%     \hfill\(\qed\)
+% 
+%     \medskip
+%     یکانی بودن در دست‌نویس تصریح نشده؛ انتخاب موقت در پروندهٔ پرسش‌ها ثبت شده است.
+% \end{frame}

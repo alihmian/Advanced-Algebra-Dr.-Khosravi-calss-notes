@@ -1,262 +1,591 @@
 \section{مدول‌های آزاد}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: linear independence and dependence
-\begin{frame}[t]{استقلال و وابستگی خطی}
-    \label{lec09:linear-independence}
-    % AMBIGUITY[L09-Q01]: primary, PDF page 1; distinctness and coefficient domain await the user's answer.
-    \begin{alertblock}{تعریف در انتظار تأیید \lr{L09-Q01}}
-        در سطر دست‌نویس، متمایزبودن اعضا و دامنهٔ ضرایب تصریح نشده است؛
-        صورت زیر نقلِ متن منبع است و هنوز تعریف نهایی نیست.
-    \end{alertblock}
-    اگر $M$ یک $R$-مدول و $\mathcal X\subseteq M$ باشد، در منبع آمده است:
-    \[
-        \forall x_1,\ldots,x_n\in\mathcal X,\qquad
-        r_1x_1+\cdots+r_nx_n=0
-        \ \Longrightarrow\ r_1=\cdots=r_n=0.
-    \]
-    در این صورت $\mathcal X$ را نسبت به $R$ مستقل خطی می‌نامیم.
-    $\mathcal X$ وابستهٔ خطی است هرگاه مستقل خطی نباشد.
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: linear independence/dependence
+% Editorial: L09-E01; resolves L09-Q01 (distinct elements, finite relations and coefficient ring).
+\begin{frame}{استقلال خطی: اعضای متمایز، ضرایب در حلقه}
+\label{lec09:linear-independence}
+در این جلسه، $R$ یکدار و مدول‌ها چپ و یکانی‌اند؛ جابجایی فرض نیست.
+\begin{definition}
+زیرمجموعهٔ $B\subseteq M$ مستقل خطی است اگر برای هر $n\geq1$،
+هر $b_1,\ldots,b_n\in B$ \textbf{دوبه‌دو متمایز} و هر $r_1,\ldots,r_n\in R$،
+\[
+\sum_{i=1}^{n}r_i b_i=0\quad\Longrightarrow\quad r_1=\cdots=r_n=0.
+\]
+$B$ وابسته است اگر رابطه‌ای از این نوع با دست‌کم یک ضریب ناصفر داشته باشد.
+\end{definition}
+قید تمایز مهم است: تکرار یک عضو، رابطهٔ $1b+(-1)b=0$ را می‌دهد.
+مجموعهٔ تهی مستقل است. اگر $R\ne0$، یک مجموعهٔ مستقل نمی‌تواند شامل صفر باشد،
+زیرا $1_R\cdot0=0$ و $1_R\ne0$.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: basis and free module definitions
-\begin{frame}[t]{پایه و مدول آزاد}
-    \label{lec09:basis-and-free-module}
-    \begin{definition}
-        زیرمجموعهٔ $\mathcal X$ از $R$-مدول $M$ را یک \textit{پایه} برای $M$
-        می‌گوییم هرگاه
-        \[
-            M=\langle\mathcal X\rangle
-        \]
-        و $\mathcal X$ مستقل خطی باشد.
-    \end{definition}
-    \begin{definition}
-        $R$-مدول $M$ را \textit{آزاد} (\lr{Free}) می‌نامیم هرگاه برای آن
-        پایه‌ای موجود باشد.
-    \end{definition}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: basis/free definitions
+% Editorial: L09-E02 (uniqueness concerns finite-support coefficient families).
+\begin{frame}{پایه: تولید به‌علاوهٔ یکتایی ضرایب}
+\label{lec09:basis-and-free-module}
+\begin{definition}
+زیرمجموعهٔ $B\subseteq M$ پایه است اگر $M=\langle B\rangle$ و $B$ مستقل خطی باشد.
+مدول دارای پایه را \textbf{آزاد} می‌نامیم.
+\end{definition}
+به‌طور معادل، هر $m\in M$ دارای یک خانوادهٔ ضرایب یکتای $(r_b)_{b\in B}$
+با تکیه‌گاه متناهی است که
+\[
+m=\sum_{b\in B}r_b b.
+\]
+\textbf{دلیل یکتایی.} تفاضل دو نمایش، پس از افزودن ضرایب صفر روی اجتماع اندیس‌ها،
+رابطه‌ای متناهی میان اعضای متمایز $B$ است. استقلال، تمام تفاضل ضرایب را صفر می‌کند.
+برعکس، یکتایی نمایش صفر همان استقلال است.
+ترتیب نوشتن جمع و افزودن جملهٔ صفر، نمایش تازه‌ای محسوب نمی‌شود.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: zero module and ring as a module over itself
-\begin{frame}[t]{دو نمونهٔ مدول آزاد}
-    \label{lec09:basic-free-examples}
-    \begin{example}
-        مدول $M=\{0\}$ آزاد است، زیرا
-        \[
-            M=\langle\varnothing\rangle
-        \]
-        و $\varnothing$ مستقل خطی است.
-    \end{example}
-    \begin{example}
-        حلقهٔ یک‌دار $R$ به‌عنوان $R$-مدول آزاد است و
-        \[
-            R=\langle1\rangle.
-        \]
-    \end{example}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: basis construction interpreted by coordinates
+% Editorial: L09-E03 (minimal coordinate map explains the definitions; finite-support construction from lecture 04).
+\begin{frame}{نگاشت مختصات: تولید یعنی پوشایی، استقلال یعنی تک‌ریختی}
+\label{lec09:coordinate-map}
+برای $B\subseteq M$، بگذارید $R^{(B)}=\bigoplus_{b\in B}{}_RR$ و تعریف کنید
+\[
+\Phi_B:R^{(B)}\to M,\qquad (r_b)\longmapsto\sum_b r_b b.
+\]
+تکیه‌گاه متناهی، جمع را معنادار می‌کند؛ توزیع‌پذیری، خطی‌بودن را می‌دهد.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (r) at (0,1) {$R$};
+\node (d) at (5,1) {$R^{(B)}$};
+\node (m) at (5,-.6) {$M$};
+\draw[->] (r) -- node[above] {$\varepsilon_b$} (d);
+\draw[->] (d) -- node[right] {$\Phi_B$} (m);
+\draw[->] (r) -- node[below left] {$r\mapsto rb$} (m);
+\end{tikzpicture}
+\end{LTR}
+$\varepsilon_b(r)$ فقط در مؤلفهٔ $b$ برابر $r$ است.
+از تعریف‌ها، $B$ مولد است اگر و تنها اگر $\Phi_B$ پوشا، و مستقل است اگر و تنها اگر
+$\ker\Phi_B=0$. پس $B$ پایه است دقیقاً وقتی $\Phi_B$ یکریختی باشد.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: cyclic Z_n example and source's why exercise
-\begin{frame}[t]{مثال مدول دوری \texorpdfstring{$\mathbb Z_n$}{Z_n}}
-    \label{lec09:zn-example}
-    % AMBIGUITY[L09-Q02]: primary, PDF pages 1 and 3; range of n is not settled.
-    \begin{alertblock}{شرط مثال در انتظار تأیید \lr{L09-Q02}}
-        جزوه $\mathbb Z_n$ را به‌عنوان $\mathbb Z$-مدول ناآزاد معرفی می‌کند،
-        اما دامنهٔ $n$ را مشخص نمی‌کند. این ادعا هنوز قطعی نشده است.
-    \end{alertblock}
-    روابط نوشته‌شده در منبع عبارت‌اند از
-    \[
-        \mathbb Z_n=\langle\overline1\rangle,
-        \qquad
-        \mathbb Z_n=\langle\overline a\rangle
-        \quad\text{اگر }\gcd(a,n)=1.
-    \]
-    \textbf{پرسش جزوه.} چرا این مدول آزاد نیست؟
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: zero and regular module examples
+% Editorial: L09-E04 (proof and zero-ring boundary explicit).
+\begin{frame}{دو نمونهٔ نخست: صفر و مدول منظم حلقه}
+\label{lec09:basic-free-examples}
+\begin{example}
+مدول صفر آزاد است: $0=\langle\varnothing\rangle$ و پایهٔ تهی مستقل است.
+\end{example}
+\begin{example}
+مدول منظم چپ ${}_RR$ پایهٔ $\{1_R\}$ دارد:
+\[
+r=r1_R,\qquad r1_R=0\ \Longrightarrow\ r=0.
+\]
+پس تولید و استقلال هر دو برقرارند.
+\end{example}
+این نتیجه برای حلقهٔ صفر نیز درست است؛ در آن حلقه فقط ضریب صفر وجود دارد.
+اما در استدلال‌هایی که می‌گویند «عضو پایه ناصفر است»، فرض $R\ne0$ را لازم داریم.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 1-2 | item: Q is not free over Z, both cardinality cases
-\begin{frame}[t]{مدول اعداد گویا آزاد نیست}
-    \label{lec09:rationals-not-free}
-    \begin{example}
-        $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول آزاد نیست.
-    \end{example}
-    \begin{proof}
-        فرض کنید $\mathcal X$ پایه‌ای برای $\mathbb Q$ باشد.
-        اگر $|\mathcal X|\ge2$، دو عضو $\frac ab,\frac cd\in\mathcal X$ داریم و
-        \[
-            bc\left(\frac ab\right)+(-da)\left(\frac cd\right)=0,
-        \]
-        که با استقلال خطی تناقض دارد.
-        اگر $|\mathcal X|=1$، آنگاه $\mathcal X=\{\frac mn\}$، ولی
-        \[
-            \frac{m}{2n}\notin\langle\mathcal X\rangle,
-        \]
-        که با تولیدشدن $\mathbb Q$ به‌وسیلهٔ $\mathcal X$ در تناقض است.
-    \end{proof}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: cyclic Z_n example and why exercise
+% Editorial: L09-E05; resolves L09-Q02 (n≥2; source exercise retained).
+\begin{frame}{دوری و با تولید متناهی، اما ناآزاد}
+\label{lec09:zn-example}
+\begin{example}
+برای $n\geq2$، $\mathbb Z_n$ را با عمل معمول اعداد صحیح یک $\mathbb Z$-مدول می‌گیریم.
+\[
+\mathbb Z_n=\langle\overline1\rangle,
+\qquad
+\mathbb Z_n=\langle\overline a\rangle\quad\text{اگر }\gcd(a,n)=1.
+\]
+پس این مدول دوری و با تولید متناهی است، اما آزاد نیست.
+\end{example}
+\begin{exercise}
+چرا $\mathbb Z_n$ برای $n\geq2$ آزاد نیست؟
+نشان دهید هیچ زیرمجموعهٔ ناتهی آن نسبت به $\mathbb Z$ مستقل خطی نیست.
+\end{exercise}
+استثناها روشن‌اند: $\mathbb Z/\mathbb Z=0$ با پایهٔ تهی، و $\mathbb Z/0\mathbb Z\cong\mathbb Z$
+با پایهٔ تک‌عضوی، آزادند.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: finitely generated module with non-finitely-generated submodule
-\begin{frame}[t]{زیرمدولِ مدول با تولید متناهی}
-    \label{lec09:non-finitely-generated-submodule}
-    \begin{remark}
-        اگر $R$-مدول $M$ با تولید متناهی باشد، لزوماً هر زیرمدول آن با تولید
-        متناهی نیست.
-    \end{remark}
-    \begin{example}
-        حلقهٔ
-        \[
-            R=\mathbb Z[x_1,x_2,x_3,\ldots]
-        \]
-        به‌عنوان $R$-مدول با تولید متناهی است، زیرا $R=\langle1\rangle$.
-        اما ایده‌آل
-        \[
-            I=\langle x_1,x_2,x_3,\ldots\rangle\lneq R
-        \]
-        یک $R$-زیرمدول است که با تولید متناهی نیست. چرا؟
-    \end{example}
-    \textbf{راهنمایی جزوه.} جملهٔ ثابت صفر است و هر چندجمله‌ای فقط متناهی
-    متغیر دارد.
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 1-2 | item: Q nonfreeness, two distinct basis elements
+% Editorial: L09-E06 (empty basis, zero element and nonzero relation coefficients checked).
+\begin{frame}{اعداد گویا: دو عضو ناصفر همیشه وابسته‌اند}
+\label{lec09:rationals-not-free}
+\begin{example}
+$\mathbb Q$ به‌عنوان $\mathbb Z$-مدول آزاد نیست.
+\end{example}
+فرض کنید $B$ پایه باشد. چون $\mathbb Q\ne0$، پایه تهی نیست؛
+و چون حلقهٔ اسکالر $\mathbb Z\ne0$، هیچ عضو پایه صفر نیست.
+اگر دو عضو متمایز $a/b,c/d\in B$ داشته باشیم،
+\[
+a,c\ne0,\qquad b,d\ne0,
+\]
+و رابطهٔ زیر میان آن‌ها برقرار است:
+\[
+(bc)\frac ab+(-da)\frac cd=ac-ac=0.
+\]
+هر دو ضریب صحیح $bc$ و $-da$ ناصفرند؛ پس استقلال نقض می‌شود.
+بنابراین یک پایهٔ احتمالی فقط یک عضو دارد.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: bracketed Noetherian aside and finite generation of a quotient
-\begin{frame}[t]{دو تذکر دربارهٔ تولید متناهی}
-    \label{lec09:finite-generation-remarks}
-    \begin{remark}
-        اگر حلقه نوتری باشد، هر زیرمدولِ یک $R$-مدول با تولید متناهی نیز
-        با تولید متناهی است. پس برای مثال پیشین باید حلقه را غیرنوتری بگیریم.
-    \end{remark}
-    \begin{remark}
-        اگر $M$ با تولید متناهی باشد و $N\leqslant M$، آنگاه $M/N$ نیز
-        با تولید متناهی است.
-    \end{remark}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: Q nonfreeness, singleton case
+% Editorial: L09-E06 (singleton nonzero and cancellation explicit).
+\begin{frame}{اعداد گویا: یک عضو هم تمام مدول را تولید نمی‌کند}
+\label{lec09:rationals-singleton}
+اگر $B=\{q\}$ پایهٔ احتمالی باشد، $q\ne0$ و باید
+\[
+\mathbb Q=\mathbb Zq
+\]
+برقرار باشد. اما $q/2\in\mathbb Q$ و $q/2\notin\mathbb Zq$:
+\[
+q/2=kq\quad(k\in\mathbb Z)
+\ \Longrightarrow\ k=1/2\notin\mathbb Z.
+\]
+پس یک عضو نیز مولد نیست. حالت تهی، تک‌عضوی و بیش از یک عضو همگی رد شدند؛
+بنابراین $\mathbb Q$ آزاد نیست.
+\begin{block}{دو شرط مستقل پایه}
+در حالت چندعضوی، استقلال شکست خورد؛ در حالت تک‌عضوی، تولید شکست خورد.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: finite-generation extension theorem and choice of generators
-\begin{frame}[t]{تولید متناهی با کمک زیرمدول و خارج‌قسمت}
-    \label{lec09:finite-generation-extension}
-    \begin{theorem}
-        اگر $M$ یک $R$-مدول و $N\leqslant M$ باشد و هر دو مدول $N$ و $M/N$
-        با تولید متناهی باشند، آنگاه $M$ نیز با تولید متناهی است.
-    \end{theorem}
-    برای اثبات، فرض کنید
-    \[
-        N=\langle n_1,\ldots,n_k\rangle,
-        \qquad
-        M/N=\langle m_1+N,\ldots,m_t+N\rangle.
-    \]
-    نشان می‌دهیم
-    \[
-        M=\langle m_1,\ldots,m_t,n_1,\ldots,n_k\rangle.
-    \]
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: infinite-variable ideal example and source hint
+% Editorial: L09-E07 (source exercise retained, notation and properness explicit).
+\begin{frame}{یک زیرمدول که با تولید متناهی نیست}
+\label{lec09:non-finitely-generated-submodule}
+با تولید متناهی بودن مدول، بدون فرض بیشتر، به همهٔ زیرمدول‌هایش منتقل نمی‌شود.
+\begin{example}
+در حلقهٔ جابجایی
+\[
+R=\mathbb Z[x_1,x_2,x_3,\ldots],\qquad I=(x_1,x_2,x_3,\ldots),
+\]
+مدول ${}_RR$ با $1$ تولید می‌شود؛ ولی زیرمدول $I$ با تولید متناهی نیست.
+$I$ سره است، زیرا همهٔ عناصرش جملهٔ ثابت صفر دارند.
+\end{example}
+\begin{exercise}[با راهنمایی]
+ثابت کنید $I$ با تولید متناهی نیست.
+هر چندجمله‌ای تنها تعداد متناهی متغیر دارد. اگر مولدهای متناهی فرضی را انتخاب کنید،
+با صفرکردن متغیرهای ظاهرشده در آن‌ها چه اتفاقی برای یک متغیر دیگر می‌افتد؟
+\end{exercise}
+\end{frame}
+
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: Noetherian aside and quotient finite generation
+% Editorial: L09-E08 (define future term as preview, do not use an unproved later theorem).
+\begin{frame}{پیش‌نمایش نوتری‌بودن؛ تولید متناهیِ خارج‌قسمت}
+\label{lec09:finite-generation-remarks}
+\begin{block}{پیش‌نمایش جلسه‌های بعد}
+حلقهٔ $R$ را \textbf{چپ‌نوتری} می‌نامیم اگر هر ایده‌آل چپ آن با تولید متناهی باشد.
+بعداً ثابت می‌کنیم روی چنین حلقه‌ای، هر زیرمدولِ یک مدول چپ با تولید متناهی نیز
+با تولید متناهی است. در حالت جابجایی، واژهٔ «نوتری» را به کار می‌بریم.
+این نتیجه در اثبات‌های این جلسه استفاده نمی‌شود.
+\end{block}
+\begin{remark}
+اگر $M=\langle m_1,\ldots,m_t\rangle$ و $N\leq M$، آنگاه
+\[
+M/N=\langle m_1+N,\ldots,m_t+N\rangle.
+\]
+زیرا تصویر هر ترکیب خطی در $M$، همان ترکیب خطی همدسته‌هاست.
+\end{remark}
+\end{frame}
+
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: finite-generation extension theorem
+% Editorial: L09-E09 (no unnecessary Noetherian hypothesis; empty finite lists allowed).
+\begin{frame}{تولید متناهی از زیرمدول و خارج‌قسمت}
+\label{lec09:finite-generation-extension}
+\begin{theorem}
+اگر $N\leq M$ و هر دو مدول $N$ و $M/N$ با تولید متناهی باشند،
+$M$ نیز با تولید متناهی است.
+\end{theorem}
+بنویسید
+\[
+N=\langle n_1,\ldots,n_k\rangle,\qquad
+M/N=\langle m_1+N,\ldots,m_t+N\rangle.
+\]
+ادعا این است که
+\[
+M=\langle n_1,\ldots,n_k,m_1,\ldots,m_t\rangle.
+\]
+مولدهای خارج‌قسمت را به $M$ بالا می‌آوریم؛ اختلاف هر عنصر با ترکیب این بالا‌آمده‌ها
+در $N$ می‌ماند. این همان گام اساسی اثبات است.
 \end{frame}
 
 % Source: sources/lectures/09 Free modules .pdf | PDF page: 2-3 | item: proof of finite-generation extension theorem
-\begin{frame}[t]{اثبات تولید متناهیِ مدول}
-    \label{lec09:finite-generation-extension-proof}
-    \begin{proof}
-        اگر $m\in M$ دلخواه باشد، ضرایبی در $R$ وجود دارند که
-        \[
-            \begin{aligned}
-                m+N
-                &=r_1(m_1+N)+\cdots+r_t(m_t+N)\\
-                &=r_1m_1+\cdots+r_tm_t+N.
-            \end{aligned}
-        \]
-        در نتیجه
-        \[
-            m-(r_1m_1+\cdots+r_tm_t)\in N,
-        \]
-        پس برای ضرایبی $r'_1,\ldots,r'_k\in R$ داریم
-        \[
-            m-(r_1m_1+\cdots+r_tm_t)=r'_1n_1+\cdots+r'_kn_k.
-        \]
-        بنابراین
-        \[
-            m\in\langle m_1,\ldots,m_t,n_1,\ldots,n_k\rangle.
-        \]
-    \end{proof}
+% Editorial: L09-E09 (explicit lift diagram and complete subtraction argument).
+\begin{frame}{اثبات: ترکیب مولدهای خارج‌قسمت، سپس یک تصحیح در $N$}
+\label{lec09:finite-generation-extension-proof}
+برای $m\in M$، ضرایبی $r_i\in R$ وجود دارند که
+\[
+m+N=\sum_{i=1}^{t}r_i(m_i+N).
+\]
+پس $m-\sum_i r_im_i\in N$ و برای ضرایبی $s_j\in R$،
+\[
+m=\sum_{i=1}^{t}r_im_i+\sum_{j=1}^{k}s_jn_j.
+\]
+این همان تولید متناهی مطلوب است. نگاشت‌های دخیل، همگی $R$-خطی‌اند:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1) {$R^t$};
+\node (b) at (5,1) {$M$};
+\node (c) at (5,-.7) {$M/N$};
+\draw[->] (a) -- node[above] {$\widetilde g:(r_i)\mapsto\sum_i r_im_i$} (b);
+\draw[->>] (b) -- node[right] {$q$} (c);
+\draw[->>] (a) -- node[below left] {$g:(r_i)\mapsto\sum_i r_i(m_i+N)$} (c);
+\end{tikzpicture}
+\end{LTR}
+$q\widetilde g=g$؛ پوشایی $g$ یعنی باقی‌ماندهٔ هر عنصر را می‌توان در $N$ تصحیح کرد.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: finite generation need not give a finite basis, source Z_n exercise
-\begin{frame}[t]{تولید متناهی و وجود پایه}
-    \label{lec09:finite-generation-versus-basis}
-    \begin{remark}
-        $R$-مدول $M$ می‌تواند با تولید متناهی باشد ولی پایهٔ متناهی نداشته
-        باشد. چرا؟
-    \end{remark}
-    % AMBIGUITY[L09-Q02]: primary, PDF page 3; do not silently impose n >= 2.
-    \begin{alertblock}{مثال منبع در انتظار تأیید \lr{L09-Q02}}
-        جزوه $\mathbb Z_n$ را به‌عنوان $\mathbb Z$-مدول مثال می‌زند و
-        دربارهٔ استقلال خطی آن سؤال می‌کند. دامنهٔ $n$ هنوز تعیین نشده است.
-    \end{alertblock}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: finite generation versus basis and nonfree quotient
+% Editorial: L09-E05/E10; resolves L09-Q02 across all three uses, preserves independence exercise.
+\begin{frame}{تولید متناهی، پایه و خارج‌قسمت}
+\label{lec09:finite-generation-versus-basis}
+\label{lec09:free-quotient}
+\begin{remark}
+مدول با تولید متناهی ممکن است هیچ پایه‌ای نداشته باشد؛
+مثال $\mathbb Z_n$ با $n\geq2$، به‌عنوان $\mathbb Z$-مدول، همین را نشان می‌دهد.
+\end{remark}
+\begin{exercise}[ادامهٔ تمرین]
+استقلال خطی را در این مثال بررسی کنید؛ نتیجه را با وجود یک مولد مقایسه کنید.
+\end{exercise}
+آزادبودن به خارج‌قسمت نیز لزوماً منتقل نمی‌شود:
+\[
+\mathbb Z\text{ آزاد است},\qquad
+\mathbb Z/n\mathbb Z\cong\mathbb Z_n\text{ آزاد نیست}\quad(n\geq2).
+\]
+وجود مولد، یکتایی ضرایب را تضمین نمی‌کند.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: a quotient of a free module need not be free, Z/nZ example
-\begin{frame}[t]{خارج‌قسمتِ مدول آزاد}
-    \label{lec09:free-quotient}
-    \begin{remark}
-        اگر $M$ آزاد باشد و $N\leqslant M$، لزوماً $M/N$ آزاد نیست.
-    \end{remark}
-    جزوه مدول‌های $\mathbb Z$ و $n\mathbb Z$ را به‌عنوان $\mathbb Z$-مدول
-    در نظر می‌گیرد و می‌نویسد
-    \[
-        \mathbb Z/n\mathbb Z\cong\mathbb Z_n.
-    \]
-    % AMBIGUITY[L09-Q02]: primary, PDF page 3; the range making this a nonfree quotient awaits confirmation.
-    \begin{alertblock}{شرط مثال در انتظار تأیید \lr{L09-Q02}}
-        اینکه برای کدام $n$ این خارج‌قسمت مثال ناآزادبودن باشد، باید مشخص شود.
-    \end{alertblock}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: nonfree Z6-submodule of free Z6 regular module
+% Editorial: L09-E11 (a common nonzero annihilator rules out every candidate basis).
+\begin{frame}{زیرمدول ناآزاد یک مدول آزاد}
+\label{lec09:nonfree-submodule-z6}
+این بار حلقهٔ اسکالر $R=\mathbb Z_6$ است. مدول منظم ${}_RR$ آزاد است، اما
+\[
+N=R\overline2=\{\overline0,\overline2,\overline4\}
+\]
+روی همین حلقه آزاد نیست.
+\textbf{دلیل.} عنصر ناصفر $\overline3\in R$ تمام $N$ را نابود می‌کند:
+\[
+\overline3\,n=\overline0\qquad(n\in N).
+\]
+پس هیچ زیرمجموعهٔ ناتهی $N$ مستقل نیست: رابطهٔ تک‌عضوی
+$\overline3\,b=0$ برای هر عضو آن، ضریب ناصفر دارد.
+از طرفی $N\ne0$، پس پایهٔ تهی نیز مولد نیست. بنابراین $N$ پایه ندارد.
+وجود این ضریب ناصفر نابودکننده، همهٔ پایه‌های احتمالی را رد می‌کند.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: nonfree submodule of the free Z_6-module Z_6
-\begin{frame}[t]{زیرمدول ناآزاد از مدول آزاد}
-    \label{lec09:nonfree-submodule-z6}
-    \begin{remark}
-        اگر $M$ آزاد باشد و $N\leqslant M$، لزوماً $N$ آزاد نیست.
-    \end{remark}
-    \begin{example}
-        $\mathbb Z_6$ به‌عنوان $\mathbb Z_6$-مدول آزاد است، اما زیرمدول
-        \[
-            \langle\overline2\rangle
-            =\{\overline0,\overline2,\overline4\}
-        \]
-        به‌عنوان $\mathbb Z_6$-مدول آزاد نیست، زیرا
-        \[
-            \overline3\cdot\overline2
-            =\overline3\cdot\overline4
-            =\overline0.
-        \]
-    \end{example}
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: free extension preview
+% Editorial: L09-E12 (elementary proof supplied without later exact-sequence/projectivity theory).
+\begin{frame}{پیش‌نمایش: اگر زیرمدول و خارج‌قسمت آزاد باشند}
+\label{lec09:free-extension-preview}
+\begin{theorem}
+اگر $N\leq M$ و $N$ و $M/N$ آزاد باشند، $M$ آزاد است.
+\end{theorem}
+اگر $R=0$، همهٔ مدول‌ها صفرند. در غیر این صورت، پایه‌های $A$ برای $N$ و $B$ برای $M/N$ را بگیرید.
+برای هر $b\in B$، یک $\widetilde b\in M$ با $q(\widetilde b)=b$ انتخاب کنید.
+این بالا‌آمده‌ها متمایزند و در $N$ نیستند، زیرا اعضای $B$ متمایز و ناصفرند.
+\[
+U=A\cup\{\widetilde b:b\in B\}.
+\]
+هر $m$، پس از کم‌کردن ترکیب بالا‌آمده‌های $B$، در $N$ است؛ پس $U$ مولد است.
+در یک رابطهٔ متناهی میان اعضای $U$، اعمال $q$ می‌دهد
+\[
+\sum_{b\in F}r_bb=0\ \Longrightarrow\ r_b=0.
+\]
+بقیهٔ رابطه در پایهٔ $A$ است؛ پس ضرایب آن نیز صفرند و $U$ پایه است.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: announcement of freeness of an extension, proof deferred to exact sequences
-\begin{frame}[t]{آزادبودن با کمک زیرمدول و خارج‌قسمت}
-    \label{lec09:free-extension-preview}
-    \begin{remark}
-        بعداً در بحث دنباله‌های دقیق خواهیم دید که اگر $N\leqslant M$ و
-        هر دو مدول $N$ و $M/N$ آزاد باشند، آنگاه $M$ نیز آزاد است.
-    \end{remark}
-    اثبات این مطلب در این بخشِ جزوه ارائه نشده است.
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: ideal (x,y), nonprincipality needed by proof
+% Editorial: L09-E13 (complete missing nonprincipal argument using total degree).
+\begin{frame}{ایده‌آل $(x,y)$ با یک عضو تولید نمی‌شود}
+\label{lec09:polynomial-ideal}
+در این مثال $R=\mathbb R[x,y]$ و $N=(x,y)$ است.
+مدول منظم $R$ آزاد است، اما نشان می‌دهیم زیرمدول $N$ آزاد نیست.
+نخست $N\ne0$، چون $0\ne x\in N$؛ و $N\ne R$، زیرا ارزیابی در $(0,0)$ تمام $N$ را صفر می‌کند.
+\begin{claim}
+$N$ اصلی نیست.
+\end{claim}
+اگر $N=(f)$، آنگاه $x=fa$ و $y=fb$ با $f,a,b\ne0$.
+از درجهٔ کل و $\deg(fa)=\deg f+\deg a$ داریم $\deg f\leq1$.
+\begin{itemize}
+\item اگر $\deg f=0$، $f$ ثابت ناصفر و یکه است؛ پس $(f)=R$، تناقض.
+\item اگر $\deg f=1$، هر دو $a,b$ ثابت ناصفرند؛ در نتیجه $y=(b/a)x$؛ با ارزیابی در $(0,1)$ تناقض می‌گیریم.
+\end{itemize}
+پس هیچ مولد تک‌عضوی برای $N$ وجود ندارد.
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: polynomial ideal (x,y), exercise and beginning of proof
-\begin{frame}[t]{ایده‌آل ناآزاد در حلقهٔ چندجمله‌ای}
-    \label{lec09:polynomial-ideal}
-    \begin{example}
-        حلقهٔ $R=\mathbb R[x,y]$ به‌عنوان $R$-مدول آزاد است، زیرا
-        \[
-            R=\langle1\rangle.
-        \]
-        ثابت کنید ایده‌آل $N=\langle x,y\rangle$ آزاد نیست.
-    \end{example}
-    \textbf{آغاز اثبات.} اگر $N$ آزاد باشد و $A$ پایهٔ آن باشد، باید
-    $|A|>1$، زیرا $x$ و $y$ نمی‌توانند با یک چندجمله‌ای تولید شوند.
+% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: dependence relation in a domain ideal
+% Editorial: L09-E14 (all basis-cardinality cases and coefficient nonvanishing explicit).
+\begin{frame}{ایده‌آل $(x,y)$ پایه هم ندارد}
+\label{lec09:polynomial-ideal-proof}
+اگر $B$ پایهٔ $N$ باشد، چون $N\ne0$، تهی نیست؛ و چون $N$ اصلی نیست، تک‌عضوی هم نیست.
+دو عضو متمایز $f,g\in B$ انتخاب کنید. استقلال بر حلقهٔ ناصفر، $f,g\ne0$ را می‌دهد.
+اکنون در حلقهٔ \textbf{جابجایی} $R=\mathbb R[x,y]$،
+\[
+g\,f+(-f)\,g=0.
+\]
+این یک رابطهٔ خطی با ضرایب $g,-f\in R$ ناصفر است؛ پس استقلال نقض می‌شود.
+بنابراین $N$ به‌عنوان $R$-مدول آزاد نیست.
+\begin{block}{نقش فرض‌ها}
+درجهٔ حاصل‌ضرب از دامنه‌بودن حلقهٔ چندجمله‌ای استفاده کرد؛
+رابطهٔ بالا از جابجایی. هیچ‌یک برای حلقه‌ای دلخواه بی‌دلیل فرض نشده است.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: polynomial ideal proof, dependence relation and conclusion
-\begin{frame}[t]{ادامهٔ اثبات ناآزادبودن ایده‌آل}
-    \label{lec09:polynomial-ideal-proof}
-    از $|A|>1$ دو عضو $f,g\in A$ در نظر بگیرید. رابطهٔ منبع به‌صورت
-    \[
-        gf+(-f)g=0
-    \]
-    است، پس اعضای پایه مستقل خطی نیستند. بنابراین $N$ به‌عنوان $R$-مدول
-    آزاد نیست.
-\end{frame}
+% Frozen baseline draft preserved as historical editorial evidence.
+% \section{مدول‌های آزاد}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: linear independence and dependence
+% \begin{frame}[t]{استقلال و وابستگی خطی}
+%     \label{lec09:linear-independence}
+%     % AMBIGUITY[L09-Q01]: primary, PDF page 1; distinctness and coefficient domain await the user's answer.
+%     \begin{alertblock}{تعریف در انتظار تأیید \lr{L09-Q01}}
+%         در سطر دست‌نویس، متمایزبودن اعضا و دامنهٔ ضرایب تصریح نشده است؛
+%         صورت زیر نقلِ متن منبع است و هنوز تعریف نهایی نیست.
+%     \end{alertblock}
+%     اگر $M$ یک $R$-مدول و $\mathcal X\subseteq M$ باشد، در منبع آمده است:
+%     \[
+%         \forall x_1,\ldots,x_n\in\mathcal X,\qquad
+%         r_1x_1+\cdots+r_nx_n=0
+%         \ \Longrightarrow\ r_1=\cdots=r_n=0.
+%     \]
+%     در این صورت $\mathcal X$ را نسبت به $R$ مستقل خطی می‌نامیم.
+%     $\mathcal X$ وابستهٔ خطی است هرگاه مستقل خطی نباشد.
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: basis and free module definitions
+% \begin{frame}[t]{پایه و مدول آزاد}
+%     \label{lec09:basis-and-free-module}
+%     \begin{definition}
+%         زیرمجموعهٔ $\mathcal X$ از $R$-مدول $M$ را یک \textit{پایه} برای $M$
+%         می‌گوییم هرگاه
+%         \[
+%             M=\langle\mathcal X\rangle
+%         \]
+%         و $\mathcal X$ مستقل خطی باشد.
+%     \end{definition}
+%     \begin{definition}
+%         $R$-مدول $M$ را \textit{آزاد} (\lr{Free}) می‌نامیم هرگاه برای آن
+%         پایه‌ای موجود باشد.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: zero module and ring as a module over itself
+% \begin{frame}[t]{دو نمونهٔ مدول آزاد}
+%     \label{lec09:basic-free-examples}
+%     \begin{example}
+%         مدول $M=\{0\}$ آزاد است، زیرا
+%         \[
+%             M=\langle\varnothing\rangle
+%         \]
+%         و $\varnothing$ مستقل خطی است.
+%     \end{example}
+%     \begin{example}
+%         حلقهٔ یک‌دار $R$ به‌عنوان $R$-مدول آزاد است و
+%         \[
+%             R=\langle1\rangle.
+%         \]
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 1 | item: cyclic Z_n example and source's why exercise
+% \begin{frame}[t]{مثال مدول دوری \texorpdfstring{$\mathbb Z_n$}{Z_n}}
+%     \label{lec09:zn-example}
+%     % AMBIGUITY[L09-Q02]: primary, PDF pages 1 and 3; range of n is not settled.
+%     \begin{alertblock}{شرط مثال در انتظار تأیید \lr{L09-Q02}}
+%         جزوه $\mathbb Z_n$ را به‌عنوان $\mathbb Z$-مدول ناآزاد معرفی می‌کند،
+%         اما دامنهٔ $n$ را مشخص نمی‌کند. این ادعا هنوز قطعی نشده است.
+%     \end{alertblock}
+%     روابط نوشته‌شده در منبع عبارت‌اند از
+%     \[
+%         \mathbb Z_n=\langle\overline1\rangle,
+%         \qquad
+%         \mathbb Z_n=\langle\overline a\rangle
+%         \quad\text{اگر }\gcd(a,n)=1.
+%     \]
+%     \textbf{پرسش جزوه.} چرا این مدول آزاد نیست؟
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 1-2 | item: Q is not free over Z, both cardinality cases
+% \begin{frame}[t]{مدول اعداد گویا آزاد نیست}
+%     \label{lec09:rationals-not-free}
+%     \begin{example}
+%         $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول آزاد نیست.
+%     \end{example}
+%     \begin{proof}
+%         فرض کنید $\mathcal X$ پایه‌ای برای $\mathbb Q$ باشد.
+%         اگر $|\mathcal X|\ge2$، دو عضو $\frac ab,\frac cd\in\mathcal X$ داریم و
+%         \[
+%             bc\left(\frac ab\right)+(-da)\left(\frac cd\right)=0,
+%         \]
+%         که با استقلال خطی تناقض دارد.
+%         اگر $|\mathcal X|=1$، آنگاه $\mathcal X=\{\frac mn\}$، ولی
+%         \[
+%             \frac{m}{2n}\notin\langle\mathcal X\rangle,
+%         \]
+%         که با تولیدشدن $\mathbb Q$ به‌وسیلهٔ $\mathcal X$ در تناقض است.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: finitely generated module with non-finitely-generated submodule
+% \begin{frame}[t]{زیرمدولِ مدول با تولید متناهی}
+%     \label{lec09:non-finitely-generated-submodule}
+%     \begin{remark}
+%         اگر $R$-مدول $M$ با تولید متناهی باشد، لزوماً هر زیرمدول آن با تولید
+%         متناهی نیست.
+%     \end{remark}
+%     \begin{example}
+%         حلقهٔ
+%         \[
+%             R=\mathbb Z[x_1,x_2,x_3,\ldots]
+%         \]
+%         به‌عنوان $R$-مدول با تولید متناهی است، زیرا $R=\langle1\rangle$.
+%         اما ایده‌آل
+%         \[
+%             I=\langle x_1,x_2,x_3,\ldots\rangle\lneq R
+%         \]
+%         یک $R$-زیرمدول است که با تولید متناهی نیست. چرا؟
+%     \end{example}
+%     \textbf{راهنمایی جزوه.} جملهٔ ثابت صفر است و هر چندجمله‌ای فقط متناهی
+%     متغیر دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: bracketed Noetherian aside and finite generation of a quotient
+% \begin{frame}[t]{دو تذکر دربارهٔ تولید متناهی}
+%     \label{lec09:finite-generation-remarks}
+%     \begin{remark}
+%         اگر حلقه نوتری باشد، هر زیرمدولِ یک $R$-مدول با تولید متناهی نیز
+%         با تولید متناهی است. پس برای مثال پیشین باید حلقه را غیرنوتری بگیریم.
+%     \end{remark}
+%     \begin{remark}
+%         اگر $M$ با تولید متناهی باشد و $N\leqslant M$، آنگاه $M/N$ نیز
+%         با تولید متناهی است.
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 2 | item: finite-generation extension theorem and choice of generators
+% \begin{frame}[t]{تولید متناهی با کمک زیرمدول و خارج‌قسمت}
+%     \label{lec09:finite-generation-extension}
+%     \begin{theorem}
+%         اگر $M$ یک $R$-مدول و $N\leqslant M$ باشد و هر دو مدول $N$ و $M/N$
+%         با تولید متناهی باشند، آنگاه $M$ نیز با تولید متناهی است.
+%     \end{theorem}
+%     برای اثبات، فرض کنید
+%     \[
+%         N=\langle n_1,\ldots,n_k\rangle,
+%         \qquad
+%         M/N=\langle m_1+N,\ldots,m_t+N\rangle.
+%     \]
+%     نشان می‌دهیم
+%     \[
+%         M=\langle m_1,\ldots,m_t,n_1,\ldots,n_k\rangle.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 2-3 | item: proof of finite-generation extension theorem
+% \begin{frame}[t]{اثبات تولید متناهیِ مدول}
+%     \label{lec09:finite-generation-extension-proof}
+%     \begin{proof}
+%         اگر $m\in M$ دلخواه باشد، ضرایبی در $R$ وجود دارند که
+%         \[
+%             \begin{aligned}
+%                 m+N
+%                 &=r_1(m_1+N)+\cdots+r_t(m_t+N)\\
+%                 &=r_1m_1+\cdots+r_tm_t+N.
+%             \end{aligned}
+%         \]
+%         در نتیجه
+%         \[
+%             m-(r_1m_1+\cdots+r_tm_t)\in N,
+%         \]
+%         پس برای ضرایبی $r'_1,\ldots,r'_k\in R$ داریم
+%         \[
+%             m-(r_1m_1+\cdots+r_tm_t)=r'_1n_1+\cdots+r'_kn_k.
+%         \]
+%         بنابراین
+%         \[
+%             m\in\langle m_1,\ldots,m_t,n_1,\ldots,n_k\rangle.
+%         \]
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: finite generation need not give a finite basis, source Z_n exercise
+% \begin{frame}[t]{تولید متناهی و وجود پایه}
+%     \label{lec09:finite-generation-versus-basis}
+%     \begin{remark}
+%         $R$-مدول $M$ می‌تواند با تولید متناهی باشد ولی پایهٔ متناهی نداشته
+%         باشد. چرا؟
+%     \end{remark}
+%     % AMBIGUITY[L09-Q02]: primary, PDF page 3; do not silently impose n >= 2.
+%     \begin{alertblock}{مثال منبع در انتظار تأیید \lr{L09-Q02}}
+%         جزوه $\mathbb Z_n$ را به‌عنوان $\mathbb Z$-مدول مثال می‌زند و
+%         دربارهٔ استقلال خطی آن سؤال می‌کند. دامنهٔ $n$ هنوز تعیین نشده است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: a quotient of a free module need not be free, Z/nZ example
+% \begin{frame}[t]{خارج‌قسمتِ مدول آزاد}
+%     \label{lec09:free-quotient}
+%     \begin{remark}
+%         اگر $M$ آزاد باشد و $N\leqslant M$، لزوماً $M/N$ آزاد نیست.
+%     \end{remark}
+%     جزوه مدول‌های $\mathbb Z$ و $n\mathbb Z$ را به‌عنوان $\mathbb Z$-مدول
+%     در نظر می‌گیرد و می‌نویسد
+%     \[
+%         \mathbb Z/n\mathbb Z\cong\mathbb Z_n.
+%     \]
+%     % AMBIGUITY[L09-Q02]: primary, PDF page 3; the range making this a nonfree quotient awaits confirmation.
+%     \begin{alertblock}{شرط مثال در انتظار تأیید \lr{L09-Q02}}
+%         اینکه برای کدام $n$ این خارج‌قسمت مثال ناآزادبودن باشد، باید مشخص شود.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 3 | item: nonfree submodule of the free Z_6-module Z_6
+% \begin{frame}[t]{زیرمدول ناآزاد از مدول آزاد}
+%     \label{lec09:nonfree-submodule-z6}
+%     \begin{remark}
+%         اگر $M$ آزاد باشد و $N\leqslant M$، لزوماً $N$ آزاد نیست.
+%     \end{remark}
+%     \begin{example}
+%         $\mathbb Z_6$ به‌عنوان $\mathbb Z_6$-مدول آزاد است، اما زیرمدول
+%         \[
+%             \langle\overline2\rangle
+%             =\{\overline0,\overline2,\overline4\}
+%         \]
+%         به‌عنوان $\mathbb Z_6$-مدول آزاد نیست، زیرا
+%         \[
+%             \overline3\cdot\overline2
+%             =\overline3\cdot\overline4
+%             =\overline0.
+%         \]
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: announcement of freeness of an extension, proof deferred to exact sequences
+% \begin{frame}[t]{آزادبودن با کمک زیرمدول و خارج‌قسمت}
+%     \label{lec09:free-extension-preview}
+%     \begin{remark}
+%         بعداً در بحث دنباله‌های دقیق خواهیم دید که اگر $N\leqslant M$ و
+%         هر دو مدول $N$ و $M/N$ آزاد باشند، آنگاه $M$ نیز آزاد است.
+%     \end{remark}
+%     اثبات این مطلب در این بخشِ جزوه ارائه نشده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: polynomial ideal (x,y), exercise and beginning of proof
+% \begin{frame}[t]{ایده‌آل ناآزاد در حلقهٔ چندجمله‌ای}
+%     \label{lec09:polynomial-ideal}
+%     \begin{example}
+%         حلقهٔ $R=\mathbb R[x,y]$ به‌عنوان $R$-مدول آزاد است، زیرا
+%         \[
+%             R=\langle1\rangle.
+%         \]
+%         ثابت کنید ایده‌آل $N=\langle x,y\rangle$ آزاد نیست.
+%     \end{example}
+%     \textbf{آغاز اثبات.} اگر $N$ آزاد باشد و $A$ پایهٔ آن باشد، باید
+%     $|A|>1$، زیرا $x$ و $y$ نمی‌توانند با یک چندجمله‌ای تولید شوند.
+% \end{frame}
+% 
+% % Source: sources/lectures/09 Free modules .pdf | PDF page: 4 | item: polynomial ideal proof, dependence relation and conclusion
+% \begin{frame}[t]{ادامهٔ اثبات ناآزادبودن ایده‌آل}
+%     \label{lec09:polynomial-ideal-proof}
+%     از $|A|>1$ دو عضو $f,g\in A$ در نظر بگیرید. رابطهٔ منبع به‌صورت
+%     \[
+%         gf+(-f)g=0
+%     \]
+%     است، پس اعضای پایه مستقل خطی نیستند. بنابراین $N$ به‌عنوان $R$-مدول
+%     آزاد نیست.
+% \end{frame}

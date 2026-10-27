@@ -11,16 +11,16 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | 02 | Zorn's Lemma | `reviewed` | [author](editorial/02.md) | [final review](reviews/02.md) |
 | 03 | Introduction, continued | `reviewed` | [author](editorial/03.md) | [final review](reviews/03.md) |
 | 04 | Modules | `reviewed` | [author](editorial/04.md) | [final review](reviews/04.md) |
-| 05 | Maximal Submodules | `changes-requested` | [author](editorial/05.md) | [final review](reviews/05.md) |
-| 06 | Simple and Semisimple Modules | `ready-for-review` | [author](editorial/06.md) | [final review](reviews/06.md) |
-| 07 | Homomorphisms | `ready-for-review` | [author](editorial/07.md) | [final review](reviews/07.md) |
-| 08 | Direct Sums | `ready-for-review` | [author](editorial/08.md) | [final review](reviews/08.md) |
-| 09 | Free Modules | `authoring` | [author](editorial/09.md) | [final review](reviews/09.md) |
-| 10 | Noetherian and Artinian Modules | `authoring` | [author](editorial/10.md) | [final review](reviews/10.md) |
-| 11 | Noetherian and Artinian Modules, continued | `authoring` | [author](editorial/11.md) | [final review](reviews/11.md) |
-| 12 | Noetherian and Artinian Rings | `copied-not-edited` | [author](editorial/12.md) | [final review](reviews/12.md) |
-| 13 | Length of a Module | `copied-not-edited` | [author](editorial/13.md) | [final review](reviews/13.md) |
-| 14 | Primitive Rings | `copied-not-edited` | [author](editorial/14.md) | [final review](reviews/14.md) |
+| 05 | Maximal Submodules | `reviewed` | [author](editorial/05.md) | [final review](reviews/05.md) |
+| 06 | Simple and Semisimple Modules | `reviewed` | [author](editorial/06.md) | [final review](reviews/06.md) |
+| 07 | Homomorphisms | `reviewed` | [author](editorial/07.md) | [final review](reviews/07.md) |
+| 08 | Direct Sums | `reviewed` | [author](editorial/08.md) | [final review](reviews/08.md) |
+| 09 | Free Modules | `reviewed` | [author](editorial/09.md) | [final review](reviews/09.md) |
+| 10 | Noetherian and Artinian Modules | `ready-for-review` | [author](editorial/10.md) | [final review](reviews/10.md) |
+| 11 | Noetherian and Artinian Modules, continued | `reviewed` | [author](editorial/11.md) | [final review](reviews/11.md) |
+| 12 | Noetherian and Artinian Rings | `authoring` | [author](editorial/12.md) | [final review](reviews/12.md) |
+| 13 | Length of a Module | `authoring` | [author](editorial/13.md) | [final review](reviews/13.md) |
+| 14 | Primitive Rings | `authoring` | [author](editorial/14.md) | [final review](reviews/14.md) |
 | 15 | Jacobson Radical | `copied-not-edited` | [author](editorial/15.md) | [final review](reviews/15.md) |
 | 16 | Nakayama's Lemma and Exact Sequences | `copied-not-edited` | [author](editorial/16.md) | [final review](reviews/16.md) |
 | 17 | Injective and Projective Modules | `copied-not-edited` | [author](editorial/17.md) | [final review](reviews/17.md) |
@@ -40,25 +40,21 @@ this supplied 01-20 source set; do not invent additional source lectures.
 
 ## Active coordination, 2026-10-27
 
-- Coordinator: `/root`, shared files and integration.
-- Pilot 04 author: `/root/author04`; final reviewer: `/root/reviewer`.
-- `/root/course_audit`: read-only course reconnaissance; does not approve lectures.
-- Pilot 04 passed independent review: 11 source pages, 33 content frames, four
-  editable proof diagrams; all 35 rendered PDF pages independently inspected.
-  Exact reviewed draft exported to `output/pdf/lecture-04-teaching.pdf`.
-- Reviewed and exported: 02 (17 PDF pages), 03 (18 PDF pages, one wording
-  correction independently rechecked), 04 (35 PDF pages). Exact hashes are in
-  their separate review records and checked by the export helper.
-- Lecture 01: all 18 source pages reconciled; 44 content frames and seven
-  diagrams, all 46 rendered pages self-checked; frozen for independent review.
-- Active authors: 10 `/root`, 11 `/root/course_audit`, 09 `/root/author04`.
-  Lecture05 has one essential correspondence-proof correction with its author;
-  stable06,07,08 await `/root/reviewer`. Lecture01 passed separate recheck.
-  Reviewer checks stable drafts in readiness order; usage interruption is not approval.
-- Environment: `make doctor` passed; all 21 immutable source fingerprints and
-  193 source-page counts verified. This is environment/source verification only.
-- Rendering helper: `scripts/review_pdf.py`, run using the bundled Python with
-  Pillow, writes numbered page images and navigation sheets under `build/visual/`.
-  Rendering is not an approval; every frame still requires visual inspection.
-- All remaining source variants have also been rendered under
-  `build/source-pages/`; originals are unchanged.
+- Coordinator `/root` owns shared conventions, queue, exports and integration.
+- Lectures 01-09 and 11 have separate final approval. Exported PDFs and copied
+  editorial/review records bind the exact source, PDF and configuration hashes.
+  Review corrections in 01, 03 and 05 were independently rechecked.
+- Lecture 10 is stable and handed to `/root/reviewer`: all eight source pages,
+  21 content frames, five diagrams, all 23 PDF pages self-checked.
+- Active authors: 12 `/root/author04`, 13 `/root/course_audit`, 14 `/root`.
+  The coordinator separately reviews 13 (and approved 08); `/root/reviewer`
+  reviews 10, 12 and later stable lectures. An author never approves their own.
+- Next assignments: `/root/course_audit` authors 15 after 13; `/root/author04`
+  authors 16 after 12. Preserve both lecture 15 variants and compare exact pages.
+- Environment/source verification: `make doctor` passed; all 21 immutable PDF
+  fingerprints and 193 source pages verified. All variants have working renders
+  in this edition's `build/source-pages/`; originals remain unchanged.
+- `scripts/review_pdf.py` with the bundled Python renders all-page evidence;
+  `scripts/edition_status.py --export` refuses unapproved or changed drafts.
+- Remaining 17-20 are copied starting material. Full independent review and
+  combined consistency/build/visual checks remain before course-wide export.

@@ -1,251 +1,551 @@
 \section{جمع مستقیم و خاصیت جهانی}
 
 % Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: simple modules over a unital semisimple ring; first proof
-\begin{frame}[t]{مدول ساده و ایده‌آل مینیمال}
-    \label{lec08:simple-minimal-ideal}
-    \begin{theorem}
-        فرض کنید $R$ حلقه‌ای نیمه‌ساده و یک‌دار باشد.
-        در این صورت هر $R$-مدول ساده با ایده‌آل مینیمالی از $R$ یکریخت است.
-    \end{theorem}
-    \textbf{اثبات.}
-    اگر $M$ یک $R$-مدول ساده باشد، عنصری $a\in M$ وجود دارد که
-    \[
-        M=Ra\cong\frac{R}{\operatorname{Ann}_R(a)}=\frac{R}{I}.
-    \]
-    چون $R$ به‌عنوان یک $R$-مدول نیمه‌ساده است، $I$ مکمل دارد؛ پس
-    \[
-        \exists\, I'\leqslant {}_R R,
-        \qquad R=I\oplus I'.
-    \]
-    بنابراین
-    \[
-        I'\cong\frac{R}{I}\cong M.
-    \]
-    در نتیجه $I'$ ایده‌آل مینیمال مورد نظر است.
-    \hfill\(\qed\)
+% Editorial: L08-E01 (minimal nonzero LEFT ideal and explicit quotient restriction).
+% Dependencies: lec05:simple-classification; lec06:semisimple-equivalences; lec07:semisimple-ring.
+\begin{frame}{هر مدول ساده، به شکل یک ایده‌آل مینیمال}
+\label{lec08:simple-minimal-ideal}
+در این جلسه، مدول‌ها چپ و یکانی و حلقه‌ها یکدارند؛ جابجایی فرض نشده است.
+\begin{theorem}
+اگر ${}_RR$ نیمه‌ساده باشد، هر مدول سادهٔ $M$ با یک ایده‌آل چپ مینیمالِ ناصفر از $R$ یکریخت است.
+\end{theorem}
+\textbf{اثبات.} طبق جلسهٔ ۵، $M\modulecong R/I$ برای یک ایده‌آل چپ ماکسیمال $I$.
+چون $R$ مکمل‌پذیر است، $R=I\oplus I'$ برای یک ایده‌آل چپ $I'$.
+محدودکردنِ نگاشت خارج‌قسمت می‌دهد
+\[
+q|_{I'}:I'\longrightarrow R/I,\qquad i'\longmapsto i'+I.
+\]
+این نگاشت پوشاست، زیرا $r=i+i'$؛ و هسته‌اش $I\cap I'=0$ است. پس
+\[
+I'\modulecong R/I\modulecong M.
+\]
+بنابراین $I'$ ساده و ناصفر است؛ یعنی یک ایده‌آل چپ مینیمالِ ناصفر.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: second proof using Hom and Schur's lemma; corollary
-\begin{frame}[t]{اثبات دوم با لم شور}
-    \label{lec08:schur-proof}
-    \textbf{روش دوم.}
-    بنابر قضایای قبل، فرض کنید
-    \[
-        R=\bigoplus_{i=1}^{n}I_i,
-    \]
-    که $I_i$ها ایده‌آل‌های مینیمال $R$ هستند، و $M$ یک $R$-مدول ساده باشد.
-    با استفاده از خواص فضای همریختی داریم
-    \[
-        \begin{aligned}
-        M&\cong\operatorname{Hom}_R(R,M)
-        =\operatorname{Hom}_R\!\left(\bigoplus_{i=1}^{n}I_i,M\right)\\
-         &=\bigoplus_{i=1}^{n}\operatorname{Hom}_R(I_i,M).
-        \end{aligned}
-    \]
-    چون $M$ و $I_i$ها ساده‌اند، بنابر لم شور برای هر $i$، یا
-    $\operatorname{Hom}_R(I_i,M)=\{0\}$ است، یا $M\cong I_i$.
-    اگر همهٔ این فضاها صفر باشند، $M=0$ می‌شود (چرا؟).
-    پس $M$ با یکی از $I_i$ها یکریخت است.
-
-    \medskip
-    \textbf{نتیجه.}
-    برای هر حلقهٔ نیمه‌ساده، تعداد متناهی ایده‌آل مینیمال وجود دارد
-    که هر $R$-مدول ساده با یکی از آن‌ها یکریخت است.
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: second proof with Hom and Schur
+% Editorial: L08-E02 (only additive-group isomorphisms; justify finite restriction decomposition).
+% Dependencies: lec07:schur-lemma, lec07:hom-finite-sums, lec07:evaluation-isomorphism, lec07:finite-components.
+\begin{frame}{اثبات دوم: یک مؤلفهٔ همریختی باید ناصفر باشد}
+\label{lec08:schur-proof}
+تجزیهٔ متناهیِ حلقهٔ نیمه‌ساده را بگیرید، که در آن هر $I_i$ ایده‌آل چپ مینیمالِ ناصفر است:
+\[
+R=I_1\oplus\cdots\oplus I_n.
+\]
+برای مدول سادهٔ $M$، به‌عنوان \textbf{گروه‌های جمعی} داریم
+\[
+M\cong_{\mathbb Z}\operatorname{Hom}_R(R,M)
+\cong_{\mathbb Z}\bigoplus_{i=1}^{n}\operatorname{Hom}_R(I_i,M).
+\]
+یکریختی اول ارزیابی در $1_R$ است. دومی هر نگاشت را به محدودیت‌هایش روی $I_i$ها می‌فرستد؛
+برای تصویرهای مؤلفه‌ایِ $\pi_i:R\to I_i$، وارونِ دومی، خانوادهٔ $g_i:I_i\to M$
+را به نگاشت $\sum_i g_i\pi_i:R\to M$ می‌فرستد.
+\par\smallskip
+از $M\ne0$، همهٔ گروه‌های سمت راست صفر نیستند. پس برای یک $i$،
+$\operatorname{Hom}_R(I_i,M)\ne0$ و لم شور می‌دهد $I_i\modulecong M$.
+هیچ ساختارِ نقطه‌ایِ $R$-مدولی بر این فضاهای همریختی فرض نشده است.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: zero Hom spaces and question
-\begin{frame}[t]{فضای همریختی صفر}
-    \label{lec08:zero-hom-question}
-    \begin{remark}
-        اگر $M$ و $N$ دو $R$-مدول باشند، به‌وضوح
-        \[
-            \operatorname{Hom}_R(\{0\},N)=\{0\},
-            \qquad
-            \operatorname{Hom}_R(M,\{0\})=\{0\}.
-        \]
-    \end{remark}
-    \begin{question}
-        اگر $\operatorname{Hom}_R(M,N)=\{0\}$، آیا دست‌کم یکی از
-        $M$ یا $N$ باید صفر باشد؟
-    \end{question}
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: finite representative list for simple modules
+% Editorial: L08-E03 (finitely many isomorphism TYPES, not all minimal ideals).
+\begin{frame}{تعداد متناهی نوعِ مدول ساده}
+\label{lec08:finite-simple-types}
+\begin{corollary}
+برای حلقهٔ یکدار و نیمه‌سادهٔ $R$، فهرست متناهی‌ای از ایده‌آل‌های چپ مینیمالِ ناصفر وجود دارد
+که هر مدول ساده با یکی از اعضای آن یکریخت است.
+\end{corollary}
+اگر $R=\bigoplus_{i=1}^{n}I_i$، برای هر مدول سادهٔ $M$، برهان قبل دقیقاً می‌دهد
+\[
+[M]\in\{[I_1],\ldots,[I_n]\}.
+\]
+در این‌جا $[M]$ نوعِ یکریختیِ $M$ است. بنابراین تعداد نوع‌ها حداکثر $n$ است؛
+ممکن است دو عضوِ فهرست نیز با هم یکریخت باشند.
+\par\smallskip
+این نتیجه دربارهٔ \textbf{نوع‌های یکریختی} است و تعداد خودِ ایده‌آل‌های مینیمال را محدود نمی‌کند.
+اگر $R=0$، مدول سادهٔ یکانی وجود ندارد و فهرست تهی است.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: direct-sum universal property and commutative diagram
-\begin{frame}[t]{خاصیت جهانی جمع مستقیم}
-    \label{lec08:direct-sum-universal-property}
-    \begin{theorem}
-        فرض کنید $M$ یک $R$-مدول و $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌ها باشد.
-        آنگاه
-        \[
-            M\cong\bigoplus_{i\in I}M_i
-        \]
-        اگر و تنها اگر $R$-همریختی‌های $\lambda_i:M_i\to M$ موجود باشند،\par
-        به‌طوری‌که برای هر $R$-مدول $\mathcal{X}$ و هر خانوادهٔ
-        $R$-همریختی‌های $f_i:M_i\to\mathcal{X}$،\par
-        یک $R$-همریختی یکتای
-        $\varphi:M\to\mathcal{X}$ وجود داشته باشد که
-        \[
-            \varphi\circ\lambda_i=f_i\qquad(\forall i\in I).
-        \]
-        \[
-            \begin{tikzcd}[ampersand replacement=\&]
-                M_i\arrow[r,"\lambda_i"]\arrow[d,"f_i" swap]
-                \& M\arrow[dl,dashed,"\exists!\,\varphi"]\\
-                \mathcal{X}\&
-            \end{tikzcd}
-        \]
-    \end{theorem}
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: zero Hom spaces and converse question
+% Editorial: L08-E04 (preserve the source question as an exercise).
+\begin{frame}{آیا فضای همریختیِ صفر، مدول صفر را تشخیص می‌دهد؟}
+\label{lec08:zero-hom-question}
+برای هر دو مدول $M,N$،
+\[
+\operatorname{Hom}_R(0,N)=0,
+\qquad \operatorname{Hom}_R(M,0)=0.
+\]
+زیرا از یا به مدول صفر، فقط نگاشتِ صفر داریم.
+\begin{question}
+اگر $\operatorname{Hom}_R(M,N)=0$، آیا لزوماً دست‌کم یکی از $M$ یا $N$ صفر است؟
+اثبات کنید یا مثال نقض بیاورید.
+\end{question}
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF pages: 2-3 | item: natural inclusions and coordinate projections
-\begin{frame}[t]{نگاشت‌های طبیعی جمع مستقیم}
-    \label{lec08:natural-maps}
-    \textbf{اثبات جهت اول.}
-    با شناسایی $M$ با $\bigoplus_{i\in I}M_i$، نگاشت‌های طبیعی را در نظر بگیرید:
-    \[
-        \lambda_i:M_i\longrightarrow M,
-        \qquad m_i\longmapsto(m'_j)_{j\in I},
-        \qquad
-        m'_j=\begin{cases}
-            m_i&j=i,\\
-            0&j\ne i.
-        \end{cases}
-    \]
-    این نگاشت‌ها به‌وضوح یک‌به‌یک هستند.
-
-    \medskip
-    فرض کنید $\mathcal{X}$ یک $R$-مدول دلخواه و
-    $f_i:M_i\to\mathcal{X}$، برای هر $i\in I$، $R$-همریختی باشند.
-    تصویر روی مؤلفهٔ $i$-ام را با $\pi_i$ نشان می‌دهیم:
-    \[
-        \pi_i:M\longrightarrow M_i,
-        \qquad (m_j)_{j\in I}\longmapsto m_i.
-    \]
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: universal property of direct sum and diagram
+% Editorial: L08-E05 (quantifiers and arrow types explicit).
+\begin{frame}{خاصیت جهانی جمع مستقیم}
+\label{lec08:direct-sum-universal-property}
+\begin{theorem}
+برای خانوادهٔ $\{M_i\}_{i\in I}$، مدول $M$ با $\bigoplus_{i\in I}M_i$ یکریخت است
+اگر و تنها اگر نگاشت‌های خطیِ $\lambda_i:M_i\to M$ وجود داشته باشند که:
+برای هر مدول $X$ و هر خانوادهٔ $f_i:M_i\to X$، یک نگاشت خطیِ یکتای
+$\varphi:M\to X$ موجود باشد با
+\[
+\varphi\lambda_i=f_i\qquad(i\in I).
+\]
+\end{theorem}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$M_i$};\node(b)at(4,1){$M$};\node(c)at(0,-.7){$X$};
+\draw[->](a)--node[above]{$\lambda_i$}(b);
+\draw[->](a)--node[left]{$f_i$}(c);
+\draw[->,dashed](b)--node[below right]{$\exists!\,\varphi$}(c);
+\end{tikzpicture}
+\end{LTR}
+تمام نگاشت‌های این خاصیت، هم‌ریختی‌های $R$-مدولی‌اند.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 3 | item: construction and well-definedness of induced map; commuting relations
-\begin{frame}[t]{ساخت همریختی القایی}
-    \label{lec08:induced-map}
-    نگاشت $\varphi$ را به صورت زیر تعریف می‌کنیم:
-    \[
-        \varphi:M=\bigoplus_{i\in I}M_i\longrightarrow\mathcal{X},
-        \qquad \varphi=\sum_{i\in I}f_i\circ\pi_i,
-    \]
-    یعنی
-    \[
-        \varphi(m)=\sum_{i\in I}f_i\bigl(\pi_i(m)\bigr)
-        \qquad(m\in M).
-    \]
-    \textbf{آیا تعریف مشکلی دارد؟}
-    خیر؛ برای هر $m\in M$ فقط تعداد متناهی از مؤلفه‌ها ناصفرند،
-    پس جمع بالا فقط تعداد متناهی جملهٔ ناصفر دارد.
-
-    برای هر $j\in I$ و $a_j\in M_j$ داریم
-    \[
-        \varphi\bigl(\lambda_j(a_j)\bigr)
-        =\sum_{i\in I}f_i\bigl(\pi_i(\lambda_j(a_j))\bigr)
-        =f_j(a_j).
-    \]
-    بنابراین $\varphi\circ\lambda_j=f_j$ برای هر $j\in I$.
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 2-3 | item: coordinate inclusions and projections
+% Editorial: L08-E06 (finite support and coordinate identities before use).
+\begin{frame}{نگاشت‌های طبیعی و بازسازی هر بردار}
+\label{lec08:natural-maps}
+بگذارید $S=\bigoplus_{i\in I}M_i$. تزریق و تصویر طبیعی عبارت‌اند از
+\[
+\iota_j:M_j\to S,\qquad (\iota_j(a))_i=
+\begin{cases}a&i=j,\\0&i\ne j,\end{cases}
+\qquad\pi_i:S\to M_i,\quad\pi_i((m_j)_j)=m_i.
+\]
+از تعریفِ مؤلفه‌ای، هر دو خطی‌اند و
+\[
+\pi_i\iota_j=0\ (i\ne j),\qquad \pi_i\iota_i=\operatorname{id}_{M_i}.
+\]
+پس $\iota_i$ یک‌به‌یک است. برای هر $m=(m_i)_i\in S$،
+\[
+m=\sum_{i\in\operatorname{supp}(m)}\iota_i(m_i),
+\qquad\operatorname{supp}(m)=\{i:m_i\ne0\}.
+\]
+این مجموعه متناهی است؛ بازسازیِ بردار، یک جمع متناهی است.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF pages: 3-4 | item: uniqueness of induced map; pointwise reading of sums and compositions
-\begin{frame}[t]{یکتایی همریختی القایی}
-    \label{lec08:induced-map-unique}
-    فرض کنید $R$-همریختی $\psi:M\to\mathcal{X}$ نیز شرط
-    \[
-        \psi\circ\lambda_j=f_j\qquad(\forall j\in I)
-    \]
-    را داشته باشد. از آنجا که
-    \[
-        \sum_{i\in I}\lambda_i\circ\pi_i=\operatorname{id}_M,
-    \]
-    و $\psi$ یک $R$-همریختی است، برای هر $m\in M$ داریم
-    \[
-        \begin{aligned}
-        \psi(m)
-        &=\psi\!\left(\sum_{i\in I}\lambda_i(\pi_i(m))\right)\\
-        &=\sum_{i\in I}(\psi\circ\lambda_i)(\pi_i(m))\\
-        &=\sum_{i\in I}f_i(\pi_i(m))=\varphi(m).
-        \end{aligned}
-    \]
-    پس $\psi=\varphi$ و یکتایی ثابت می‌شود.
-    \hfill\(\qed\)
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 3 | item: induced map and finite-support well-definedness
+% Editorial: L08-E07 (complete linearity using a common finite support).
+\begin{frame}{ساخت هم‌ریختی از جمع مستقیم}
+\label{lec08:induced-map}
+برای $f_i:M_i\to X$، تعریف می‌کنیم
+\[
+\varphi:S\longrightarrow X,\qquad
+\varphi(m)=\sum_{i\in\operatorname{supp}(m)}f_i(m_i).
+\]
+جمع متناهی است؛ افزودن جمله‌های صفر مقدار آن را عوض نمی‌کند.
+برای $m,n\in S$، مجموعهٔ متناهی $F$ شاملِ هر دو تکیه‌گاه را بگیرید. آنگاه
+\[
+\varphi(m+n)=\sum_{i\in F}f_i(m_i+n_i)
+=\sum_{i\in F}f_i(m_i)+\sum_{i\in F}f_i(n_i)
+=\varphi(m)+\varphi(n).
+\]
+همچنین برای $r\in R$،
+\[
+\varphi(rm)=\sum_{i\in\operatorname{supp}(m)}f_i(rm_i)
+=r\sum_i f_i(m_i)=r\varphi(m).
+\]
+در سطر آخر می‌توان از تکیه‌گاهِ $m$ استفاده کرد، حتی اگر ضرب در $r$ برخی مؤلفه‌ها را صفر کند.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 4 | item: converse construction and marginal explanations for the two universal maps
-\begin{frame}[t]{جهت عکس خاصیت جهانی}
-    \label{lec08:reverse-construction}
-    فرض کنید نگاشت‌های $\lambda_i:M_i\to M$ خاصیت بیان‌شده در قضیه را داشته باشند.
-    قرار دهید
-    \[
-        \mathcal{X}=\bigoplus_{i\in I}M_i,
-    \]
-    و $f_i:M_i\to\mathcal{X}$ را نگاشت‌های طبیعی بگیرید.
-    خاصیت مفروض برای $M$، نگاشت $\varphi:M\to\mathcal{X}$ را می‌دهد.
-    جهت اولِ اثبات، برای $\mathcal{X}$، نگاشت $\psi:\mathcal{X}\to M$ را می‌دهد:
-    \[
-        \begin{tikzcd}[column sep=large,row sep=large,ampersand replacement=\&]
-            M_i\arrow[r,"\lambda_i"]\arrow[d,"f_i" swap]
-            \& M\arrow[dl,dashed,"\varphi"]\\
-            \mathcal{X}\arrow[ur,dashed,bend right=35,"\psi" swap]\&
-        \end{tikzcd}
-    \]
-    به‌طوری‌که برای هر $i\in I$،
-    \[
-        \varphi\circ\lambda_i=f_i,
-        \qquad \psi\circ f_i=\lambda_i.
-    \]
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 3 | item: induced map agrees with each component map
+% Editorial: L08-E08 (nonmatching coordinates vanish; no undefined infinite map sum).
+\begin{frame}{چرا همهٔ مثلث‌ها جابجایی‌اند؟}
+\label{lec08:induced-map-commutes}
+برای $a\in M_j$، تنها مؤلفهٔ احتمالاً ناصفرِ $\iota_j(a)$، مؤلفهٔ $j$ است؛ پس
+\[
+\varphi\iota_j(a)=\sum_i f_i\bigl(\pi_i\iota_j(a)\bigr)=f_j(a).
+\]
+در این محاسبه، جمله‌های $i\ne j$ برابر $f_i(0)=0$ هستند.
+بنابراین $\varphi\iota_j=f_j$ برای هر $j$.
+\par\medskip
+نماد فشردهٔ
+\[
+\varphi=\sum_i f_i\pi_i
+\]
+فقط \textbf{به‌صورت نقطه‌ای} خوانده می‌شود: روی هر بردار، متناهی جملهٔ ناصفر داریم.
+این نماد، تعریفِ یک جمع نامتناهی در گروهِ هم‌ریختی‌ها نیست.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 5 | item: final converse argument above the horizontal rule
-% AMBIGUITY[L08-Q01]: source derives only psi phi = id_M before claiming invertibility; second identity awaits user confirmation.
-\begin{frame}[t]{جهت عکس: گام پایانی نیازمند تأیید}
-    \label{lec08:reverse-inverse-pending}
-    از روابط به‌دست‌آمده داریم
-    \[
-        (\psi\circ\varphi)\circ\lambda_i
-        =\psi\circ f_i=\lambda_i
-        \qquad(\forall i\in I).
-    \]
-    از طرفی $\operatorname{id}_M\circ\lambda_i=\lambda_i$؛
-    پس از یکتایی در خاصیت مفروض برای $M$ نتیجه می‌شود
-    \[
-        \psi\circ\varphi=\operatorname{id}_M.
-    \]
-    \begin{block}{ابهام منبع: \lr{L08-Q01}}
-        در منبع، پس از این همانی، وارون‌پذیری $\psi$ نتیجه گرفته شده است.
-        این همانی به‌تنهایی برای نتیجه کافی نیست؛ گام مربوط به وارون دوطرفه
-        هنوز نیازمند تأیید است و در این پیش‌نویس قطعی نشده است.
-    \end{block}
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 3-4 | item: uniqueness using the pointwise identity sum
+% Editorial: L08-E09 (complete uniqueness and transport along isomorphism).
+\begin{frame}{یکتایی: مقدار روی مؤلفه‌ها کافی است}
+\label{lec08:induced-map-unique}
+اگر $\theta:S\to X$ خطی و $\theta\iota_i=f_i$ برای همهٔ $i$ باشد،
+بازسازیِ متناهیِ $m$ می‌دهد
+\[
+\begin{aligned}
+\theta(m)
+&=\theta\!\left(\sum_{i\in\operatorname{supp}(m)}\iota_i(m_i)\right)\\
+&=\sum_{i\in\operatorname{supp}(m)}(\theta\iota_i)(m_i)
+=\sum_{i\in\operatorname{supp}(m)}f_i(m_i)=\varphi(m).
+\end{aligned}
+\]
+پس $\theta=\varphi$ و جمع مستقیمِ واقعی، خاصیت جهانی را دارد.
+\par\medskip
+اگر $h:S\to M$ یکریختی باشد، نگاشت‌های
+\[
+\lambda_i=h\iota_i,\qquad \varphi_M=\varphi h^{-1}
+\]
+همان خاصیت را به $M$ منتقل می‌کنند؛ یکتایی نیز با ترکیب با $h$ منتقل می‌شود.
+این، جهت اولِ قضیه را کامل می‌کند.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 5 | item: product universal property, diagram, and proof exercise
-\begin{frame}[t]{خاصیت جهانی حاصل‌ضرب}
-    \label{lec08:product-universal-property}
-    \begin{theorem}
-        فرض کنید $M$ یک $R$-مدول و $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌ها باشد.
-        آنگاه
-        \[
-            M\cong\prod_{i\in I}M_i
-        \]
-        اگر و تنها اگر $R$-همریختی‌های $\pi_i:M\to M_i$ موجود باشند،\par
-        به‌طوری‌که برای هر $R$-مدول $\mathcal{X}$ و هر خانوادهٔ
-        $R$-همریختی‌های $f_i:\mathcal{X}\to M_i$،\par
-        یک $R$-همریختی یکتای
-        $\varphi:\mathcal{X}\to M$ وجود داشته باشد که
-        \[
-            \pi_i\circ\varphi=f_i\qquad(\forall i\in I).
-        \]
-        \[
-            \begin{tikzcd}[ampersand replacement=\&]
-                \& M\arrow[d,"\pi_i"]\\
-                \mathcal{X}\arrow[ur,dashed,"\exists!\,\varphi"]
-                \arrow[r,"f_i" swap]\& M_i
-            \end{tikzcd}
-        \]
-    \end{theorem}
-    \textbf{اثبات.} به‌صورت مشابه؛ تمرین.
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 4 | item: converse construction via the two universal properties
+% Editorial: L08-E10 (separate the origins and types of both universal arrows).
+\begin{frame}{جهت عکس: دو کاربردِ خاصیت جهانی}
+\label{lec08:reverse-construction}
+فرض کنید $(M,\lambda_i)$ خاصیت جهانیِ قضیه را داشته باشد.
+جمع مستقیمِ واقعی $S=\bigoplus_iM_i$ را با تزریق‌های $\iota_i$ بگیرید.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$M_i$};\node(m)at(4,1){$M$};\node(s)at(0,-1){$S$};
+\draw[->](a)--node[above]{$\lambda_i$}(m);
+\draw[->](a)--node[left]{$\iota_i$}(s);
+\draw[->,dashed](m)--node[above left]{$\varphi$}(s);
+\draw[->,dashed,bend right=28](s)to node[below right]{$\psi$}(m);
+\end{tikzpicture}
+\end{LTR}
+خاصیتِ مفروض برای $M$، با هدف $S$، نگاشت $\varphi:M\to S$ را می‌دهد؛
+خاصیتِ ثابت‌شده برای $S$، با هدف $M$، نگاشت $\psi:S\to M$ را می‌دهد:
+\[
+\varphi\lambda_i=\iota_i,\qquad\psi\iota_i=\lambda_i.
+\]
+برای یکریختی، هر دو همانیِ وارون را بررسی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/08  direct sum.pdf | PDF page: 6 | item: blank page; no mathematical content to transcribe
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 5, top | item: first inverse identity by uniqueness for M
+% Editorial: L08-E11; AMBIGUITY[L08-Q01] resolved editorially with both inverse identities, not a historical user answer.
+\begin{frame}{همانیِ اول: یکتایی برای مدولِ $M$}
+\label{lec08:reverse-inverse-M}
+از دو رابطهٔ قبل، برای هر $i$ داریم
+\[
+(\psi\varphi)\lambda_i=\psi\iota_i=\lambda_i,
+\qquad\operatorname{id}_M\lambda_i=\lambda_i.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$M_i$};\node(b)at(3,0){$M$};\node(c)at(6,0){$M$};
+\draw[->](a)--node[above]{$\lambda_i$}(b);
+\draw[->](b)--node[above]{$\psi\varphi$}(c);
+\draw[->,bend right=23](a)to node[below]{$\lambda_i$}(c);
+\end{tikzpicture}
+\end{LTR}
+دو هم‌ریختی $\psi\varphi,\operatorname{id}_M:M\to M$، با تمامِ نگاشت‌های
+$\lambda_i$ همان روابط را دارند. یکتایی در خاصیتِ مفروضِ $M$ می‌دهد
+\[
+\psi\varphi=\operatorname{id}_M.
+\]
+این همانی فقط یک طرفِ وارون‌بودن را نشان می‌دهد؛ همانیِ طرف دیگر نیز لازم است.
+\end{frame}
+
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 5, top | item: source's isomorphism conclusion, missing second identity supplied
+% Editorial: L08-E11; AMBIGUITY[L08-Q01] resolved by uniqueness for the actual direct sum S.
+\begin{frame}{همانیِ دوم: یکتایی برای جمع مستقیمِ $S$}
+\label{lec08:reverse-inverse-S}
+اکنون برای هر $i$ داریم
+\[
+(\varphi\psi)\iota_i=\varphi\lambda_i=\iota_i,
+\qquad\operatorname{id}_S\iota_i=\iota_i.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$M_i$};\node(b)at(3,0){$S$};\node(c)at(6,0){$S$};
+\draw[->](a)--node[above]{$\iota_i$}(b);
+\draw[->](b)--node[above]{$\varphi\psi$}(c);
+\draw[->,bend right=23](a)to node[below]{$\iota_i$}(c);
+\end{tikzpicture}
+\end{LTR}
+این بار یکتایی برای \textbf{جمع مستقیمِ واقعی} می‌دهد
+\[
+\varphi\psi=\operatorname{id}_S.
+\]
+پس $\varphi$ و $\psi$ وارون دوطرفهٔ یکدیگرند و
+$M\modulecong S=\bigoplus_iM_i$؛ جهت عکس نیز ثابت شد.
+\end{frame}
+
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 5, lower half | item: product universal property and proof exercise
+% Editorial: L08-E12 (correct direction/types, preserve the proof exercise).
+\begin{frame}{خاصیت جهانی حاصل‌ضرب}
+\label{lec08:product-universal-property}
+\begin{theorem}
+مدول $M$ با $\prod_{i\in I}M_i$ یکریخت است اگر و تنها اگر نگاشت‌های خطیِ
+$p_i:M\to M_i$ موجود باشند که برای هر مدول $X$ و هر خانوادهٔ
+$f_i:X\to M_i$، یک هم‌ریختی یکتای $\varphi:X\to M$ وجود داشته باشد با
+\[
+p_i\varphi=f_i\qquad(i\in I).
+\]
+\end{theorem}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(x)at(0,0){$X$};\node(m)at(4,1.3){$M$};\node(i)at(4,-.5){$M_i$};
+\draw[->,dashed](x)--node[above left]{$\exists!\,\varphi$}(m);
+\draw[->](m)--node[right]{$p_i$}(i);
+\draw[->](x)--node[below]{$f_i$}(i);
+\end{tikzpicture}
+\end{LTR}
+\textbf{تمرین.} هر دو جهت را، مشابه جمع مستقیم، اثبات کنید.
+برای خانوادهٔ تهی، هم حاصل‌ضرب و هم جمع مستقیم، مدول صفرند.
+\end{frame}
+
+% Source: sources/lectures/08  direct sum.pdf | PDF page: 6 | item: entirely blank page; no content frame required
+
+% Legacy active draft preserved verbatim as comments; audited teaching frames appear above.
+% \section{جمع مستقیم و خاصیت جهانی}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: simple modules over a unital semisimple ring; first proof
+% \begin{frame}[t]{مدول ساده و ایده‌آل مینیمال}
+%     \label{lec08:simple-minimal-ideal}
+%     \begin{theorem}
+%         فرض کنید $R$ حلقه‌ای نیمه‌ساده و یک‌دار باشد.
+%         در این صورت هر $R$-مدول ساده با ایده‌آل مینیمالی از $R$ یکریخت است.
+%     \end{theorem}
+%     \textbf{اثبات.}
+%     اگر $M$ یک $R$-مدول ساده باشد، عنصری $a\in M$ وجود دارد که
+%     \[
+%         M=Ra\cong\frac{R}{\operatorname{Ann}_R(a)}=\frac{R}{I}.
+%     \]
+%     چون $R$ به‌عنوان یک $R$-مدول نیمه‌ساده است، $I$ مکمل دارد؛ پس
+%     \[
+%         \exists\, I'\leqslant {}_R R,
+%         \qquad R=I\oplus I'.
+%     \]
+%     بنابراین
+%     \[
+%         I'\cong\frac{R}{I}\cong M.
+%     \]
+%     در نتیجه $I'$ ایده‌آل مینیمال مورد نظر است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 1 | item: second proof using Hom and Schur's lemma; corollary
+% \begin{frame}[t]{اثبات دوم با لم شور}
+%     \label{lec08:schur-proof}
+%     \textbf{روش دوم.}
+%     بنابر قضایای قبل، فرض کنید
+%     \[
+%         R=\bigoplus_{i=1}^{n}I_i,
+%     \]
+%     که $I_i$ها ایده‌آل‌های مینیمال $R$ هستند، و $M$ یک $R$-مدول ساده باشد.
+%     با استفاده از خواص فضای همریختی داریم
+%     \[
+%         \begin{aligned}
+%         M&\cong\operatorname{Hom}_R(R,M)
+%         =\operatorname{Hom}_R\!\left(\bigoplus_{i=1}^{n}I_i,M\right)\\
+%          &=\bigoplus_{i=1}^{n}\operatorname{Hom}_R(I_i,M).
+%         \end{aligned}
+%     \]
+%     چون $M$ و $I_i$ها ساده‌اند، بنابر لم شور برای هر $i$، یا
+%     $\operatorname{Hom}_R(I_i,M)=\{0\}$ است، یا $M\cong I_i$.
+%     اگر همهٔ این فضاها صفر باشند، $M=0$ می‌شود (چرا؟).
+%     پس $M$ با یکی از $I_i$ها یکریخت است.
+% 
+%     \medskip
+%     \textbf{نتیجه.}
+%     برای هر حلقهٔ نیمه‌ساده، تعداد متناهی ایده‌آل مینیمال وجود دارد
+%     که هر $R$-مدول ساده با یکی از آن‌ها یکریخت است.
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: zero Hom spaces and question
+% \begin{frame}[t]{فضای همریختی صفر}
+%     \label{lec08:zero-hom-question}
+%     \begin{remark}
+%         اگر $M$ و $N$ دو $R$-مدول باشند، به‌وضوح
+%         \[
+%             \operatorname{Hom}_R(\{0\},N)=\{0\},
+%             \qquad
+%             \operatorname{Hom}_R(M,\{0\})=\{0\}.
+%         \]
+%     \end{remark}
+%     \begin{question}
+%         اگر $\operatorname{Hom}_R(M,N)=\{0\}$، آیا دست‌کم یکی از
+%         $M$ یا $N$ باید صفر باشد؟
+%     \end{question}
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 2 | item: direct-sum universal property and commutative diagram
+% \begin{frame}[t]{خاصیت جهانی جمع مستقیم}
+%     \label{lec08:direct-sum-universal-property}
+%     \begin{theorem}
+%         فرض کنید $M$ یک $R$-مدول و $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌ها باشد.
+%         آنگاه
+%         \[
+%             M\cong\bigoplus_{i\in I}M_i
+%         \]
+%         اگر و تنها اگر $R$-همریختی‌های $\lambda_i:M_i\to M$ موجود باشند،\par
+%         به‌طوری‌که برای هر $R$-مدول $\mathcal{X}$ و هر خانوادهٔ
+%         $R$-همریختی‌های $f_i:M_i\to\mathcal{X}$،\par
+%         یک $R$-همریختی یکتای
+%         $\varphi:M\to\mathcal{X}$ وجود داشته باشد که
+%         \[
+%             \varphi\circ\lambda_i=f_i\qquad(\forall i\in I).
+%         \]
+%         \[
+%             \begin{tikzcd}[ampersand replacement=\&]
+%                 M_i\arrow[r,"\lambda_i"]\arrow[d,"f_i" swap]
+%                 \& M\arrow[dl,dashed,"\exists!\,\varphi"]\\
+%                 \mathcal{X}\&
+%             \end{tikzcd}
+%         \]
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF pages: 2-3 | item: natural inclusions and coordinate projections
+% \begin{frame}[t]{نگاشت‌های طبیعی جمع مستقیم}
+%     \label{lec08:natural-maps}
+%     \textbf{اثبات جهت اول.}
+%     با شناسایی $M$ با $\bigoplus_{i\in I}M_i$، نگاشت‌های طبیعی را در نظر بگیرید:
+%     \[
+%         \lambda_i:M_i\longrightarrow M,
+%         \qquad m_i\longmapsto(m'_j)_{j\in I},
+%         \qquad
+%         m'_j=\begin{cases}
+%             m_i&j=i,\\
+%             0&j\ne i.
+%         \end{cases}
+%     \]
+%     این نگاشت‌ها به‌وضوح یک‌به‌یک هستند.
+% 
+%     \medskip
+%     فرض کنید $\mathcal{X}$ یک $R$-مدول دلخواه و
+%     $f_i:M_i\to\mathcal{X}$، برای هر $i\in I$، $R$-همریختی باشند.
+%     تصویر روی مؤلفهٔ $i$-ام را با $\pi_i$ نشان می‌دهیم:
+%     \[
+%         \pi_i:M\longrightarrow M_i,
+%         \qquad (m_j)_{j\in I}\longmapsto m_i.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 3 | item: construction and well-definedness of induced map; commuting relations
+% \begin{frame}[t]{ساخت همریختی القایی}
+%     \label{lec08:induced-map}
+%     نگاشت $\varphi$ را به صورت زیر تعریف می‌کنیم:
+%     \[
+%         \varphi:M=\bigoplus_{i\in I}M_i\longrightarrow\mathcal{X},
+%         \qquad \varphi=\sum_{i\in I}f_i\circ\pi_i,
+%     \]
+%     یعنی
+%     \[
+%         \varphi(m)=\sum_{i\in I}f_i\bigl(\pi_i(m)\bigr)
+%         \qquad(m\in M).
+%     \]
+%     \textbf{آیا تعریف مشکلی دارد؟}
+%     خیر؛ برای هر $m\in M$ فقط تعداد متناهی از مؤلفه‌ها ناصفرند،
+%     پس جمع بالا فقط تعداد متناهی جملهٔ ناصفر دارد.
+% 
+%     برای هر $j\in I$ و $a_j\in M_j$ داریم
+%     \[
+%         \varphi\bigl(\lambda_j(a_j)\bigr)
+%         =\sum_{i\in I}f_i\bigl(\pi_i(\lambda_j(a_j))\bigr)
+%         =f_j(a_j).
+%     \]
+%     بنابراین $\varphi\circ\lambda_j=f_j$ برای هر $j\in I$.
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF pages: 3-4 | item: uniqueness of induced map; pointwise reading of sums and compositions
+% \begin{frame}[t]{یکتایی همریختی القایی}
+%     \label{lec08:induced-map-unique}
+%     فرض کنید $R$-همریختی $\psi:M\to\mathcal{X}$ نیز شرط
+%     \[
+%         \psi\circ\lambda_j=f_j\qquad(\forall j\in I)
+%     \]
+%     را داشته باشد. از آنجا که
+%     \[
+%         \sum_{i\in I}\lambda_i\circ\pi_i=\operatorname{id}_M,
+%     \]
+%     و $\psi$ یک $R$-همریختی است، برای هر $m\in M$ داریم
+%     \[
+%         \begin{aligned}
+%         \psi(m)
+%         &=\psi\!\left(\sum_{i\in I}\lambda_i(\pi_i(m))\right)\\
+%         &=\sum_{i\in I}(\psi\circ\lambda_i)(\pi_i(m))\\
+%         &=\sum_{i\in I}f_i(\pi_i(m))=\varphi(m).
+%         \end{aligned}
+%     \]
+%     پس $\psi=\varphi$ و یکتایی ثابت می‌شود.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 4 | item: converse construction and marginal explanations for the two universal maps
+% \begin{frame}[t]{جهت عکس خاصیت جهانی}
+%     \label{lec08:reverse-construction}
+%     فرض کنید نگاشت‌های $\lambda_i:M_i\to M$ خاصیت بیان‌شده در قضیه را داشته باشند.
+%     قرار دهید
+%     \[
+%         \mathcal{X}=\bigoplus_{i\in I}M_i,
+%     \]
+%     و $f_i:M_i\to\mathcal{X}$ را نگاشت‌های طبیعی بگیرید.
+%     خاصیت مفروض برای $M$، نگاشت $\varphi:M\to\mathcal{X}$ را می‌دهد.
+%     جهت اولِ اثبات، برای $\mathcal{X}$، نگاشت $\psi:\mathcal{X}\to M$ را می‌دهد:
+%     \[
+%         \begin{tikzcd}[column sep=large,row sep=large,ampersand replacement=\&]
+%             M_i\arrow[r,"\lambda_i"]\arrow[d,"f_i" swap]
+%             \& M\arrow[dl,dashed,"\varphi"]\\
+%             \mathcal{X}\arrow[ur,dashed,bend right=35,"\psi" swap]\&
+%         \end{tikzcd}
+%     \]
+%     به‌طوری‌که برای هر $i\in I$،
+%     \[
+%         \varphi\circ\lambda_i=f_i,
+%         \qquad \psi\circ f_i=\lambda_i.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 5 | item: final converse argument above the horizontal rule
+% % AMBIGUITY[L08-Q01]: source derives only psi phi = id_M before claiming invertibility; second identity awaits user confirmation.
+% \begin{frame}[t]{جهت عکس: گام پایانی نیازمند تأیید}
+%     \label{lec08:reverse-inverse-pending}
+%     از روابط به‌دست‌آمده داریم
+%     \[
+%         (\psi\circ\varphi)\circ\lambda_i
+%         =\psi\circ f_i=\lambda_i
+%         \qquad(\forall i\in I).
+%     \]
+%     از طرفی $\operatorname{id}_M\circ\lambda_i=\lambda_i$؛
+%     پس از یکتایی در خاصیت مفروض برای $M$ نتیجه می‌شود
+%     \[
+%         \psi\circ\varphi=\operatorname{id}_M.
+%     \]
+%     \begin{block}{ابهام منبع: \lr{L08-Q01}}
+%         در منبع، پس از این همانی، وارون‌پذیری $\psi$ نتیجه گرفته شده است.
+%         این همانی به‌تنهایی برای نتیجه کافی نیست؛ گام مربوط به وارون دوطرفه
+%         هنوز نیازمند تأیید است و در این پیش‌نویس قطعی نشده است.
+%     \end{block}
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 5 | item: product universal property, diagram, and proof exercise
+% \begin{frame}[t]{خاصیت جهانی حاصل‌ضرب}
+%     \label{lec08:product-universal-property}
+%     \begin{theorem}
+%         فرض کنید $M$ یک $R$-مدول و $\{M_i\}_{i\in I}$ خانواده‌ای از $R$-مدول‌ها باشد.
+%         آنگاه
+%         \[
+%             M\cong\prod_{i\in I}M_i
+%         \]
+%         اگر و تنها اگر $R$-همریختی‌های $\pi_i:M\to M_i$ موجود باشند،\par
+%         به‌طوری‌که برای هر $R$-مدول $\mathcal{X}$ و هر خانوادهٔ
+%         $R$-همریختی‌های $f_i:\mathcal{X}\to M_i$،\par
+%         یک $R$-همریختی یکتای
+%         $\varphi:\mathcal{X}\to M$ وجود داشته باشد که
+%         \[
+%             \pi_i\circ\varphi=f_i\qquad(\forall i\in I).
+%         \]
+%         \[
+%             \begin{tikzcd}[ampersand replacement=\&]
+%                 \& M\arrow[d,"\pi_i"]\\
+%                 \mathcal{X}\arrow[ur,dashed,"\exists!\,\varphi"]
+%                 \arrow[r,"f_i" swap]\& M_i
+%             \end{tikzcd}
+%         \]
+%     \end{theorem}
+%     \textbf{اثبات.} به‌صورت مشابه؛ تمرین.
+% \end{frame}
+% 
+% % Source: sources/lectures/08  direct sum.pdf | PDF page: 6 | item: blank page; no mathematical content to transcribe
