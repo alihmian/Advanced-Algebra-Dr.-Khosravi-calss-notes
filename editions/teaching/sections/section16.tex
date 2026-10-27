@@ -1,512 +1,992 @@
 \section{لم ناکایاما و رشته‌های دقیق}
 
 % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: Nakayama lemma statement
-\begin{frame}[t]{لم ناکایاما}
-    \label{lec16:nakayama}
-    \begin{theorem}[لم ناکایاما]
-        فرض کنید \(R\) یک حلقه و \(I\) یک ایده‌آل چپ از \(R\) باشد که
-        \[
-            I\subseteq J(R).
-        \]
-        اگر \(M\) یک \(R\)-مدول با تولید متناهی باشد و
-        \[
-            IM=M,
-        \]
-        آنگاه \(M=0\).
-    \end{theorem}
+% Editorial: L16-E01 (unital left convention, meaning of IM and radical prerequisites).
+\begin{frame}{لم ناکایاما: تولید متناهی در برابر رادیکال}
+\label{lec16:nakayama}
+حلقهٔ $R$ یکدار و مدول‌ها چپ و یکانی‌اند؛ جابجایی فرض نیست.
+برای ایده‌آل چپ $I$، مجموعهٔ $IM$ از جمع‌های متناهی $\sum a_i x_i$ با $a_i\in I$ و $x_i\in M$ تشکیل می‌شود.
+این مجموعه زیرمدول است، زیرا $r\sum_i a_ix_i=\sum_i(ra_i)x_i$ و $ra_i\in I$.
+\begin{theorem}[لم ناکایاما]
+اگر $I\subseteq J(R)$ ایده‌آلی چپ، و $M$ مدولی با تولید متناهی باشد، آنگاه
+\[
+IM=M\quad\Longrightarrow\quad M=0.
+\]
+\end{theorem}
+\begin{block}{دو نتیجهٔ مورد استفاده از جلسهٔ ۱۵}
+$J(R)$ ایده‌آلی دوطرفه است، و برای هر $a\in J(R)$، عنصر $1-a$ وارون‌پذیر است.
+این نتایج پیش از ناکایاما و مستقل از آن ثابت شده‌اند.
+\end{block}
+ایده‌آل $I$ تنها چپ فرض می‌شود؛ در اثبات از آن به رادیکال دوطرفه گذر می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: minimal generating set and expression of m_1 in J(R)M
-\begin{frame}[t]{اثبات ناکایاما: انتخاب مولدهای کمینه}
-    \label{lec16:nakayama-minimal}
-    مجموعهٔ مولد
-    \[
-        M=\langle m_1,m_2,\ldots,m_k\rangle
-    \]
-    را با کمترین تعداد ممکن انتخاب می‌کنیم. اگر \(M\ne0\)، آنگاه \(k\ge1\).
-    چون
-    \[
-        M=IM\subseteq J(R)M\subseteq M,
-    \]
-    داریم \(M=J(R)M\). پس برای \(m_1\in M\)،
-    \[
-        m_1=r_1x_1+\cdots+r_tx_t,
-        \qquad r_i\in J(R),\quad x_i\in M.
-    \]
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: minimal number of generators and radical expansion
+% Editorial: L16-E02 (minimum existence and the nonzero/empty boundary).
+\begin{frame}{اثبات ناکایاما: کمترین تعداد مولد}
+\label{lec16:nakayama-minimal}
+اگر $M=0$ باشد، نتیجه روشن است. فرض کنید $M\ne0$.
+از میان تمام مجموعه‌های مولد متناهی، مجموعه‌ای با کمترین تعداد انتخاب کنید:
+\[
+M=\langle m_1,\ldots,m_k\rangle,\qquad k\geq1.
+\]
+وجود کمترین تعداد از خوش‌ترتیبی اعداد نامنفی است؛ مجموعهٔ تهی تنها مدول صفر را تولید می‌کند.
+از فرض لم،
+\[
+M=IM\subseteq J(R)M\subseteq M,
+\]
+پس $M=J(R)M$. بنابراین برای تعداد متناهی جمله،
+\[
+m_1=\sum_{i=1}^{t}r_i x_i,\qquad r_i\in J(R),\quad x_i\in M.
+\]
+چون $m_1$ عضوی از یک مجموعهٔ مولد با کمترین تعداد برای مدول ناصفر است، صفر نیست؛
+پس این نمایش را با $t\geq1$ می‌گیریم.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: expansion of x_i in the generators, substitution, and two-sidedness footnote
-% AMBIGUITY[L16-Q02]: primary, PDF page 1, substitution ends with r_k alpha_{k1} after t summands; the upper limit t is an explicitly provisional index normalization.
-\begin{frame}[t]{اثبات ناکایاما: جایگذاری مولدها}
-    \label{lec16:nakayama-coefficients}
-    هر \(x_i\) را بر حسب مولدها می‌نویسیم:
-    \[
-        x_i=\alpha_{i1}m_1+\cdots+\alpha_{ik}m_k,
-        \qquad 1\le i\le t.
-    \]
-    با جایگذاری در رابطهٔ \(m_1\)،
-    \[
-        m_1=r'_1m_1+\beta_2m_2+\cdots+\beta_km_k,
-        \qquad r'_1=\sum_{i=1}^{t}r_i\alpha_{i1}.
-    \]
-    چون \(J(R)\) ایده‌آلی دوطرفه است،
-    \[
-        r_i\alpha_{i1}\in J(R)\quad\Longrightarrow\quad r'_1\in J(R).
-    \]
-    {\footnotesize در جزوه بر دوطرفه بودن \(J(R)\) تأکید شده است.
-    کرانِ جمع را موقتاً \(t\) خوانده‌ایم؛ جزوه در جایگذاری \(k\) نوشته است: \lr{L16-Q02}.}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: substitution and two-sided radical marginal note
+% Editorial: L16-E03; resolves L16-Q02 (independent finite indices t and k).
+\begin{frame}{جایگذاری: دو شاخص با دو نقش متفاوت}
+\label{lec16:nakayama-coefficients}
+برای هر $1\leq i\leq t$، چون $m_1,\ldots,m_k$ مولدند، بنویسید
+\[
+x_i=\sum_{j=1}^{k}\alpha_{ij}m_j,\qquad \alpha_{ij}\in R.
+\]
+جایگذاری و شرکت‌پذیریِ عمل چپ می‌دهند
+\[
+m_1=\sum_{j=1}^{k}a_jm_j,\qquad
+ a_j=\sum_{i=1}^{t}r_i\alpha_{ij}.
+\]
+دوطرفه‌بودن $J(R)$ مهم است: $r_i\alpha_{ij}\in J(R)$، پس هر $a_j\in J(R)$.
+در نتیجه
+\[
+(1-a_1)m_1=\sum_{j=2}^{k}a_jm_j.
+\]
+شاخص $i$ روی $t$ جملهٔ نمایش اولیه و شاخص $j$ روی $k$ مولد حرکت می‌کند؛
+فرضی مانند $t=k$ لازم نیست.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: invertibility of 1-r'_1, deletion of a generator, and contradiction
-% AMBIGUITY[L16-Q02]: continuation uses the provisional t/k index normalization from the previous frame.
-\begin{frame}[t]{اثبات ناکایاما: حذف یک مولد}
-    \label{lec16:nakayama-contradiction}
-    رابطهٔ قبل می‌دهد
-    \[
-        (1-r'_1)m_1=\beta_2m_2+\cdots+\beta_km_k.
-    \]
-    در جزوه ابتدا \(r'_1\ne1\) مطرح شده است. \alert{چرا؟}
-    \par\medskip
-    چون \(r'_1\in J(R)\)، عنصر \(1-r'_1\) وارون‌پذیر است.
-    \alert{چرا؟}
-    بنابراین
-    \[
-        m_1\in\langle m_2,\ldots,m_k\rangle,
-        \qquad M=\langle m_2,\ldots,m_k\rangle.
-    \]
-    این با کمینه بودن تعداد مولدها تناقض دارد؛ پس \(M=0\).
-    \hfill\(\qed\)
-    \medskip
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: radical unit, deletion of generator and contradiction
+% Editorial: L16-E04 (explicit left coefficients after multiplication, k=1 and source why-prompts).
+\begin{frame}{وارون‌پذیری، یک مولد را حذف می‌کند}
+\label{lec16:nakayama-contradiction}
+از $a_1\in J(R)$ و معیار واحدِ جلسهٔ ۱۵، $u=1-a_1$ وارون‌پذیر است. پس
+\[
+m_1=\sum_{j=2}^{k}(u^{-1}a_j)m_j
+\in\langle m_2,\ldots,m_k\rangle.
+\]
+ضرایب در همان ترتیب $u^{-1}a_j$ باقی می‌مانند؛ هیچ جابجایی فرض نشده است.
+بنابراین
+\[
+M=\langle m_2,\ldots,m_k\rangle,
+\]
+برخلاف کمینه‌بودن $k$. اگر $k=1$ باشد، جمع سمت راست تهی و $m_1=0$ است؛
+پس همان تناقض با $M\ne0$ به دست می‌آید. نتیجه: $M=0$.\hfill$\square$
 
-    {\footnotesize قرارداد شاخص‌ها در گام جایگذاری موقت است: \lr{L16-Q02}.}
+در حالت فرضی $M\ne0$، حلقه نیز ناصفر است؛ وارون‌پذیری $1-a_1$ همچنین $a_1\ne1$ را می‌دهد.
+پس هر دو پرسش «چرا؟»ی منبع با معیار واحد پاسخ داده می‌شوند.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 2 | item: quotient form of Nakayama and its proof
-\begin{frame}[t]{نتیجه‌ای از لم ناکایاما}
-    \label{lec16:nakayama-quotient}
-    \begin{corollary}
-        فرض کنید \(N\) زیرمدولی از \(M\)، و \(M/N\) با تولید متناهی باشد.
-        اگر \(I\) ایده‌آلی چپ از \(R\) باشد و
-        \[
-            I\subseteq J(R),\qquad N+IM=M,
-        \]
-        آنگاه \(M=N\).
-    \end{corollary}
-    \textbf{اثبات.} روی مدول خارج‌قسمت داریم
-    \[
-        I(M/N)=\frac{IM+N}{N}=\frac{M}{N}.
-    \]
-    از لم ناکایاما، \(M/N=0\)؛ بنابراین \(M=N\). \hfill\(\qed\)
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 2 | item: quotient corollary
+% Editorial: L16-E05 (quotient-action identity justified; only M/N needs finite generation).
+\begin{frame}{صورت خارج‌قسمتی ناکایاما}
+\label{lec16:nakayama-quotient}
+\begin{corollary}
+فرض کنید $N\leq M$، مدول $M/N$ با تولید متناهی، و $I\subseteq J(R)$ ایده‌آلی چپ باشد.
+اگر $N+IM=M$، آنگاه $N=M$.
+\end{corollary}
+\textbf{اثبات.} برای نگاشت طبیعی $q:M\to M/N$ داریم
+\[
+q\left(\sum_i a_i x_i\right)=\sum_i a_i(x_i+N),\qquad a_i\in I.
+\]
+پس $q(IM)=I(M/N)$ و بنابراین
+\[
+I(M/N)=\frac{IM+N}{N}=\frac{M}{N}.
+\]
+ناکایاما روی مدول با تولید متناهی $M/N$ می‌دهد $M/N=0$؛ پس $M=N$.\hfill$\square$
+
+در این نتیجه، با تولید متناهی بودن خود $M$ فرض نشده است.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: definition of exactness at the middle module
-\begin{frame}[t]{رشتهٔ دقیق}
-    \label{lec16:exact-at-middle}
-    \begin{definition}
-        فرض کنید \(A,B,C\) سه \(R\)-مدول و \(f,g\) دو همریختی باشند:
-        \[
-            A\xrightarrow{f}B\xrightarrow{g}C.
-        \]
-        رشتهٔ بالا را \textbf{دقیق} می‌گوییم هرگاه
-        \[
-            \operatorname{Im}f=\ker g.
-        \]
-    \end{definition}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: exactness at a middle object and finite exact sequence
+% Editorial: L16-E06 (the position of exactness and elementwise meaning explicit).
+\begin{frame}{دقت در یک جایگاه مشخص}
+\label{lec16:exact-at-middle}
+\begin{definition}
+دو همریختی $A\xrightarrow{f}B\xrightarrow{g}C$ در \textbf{جایگاه $B$ دقیق‌اند} اگر
+\[
+\operatorname{Im}f=\ker g.
+\]
+یعنی هر $f(a)$ به صفر می‌رود و هر $b$ که $g(b)=0$ باشد، پیش‌تصویری مانند $a$ با $f(a)=b$ دارد.
+\end{definition}
+در نتیجه $gf=0$ است.
+دنبالهٔ
+\[
+M_1\xrightarrow{f_1}M_2\xrightarrow{f_2}\cdots\xrightarrow{f_{k-1}}M_k
+\]
+را دقیق می‌گوییم اگر در هر جایگاه میانی دقیق باشد:
+\[
+\operatorname{Im}f_i=\ker f_{i+1}\qquad(1\leq i\leq k-2).
+\]
+برای دو انتهای بدون نگاشت ورودی یا خروجی، شرط اضافه‌ای منظور نیست.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: injectivity and surjectivity as exactness
-\begin{frame}[t]{دقت و یک‌به‌یکی یا پوشا بودن}
-    \label{lec16:exact-mono-epi}
-    \begin{remark}
-        اگر رشتهٔ
-        \[
-            0\xrightarrow{\varphi}A\xrightarrow{f}B
-        \]
-        دقیق باشد، آنگاه
-        \[
-            \ker f=\operatorname{Im}\varphi=0;
-        \]
-        پس \(f\) یک‌به‌یک است.
-    \end{remark}
-    \begin{remark}
-        اگر رشتهٔ \(B\xrightarrow{g}C\xrightarrow{\psi}0\) دقیق باشد،
-        \[
-            \operatorname{Im}g=\ker\psi=C;
-        \]
-        پس \(g\) پوشاست.
-    \end{remark}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: endpoint exactness and short exact sequences
+% Editorial: L16-E07 (if-and-only-if endpoint conditions and full short-exact criterion).
+\begin{frame}{صفرهای ابتدا و انتها چه می‌گویند؟}
+\label{lec16:exact-mono-epi}
+\label{lec16:short-exact-definition}
+نگاشت از صفر یا به صفر یکتاست. بنابراین
+\[
+0\longrightarrow A\xrightarrow{f}B\ \text{دقیق}
+\quad\Longleftrightarrow\quad\ker f=0
+\quad\Longleftrightarrow\quad f\ \text{یک‌به‌یک},
+\]
+\[
+B\xrightarrow{g}C\longrightarrow0\ \text{دقیق}
+\quad\Longleftrightarrow\quad\operatorname{Im}g=C
+\quad\Longleftrightarrow\quad g\ \text{پوشا}.
+\]
+\begin{definition}
+رشتهٔ $0\to A\xrightarrow{f}B\xrightarrow{g}C\to0$ را \textbf{دقیق کوتاه} می‌نامیم اگر
+در هر سه جایگاه $A,B,C$ دقیق باشد؛ معادلِ سه شرط
+\[
+f\text{ یک‌به‌یک},\qquad \operatorname{Im}f=\ker g,\qquad g\text{ پوشا}
+\]
+است.
+\end{definition}
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: exact sequence and short exact sequence definitions
-\begin{frame}[t]{رشتهٔ دقیق و رشتهٔ دقیق کوتاه}
-    \label{lec16:short-exact-definition}
-    \begin{definition}
-        دنبالهٔ
-        \[
-            M_1\xrightarrow{f_1}M_2\xrightarrow{f_2}M_3
-            \longrightarrow\cdots\xrightarrow{f_{k-1}}M_k
-        \]
-        را دقیق می‌گوییم هرگاه در هر جایگاه میانی،
-        \[
-            \operatorname{Im}f_i=\ker f_{i+1}.
-        \]
-    \end{definition}
-    \begin{definition}
-        رشتهٔ دقیقِ به صورت
-        \[
-            0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0
-        \]
-        را \textbf{رشتهٔ دقیق کوتاه} می‌نامیم.
-    \end{definition}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: nZ and canonical submodule quotient sequences
+% Editorial: L16-E08 (maps, scalar ring, n range and exactness checks).
+\begin{frame}{دو نمونهٔ طبیعی از رشتهٔ دقیق کوتاه}
+\label{lec16:short-exact-examples}
+\begin{example}
+برای هر $n\geq1$، در ردهٔ $\mathbb Z$-مدول‌ها داریم
+\[
+0\longrightarrow n\mathbb Z\xrightarrow{\,\iota\,}\mathbb Z
+\xrightarrow{\,q\,}\mathbb Z/n\mathbb Z\longrightarrow0,
+\]
+که $\iota$ شمول و $q(a)=a+n\mathbb Z$ است.
+شمول یک‌به‌یک، $q$ پوشا و $\ker q=n\mathbb Z=\operatorname{Im}\iota$ است.
+\end{example}
+\begin{example}
+برای هر زیرمدول $N\leq M$،
+\[
+0\longrightarrow N\xrightarrow{\,\iota\,}M
+\xrightarrow{\,q\,}M/N\longrightarrow0
+\]
+دقیق کوتاه است: $\ker q=N$، و شمول و نگاشت طبیعی به‌ترتیب یک‌به‌یک و پوشا هستند.
+\end{example}
+حالت‌های $N=0$ یا $N=M$ نیز در همین صورت می‌گنجند.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: nZ and submodule quotient short exact sequence examples
-\begin{frame}[t]{دو مثال از رشته‌های دقیق کوتاه}
-    \label{lec16:short-exact-examples}
-    \begin{example}
-        با نگاشت شمول و نگاشت طبیعی، رشتهٔ زیر دقیق کوتاه است:
-        \[
-            0\longrightarrow n\mathbb Z\lhook\joinrel\longrightarrow
-            \mathbb Z\longrightarrow\mathbb Z_n\longrightarrow0.
-        \]
-    \end{example}
-    \begin{example}
-        اگر \(N\) زیرمدولی از \(R\)-مدولِ \(M\) باشد، آنگاه
-        \[
-            0\longrightarrow N\lhook\joinrel\longrightarrow M
-            \longrightarrow M/N\longrightarrow0
-        \]
-        یک رشتهٔ دقیق کوتاه است.
-    \end{example}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: exact sequences attached to mono/epimorphisms
+% Editorial: L16-E09 (all maps named and kernels/images checked).
+\begin{frame}{رشته‌های دقیق حاصل از یک همریختی}
+\label{lec16:mono-epi-examples}
+\begin{example}
+اگر $f:M\to N$ یک‌به‌یک باشد، با نگاشت طبیعی $q$ داریم
+\[
+0\longrightarrow M\xrightarrow{f}N
+\xrightarrow{q}N/\operatorname{Im}f\longrightarrow0.
+\]
+زیرا $\ker q=\operatorname{Im}f$ و $q$ پوشاست.
+\end{example}
+\begin{example}
+اگر $f:M\to N$ پوشا باشد، با نگاشت شمول $\iota$ داریم
+\[
+0\longrightarrow\ker f\xrightarrow{\iota}M\xrightarrow{f}N\longrightarrow0.
+\]
+زیرا $\operatorname{Im}\iota=\ker f$ و $\iota$ یک‌به‌یک است.
+\end{example}
+اصطلاح‌های مونومورفیسم و اپی‌مورفیسم در اینجا به‌ترتیب همان همریختی یک‌به‌یک و پوشا هستند.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: short exact sequences attached to a monomorphism and an epimorphism
-\begin{frame}[t]{مثال‌های حاصل از یک همریختی}
-    \label{lec16:mono-epi-examples}
-    \begin{example}
-        اگر \(f:M\to N\) یک مونومورفیسم، یعنی همریختی یک‌به‌یک، باشد،
-        \[
-            0\longrightarrow M\xrightarrow{f}N
-            \longrightarrow N/\operatorname{Im}f\longrightarrow0
-        \]
-        دقیق است؛ نگاشت بعد از \(f\)، نگاشت طبیعی است.
-    \end{example}
-    \begin{example}
-        اگر \(f:M\to N\) یک اپی‌مورفیسم، یعنی همریختی پوشا، باشد،
-        \[
-            0\longrightarrow\ker f\longrightarrow M\xrightarrow{f}N
-            \longrightarrow0
-        \]
-        دقیق است.
-    \end{example}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: short five lemma
+% Editorial: L16-E10 (editable LTR diagram and both square identities).
+\begin{frame}{لم پنج‌تایی کوتاه}
+\label{lec16:short-five-lemma}
+فرض کنید هر دو سطر دقیق کوتاه و نمودار جابجایی باشد:
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+0\arrow[r]\&M\arrow[r,"f"]\arrow[d,"\alpha"']\&N\arrow[r,"g"]\arrow[d,"\beta"]\&K\arrow[r]\arrow[d,"\gamma"]\&0\\
+0\arrow[r]\&M'\arrow[r,"\varphi"']\&N'\arrow[r,"\psi"']\&K'\arrow[r]\&0
+\end{tikzcd}
+\end{LTR}
+جابجایی یعنی $\beta f=\varphi\alpha$ و $\gamma g=\psi\beta$.
+\begin{theorem}
+\begin{enumerate}
+\item اگر $\alpha,\gamma$ یک‌به‌یک باشند، $\beta$ یک‌به‌یک است.
+\item اگر $\alpha,\gamma$ پوشا باشند، $\beta$ پوشاست.
+\item اگر $\alpha,\gamma$ یکریختی باشند، $\beta$ یکریختی است.
+\end{enumerate}
+\end{theorem}
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: short five lemma diagram and three assertions
-\begin{frame}[t]{لم پنج‌تایی کوتاه}
-    \label{lec16:short-five-lemma}
-    فرض کنید نمودار زیر از \(R\)-مدول‌ها و همریختی‌ها جابجایی باشد و هر دو سطر آن دقیق کوتاه باشند:
-    \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-        0\arrow[r]\& M\arrow[r,"f"]\arrow[d,"\alpha"']
-        \& N\arrow[r,"g"]\arrow[d,"\beta"]
-        \& K\arrow[r]\arrow[d,"\gamma"]\&0\\
-        0\arrow[r]\& M'\arrow[r,"\varphi"']
-        \& N'\arrow[r,"\psi"']\& K'\arrow[r]\&0
-    \end{tikzcd}
-    \]
-    \begin{enumerate}
-        \item اگر \(\alpha,\gamma\) یک‌به‌یک باشند، \(\beta\) یک‌به‌یک است.
-        \item اگر \(\alpha,\gamma\) پوشا باشند، \(\beta\) پوشاست.
-        \item اگر \(\alpha,\gamma\) یکریختی باشند، \(\beta\) یکریختی است.
-    \end{enumerate}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4-5 | item: injectivity chase and preimage typo
+% Editorial: L16-E11; resolves L16-Q01 (f(m)=n is the correctly typed preimage).
+\begin{frame}{تعقیب نمودار: یک‌به‌یکیِ نگاشت میانی}
+\label{lec16:five-injective-preimage}
+\label{lec16:five-injective-end}
+فرض کنید $\alpha,\gamma$ یک‌به‌یک و $n\in N$ چنان باشد که $\beta(n)=0$.
+از مربع راست،
+\[
+\gamma g(n)=\psi\beta(n)=0.
+\]
+یک‌به‌یکیِ $\gamma$ می‌دهد $g(n)=0$. از دقت سطر بالا،
+\[
+n\in\ker g=\operatorname{Im}f
+\quad\Longrightarrow\quad \exists m\in M:\ f(m)=n.
+\]
+اکنون مربع چپ می‌دهد
+\[
+\varphi\alpha(m)=\beta f(m)=\beta(n)=0.
+\]
+چون $\varphi$ از دقت سطر پایین یک‌به‌یک است، $\alpha(m)=0$؛
+و چون $\alpha$ یک‌به‌یک است، $m=0$. پس $n=f(m)=0$ و $\ker\beta=0$.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF pages: 4-5 | item: proof of injectivity, from beta(n)=0 to n in Im f; red map-name inconsistency
-% AMBIGUITY[L16-Q01]: primary, PDF page 5, red proof after n in ker g = Im f writes g(m)=n; f(m)=n is used provisionally, not silently corrected.
-\begin{frame}[t]{لم پنج‌تایی کوتاه: یک‌به‌یکیِ \(\beta\)}
-    \label{lec16:five-injective-preimage}
-    فرض کنید \(\alpha,\gamma\) یک‌به‌یک باشند. برای \(n\in N\) با \(\beta(n)=0\)،
-    \[
-        0=\psi(0)=\psi\beta(n)=\gamma g(n).
-    \]
-    چون \(\ker\gamma=0\)، داریم
-    \[
-        g(n)=0\quad\Longrightarrow\quad n\in\ker g=\operatorname{Im}f.
-    \]
-    \begin{alertblock}{خوانش موقتِ یک نماد: \lr{L16-Q01}}
-        در این گام، رابطهٔ انتخاب پیش‌تصویر را به صورت
-        \(\exists m\in M:\ f(m)=n\) می‌خوانیم.
-        نماد دست‌نویس \(g(m)=n\) است؛ این اصلاح هنوز در انتظار تأیید است.
-    \end{alertblock}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 5 | item: surjectivity chase, lifting the right-hand image
+% Editorial: L16-E12 (domains and the correction term explicit).
+\begin{frame}{تعقیب نمودار: ابتدا مؤلفهٔ سمت راست را بلند می‌کنیم}
+\label{lec16:five-surjective-choices}
+فرض کنید $\alpha,\gamma$ پوشا و $n'\in N'$ دلخواه باشد.
+پوشایی $\gamma$ عنصری $k\in K$ می‌دهد که
+\[
+\gamma(k)=\psi(n').
+\]
+پوشایی $g$ از دقت سطر بالا، عنصری $n\in N$ می‌دهد که $g(n)=k$.
+پس از مربع راست داریم
+\[
+\psi\beta(n)=\gamma g(n)=\gamma(k)=\psi(n').
+\]
+در نتیجه
+\[
+n'-\beta(n)\in\ker\psi=\operatorname{Im}\varphi.
+\]
+بنابراین پیش‌تصویر اولیهٔ $n$ را می‌توان با عنصری از تصویر $f$ تصحیح کرد؛
+گام بعد این تصحیح را می‌سازد.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 5 | item: conclusion of the injectivity proof
-% AMBIGUITY[L16-Q01]: proof continuation uses the explicitly provisional preimage f(m)=n.
-\begin{frame}[t]{لم پنج‌تایی کوتاه: پایان اثبات یک‌به‌یکی}
-    \label{lec16:five-injective-end}
-    با خوانش موقتِ \(f(m)=n\) در گام قبل، جابجاییِ مربع چپ می‌دهد
-    \[
-        \varphi\alpha(m)=\beta f(m)=\beta(n)=0.
-    \]
-    از دقت سطر پایین، \(\varphi\) یک‌به‌یک است؛ پس
-    \[
-        \alpha(m)\in\ker\varphi=0\quad\Longrightarrow\quad\alpha(m)=0.
-    \]
-    چون \(\alpha\) یک‌به‌یک است،
-    \[
-        m=0\quad\Longrightarrow\quad n=f(m)=0.
-    \]
-    بنابراین \(\beta\) یک‌به‌یک است.
-    \medskip
-
-    \alert{این بازنویسیِ اثبات به خوانش موقتِ \lr{L16-Q01} وابسته است.}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: correction term and isomorphism conclusion
+% Editorial: L16-E13 (all choices and final image equality; linear inverse recall).
+\begin{frame}{تصحیح پیش‌تصویر و پایان لم پنج‌تایی کوتاه}
+\label{lec16:five-surjective-end}
+\label{lec16:five-isomorphism}
+از $n'-\beta(n)\in\operatorname{Im}\varphi$، یک $m'\in M'$ انتخاب کنید که
+\[
+\varphi(m')=n'-\beta(n).
+\]
+چون $\alpha$ پوشاست، $m\in M$ با $\alpha(m)=m'$ وجود دارد. مربع چپ می‌دهد
+\[
+n'-\beta(n)=\varphi\alpha(m)=\beta f(m),
+\]
+پس
+\[
+\boxed{\ n'=\beta\bigl(n+f(m)\bigr).\ }
+\]
+بنابراین $\beta$ پوشاست. اگر $\alpha,\gamma$ یکریختی باشند، دو قسمت قبل
+$\beta$ را هم یک‌به‌یک و هم پوشا می‌کنند؛ وارونِ یک همریختی خطیِ یک‌به‌یک و پوشا نیز خطی است.
+پس $\beta$ یکریختی است و قسمت سوم ثابت شد.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 5 | item: surjectivity proof, choices of k and n
-\begin{frame}[t]{لم پنج‌تایی کوتاه: پوشاییِ \(\beta\)}
-    \label{lec16:five-surjective-choices}
-    فرض کنید \(\alpha,\gamma\) پوشا باشند و \(n'\in N'\) دلخواه باشد.
-    چون \(\gamma\) پوشاست،
-    \[
-        \psi(n')\in K'\quad\Longrightarrow\quad
-        \exists k\in K:\ \gamma(k)=\psi(n').
-    \]
-    از دقت سطر بالا، \(g\) پوشاست؛ پس
-    \[
-        \exists n\in N:\quad g(n)=k.
-    \]
-    جابجاییِ مربع راست می‌دهد
-    \[
-        \psi\beta(n)=\gamma g(n)=\gamma(k)=\psi(n').
-    \]
-    در نتیجه
-    \[
-        n'-\beta(n)\in\ker\psi=\operatorname{Im}\varphi.
-    \]
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: isomorphic short exact sequences
+% Editorial: L16-E14 (sequence compatibility distinguished from an isolated module isomorphism).
+\begin{frame}{یکریختیِ رشته‌ها، همراه با سازگاری نگاشت‌ها}
+\label{lec16:equivalent-sequences}
+\begin{definition}
+دو رشتهٔ دقیق کوتاه را یکریخت می‌نامیم اگر یکریختی‌های $\alpha,\beta,\gamma$
+نمودار زیر را جابجایی کنند:
+\end{definition}
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+0\arrow[r]\&M\arrow[r,"f"]\arrow[d,"\alpha"']\&N\arrow[r,"g"]\arrow[d,"\beta"]\&K\arrow[r]\arrow[d,"\gamma"]\&0\\
+0\arrow[r]\&M'\arrow[r,"\varphi"']\&N'\arrow[r,"\psi"']\&K'\arrow[r]\&0
+\end{tikzcd}
+\end{LTR}
+پس علاوه بر یکریختیِ سه مدول، باید
+\[
+\beta f=\varphi\alpha,\qquad \gamma g=\psi\beta
+\]
+برقرار باشد. این سازگاری، جایگاه زیرمدول و نگاشت خارج‌قسمت را نیز منتقل می‌کند.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: completion of the surjectivity proof
-\begin{frame}[t]{لم پنج‌تایی کوتاه: پایان اثبات پوشایی}
-    \label{lec16:five-surjective-end}
-    عنصری \(m'\in M'\) وجود دارد که
-    \[
-        \varphi(m')=n'-\beta(n).
-    \]
-    چون \(\alpha\) پوشاست، برای یک \(m\in M\)، داریم \(\alpha(m)=m'\).
-    بنابراین
-    \[
-        n'-\beta(n)=\varphi(m')=\varphi\alpha(m)=\beta f(m),
-    \]
-    و در نتیجه
-    \[
-        n'=\beta(n)+\beta f(m)=\beta\bigl(n+f(m)\bigr).
-    \]
-    پس \(\beta\) پوشاست. \hfill\(\qed\)
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: splitting lemma, three conditions
+% Editorial: L16-E15 (section/retraction sides and sequence-compatible condition).
+\begin{frame}{شکافتن: وارونِ یک‌طرفه در کدام سمت؟}
+\label{lec16:splitting-lemma}
+رشتهٔ دقیق کوتاه $0\to M\xrightarrow{\varphi}K\xrightarrow{\psi}N\to0$ را در نظر بگیرید.
+\begin{theorem}
+سه شرط زیر هم‌ارزند:
+\begin{enumerate}
+\item $\psi$ دارای وارون راست است: $h:N\to K$ و $\psi h=\operatorname{id}_N$.
+\item $\varphi$ دارای وارون چپ است: $g:K\to M$ و $g\varphi=\operatorname{id}_M$.
+\item رشته با رشتهٔ طبیعی زیر یکریخت است:
+\[
+0\longrightarrow M\xrightarrow{i_1}M\oplus N\xrightarrow{\pi_2}N\longrightarrow0.
+\]
+\end{enumerate}
+\end{theorem}
+به $h$ یک \textbf{مقطع} برای $\psi$ و به $g$ یک \textbf{بازکِش} برای $\varphi$ می‌گوییم.
+شرط سوم یکریختیِ رشته‌ها را می‌خواهد؛ سازگاری با $\varphi,\psi$ بخشی از شرط است.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: part iii follows from parts i and ii
-% AMBIGUITY[L16-Q01]: the isomorphism conclusion cites part i, whose written proof uses the provisional map-name correction.
-\begin{frame}[t]{حالت یکریختی در لم پنج‌تایی کوتاه}
-    \label{lec16:five-isomorphism}
-    \begin{theorem}
-        در نمودار جابجاییِ دو رشتهٔ دقیق کوتاه، اگر \(\alpha\) و \(\gamma\)
-        یکریختی باشند، آنگاه \(\beta\) نیز یکریختی است.
-    \end{theorem}
-    \textbf{اثبات جزوه.} از قسمت‌های اول و دوم، \(\beta\) هم یک‌به‌یک و هم پوشاست.
-    \hfill\(\qed\)
-    \medskip
-
-    \begin{alertblock}{یادداشت بازنویسیِ اثبات: \lr{L16-Q01}}
-        متن اثبات قسمت اول با خوانش موقتِ نام نگاشت ثبت شده است؛
-        این ارجاع، تأیید نهاییِ آن نماد دست‌نویس نیست.
-    \end{alertblock}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: section gives lambda and a diagram
+% Editorial: L16-E16 (linearity and endpoint identities before invoking the five lemma).
+\begin{frame}{مقطع، نگاشت جمع مستقیم را می‌سازد}
+\label{lec16:split-right-map}
+فرض کنید $\psi h=\operatorname{id}_N$. تعریف کنید
+\[
+\lambda:M\oplus N\to K,\qquad\lambda(m,n)=\varphi(m)+h(n).
+\]
+این نگاشت خطی است، زیرا $\varphi,h$ خطی‌اند و عمل روی جمع مستقیم مؤلفه‌ای است.
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+0\arrow[r]\&M\arrow[r,"i_1"]\arrow[d,"\operatorname{id}_M"']\&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\lambda"]\&N\arrow[r]\arrow[d,"\operatorname{id}_N"]\&0\\
+0\arrow[r]\&M\arrow[r,"\varphi"']\&K\arrow[r,"\psi"']\&N\arrow[r]\&0
+\end{tikzcd}
+\end{LTR}
+سطر بالا دقیق است، چون $i_1(m)=(m,0)$ و $\pi_2(m,n)=n$؛
+سطر پایین همان رشتهٔ داده‌شده است.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: definition of equivalence of short exact sequences
-\begin{frame}[t]{یکریختیِ دو رشتهٔ دقیق کوتاه}
-    \label{lec16:equivalent-sequences}
-    \begin{definition}
-        دو رشتهٔ دقیق کوتاه را \textbf{یکریخت} می‌گوییم هرگاه یکریختی‌های
-        \(\alpha,\beta,\gamma\) وجود داشته باشند که نمودار زیر جابجایی شود:
-        \[
-        \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-            0\arrow[r]\& M\arrow[r,"f"]\arrow[d,"\alpha"']
-            \&N\arrow[r,"g"]\arrow[d,"\beta"]
-            \&K\arrow[r]\arrow[d,"\gamma"]\&0\\
-            0\arrow[r]\& M'\arrow[r,"\varphi"']
-            \&N'\arrow[r,"\psi"']\&K'\arrow[r]\&0
-        \end{tikzcd}
-        \]
-    \end{definition}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7-8 | item: both square computations and short five lemma
+% Editorial: L16-E17 (complete commutativity; exactness gives psi phi=0).
+\begin{frame}{دو مربعِ سازگار، یک یکریختی میانی}
+\label{lec16:split-right-squares}
+برای مربع چپ،
+\[
+\lambda i_1(m)=\lambda(m,0)=\varphi(m).
+\]
+برای مربع راست، از $\psi\varphi=0$ و $\psi h=\operatorname{id}_N$ داریم
+\[
+\begin{aligned}
+\psi\lambda(m,n)
+&=\psi\varphi(m)+\psi h(n)\\
+&=0+n=n=\pi_2(m,n).
+\end{aligned}
+\]
+پس نمودار جابجایی است. دو نگاشت انتهایی، همانی و بنابراین یکریختی‌اند؛
+لم پنج‌تایی کوتاه می‌دهد $\lambda$ یکریختی است.
+در نتیجه شرط اول، شرط سوم را نتیجه می‌دهد.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: splitting lemma, three equivalent conditions
-\begin{frame}[t]{قضیهٔ شکافتن رشتهٔ دقیق کوتاه}
-    \label{lec16:splitting-lemma}
-    رشتهٔ دقیق کوتاه زیر را در نظر بگیرید:
-    \[
-        0\longrightarrow M\xrightarrow{\varphi}K
-        \xrightarrow{\psi}N\longrightarrow0.
-    \]
-    \begin{theorem}
-        موارد زیر هم‌ارزند:
-        \begin{enumerate}
-            \item همریختیِ \(h:N\to K\) وجود دارد که \(\psi h=1_N\).
-            \item همریختیِ \(g:K\to M\) وجود دارد که \(g\varphi=1_M\).
-            \item رشتهٔ بالا با رشتهٔ دقیق کوتاهِ
-            \[
-                0\longrightarrow M\xrightarrow{i_1}M\oplus N
-                \xrightarrow{\pi_2}N\longrightarrow0
-            \]
-            یکریخت است.
-        \end{enumerate}
-    \end{theorem}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: sequence isomorphism produces a section
+% Editorial: L16-E18 (arbitrary endpoint isomorphisms retained and typed section formula).
+\begin{frame}{از یکریختیِ رشته‌ها به یک مقطع}
+\label{lec16:split-equivalence-right}
+\label{lec16:split-right-inverse}
+فرض کنید شرط سوم برقرار باشد. یکریختی‌های $\theta,\eta,T$ نمودار زیر را جابجایی می‌کنند:
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+0\arrow[r]\&M\arrow[r,"i_1"]\arrow[d,"\theta"']\&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\eta"]\&N\arrow[r]\arrow[d,"T"]\&0\\
+0\arrow[r]\&M\arrow[r,"\varphi"']\&K\arrow[r,"\psi"']\&N\arrow[r]\&0
+\end{tikzcd}
+\end{LTR}
+از مربع راست $\psi\eta=T\pi_2$؛ پس با $i_2(n)=(0,n)$،
+\[
+h:=\eta i_2T^{-1}:N\to K,\qquad
+\psi h=T\pi_2i_2T^{-1}=\operatorname{id}_N.
+\]
+بنابراین شرط سوم، شرط اول را می‌دهد؛ وارون $T$ دقیقاً برای سازگاری با نگاشتِ انتهایی لازم است.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: proof i implies iii, definition of lambda and diagram
-\begin{frame}[t]{از وارون راست تا شکافتن رشته}
-    \label{lec16:split-right-map}
-    فرض کنید \(\psi h=1_N\). همریختی زیر را تعریف می‌کنیم:
-    \[
-        \lambda:M\oplus N\longrightarrow K,
-        \qquad \lambda(m,n)=\varphi(m)+h(n).
-    \]
-    نمودار مورد نظر چنین است:
-    \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-        0\arrow[r]\& M\arrow[r,"i_1"]\arrow[d,"1_M"']
-        \&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\lambda"]
-        \&N\arrow[r]\arrow[d,"1_N"]\&0\\
-        0\arrow[r]\& M\arrow[r,"\varphi"']
-        \&K\arrow[r,"\psi"']\&N\arrow[r]\&0
-    \end{tikzcd}
-    \]
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: reversed sequence isomorphism produces a retraction
+% Editorial: L16-E19 (same endpoint notation, explicit inverse square and map types).
+\begin{frame}{از همان یکریختی، یک بازکِش می‌گیریم}
+\label{lec16:split-left-inverse}
+در نمودار قبل، مربع چپ می‌گوید $\eta i_1=\varphi\theta$.
+با گرفتن وارونِ یکریختی‌ها،
+\[
+\eta^{-1}\varphi=i_1\theta^{-1}.
+\]
+پس با تصویر $\pi_1:M\oplus N\to M$ تعریف کنید
+\[
+g:=\theta\pi_1\eta^{-1}:K\longrightarrow M.
+\]
+آنگاه
+\[
+g\varphi=\theta\pi_1\eta^{-1}\varphi
+=\theta\pi_1 i_1\theta^{-1}=\operatorname{id}_M.
+\]
+بنابراین شرط سوم، شرط دوم را نیز می‌دهد.
+تمام ترکیب‌ها با دامنه و هم‌دامنهٔ نمایش‌داده‌شده سازگارند؛
+$\theta$ اینجا از سطر بالا به پایین می‌رود، و وارونش در مربعِ برعکس ظاهر می‌شود.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF pages: 7-8 | item: commutative squares for lambda and application of short five lemma
-% AMBIGUITY[L16-Q01]: source invokes the short five lemma; its proof-transcription caveat is retained in the dependency note.
-\begin{frame}[t]{جابجاییِ نمودارِ \(\lambda\)}
-    \label{lec16:split-right-squares}
-    برای مربع چپ،
-    \[
-        \lambda i_1(m)=\lambda(m,0)=\varphi(m)=\varphi1_M(m).
-    \]
-    برای مربع راست،
-    \begin{align*}
-        \psi\lambda(m,n)
-            &=\psi\bigl(\varphi(m)+h(n)\bigr)\\
-            &=\psi\varphi(m)+\psi h(n)=0+n=n\\
-            &=1_N\pi_2(m,n).
-    \end{align*}
-    پس نمودار جابجایی است. چون \(1_M,1_N\) یکریختی‌اند، از لم پنج‌تایی کوتاه،
-    \(\lambda\) یکریختی است و شرط سوم برقرار می‌شود.
-    \medskip
-
-    {\footnotesize ارجاع به اثبات لم پیشین با یادداشت موقتِ \lr{L16-Q01} ثبت شده است.}
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: retraction produces lambda-prime
+% Editorial: L16-E20 (linearity and full diagram retained).
+\begin{frame}{بازکِش، نگاشت به جمع مستقیم را می‌سازد}
+\label{lec16:split-left-map}
+فرض کنید $g\varphi=\operatorname{id}_M$. تعریف کنید
+\[
+\lambda':K\to M\oplus N,\qquad \lambda'(k)=\bigl(g(k),\psi(k)\bigr).
+\]
+چون هر دو مؤلفه خطی‌اند، $\lambda'$ خطی است.
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+0\arrow[r]\&M\arrow[r,"\varphi"]\arrow[d,"\operatorname{id}_M"']\&K\arrow[r,"\psi"]\arrow[d,"\lambda'"]\&N\arrow[r]\arrow[d,"\operatorname{id}_N"]\&0\\
+0\arrow[r]\&M\arrow[r,"i_1"']\&M\oplus N\arrow[r,"\pi_2"']\&N\arrow[r]\&0
+\end{tikzcd}
+\end{LTR}
+هر دو سطر دقیق کوتاه‌اند. برای کاربرد لم پنج‌تایی، دو مربع را در گام بعد بررسی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: proof iii implies i, equivalence diagram
-\begin{frame}[t]{از یکریختیِ رشته‌ها تا وارون راست}
-    \label{lec16:split-equivalence-right}
-    فرض کنید شرط سوم برقرار باشد؛ پس یکریختی‌های \(\theta,\eta,T\) نمودار زیر را جابجایی می‌کنند:
-    \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-        0\arrow[r]\& M\arrow[r,"i_1"]\arrow[d,"\theta"']
-        \&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\eta"]
-        \&N\arrow[r]\arrow[d,"T"]\&0\\
-        0\arrow[r]\& M\arrow[r,"\varphi"']
-        \&K\arrow[r,"\psi"']\&N\arrow[r]\&0
-    \end{tikzcd}
-    \]
-    از مربع راست،
-    \[
-        T\pi_2=\psi\eta
-        \quad\Longrightarrow\quad
-        T\pi_2i_2=\psi\eta i_2.
-    \]
-    چون \(\pi_2i_2=1_N\)، داریم \(T=\psi\eta i_2\).
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: omitted square computations for lambda-prime
+% Editorial: L16-E21 (essential missing argument supplied).
+\begin{frame}{مربع‌های نگاشتِ ساخته‌شده از بازکِش}
+\label{lec16:split-left-squares}
+برای هر $m\in M$، از $g\varphi=\operatorname{id}_M$ و $\psi\varphi=0$ داریم
+\[
+\lambda'\varphi(m)=\bigl(g\varphi(m),\psi\varphi(m)\bigr)
+=(m,0)=i_1(m).
+\]
+برای هر $k\in K$ نیز
+\[
+\pi_2\lambda'(k)=\pi_2\bigl(g(k),\psi(k)\bigr)=\psi(k).
+\]
+پس هر دو مربع جابجایی‌اند. لم پنج‌تایی کوتاه با دو نگاشت همانی در انتها می‌دهد
+$\lambda'$ یکریختی است؛ بنابراین شرط دوم، شرط سوم را نتیجه می‌دهد.
+
+اکنون هر سه شرط هم‌ارزند: $1\Rightarrow3$، $3\Rightarrow1,2$ و $2\Rightarrow3$.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: construction of the right inverse of psi
-\begin{frame}[t]{ساختن وارون راستِ \(\psi\)}
-    \label{lec16:split-right-inverse}
-    از رابطهٔ \(T=\psi\eta i_2\) و یکریختی بودن \(T\)،
-    \[
-        \psi\eta i_2T^{-1}=1_N.
-    \]
-    در نتیجه با انتخاب
-    \[
-        h=\eta i_2T^{-1}:N\longrightarrow K,
-    \]
-    به دست می‌آوریم
-    \[
-        \psi h=1_N.
-    \]
-    پس شرط اول برقرار است. \hfill\(\qed\)
+% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: split exact definition and direct sum consequence
+% Editorial: L16-E22 (internal compatible decomposition and section injectivity justified).
+\begin{frame}{رشتهٔ شکافته، یک مکمل مشخص می‌دهد}
+\label{lec16:split-exact-definition}
+\begin{definition}
+رشتهٔ دقیق کوتاه $0\to M\xrightarrow{\varphi}K\xrightarrow{\psi}N\to0$
+را \textbf{شکافته} می‌نامیم اگر شرایط هم‌ارزِ قضیهٔ قبل برقرار باشند.
+\end{definition}
+اگر $h:N\to K$ مقطع باشد، $\psi h=\operatorname{id}_N$ یک‌به‌یکیِ $h$ را می‌دهد و
+\[
+\boxed{\ K=\varphi(M)\oplus h(N),\qquad K\cong M\oplus N.\ }
+\]
+\textbf{تولید:} برای هر $k\in K$،
+\[
+\psi\bigl(k-h\psi(k)\bigr)=0
+\quad\Longrightarrow\quad k-h\psi(k)\in\ker\psi=\varphi(M).
+\]
+\textbf{اشتراک صفر:} اگر $\varphi(m)=h(n)$، اعمال $\psi$ می‌دهد $0=n$؛
+پس عنصر مشترک صفر است.
+بنابراین مکملِ تصویرِ همان $\varphi$ ساخته می‌شود و $\psi$ روی $h(N)$ با $N$ یکریختی دارد.
 \end{frame}
 
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: proof iii implies ii, reverse equivalence diagram and construction of left inverse
-\begin{frame}[t]{از یکریختیِ رشته‌ها تا وارون چپ}
-    \label{lec16:split-left-inverse}
-    با برعکس کردن یکریختی‌های رشته‌ها، نمودار زیر جابجایی است:
-    \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-        0\arrow[r]\& M\arrow[r,"\varphi"]\arrow[d,"\eta_1"']
-        \&K\arrow[r,"\psi"]\arrow[d,"\eta_2"]
-        \&N\arrow[r]\arrow[d,"\eta_3"]\&0\\
-        0\arrow[r]\& M\arrow[r,"i_1"']
-        \&M\oplus N\arrow[r,"\pi_2"']\&N\arrow[r]\&0
-    \end{tikzcd}
-    \]
-    از مربع چپ،
-    \[
-        \eta_2\varphi=i_1\eta_1
-        \quad\Longrightarrow\quad
-        \pi_1\eta_2\varphi=\eta_1.
-    \]
-    بنابراین
-    \[
-        (\eta_1^{-1}\pi_1\eta_2)\varphi=1_M.
-    \]
-    پس \(g=\eta_1^{-1}\pi_1\eta_2\) وارون چپِ \(\varphi\) است.
-\end{frame}
-
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: proof ii implies iii, lambda-prime and diagram; commutativity referred to the preceding case
-% AMBIGUITY[L16-Q01]: the final isomorphism step invokes the short five lemma, with its provisional proof-transcription caveat.
-\begin{frame}[t]{از وارون چپ تا شکافتن رشته}
-    \label{lec16:split-left-map}
-    فرض کنید \(g:K\to M\) و \(g\varphi=1_M\). مانند حالت قبل تعریف می‌کنیم:
-    \[
-        \lambda':K\longrightarrow M\oplus N,
-        \qquad k\longmapsto\bigl(g(k),\psi(k)\bigr).
-    \]
-    همانند حالت قبل، نمودار زیر جابجایی است:
-    \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-        0\arrow[r]\& M\arrow[r,"\varphi"]\arrow[d,"1_M"']
-        \&K\arrow[r,"\psi"]\arrow[d,"\lambda'"]
-        \&N\arrow[r]\arrow[d,"1_N"]\&0\\
-        0\arrow[r]\& M\arrow[r,"i_1"']
-        \&M\oplus N\arrow[r,"\pi_2"']\&N\arrow[r]\&0
-    \end{tikzcd}
-    \]
-    از لم پنج‌تایی کوتاه، \(\lambda'\) یکریختی است؛ پس شرط سوم برقرار است.
-    {\footnotesize یادداشتِ بازنویسی اثبات لم پیشین: \lr{L16-Q01}.}
-\end{frame}
-
-% Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: split exact sequence definition and direct sum conclusion
-\begin{frame}[t]{رشتهٔ دقیق شکافته‌شده}
-    \label{lec16:split-exact-definition}
-    \begin{definition}
-        رشتهٔ دقیق کوتاهِ
-        \[
-            0\longrightarrow M\xrightarrow{\varphi}K
-            \xrightarrow{\psi}N\longrightarrow0
-        \]
-        را \textbf{شکافته‌شده} می‌گوییم هرگاه یکی از شرایط قضیهٔ قبل در آن صدق کند.
-    \end{definition}
-    در این صورت
-    \[
-        K\simeq M\oplus N.
-    \]
-\end{frame}
+% Frozen baseline draft preserved as historical editorial evidence.
+% \section{لم ناکایاما و رشته‌های دقیق}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: Nakayama lemma statement
+% \begin{frame}[t]{لم ناکایاما}
+%     \label{lec16:nakayama}
+%     \begin{theorem}[لم ناکایاما]
+%         فرض کنید \(R\) یک حلقه و \(I\) یک ایده‌آل چپ از \(R\) باشد که
+%         \[
+%             I\subseteq J(R).
+%         \]
+%         اگر \(M\) یک \(R\)-مدول با تولید متناهی باشد و
+%         \[
+%             IM=M,
+%         \]
+%         آنگاه \(M=0\).
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: minimal generating set and expression of m_1 in J(R)M
+% \begin{frame}[t]{اثبات ناکایاما: انتخاب مولدهای کمینه}
+%     \label{lec16:nakayama-minimal}
+%     مجموعهٔ مولد
+%     \[
+%         M=\langle m_1,m_2,\ldots,m_k\rangle
+%     \]
+%     را با کمترین تعداد ممکن انتخاب می‌کنیم. اگر \(M\ne0\)، آنگاه \(k\ge1\).
+%     چون
+%     \[
+%         M=IM\subseteq J(R)M\subseteq M,
+%     \]
+%     داریم \(M=J(R)M\). پس برای \(m_1\in M\)،
+%     \[
+%         m_1=r_1x_1+\cdots+r_tx_t,
+%         \qquad r_i\in J(R),\quad x_i\in M.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: expansion of x_i in the generators, substitution, and two-sidedness footnote
+% % AMBIGUITY[L16-Q02]: primary, PDF page 1, substitution ends with r_k alpha_{k1} after t summands; the upper limit t is an explicitly provisional index normalization.
+% \begin{frame}[t]{اثبات ناکایاما: جایگذاری مولدها}
+%     \label{lec16:nakayama-coefficients}
+%     هر \(x_i\) را بر حسب مولدها می‌نویسیم:
+%     \[
+%         x_i=\alpha_{i1}m_1+\cdots+\alpha_{ik}m_k,
+%         \qquad 1\le i\le t.
+%     \]
+%     با جایگذاری در رابطهٔ \(m_1\)،
+%     \[
+%         m_1=r'_1m_1+\beta_2m_2+\cdots+\beta_km_k,
+%         \qquad r'_1=\sum_{i=1}^{t}r_i\alpha_{i1}.
+%     \]
+%     چون \(J(R)\) ایده‌آلی دوطرفه است،
+%     \[
+%         r_i\alpha_{i1}\in J(R)\quad\Longrightarrow\quad r'_1\in J(R).
+%     \]
+%     {\footnotesize در جزوه بر دوطرفه بودن \(J(R)\) تأکید شده است.
+%     کرانِ جمع را موقتاً \(t\) خوانده‌ایم؛ جزوه در جایگذاری \(k\) نوشته است: \lr{L16-Q02}.}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 1 | item: invertibility of 1-r'_1, deletion of a generator, and contradiction
+% % AMBIGUITY[L16-Q02]: continuation uses the provisional t/k index normalization from the previous frame.
+% \begin{frame}[t]{اثبات ناکایاما: حذف یک مولد}
+%     \label{lec16:nakayama-contradiction}
+%     رابطهٔ قبل می‌دهد
+%     \[
+%         (1-r'_1)m_1=\beta_2m_2+\cdots+\beta_km_k.
+%     \]
+%     در جزوه ابتدا \(r'_1\ne1\) مطرح شده است. \alert{چرا؟}
+%     \par\medskip
+%     چون \(r'_1\in J(R)\)، عنصر \(1-r'_1\) وارون‌پذیر است.
+%     \alert{چرا؟}
+%     بنابراین
+%     \[
+%         m_1\in\langle m_2,\ldots,m_k\rangle,
+%         \qquad M=\langle m_2,\ldots,m_k\rangle.
+%     \]
+%     این با کمینه بودن تعداد مولدها تناقض دارد؛ پس \(M=0\).
+%     \hfill\(\qed\)
+%     \medskip
+% 
+%     {\footnotesize قرارداد شاخص‌ها در گام جایگذاری موقت است: \lr{L16-Q02}.}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 2 | item: quotient form of Nakayama and its proof
+% \begin{frame}[t]{نتیجه‌ای از لم ناکایاما}
+%     \label{lec16:nakayama-quotient}
+%     \begin{corollary}
+%         فرض کنید \(N\) زیرمدولی از \(M\)، و \(M/N\) با تولید متناهی باشد.
+%         اگر \(I\) ایده‌آلی چپ از \(R\) باشد و
+%         \[
+%             I\subseteq J(R),\qquad N+IM=M,
+%         \]
+%         آنگاه \(M=N\).
+%     \end{corollary}
+%     \textbf{اثبات.} روی مدول خارج‌قسمت داریم
+%     \[
+%         I(M/N)=\frac{IM+N}{N}=\frac{M}{N}.
+%     \]
+%     از لم ناکایاما، \(M/N=0\)؛ بنابراین \(M=N\). \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: definition of exactness at the middle module
+% \begin{frame}[t]{رشتهٔ دقیق}
+%     \label{lec16:exact-at-middle}
+%     \begin{definition}
+%         فرض کنید \(A,B,C\) سه \(R\)-مدول و \(f,g\) دو همریختی باشند:
+%         \[
+%             A\xrightarrow{f}B\xrightarrow{g}C.
+%         \]
+%         رشتهٔ بالا را \textbf{دقیق} می‌گوییم هرگاه
+%         \[
+%             \operatorname{Im}f=\ker g.
+%         \]
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: injectivity and surjectivity as exactness
+% \begin{frame}[t]{دقت و یک‌به‌یکی یا پوشا بودن}
+%     \label{lec16:exact-mono-epi}
+%     \begin{remark}
+%         اگر رشتهٔ
+%         \[
+%             0\xrightarrow{\varphi}A\xrightarrow{f}B
+%         \]
+%         دقیق باشد، آنگاه
+%         \[
+%             \ker f=\operatorname{Im}\varphi=0;
+%         \]
+%         پس \(f\) یک‌به‌یک است.
+%     \end{remark}
+%     \begin{remark}
+%         اگر رشتهٔ \(B\xrightarrow{g}C\xrightarrow{\psi}0\) دقیق باشد،
+%         \[
+%             \operatorname{Im}g=\ker\psi=C;
+%         \]
+%         پس \(g\) پوشاست.
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: exact sequence and short exact sequence definitions
+% \begin{frame}[t]{رشتهٔ دقیق و رشتهٔ دقیق کوتاه}
+%     \label{lec16:short-exact-definition}
+%     \begin{definition}
+%         دنبالهٔ
+%         \[
+%             M_1\xrightarrow{f_1}M_2\xrightarrow{f_2}M_3
+%             \longrightarrow\cdots\xrightarrow{f_{k-1}}M_k
+%         \]
+%         را دقیق می‌گوییم هرگاه در هر جایگاه میانی،
+%         \[
+%             \operatorname{Im}f_i=\ker f_{i+1}.
+%         \]
+%     \end{definition}
+%     \begin{definition}
+%         رشتهٔ دقیقِ به صورت
+%         \[
+%             0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0
+%         \]
+%         را \textbf{رشتهٔ دقیق کوتاه} می‌نامیم.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 3 | item: nZ and submodule quotient short exact sequence examples
+% \begin{frame}[t]{دو مثال از رشته‌های دقیق کوتاه}
+%     \label{lec16:short-exact-examples}
+%     \begin{example}
+%         با نگاشت شمول و نگاشت طبیعی، رشتهٔ زیر دقیق کوتاه است:
+%         \[
+%             0\longrightarrow n\mathbb Z\lhook\joinrel\longrightarrow
+%             \mathbb Z\longrightarrow\mathbb Z_n\longrightarrow0.
+%         \]
+%     \end{example}
+%     \begin{example}
+%         اگر \(N\) زیرمدولی از \(R\)-مدولِ \(M\) باشد، آنگاه
+%         \[
+%             0\longrightarrow N\lhook\joinrel\longrightarrow M
+%             \longrightarrow M/N\longrightarrow0
+%         \]
+%         یک رشتهٔ دقیق کوتاه است.
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: short exact sequences attached to a monomorphism and an epimorphism
+% \begin{frame}[t]{مثال‌های حاصل از یک همریختی}
+%     \label{lec16:mono-epi-examples}
+%     \begin{example}
+%         اگر \(f:M\to N\) یک مونومورفیسم، یعنی همریختی یک‌به‌یک، باشد،
+%         \[
+%             0\longrightarrow M\xrightarrow{f}N
+%             \longrightarrow N/\operatorname{Im}f\longrightarrow0
+%         \]
+%         دقیق است؛ نگاشت بعد از \(f\)، نگاشت طبیعی است.
+%     \end{example}
+%     \begin{example}
+%         اگر \(f:M\to N\) یک اپی‌مورفیسم، یعنی همریختی پوشا، باشد،
+%         \[
+%             0\longrightarrow\ker f\longrightarrow M\xrightarrow{f}N
+%             \longrightarrow0
+%         \]
+%         دقیق است.
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 4 | item: short five lemma diagram and three assertions
+% \begin{frame}[t]{لم پنج‌تایی کوتاه}
+%     \label{lec16:short-five-lemma}
+%     فرض کنید نمودار زیر از \(R\)-مدول‌ها و همریختی‌ها جابجایی باشد و هر دو سطر آن دقیق کوتاه باشند:
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%         0\arrow[r]\& M\arrow[r,"f"]\arrow[d,"\alpha"']
+%         \& N\arrow[r,"g"]\arrow[d,"\beta"]
+%         \& K\arrow[r]\arrow[d,"\gamma"]\&0\\
+%         0\arrow[r]\& M'\arrow[r,"\varphi"']
+%         \& N'\arrow[r,"\psi"']\& K'\arrow[r]\&0
+%     \end{tikzcd}
+%     \]
+%     \begin{enumerate}
+%         \item اگر \(\alpha,\gamma\) یک‌به‌یک باشند، \(\beta\) یک‌به‌یک است.
+%         \item اگر \(\alpha,\gamma\) پوشا باشند، \(\beta\) پوشاست.
+%         \item اگر \(\alpha,\gamma\) یکریختی باشند، \(\beta\) یکریختی است.
+%     \end{enumerate}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF pages: 4-5 | item: proof of injectivity, from beta(n)=0 to n in Im f; red map-name inconsistency
+% % AMBIGUITY[L16-Q01]: primary, PDF page 5, red proof after n in ker g = Im f writes g(m)=n; f(m)=n is used provisionally, not silently corrected.
+% \begin{frame}[t]{لم پنج‌تایی کوتاه: یک‌به‌یکیِ \(\beta\)}
+%     \label{lec16:five-injective-preimage}
+%     فرض کنید \(\alpha,\gamma\) یک‌به‌یک باشند. برای \(n\in N\) با \(\beta(n)=0\)،
+%     \[
+%         0=\psi(0)=\psi\beta(n)=\gamma g(n).
+%     \]
+%     چون \(\ker\gamma=0\)، داریم
+%     \[
+%         g(n)=0\quad\Longrightarrow\quad n\in\ker g=\operatorname{Im}f.
+%     \]
+%     \begin{alertblock}{خوانش موقتِ یک نماد: \lr{L16-Q01}}
+%         در این گام، رابطهٔ انتخاب پیش‌تصویر را به صورت
+%         \(\exists m\in M:\ f(m)=n\) می‌خوانیم.
+%         نماد دست‌نویس \(g(m)=n\) است؛ این اصلاح هنوز در انتظار تأیید است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 5 | item: conclusion of the injectivity proof
+% % AMBIGUITY[L16-Q01]: proof continuation uses the explicitly provisional preimage f(m)=n.
+% \begin{frame}[t]{لم پنج‌تایی کوتاه: پایان اثبات یک‌به‌یکی}
+%     \label{lec16:five-injective-end}
+%     با خوانش موقتِ \(f(m)=n\) در گام قبل، جابجاییِ مربع چپ می‌دهد
+%     \[
+%         \varphi\alpha(m)=\beta f(m)=\beta(n)=0.
+%     \]
+%     از دقت سطر پایین، \(\varphi\) یک‌به‌یک است؛ پس
+%     \[
+%         \alpha(m)\in\ker\varphi=0\quad\Longrightarrow\quad\alpha(m)=0.
+%     \]
+%     چون \(\alpha\) یک‌به‌یک است،
+%     \[
+%         m=0\quad\Longrightarrow\quad n=f(m)=0.
+%     \]
+%     بنابراین \(\beta\) یک‌به‌یک است.
+%     \medskip
+% 
+%     \alert{این بازنویسیِ اثبات به خوانش موقتِ \lr{L16-Q01} وابسته است.}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 5 | item: surjectivity proof, choices of k and n
+% \begin{frame}[t]{لم پنج‌تایی کوتاه: پوشاییِ \(\beta\)}
+%     \label{lec16:five-surjective-choices}
+%     فرض کنید \(\alpha,\gamma\) پوشا باشند و \(n'\in N'\) دلخواه باشد.
+%     چون \(\gamma\) پوشاست،
+%     \[
+%         \psi(n')\in K'\quad\Longrightarrow\quad
+%         \exists k\in K:\ \gamma(k)=\psi(n').
+%     \]
+%     از دقت سطر بالا، \(g\) پوشاست؛ پس
+%     \[
+%         \exists n\in N:\quad g(n)=k.
+%     \]
+%     جابجاییِ مربع راست می‌دهد
+%     \[
+%         \psi\beta(n)=\gamma g(n)=\gamma(k)=\psi(n').
+%     \]
+%     در نتیجه
+%     \[
+%         n'-\beta(n)\in\ker\psi=\operatorname{Im}\varphi.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: completion of the surjectivity proof
+% \begin{frame}[t]{لم پنج‌تایی کوتاه: پایان اثبات پوشایی}
+%     \label{lec16:five-surjective-end}
+%     عنصری \(m'\in M'\) وجود دارد که
+%     \[
+%         \varphi(m')=n'-\beta(n).
+%     \]
+%     چون \(\alpha\) پوشاست، برای یک \(m\in M\)، داریم \(\alpha(m)=m'\).
+%     بنابراین
+%     \[
+%         n'-\beta(n)=\varphi(m')=\varphi\alpha(m)=\beta f(m),
+%     \]
+%     و در نتیجه
+%     \[
+%         n'=\beta(n)+\beta f(m)=\beta\bigl(n+f(m)\bigr).
+%     \]
+%     پس \(\beta\) پوشاست. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: part iii follows from parts i and ii
+% % AMBIGUITY[L16-Q01]: the isomorphism conclusion cites part i, whose written proof uses the provisional map-name correction.
+% \begin{frame}[t]{حالت یکریختی در لم پنج‌تایی کوتاه}
+%     \label{lec16:five-isomorphism}
+%     \begin{theorem}
+%         در نمودار جابجاییِ دو رشتهٔ دقیق کوتاه، اگر \(\alpha\) و \(\gamma\)
+%         یکریختی باشند، آنگاه \(\beta\) نیز یکریختی است.
+%     \end{theorem}
+%     \textbf{اثبات جزوه.} از قسمت‌های اول و دوم، \(\beta\) هم یک‌به‌یک و هم پوشاست.
+%     \hfill\(\qed\)
+%     \medskip
+% 
+%     \begin{alertblock}{یادداشت بازنویسیِ اثبات: \lr{L16-Q01}}
+%         متن اثبات قسمت اول با خوانش موقتِ نام نگاشت ثبت شده است؛
+%         این ارجاع، تأیید نهاییِ آن نماد دست‌نویس نیست.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 6 | item: definition of equivalence of short exact sequences
+% \begin{frame}[t]{یکریختیِ دو رشتهٔ دقیق کوتاه}
+%     \label{lec16:equivalent-sequences}
+%     \begin{definition}
+%         دو رشتهٔ دقیق کوتاه را \textbf{یکریخت} می‌گوییم هرگاه یکریختی‌های
+%         \(\alpha,\beta,\gamma\) وجود داشته باشند که نمودار زیر جابجایی شود:
+%         \[
+%         \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%             0\arrow[r]\& M\arrow[r,"f"]\arrow[d,"\alpha"']
+%             \&N\arrow[r,"g"]\arrow[d,"\beta"]
+%             \&K\arrow[r]\arrow[d,"\gamma"]\&0\\
+%             0\arrow[r]\& M'\arrow[r,"\varphi"']
+%             \&N'\arrow[r,"\psi"']\&K'\arrow[r]\&0
+%         \end{tikzcd}
+%         \]
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: splitting lemma, three equivalent conditions
+% \begin{frame}[t]{قضیهٔ شکافتن رشتهٔ دقیق کوتاه}
+%     \label{lec16:splitting-lemma}
+%     رشتهٔ دقیق کوتاه زیر را در نظر بگیرید:
+%     \[
+%         0\longrightarrow M\xrightarrow{\varphi}K
+%         \xrightarrow{\psi}N\longrightarrow0.
+%     \]
+%     \begin{theorem}
+%         موارد زیر هم‌ارزند:
+%         \begin{enumerate}
+%             \item همریختیِ \(h:N\to K\) وجود دارد که \(\psi h=1_N\).
+%             \item همریختیِ \(g:K\to M\) وجود دارد که \(g\varphi=1_M\).
+%             \item رشتهٔ بالا با رشتهٔ دقیق کوتاهِ
+%             \[
+%                 0\longrightarrow M\xrightarrow{i_1}M\oplus N
+%                 \xrightarrow{\pi_2}N\longrightarrow0
+%             \]
+%             یکریخت است.
+%         \end{enumerate}
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 7 | item: proof i implies iii, definition of lambda and diagram
+% \begin{frame}[t]{از وارون راست تا شکافتن رشته}
+%     \label{lec16:split-right-map}
+%     فرض کنید \(\psi h=1_N\). همریختی زیر را تعریف می‌کنیم:
+%     \[
+%         \lambda:M\oplus N\longrightarrow K,
+%         \qquad \lambda(m,n)=\varphi(m)+h(n).
+%     \]
+%     نمودار مورد نظر چنین است:
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%         0\arrow[r]\& M\arrow[r,"i_1"]\arrow[d,"1_M"']
+%         \&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\lambda"]
+%         \&N\arrow[r]\arrow[d,"1_N"]\&0\\
+%         0\arrow[r]\& M\arrow[r,"\varphi"']
+%         \&K\arrow[r,"\psi"']\&N\arrow[r]\&0
+%     \end{tikzcd}
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF pages: 7-8 | item: commutative squares for lambda and application of short five lemma
+% % AMBIGUITY[L16-Q01]: source invokes the short five lemma; its proof-transcription caveat is retained in the dependency note.
+% \begin{frame}[t]{جابجاییِ نمودارِ \(\lambda\)}
+%     \label{lec16:split-right-squares}
+%     برای مربع چپ،
+%     \[
+%         \lambda i_1(m)=\lambda(m,0)=\varphi(m)=\varphi1_M(m).
+%     \]
+%     برای مربع راست،
+%     \begin{align*}
+%         \psi\lambda(m,n)
+%             &=\psi\bigl(\varphi(m)+h(n)\bigr)\\
+%             &=\psi\varphi(m)+\psi h(n)=0+n=n\\
+%             &=1_N\pi_2(m,n).
+%     \end{align*}
+%     پس نمودار جابجایی است. چون \(1_M,1_N\) یکریختی‌اند، از لم پنج‌تایی کوتاه،
+%     \(\lambda\) یکریختی است و شرط سوم برقرار می‌شود.
+%     \medskip
+% 
+%     {\footnotesize ارجاع به اثبات لم پیشین با یادداشت موقتِ \lr{L16-Q01} ثبت شده است.}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: proof iii implies i, equivalence diagram
+% \begin{frame}[t]{از یکریختیِ رشته‌ها تا وارون راست}
+%     \label{lec16:split-equivalence-right}
+%     فرض کنید شرط سوم برقرار باشد؛ پس یکریختی‌های \(\theta,\eta,T\) نمودار زیر را جابجایی می‌کنند:
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%         0\arrow[r]\& M\arrow[r,"i_1"]\arrow[d,"\theta"']
+%         \&M\oplus N\arrow[r,"\pi_2"]\arrow[d,"\eta"]
+%         \&N\arrow[r]\arrow[d,"T"]\&0\\
+%         0\arrow[r]\& M\arrow[r,"\varphi"']
+%         \&K\arrow[r,"\psi"']\&N\arrow[r]\&0
+%     \end{tikzcd}
+%     \]
+%     از مربع راست،
+%     \[
+%         T\pi_2=\psi\eta
+%         \quad\Longrightarrow\quad
+%         T\pi_2i_2=\psi\eta i_2.
+%     \]
+%     چون \(\pi_2i_2=1_N\)، داریم \(T=\psi\eta i_2\).
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: construction of the right inverse of psi
+% \begin{frame}[t]{ساختن وارون راستِ \(\psi\)}
+%     \label{lec16:split-right-inverse}
+%     از رابطهٔ \(T=\psi\eta i_2\) و یکریختی بودن \(T\)،
+%     \[
+%         \psi\eta i_2T^{-1}=1_N.
+%     \]
+%     در نتیجه با انتخاب
+%     \[
+%         h=\eta i_2T^{-1}:N\longrightarrow K,
+%     \]
+%     به دست می‌آوریم
+%     \[
+%         \psi h=1_N.
+%     \]
+%     پس شرط اول برقرار است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 8 | item: proof iii implies ii, reverse equivalence diagram and construction of left inverse
+% \begin{frame}[t]{از یکریختیِ رشته‌ها تا وارون چپ}
+%     \label{lec16:split-left-inverse}
+%     با برعکس کردن یکریختی‌های رشته‌ها، نمودار زیر جابجایی است:
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%         0\arrow[r]\& M\arrow[r,"\varphi"]\arrow[d,"\eta_1"']
+%         \&K\arrow[r,"\psi"]\arrow[d,"\eta_2"]
+%         \&N\arrow[r]\arrow[d,"\eta_3"]\&0\\
+%         0\arrow[r]\& M\arrow[r,"i_1"']
+%         \&M\oplus N\arrow[r,"\pi_2"']\&N\arrow[r]\&0
+%     \end{tikzcd}
+%     \]
+%     از مربع چپ،
+%     \[
+%         \eta_2\varphi=i_1\eta_1
+%         \quad\Longrightarrow\quad
+%         \pi_1\eta_2\varphi=\eta_1.
+%     \]
+%     بنابراین
+%     \[
+%         (\eta_1^{-1}\pi_1\eta_2)\varphi=1_M.
+%     \]
+%     پس \(g=\eta_1^{-1}\pi_1\eta_2\) وارون چپِ \(\varphi\) است.
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: proof ii implies iii, lambda-prime and diagram; commutativity referred to the preceding case
+% % AMBIGUITY[L16-Q01]: the final isomorphism step invokes the short five lemma, with its provisional proof-transcription caveat.
+% \begin{frame}[t]{از وارون چپ تا شکافتن رشته}
+%     \label{lec16:split-left-map}
+%     فرض کنید \(g:K\to M\) و \(g\varphi=1_M\). مانند حالت قبل تعریف می‌کنیم:
+%     \[
+%         \lambda':K\longrightarrow M\oplus N,
+%         \qquad k\longmapsto\bigl(g(k),\psi(k)\bigr).
+%     \]
+%     همانند حالت قبل، نمودار زیر جابجایی است:
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%         0\arrow[r]\& M\arrow[r,"\varphi"]\arrow[d,"1_M"']
+%         \&K\arrow[r,"\psi"]\arrow[d,"\lambda'"]
+%         \&N\arrow[r]\arrow[d,"1_N"]\&0\\
+%         0\arrow[r]\& M\arrow[r,"i_1"']
+%         \&M\oplus N\arrow[r,"\pi_2"']\&N\arrow[r]\&0
+%     \end{tikzcd}
+%     \]
+%     از لم پنج‌تایی کوتاه، \(\lambda'\) یکریختی است؛ پس شرط سوم برقرار است.
+%     {\footnotesize یادداشتِ بازنویسی اثبات لم پیشین: \lr{L16-Q01}.}
+% \end{frame}
+% 
+% % Source: sources/lectures/16 Nakayama Lemma and Exact sequences .pdf | PDF page: 9 | item: split exact sequence definition and direct sum conclusion
+% \begin{frame}[t]{رشتهٔ دقیق شکافته‌شده}
+%     \label{lec16:split-exact-definition}
+%     \begin{definition}
+%         رشتهٔ دقیق کوتاهِ
+%         \[
+%             0\longrightarrow M\xrightarrow{\varphi}K
+%             \xrightarrow{\psi}N\longrightarrow0
+%         \]
+%         را \textbf{شکافته‌شده} می‌گوییم هرگاه یکی از شرایط قضیهٔ قبل در آن صدق کند.
+%     \end{definition}
+%     در این صورت
+%     \[
+%         K\simeq M\oplus N.
+%     \]
+% \end{frame}
