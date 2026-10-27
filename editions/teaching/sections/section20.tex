@@ -1,20 +1,19 @@
-\section{ضرب تانسوری: دومدول‌ها و یکریختی‌های طبیعی}
+\section{ضرب تانسوری: دومدول‌ها و شرکت‌پذیری}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: definition of an R-S bimodule
-\begin{frame}[t]{دومدول}
+\begin{frame}{دومدول: دو عملِ سازگار}
 \label{lec20:bimodule}
+% Editorial: L20-E01 (both unital actions and the commuting condition explicit).
+در این جلسه، حلقه‌ها یکدار و تمام عمل‌های چپ و راست یکانی‌اند؛ جابجایی فقط با فرض صریح است.
 \begin{definition}
-فرض کنید \(R\) و \(S\) دو حلقه باشند. گروه آبلی \(A\) را یک
-\textbf{\(R\)-\(S\) دومدول} \lr{(bimodule)} می‌گوییم هرگاه \(A\) یک
-\(R\)-مدول چپ و یک \(S\)-مدول راست باشد و
+گروه آبلی $A$ یک \textbf{دومدولِ $R$-$S$} است اگر هم مدول چپِ $R$ و هم مدول راستِ $S$ باشد و
 \[
-    (ra)s=r(as)\qquad(a\in A,\ r\in R,\ s\in S).
+(ra)s=r(as)\qquad(r\in R,\ a\in A,\ s\in S).
 \]
-دومدول \(A\) را با نماد \({}_R A_S\) نمایش می‌دهیم.
+نماد آن ${}_R A_S$ است و $1_Ra=a=a1_S$.
 \end{definition}
-\begin{remark}
-داشتن یک ساختار مدول چپ و یک ساختار مدول راست روی یک گروه آبلی، لزوماً آن را دومدول نمی‌کند.
-\end{remark}
+داشتنِ دو ساختار به‌تنهایی کافی نیست؛ شرطِ بالا می‌گوید عمل‌های چپ و راست با هم جابجا می‌شوند.
+همریختیِ دومدول، نگاشتِ جمع‌پذیری است که هر دو عمل را حفظ کند.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: separate left and transpose-right actions on M_2(R)
@@ -37,20 +36,43 @@
     (X\cdot Z_1)\cdot Z_2
     =Z_2^tZ_1^tX=(Z_1Z_2)^tX=X\cdot(Z_1Z_2).
 \]
+% Editorial: L20-E02 (unit and distributivities for the twisted right action).
+توزیع‌پذیری از خطی بودنِ ترانهاده و ضرب ماتریسی می‌آید؛ $X\cdot1=1^tX=X$.
+عمل چپ نیز عملِ منظم و یکانی است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: failure of compatibility of the two matrix actions
-\begin{frame}[t]{ناسازگاری دو عمل}
+\begin{frame}{نمونهٔ صریحِ ناسازگاری}
 \label{lec20:matrix-incompatibility}
-برای دو عملِ تعریف‌شده داریم
+% Editorial: L20-E02 (a concrete witness, not merely noncommutative expressions).
+در دو عملِ قبل،
 \[
-    (Y\cdot X)\cdot Z=(YX)\cdot Z=Z^tYX,
+(Y\cdot X)\cdot Z=Z^tYX,\qquad Y\cdot(X\cdot Z)=YZ^tX.
 \]
-ولی
+برای $X=I_2$، $Y=E_{12}$ و $Z=E_{11}$ داریم
 \[
-    Y\cdot(X\cdot Z)=Y\cdot(Z^tX)=YZ^tX.
+Z^tYX=E_{11}E_{12}=E_{12}\neq0,
+\qquad YZ^tX=E_{12}E_{11}=0.
 \]
-این دو عبارت لزوماً برابر نیستند. پس \(A\) با این دو عمل، یک \(R\)-\(S\) دومدول نیست.
+پس این دو ساختار، دومدول نمی‌سازند؛ هرچند هر کدام جداگانه یک ساختار مدولی درست است.
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF pages: 2-3 | item: principle needed to pass from pure-tensor calculations to all elements
+\begin{frame}{یادآوری: تانسورهای خالص مولدند}
+\label{lec20:pure-generators}
+% Editorial: L20-E03 (justify every later extension from pure tensors).
+برای مدول راستِ $A_R$ و مدول چپِ ${}_R B$، حاصل $A\otimes_R B$ در حالت کلی
+یک \textbf{گروه آبلی} است. از \hyperlink{lec19:tensor-definition}{ساخت جلسهٔ ۱۹}، هر عضو را می‌توان نوشت
+\[
+x=\sum_{i=1}^k a_i\otimes b_i.
+\]
+علامت منفی در یک عامل جذب می‌شود: $-(a\otimes b)=(-a)\otimes b$.
+\begin{block}{اصلِ بررسی روی مولدها}
+دو همریختیِ گروهی که روی همهٔ $a\otimes b$ها برابر باشند، روی تمامِ گروه برابرند.
+برای ساختِ یک نگاشت با فرمول روی تانسورهای خالص، ابتدا باید جمع‌پذیری و شرطِ
+موازنه را بررسی و خاصیت جهانی را اعمال کرد.
+\end{block}
+تانسور خالص لزوماً نمایشِ یکتایی ندارد؛ فرمول به‌تنهایی خوش‌تعریفی را ثابت نمی‌کند.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 2 | item: left S action and induced S-linear tensor morphism
@@ -77,6 +99,7 @@
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 2 | item: balanced map alpha_s
 \begin{frame}[t]{خوش‌تعریف بودن عمل چپ}
 \label{lec20:alpha-balanced}
+% Editorial: L20-E04 (balance uses exactly the commuting bimodule actions).
 \textbf{اثبات.} برای \(s\in S\)، تابع زیر را در نظر بگیرید:
 \[
     \alpha_s:A\times B\longrightarrow A\otimes_R B,
@@ -99,28 +122,29 @@
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 3 | item: universal map alpha-bar and left module axioms
-\begin{frame}[t]{اصول مدولی برای عمل القایی}
+\begin{frame}{از نگاشتِ جهانی تا عملِ چپ}
 \label{lec20:left-module-axioms}
-خاصیت جهانی، همریختی گروهی زیر را به دست می‌دهد:
+% Editorial: L20-E04 (all action axioms, including the identity, then pure-generation extension).
+خاصیت جهانی برای $\alpha_s$، همریختیِ گروهی $L_s$ را می‌دهد:
 \[
-    \overline{\alpha_s}:A\otimes_R B\longrightarrow A\otimes_R B,
-    \qquad a\otimes b\longmapsto (sa)\otimes b.
+L_s:A\otimes_R B\to A\otimes_R B,\qquad L_s(a\otimes b)=(sa)\otimes b.
 \]
-تعریف می‌کنیم \(s\cdot x=\overline{\alpha_s}(x)\). در این صورت
+تعریف کنید $s\cdot x=L_s(x)$. روی مولدها داریم
 \[
 \begin{aligned}
-s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
-  &=s_1\cdot\bigl((s_2a)\otimes b\bigr)\\
-  &=(s_1(s_2a))\otimes b\\
-  &=((s_1s_2)a)\otimes b=(s_1s_2)\cdot(a\otimes b).
+L_sL_t(a\otimes b)&=(s(ta))\otimes b=L_{st}(a\otimes b),\\
+L_{s+t}(a\otimes b)&=(sa+ta)\otimes b=(L_s+L_t)(a\otimes b),\\
+L_1(a\otimes b)&=a\otimes b.
 \end{aligned}
 \]
-سایر اصول مدولی نیز به همین صورت نتیجه می‌شوند.
+این‌ها برابریِ همریختی‌های گروهی‌اند؛ پس روی تمامِ تانسور برقرارند.
+از جمع‌پذیریِ $L_s$ نیز $s(x+y)=sx+sy$ می‌آید. در نتیجه عمل، یکانی و مدولی است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 3 | item: S-linearity of f tensor g
 \begin{frame}[t]{همریختی القایی و عمل چپ}
 \label{lec20:left-tensor-morphism}
+% Editorial: L20-E04 (use generation to extend S-linearity to arbitrary tensors).
 تابع \(f\otimes g\) قبلاً به عنوان همریختی گروهی تعریف شده است. برای نشان دادن \(S\)-خطی بودن آن داریم
 \[
 \begin{aligned}
@@ -132,6 +156,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
   &=s\cdot(f\otimes g)(a\otimes b).
 \end{aligned}
 \]
+این برابری روی مولدها، به کمک جمع‌پذیریِ دو طرف، برای همهٔ عناصر برقرار است.
 \hfill\(\qed\)
 \end{frame}
 
@@ -154,54 +179,76 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 یک همریختی \(S\)-مدولی است.
 \end{enumerate}
 \end{theorem}
-\textbf{اثبات.} کاملاً مشابه قضیهٔ قبل است.
+اثباتِ موازنه و ترتیبِ ضربِ راست را در ادامه بررسی می‌کنیم.
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF page: 4 | item: completion of the analogous right-action proof
+\begin{frame}{بررسیِ عملِ راست و همریختیِ آن}
+\label{lec20:right-action-proof}
+% Editorial: L20-E05 (right action order and bimodule compatibility, not an unproved analogy).
+برای $s\in S$، تابعِ $\beta_s(c,d)=c\otimes ds$ جمع‌پذیر است و
+\[
+\beta_s(cr,d)=cr\otimes ds=c\otimes r(ds)=c\otimes (rd)s=\beta_s(c,rd).
+\]
+پس همریختیِ گروهی $R_s$ با $R_s(c\otimes d)=c\otimes ds$ داریم.
+برای $x=c\otimes d$،
+\[
+(xs)t=c\otimes (ds)t=c\otimes d(st)=x(st),\qquad x1=x.
+\]
+توزیع‌پذیری‌ها از جمع‌پذیری و $d(s+t)=ds+dt$ می‌آیند؛ اصل مولدها آن‌ها را به همهٔ $x$ها می‌برد.
+همچنین
+\[
+(h\otimes k)((c\otimes d)s)=h(c)\otimes k(ds)
+=h(c)\otimes k(d)s=((h\otimes k)(c\otimes d))s.
+\]
+پس $h\otimes k$ راست‌خطی است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 5 | item: bilinear map over a commutative ring
-\begin{frame}[t]{تابع دوخطی روی حلقهٔ جابجایی}
+\begin{frame}{دوخطی بودن بر حلقهٔ جابجایی}
 \label{lec20:bilinear-map}
+% Editorial: L20-E06 (define the canonical right action before writing ar).
+اگر $R$ جابجایی و $A$ مدول چپ باشد، عملِ راستِ $ar:=ra$، آن را دومدولِ $R$-$R$ می‌کند:
+\[
+(ar)s=s(ra)=(sr)a=(rs)a=a(rs),\qquad (ra)s=r(as).
+\]
+همین قرارداد برای $B$ و $C$ به کار می‌رود.
 \begin{definition}
-فرض کنید \(R\) حلقه‌ای جابجایی و \(A,B,C\) سه \(R\)-مدول باشند.
-تابع \(f:A\times B\to C\) را \textbf{دوخطی} می‌گوییم هرگاه
+تابعِ $f:A\times B\to C$ \textbf{دوخطی} است اگر در هر متغیر جمع‌پذیر باشد و
 \[
-    f(a_1+a_2,b)=f(a_1,b)+f(a_2,b),
-\]
-\[
-    f(a,b_1+b_2)=f(a,b_1)+f(a,b_2),
-\]
-و برای هر \(r\in R\)،
-\[
-    f(ar,b)=r f(a,b)=f(a,rb).
+f(ra,b)=r f(a,b)=f(a,rb)\qquad(r\in R).
 \]
 \end{definition}
+چنین تابعی به‌ویژه $R$-موازنه است، چون $ar=ra$.
+عملِ القایی روی تانسور نیز $r(a\otimes b)=(ra)\otimes b=a\otimes rb$ است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 5 | item: R-linear universal property for a bilinear map
-\begin{frame}[t]{خاصیت جهانی برای تابع دوخطی}
+\begin{frame}{خاصیت جهانی در ردهٔ مدول‌ها}
 \label{lec20:linear-universal-property}
-\begin{theorem}
-اگر \(R\) جابجایی و \(f:A\times B\to C\) دوخطی باشد، یک همریختی یکتای \(R\)-مدولی
+% Editorial: L20-E07 (linearity and uniqueness on all elements; typed universal triangle).
+اگر $R$ جابجایی و $f:A\times B\to C$ دوخطی باشد، خاصیت جهانیِ گروهی،
+همریختیِ یکتای $\bar f$ با $\bar f(a\otimes b)=f(a,b)$ را می‌دهد.
+این نگاشت $R$-خطی است، زیرا
 \[
-    \bar f:A\otimes_R B\longrightarrow C
+\bar f(r(a\otimes b))=f(ra,b)=r f(a,b)=r\bar f(a\otimes b),
 \]
-وجود دارد که \(\bar f(a\otimes b)=f(a,b)\).
-\end{theorem}
-\textbf{اثبات.} خاصیت جهانیِ گروهی، \(\bar f\) را می‌دهد. چون \(R\) جابجایی است، ساختارهای مدولیِ لازم را داریم و
-\[
-\begin{aligned}
-\bar f\bigl(r\cdot(a\otimes b)\bigr)
- &=\bar f(ra\otimes b)=f(ra,b)\\
- &=f(ar,b)=r f(a,b)=r\bar f(a\otimes b).
-\end{aligned}
-\]
-\hfill\(\qed\)
+و دو طرف نسبت به تانسور جمع‌پذیرند. یکتاییِ گروهی، یکتایی در میان نگاشت‌های خطی را نیز می‌دهد.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1.2){$A\times B$};\node(b)at(5,1.2){$C$};\node(c)at(0,0){$A\otimes_R B$};
+\draw[->](a)--node[above]{$f$}(b);\draw[->](a)--node[left]{$\tau$}(c);
+\draw[->,dashed](c)--node[below right]{$\bar f\quad R\text{-linear}$}(b);
+\end{tikzpicture}\end{LTR}
+نگاشتِ $\tau(a,b)=a\otimes b$ دوخطی است؛ پیکانِ شکسته یکتا است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 6 | item: unit isomorphisms and balanced multiplication map
 \begin{frame}[t]{ضرب تانسوری با حلقه}
 \label{lec20:unit-isomorphisms}
+% Editorial: L20-E08 (unitality and the left/right module sides explicit).
 \begin{theorem}
-برای مدول‌های \(A_R\) و \({}_R B\)، یکریختی‌های مدولی زیر برقرارند:
+برای مدول‌های \(A_R\) و \({}_R B\)، یکریختیِ اول، مدولِ چپ و یکریختیِ دوم، مدولِ راست است:
 \[
     R\otimes_R B\cong B,\qquad A\otimes_R R\cong A.
 \]
@@ -221,6 +268,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 6 | item: linearity of multiplication-induced map
 \begin{frame}[t]{خطی بودن نگاشتِ ضرب}
 \label{lec20:unit-map-linear}
+% Editorial: L20-E08 (regular bimodule action, then extend by additivity).
 برای \(r'\in R\) داریم
 \[
 \begin{aligned}
@@ -237,6 +285,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 7 | item: inverse g and compositions; second unit isomorphism similar
 \begin{frame}[t]{وارون نگاشتِ ضرب}
 \label{lec20:unit-inverse}
+% Editorial: L20-E08 (both inverse identities; pure tensors generate).
 بگذارید \(g:B\to R\otimes_R B\)، \(g(b)=1\otimes b\). آنگاه
 \[
     g(b_1+b_2)=1\otimes(b_1+b_2)=g(b_1)+g(b_2),
@@ -251,14 +300,38 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 \[
     g\bar f(r\otimes b)=g(rb)=1\otimes rb=r\otimes b.
 \]
-پس \(\bar f\) و \(g\) وارون یکدیگرند. اثبات یکریختی دوم دقیقاً مشابه است. \hfill\(\qed\)
+پس $\bar f$ و $g$ وارون‌اند؛ برابریِ دوم روی مولدهاست، پس روی کل تانسور برقرار است. \hfill\(\qed\)
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF pages: 6-7 | item: completion of the second unit isomorphism
+\begin{frame}{یکریختیِ واحد در سمتِ راست}
+\label{lec20:right-unit-proof}
+% Editorial: L20-E08 (prove the stated right-module isomorphism, with both inverses).
+برای $A_R$، تابعِ $v(a,r)=ar$ جمع‌پذیر و موازنه است:
+$v(as,r)=(as)r=a(sr)=v(a,sr)$. پس
+\[
+\nu:A\otimes_R R\to A,\quad \nu(a\otimes r)=ar
+\]
+داریم. از $\nu((a\otimes r)s)=a(rs)=(ar)s$ و مولدها، راست‌خطی است.
+وارون، $\eta(a)=a\otimes1$ است؛ جمع‌پذیر و راست‌خطی، زیرا
+\[
+\eta(as)=as\otimes1=a\otimes s=(a\otimes1)s.
+\]
+همچنین $\nu\eta(a)=a$ و $\eta\nu(a\otimes r)=ar\otimes1=a\otimes r$؛ پس دو نگاشت وارون‌اند.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$A\otimes_R R$};\node(b)at(5,0){$A$};
+\draw[->,bend left=16](a)to node[above]{$\nu:a\otimes r\mapsto ar$}(b);
+\draw[->,bend left=16](b)to node[below]{$\eta:a\mapsto a\otimes1$}(a);
+\end{tikzpicture}\end{LTR}
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 7 | item: comparison of Q tensor Q over Z and over Q
 \begin{frame}[t]{دو حلقهٔ پایه برای یک مثال}
 \label{lec20:rational-examples}
+% Editorial: L20-E08 (retain the earlier Z-result alongside the distinct Q-unit result).
 \begin{example}
-قبلاً دیدیم که به عنوان \(\mathbb Z\)-مدول،
+در \hyperlink{lec19:q-tensor-q-map}{مثالِ جلسهٔ ۱۹} دیدیم که به عنوان \(\mathbb Z\)-مدول،
 \[
     \mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q.
 \]
@@ -272,6 +345,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: tensoring an exact sequence need not preserve initial zero
 \begin{frame}[t]{ضرب تانسوری و صفرِ ابتدای رشته}
 \label{lec20:exactness-example}
+% Editorial: L20-E09 (nonzero domain verified before rejecting injectivity).
 رشتهٔ دقیق زیر را در نظر بگیرید:
 \[
     0\longrightarrow\mathbb Z\xrightarrow{\ f\ }\mathbb Z
@@ -293,6 +367,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: vanishing of f tensor identity and failure of injectivity
 \begin{frame}[t]{از بین رفتن یک‌به‌یکی بودن}
 \label{lec20:noninjective-tensor-map}
+% Editorial: L20-E09 (zero on generators means zero on the full tensor).
 برای \(a\in\mathbb Z\) و \(b\in\mathbb Z_2\)،
 \[
 \begin{aligned}
@@ -308,53 +383,94 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 بنابراین \(f\otimes1\) یک‌به‌یک نیست و صفرِ ابتدای رشته حفظ نشده است.
 \end{frame}
 
+% Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: visual meaning of the exactness counterexample
+\begin{frame}{نگاشتِ تزریقی، پس از تانسور صفر می‌شود}
+\label{lec20:exactness-square}
+% Editorial: L20-E09 (typed square; the unit maps show the domain is nonzero).
+$f:\mathbb Z\to\mathbb Z$ با $f(a)=2a$ یک‌به‌یک است، ولی $f\otimes1$ صفر است.
+پیکان‌های عمودی، یکریختیِ واحد $\mu(a\otimes\bar b)=\overline{ab}$ هستند:
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1.4){$\mathbb Z\otimes_{\mathbb Z}\mathbb Z_2$};\node(b)at(5.8,1.4){$\mathbb Z\otimes_{\mathbb Z}\mathbb Z_2$};
+\node(c)at(0,0){$\mathbb Z_2$};\node(d)at(5.8,0){$\mathbb Z_2$};
+\draw[->](a)--node[above]{$f\otimes1=0$}(b);\draw[->](c)--node[below]{$0$}(d);
+\draw[->](a)--node[left]{$\mu\ (\cong)$}(c);\draw[->](b)--node[right]{$\mu\ (\cong)$}(d);
+\end{tikzpicture}\end{LTR}
+هر دو مسیر $a\otimes\bar b$ را به $\overline{2ab}=0$ می‌برند.
+چون دامنه با $\mathbb Z_2\neq0$ یکریخت است، نگاشتِ صفر تزریقی نیست.
+این امر با راست‌دقیق بودنِ تانسور تناقضی ندارد؛ فقط تزریقِ ابتدای رشته از دست می‌رود.
+\end{frame}
+
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: quotient tensor theorem for a right ideal and a left module
-\begin{frame}[t]{ضرب تانسوریِ خارج‌قسمتِ حلقه}
+\begin{frame}{تانسورِ خارج‌قسمت به یک ایده‌آل راست}
 \label{lec20:quotient-tensor}
+% Editorial: L20-E10 (IM is an additive subgroup for a merely right ideal).
+$I$ ایده‌آل راستِ $R$ و ${}_R M$ مدول چپ باشد. $R/I$ با عملِ
+$(r+I)s=rs+I$ مدول راست است؛ خوش‌تعریفی از $Is\subseteq I$ می‌آید.
+در این بخش، $IM$ یعنی \textbf{زیرگروه جمعی}ِ
+\[
+IM=\left\{\sum_{t=1}^k a_t y_t:\ k\geq0,\ a_t\in I,\ y_t\in M\right\}.
+\]
+تفریق نیز در این مجموعه است، چون $-a_t\in I$.
 \begin{theorem}
-فرض کنید \(R\) یک حلقه، \(I\) یک ایده‌آل راستِ \(R\) و \(M\) یک \(R\)-مدول چپ باشد. آنگاه به عنوان \(\mathbb Z\)-مدول،
+یکریختیِ گروه‌های آبلیِ زیر برقرار است:
 \[
-    (R/I)\otimes_R M\cong M/IM.
+(R/I)\otimes_R M\cong M/IM.
 \]
-اگر \(R\) جابجایی باشد، این یکریختی، \(R\)-مدولی است.
+اگر $R$ جابجایی باشد، این یکریختی $R$-مدولی است.
 \end{theorem}
-\textbf{اثبات.} تابع زیر را تعریف می‌کنیم:
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: essential sidedness qualification of the quotient theorem
+\begin{frame}{چرا خارج‌قسمت را فعلاً گروه می‌گیریم؟}
+\label{lec20:quotient-additive-warning}
+% Editorial: L20-E11 (show why a left-module quotient would be unjustified).
+برای ایده‌آلِ فقط راست، از $a\in I$ نتیجه نمی‌شود $ra\in I$؛ پس $IM$ لزوماً زیرمدول چپ نیست.
+برای یک میدان $F$، بگذارید $R=M_2(F)$، $M={}_R R$ و
 \[
-    f:(R/I)\times M\longrightarrow M/IM,
-    \qquad f(r+I,m)=rm+IM.
+I=\left\{\begin{pmatrix}a&b\\0&0\end{pmatrix}:a,b\in F\right\}.
 \]
+$I$ ایده‌آل راست است و $IM=I$: یک شمول از راست‌ایده‌آل بودن و دیگری از $a=a1$.
+ولی
+\[
+E_{11}\in I,\qquad E_{21}E_{11}=E_{21}\notin I.
+\]
+پس $M/IM$ با عملِ طبیعی، مدول چپِ $R$ نیست.
+در حالتِ دوطرفه، $r(a_ty_t)=(ra_t)y_t\in IM$؛ بنابراین آن خارج‌قسمت مدولی هم معتبر است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 9 | item: well-definedness and source's balancedness verification prompt
-\begin{frame}[t]{خوش‌تعریف بودن نگاشتِ خارج‌قسمت}
+\begin{frame}{نگاشتِ موازنه و استقلال از نماینده}
 \label{lec20:quotient-well-defined}
-اگر \(r+I=r'+I\)، آنگاه \(r=r'+a\) برای یک \(a\in I\). بنابراین
+% Editorial: L20-E12 (complete balancedness before invoking universality).
+تعریف کنید
 \[
-\begin{aligned}
-    rm+IM&=(r'+a)m+IM\\
-          &=r'm+am+IM=r'm+IM.
-\end{aligned}
+f:(R/I)\times M\to M/IM,\qquad f(r+I,m)=rm+IM.
 \]
-پس \(f\) خوش‌تعریف است. افزون بر این، \(f\) تابعی خطی میانی است. \alert{چرا؟}
-\medskip
-
-بنا بر خاصیت جهانی، همریختی \(\mathbb Z\)-مدولیِ زیر وجود دارد:
+اگر $r-r'\in I$، آنگاه $(r-r')m\in IM$؛ پس مقدار مستقل از نماینده است.
+جمع‌پذیری در هر متغیر از عملِ $R$ روی $M$ و جمعِ خارج‌قسمت می‌آید. برای $s\in R$،
 \[
-    \bar f:(R/I)\otimes_R M\longrightarrow M/IM,
-    \quad\bar f((r+I)\otimes m)=rm+IM.
+f((r+I)s,m)=rsm+IM=f(r+I,sm).
 \]
+این پاسخِ پرسشِ موازنهٔ جزوه است. خاصیت جهانی، همریختیِ گروهیِ
+\[
+\varphi:(R/I)\otimes_R M\to M/IM,\quad
+\varphi((r+I)\otimes m)=rm+IM
+\]
+را می‌دهد؛ هیچ ساختارِ مدول چپی برای مقصد فرض نشده است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 9 | item: surjectivity and kernel calculation setup
 \begin{frame}[t]{پوشایی و آغاز بررسی هسته}
 \label{lec20:quotient-kernel-setup}
-نگاشت \(\bar f\) پوشاست؛ زیرا برای هر \(m\in M\)،
+% Editorial: L20-E13 (source kernel proof with distinct finite lists and pure-generator extension).
+نگاشت \(\varphi\) پوشاست؛ زیرا برای هر \(m\in M\)،
 \[
-    \bar f((1+I)\otimes m)=m+IM.
+    \varphi((1+I)\otimes m)=m+IM.
 \]
 اکنون اگر
 \[
-    \bar f\left(\sum_{i=1}^n(r_i+I)\otimes m_i\right)=0,
+    \varphi\left(\sum_{i=1}^n(r_i+I)\otimes m_i\right)=0,
 \]
 آنگاه
 \[
@@ -362,50 +478,52 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 \]
 پس می‌توان نوشت
 \[
-    \sum_{i=1}^n r_i m_i=\sum_{t=1}^k a_t m_t,\qquad a_t\in I.
+    \sum_{i=1}^n r_i m_i=\sum_{t=1}^k a_t y_t,\qquad a_t\in I.
 \]
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF pages: 9-10 | item: injectivity of quotient tensor map
 \begin{frame}[t]{صفر بودن هسته}
 \label{lec20:quotient-injective}
+% Editorial: L20-E13 (source kernel proof with distinct finite lists and pure-generator extension).
 با استفاده از رابطهٔ خطی میانی و جمع‌پذیری داریم
 \[
 \begin{aligned}
 \sum_{i=1}^n(r_i+I)\otimes m_i
   &=\sum_{i=1}^n(1+I)\otimes r_i m_i\\
   &=(1+I)\otimes\left(\sum_{i=1}^n r_i m_i\right)\\
-  &=(1+I)\otimes\left(\sum_{t=1}^k a_t m_t\right)\\
-  &=\sum_{t=1}^k(a_t+I)\otimes m_t=0.
+  &=(1+I)\otimes\left(\sum_{t=1}^k a_t y_t\right)\\
+  &=\sum_{t=1}^k(a_t+I)\otimes y_t=0.
 \end{aligned}
 \]
-پس \(\bar f\) یک‌به‌یک و در نتیجه یک یکریختی گروهی است.
+پس \(\varphi\) یک‌به‌یک و در نتیجه یک یکریختی گروهی است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 10 | item: R-linearity when R is commutative
-\begin{frame}[t]{حالت حلقهٔ جابجایی}
+\begin{frame}{در حالت جابجایی، یکریختی مدولی است}
 \label{lec20:quotient-linear}
-اگر \(R\) جابجایی باشد، \(R/I\) یک \(R\)-\(R\) دومدول است و عمل اسکالر روی ضرب تانسوری به صورت زیر است:
+% Editorial: L20-E14 (verify submodule and scalar structures before claiming linearity).
+اگر $R$ جابجایی باشد، $I$ دوطرفه و $IM$ زیرمدول چپ است، زیرا
+$r(a_ty_t)=(ra_t)y_t$ و $ra_t\in I$.
+$R/I$ دومدولِ معمول است و
 \[
-    r'\cdot((r+I)\otimes m)=(r'r+I)\otimes m.
+s\bigl((r+I)\otimes m\bigr)=(sr+I)\otimes m.
 \]
-در این صورت
+پس
 \[
-\begin{aligned}
-\bar f\bigl(r'\cdot((r+I)\otimes m)\bigr)
-  &=\bar f((r'r+I)\otimes m)\\
-  &=r'rm+IM=r'(rm+IM)\\
-  &=r'\bar f((r+I)\otimes m).
-\end{aligned}
+\varphi\bigl(s((r+I)\otimes m)\bigr)=srm+IM
+=s(rm+IM)=s\varphi((r+I)\otimes m).
 \]
-پس یکریختیِ به‌دست‌آمده، \(R\)-مدولی است. \hfill\(\qed\)
+از مولدها، $\varphi$ روی کل تانسور $R$-خطی است؛ پس یکریختیِ مدولی است.
+همین استدلال برای هر ایده‌آلِ دوطرفه نیز کار می‌کند؛ فرضِ جابجاییِ جزوه کافی است.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 10 | item: tensor product of finite cyclic groups and quotient-chain proof
 \begin{frame}[t]{ضرب تانسوریِ دو گروه دوری}
 \label{lec20:cyclic-tensor}
+% Editorial: L20-E15 (positive moduli; identify mZ+nZ=dZ using Bezout).
 \begin{corollary}
-اگر \(d=(m,n)\)، آنگاه
+برای $m,n\geq1$ و $d=\gcd(m,n)$،
 \[
     \mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n\cong\mathbb Z_d.
 \]
@@ -420,12 +538,15 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
  &\cong\mathbb Z/d\mathbb Z\cong\mathbb Z_d.
 \end{aligned}
 \]
+در گامِ آخر از $m\mathbb Z+n\mathbb Z=d\mathbb Z$ (بزو) و همریختیِ سوم استفاده شد.
+برای $d=1$، حاصل مدولِ صفر است.
 \hfill\(\qed\)
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 11 | item: hypotheses and statement of associativity
 \begin{frame}[t]{شرکت‌پذیریِ ضرب تانسوری}
 \label{lec20:associativity}
+% Editorial: L20-E16 (type every induced action before iterating tensor products).
 فرض کنید \(R,S\) دو حلقه و
 \[
     A_R,\qquad {}_R B_S,\qquad {}_S C
@@ -434,7 +555,9 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 \[
     {}_R(B\otimes_S C),\qquad (A\otimes_R B)_S
 \]
-دو ضرب تانسوریِ زیر را ممکن می‌کنند.
+دو ضرب تانسوریِ زیر را ممکن می‌کنند؛ عمل‌ها عبارت‌اند از
+\[r(b\otimes c)=(rb)\otimes c,\qquad (a\otimes b)s=a\otimes(bs).\]
+بگذارید $L=(A\otimes_R B)\otimes_S C$ و $H=A\otimes_R(B\otimes_S C)$.
 \begin{theorem}
 به عنوان \(\mathbb Z\)-مدول،
 \[
@@ -446,6 +569,7 @@ s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 11 | item: fixed-c map T_c and both additivity checks
 \begin{frame}[t]{نگاشتِ وابسته به یک عنصر ثابت}
 \label{lec20:fixed-c-map}
+% Editorial: L20-E17 (two-stage universal construction, with well-definedness and both balances).
 \textbf{اثبات.} برای \(c\in C\)، تعریف می‌کنیم
 \[
     T_c:A\times B\longrightarrow A\otimes_R(B\otimes_S C),
@@ -467,6 +591,7 @@ T_c(a,b_1+b_2)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: R-balancing of T_c and induced group homomorphism
 \begin{frame}[t]{خطی میانی بودن نگاشتِ نخست}
 \label{lec20:fixed-c-balanced}
+% Editorial: L20-E17 (two-stage universal construction, with well-definedness and both balances).
 برای \(r\in R\)،
 \[
 \begin{aligned}
@@ -488,6 +613,7 @@ T_c(ar,b)
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: definition of f through T_c-bar
 \begin{frame}[t]{نگاشتِ مرحلهٔ دوم}
 \label{lec20:associativity-second-map}
+% Editorial: L20-E17 (definition through an actual induced map, independent of a chosen tensor presentation).
 حال تابع زیر را تعریف می‌کنیم:
 \[
     f:(A\otimes_R B)\times C\longrightarrow A\otimes_R(B\otimes_S C),
@@ -499,13 +625,14 @@ f\left(\sum_{i=1}^n a_i\otimes b_i,c\right)
   &=\sum_{i=1}^n a_i\otimes(b_i\otimes c).
 \end{aligned}
 \]
-این تابع نیز خطی میانی است. \alert{چرا؟}
-در ادامه سه شرط آن را بررسی می‌کنیم.
+مقدار با خودِ همریختیِ $\overline{T_c}$ تعریف شده است؛ بنابراین به نمایشِ $x$ وابسته نیست.
+پرسشِ جزوه دربارهٔ موازنه را با سه بررسیِ بعدی کامل می‌کنیم.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: additivity of f in C and in A tensor B
 \begin{frame}[t]{دو شرط جمع‌پذیری}
 \label{lec20:associativity-additivity}
+% Editorial: L20-E17 (two-stage universal construction, with well-definedness and both balances).
 اگر \(x=\sum_{i=1}^n a_i\otimes b_i\)، آنگاه
 \[
 \begin{aligned}
@@ -528,6 +655,7 @@ f(x+x',c)&=\overline{T_c}(x+x')\\
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: S-balancing of the second map
 \begin{frame}[t]{شرط خطی میانی نسبت به حلقهٔ دوم}
 \label{lec20:associativity-s-balance}
+% Editorial: L20-E17 (two-stage universal construction, with well-definedness and both balances).
 برای \(s\in S\) و \(x=\sum_{i=1}^n a_i\otimes b_i\)،
 \[
 \begin{aligned}
@@ -538,26 +666,633 @@ f(xs,c)
  &=f(x,sc).
 \end{aligned}
 \]
-پس \(f\) تابعی خطی میانی است و می‌توان بار دیگر خاصیت جهانی را به کار برد.
+پس $f$ تابعی خطی میانی است و خاصیت جهانی، همریختیِ $\Phi:L\to H$ را می‌دهد:
+\[\Phi((a\otimes b)\otimes c)=a\otimes(b\otimes c).\]
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: inverse construction, first universal-property stage
+\begin{frame}{ساختِ وارون: نخست تانسورِ داخلی}
+\label{lec20:associator-inverse-first}
+% Editorial: L20-E18 (supply the inverse's well-definedness, first balancing).
+برای $a\in A$ ثابت، تعریف کنید
+\[
+U_a:B\times C\to L,\qquad U_a(b,c)=(a\otimes b)\otimes c.
+\]
+جمع‌پذیریِ هر متغیر از دو رابطهٔ جمعِ تانسور می‌آید؛ برای $s\in S$،
+\[
+\begin{aligned}
+U_a(bs,c)&=(a\otimes bs)\otimes c\\
+&=((a\otimes b)s)\otimes c=(a\otimes b)\otimes sc=U_a(b,sc).
+\end{aligned}
+\]
+پس خاصیت جهانی همریختیِ گروهیِ $\overline U_a:B\otimes_S C\to L$ را می‌دهد.
+اکنون $G(a,y)=\overline U_a(y)$ را برای هر $y\in B\otimes_S C$ تعریف می‌کنیم؛
+این مقدار، مستقل از نمایشِ $y$ است.
+\end{frame}
+
+% Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: inverse construction, second universal-property stage
+\begin{frame}{ساختِ وارون: موازنه نسبت به $R$}
+\label{lec20:associator-inverse-second}
+% Editorial: L20-E19 (both additivities and the second balancing before defining the inverse).
+$G(a,-)$ جمع‌پذیر است. برای جمع‌پذیری در $a$، روی مولدِ $y=b\otimes c$ داریم
+\[
+G(a+a',b\otimes c)=((a+a')\otimes b)\otimes c
+=G(a,b\otimes c)+G(a',b\otimes c).
+\]
+دو طرف نسبت به $y$ همریختی‌اند؛ پس تساوی برای همهٔ $y$ برقرار است.
+همچنین برای $r\in R$،
+\[
+\begin{aligned}
+G(ar,b\otimes c)&=(ar\otimes b)\otimes c\\
+&=(a\otimes rb)\otimes c=G(a,r(b\otimes c)).
+\end{aligned}
+\]
+این برابری نیز از مولدها به همهٔ $y$ می‌رود. پس $G$، تابعِ $R$-موازنه است و
+همریختیِ $\Psi:H=A\otimes_R(B\otimes_S C)\to L$ را القا می‌کند.
 \end{frame}
 
 % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: induced associator, similarly constructed inverse, and identity compositions
-\begin{frame}[t]{یکریختیِ شرکت‌پذیری و وارون آن}
+\begin{frame}{دو نگاشتِ خوش‌تعریف، وارون‌اند}
 \label{lec20:associator-inverse}
-همریختی گروهیِ حاصل چنین است:
+% Editorial: L20-E20 (both inverse identities and generation of iterated tensors).
+ساختِ نخست، همریختی $\Phi:L\to H$ و ساختِ دوم، $\Psi:H\to L$ را داده‌اند:
 \[
-    \bar f:(A\otimes_R B)\otimes_S C\longrightarrow A\otimes_R(B\otimes_S C),
+\Phi((a\otimes b)\otimes c)=a\otimes(b\otimes c),\qquad
+\Psi(a\otimes(b\otimes c))=(a\otimes b)\otimes c.
 \]
-\[
-    \bar f((a\otimes b)\otimes c)=a\otimes(b\otimes c).
-\]
-با استدلالی کاملاً مشابه، همریختی \(\bar g\) در جهت عکس وجود دارد که
-\[
-    \bar g(a\otimes(b\otimes c))=(a\otimes b)\otimes c.
-\]
-در نتیجه
-\[
-    \bar g\bar f=1,\qquad\bar f\bar g=1.
-\]
-پس \(\bar f\) یک یکریختی \(\mathbb Z\)-مدولی است. \hfill\(\qed\)
+در نتیجه روی این مولدها، $\Psi\Phi=1_L$ و $\Phi\Psi=1_H$.
+این عناصر واقعاً مولدند: نخست هر عضوِ عاملِ تانسوری داخلی را به جمعِ خالص‌ها
+می‌نویسیم، سپس با جمع‌پذیریِ تانسورِ خارجی باز می‌کنیم.
+پس دو برابری روی تمامِ $L$ و $H$ برقرارند و $L\cong_{\mathbb Z}H$.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$(A\otimes_R B)\otimes_S C$};\node(b)at(6,0){$A\otimes_R(B\otimes_S C)$};
+\draw[->,bend left=18](a)to node[above]{$\Phi$}(b);\draw[->,bend left=18](b)to node[below]{$\Psi$}(a);
+\end{tikzpicture}\end{LTR}
+بررسیِ وارون‌ها پس از ساختِ جهانی انجام شد؛ رابطهٔ روی نمادها جایگزینِ خوش‌تعریفی نیست.
 \end{frame}
+
+% Frozen baseline input preserved below as inactive history.
+% \section{ضرب تانسوری: دومدول‌ها و یکریختی‌های طبیعی}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: definition of an R-S bimodule
+% \begin{frame}[t]{دومدول}
+% \label{lec20:bimodule}
+% \begin{definition}
+% فرض کنید \(R\) و \(S\) دو حلقه باشند. گروه آبلی \(A\) را یک
+% \textbf{\(R\)-\(S\) دومدول} \lr{(bimodule)} می‌گوییم هرگاه \(A\) یک
+% \(R\)-مدول چپ و یک \(S\)-مدول راست باشد و
+% \[
+%     (ra)s=r(as)\qquad(a\in A,\ r\in R,\ s\in S).
+% \]
+% دومدول \(A\) را با نماد \({}_R A_S\) نمایش می‌دهیم.
+% \end{definition}
+% \begin{remark}
+% داشتن یک ساختار مدول چپ و یک ساختار مدول راست روی یک گروه آبلی، لزوماً آن را دومدول نمی‌کند.
+% \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: separate left and transpose-right actions on M_2(R)
+% \begin{frame}[t]{دو ساختار مدولی روی ماتریس‌ها}
+% \label{lec20:matrix-actions}
+% بگذارید
+% \[
+%     A=R=S=M_2(\mathbb R).
+% \]
+% ضرب معمول ماتریس‌ها، ساختار \(R\)-مدول چپ را می‌دهد:
+% \[
+%     Y\cdot X=YX.
+% \]
+% ساختار \(S\)-مدول راست را به صورت زیر تعریف می‌کنیم:
+% \[
+%     X\cdot Z=Z^tX.
+% \]
+% در این صورت
+% \[
+%     (X\cdot Z_1)\cdot Z_2
+%     =Z_2^tZ_1^tX=(Z_1Z_2)^tX=X\cdot(Z_1Z_2).
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 1 | item: failure of compatibility of the two matrix actions
+% \begin{frame}[t]{ناسازگاری دو عمل}
+% \label{lec20:matrix-incompatibility}
+% برای دو عملِ تعریف‌شده داریم
+% \[
+%     (Y\cdot X)\cdot Z=(YX)\cdot Z=Z^tYX,
+% \]
+% ولی
+% \[
+%     Y\cdot(X\cdot Z)=Y\cdot(Z^tX)=YZ^tX.
+% \]
+% این دو عبارت لزوماً برابر نیستند. پس \(A\) با این دو عمل، یک \(R\)-\(S\) دومدول نیست.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 2 | item: left S action and induced S-linear tensor morphism
+% \begin{frame}[t]{ساختار مدول چپ روی ضرب تانسوری}
+% \label{lec20:left-tensor-action}
+% \begin{theorem}
+% فرض کنید \(R,S\) دو حلقه و \({}_S A_R\)، \({}_R B\) مدول‌های داده‌شده باشند.
+% \begin{enumerate}
+% \item \(A\otimes_R B\) با عمل
+% \[
+%     s\cdot(a\otimes b)=(sa)\otimes b
+% \]
+% یک \(S\)-مدول چپ است.
+% \item اگر \(f:A\to A'\) یک همریختی دومدول‌های \(S\)-\(R\) و
+% \(g:B\to B'\) یک همریختی \(R\)-مدولی باشد، آنگاه
+% \[
+%     f\otimes g:A\otimes_R B\longrightarrow A'\otimes_R B'
+% \]
+% یک همریختی \(S\)-مدولی است.
+% \end{enumerate}
+% \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 2 | item: balanced map alpha_s
+% \begin{frame}[t]{خوش‌تعریف بودن عمل چپ}
+% \label{lec20:alpha-balanced}
+% \textbf{اثبات.} برای \(s\in S\)، تابع زیر را در نظر بگیرید:
+% \[
+%     \alpha_s:A\times B\longrightarrow A\otimes_R B,
+%     \qquad \alpha_s(a,b)=(sa)\otimes b.
+% \]
+% این تابع در هر متغیر جمع‌پذیر است؛ برای نمونه
+% \[
+% \begin{aligned}
+% \alpha_s(a_1+a_2,b)
+%   &=(sa_1+sa_2)\otimes b\\
+%   &=(sa_1)\otimes b+(sa_2)\otimes b.
+% \end{aligned}
+% \]
+% همچنین، به علت دومدول بودن \(A\)،
+% \[
+%     \alpha_s(ar,b)=(s(ar))\otimes b
+%     =((sa)r)\otimes b=(sa)\otimes rb=\alpha_s(a,rb).
+% \]
+% پس \(\alpha_s\) تابعی خطی میانی است.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 3 | item: universal map alpha-bar and left module axioms
+% \begin{frame}[t]{اصول مدولی برای عمل القایی}
+% \label{lec20:left-module-axioms}
+% خاصیت جهانی، همریختی گروهی زیر را به دست می‌دهد:
+% \[
+%     \overline{\alpha_s}:A\otimes_R B\longrightarrow A\otimes_R B,
+%     \qquad a\otimes b\longmapsto (sa)\otimes b.
+% \]
+% تعریف می‌کنیم \(s\cdot x=\overline{\alpha_s}(x)\). در این صورت
+% \[
+% \begin{aligned}
+% s_1\cdot\bigl(s_2\cdot(a\otimes b)\bigr)
+%   &=s_1\cdot\bigl((s_2a)\otimes b\bigr)\\
+%   &=(s_1(s_2a))\otimes b\\
+%   &=((s_1s_2)a)\otimes b=(s_1s_2)\cdot(a\otimes b).
+% \end{aligned}
+% \]
+% سایر اصول مدولی نیز به همین صورت نتیجه می‌شوند.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 3 | item: S-linearity of f tensor g
+% \begin{frame}[t]{همریختی القایی و عمل چپ}
+% \label{lec20:left-tensor-morphism}
+% تابع \(f\otimes g\) قبلاً به عنوان همریختی گروهی تعریف شده است. برای نشان دادن \(S\)-خطی بودن آن داریم
+% \[
+% \begin{aligned}
+% (f\otimes g)\bigl(s\cdot(a\otimes b)\bigr)
+%   &=(f\otimes g)((sa)\otimes b)\\
+%   &=f(sa)\otimes g(b)\\
+%   &=(sf(a))\otimes g(b)\\
+%   &=s\cdot\bigl(f(a)\otimes g(b)\bigr)\\
+%   &=s\cdot(f\otimes g)(a\otimes b).
+% \end{aligned}
+% \]
+% \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 4 | item: dual right S action and tensor morphism theorem; proof referred to preceding theorem
+% \begin{frame}[t]{ساختار مدول راست روی ضرب تانسوری}
+% \label{lec20:right-tensor-action}
+% \begin{theorem}
+% فرض کنید \(C_R\)، \({}_R D_S\)، \(C'_R\) و \({}_R D'_S\) مدول باشند.
+% \begin{enumerate}
+% \item \(C\otimes_R D\) با عمل
+% \[
+%     (c\otimes d)\cdot s=c\otimes(ds)
+% \]
+% یک \(S\)-مدول راست است.
+% \item اگر \(h:C\to C'\) یک همریختی \(R\)-مدولی و
+% \(k:D\to D'\) یک همریختی دومدول‌های \(R\)-\(S\) باشد، آنگاه
+% \[
+%     h\otimes k:C\otimes_R D\longrightarrow C'\otimes_R D'
+% \]
+% یک همریختی \(S\)-مدولی است.
+% \end{enumerate}
+% \end{theorem}
+% \textbf{اثبات.} کاملاً مشابه قضیهٔ قبل است.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 5 | item: bilinear map over a commutative ring
+% \begin{frame}[t]{تابع دوخطی روی حلقهٔ جابجایی}
+% \label{lec20:bilinear-map}
+% \begin{definition}
+% فرض کنید \(R\) حلقه‌ای جابجایی و \(A,B,C\) سه \(R\)-مدول باشند.
+% تابع \(f:A\times B\to C\) را \textbf{دوخطی} می‌گوییم هرگاه
+% \[
+%     f(a_1+a_2,b)=f(a_1,b)+f(a_2,b),
+% \]
+% \[
+%     f(a,b_1+b_2)=f(a,b_1)+f(a,b_2),
+% \]
+% و برای هر \(r\in R\)،
+% \[
+%     f(ar,b)=r f(a,b)=f(a,rb).
+% \]
+% \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 5 | item: R-linear universal property for a bilinear map
+% \begin{frame}[t]{خاصیت جهانی برای تابع دوخطی}
+% \label{lec20:linear-universal-property}
+% \begin{theorem}
+% اگر \(R\) جابجایی و \(f:A\times B\to C\) دوخطی باشد، یک همریختی یکتای \(R\)-مدولی
+% \[
+%     \bar f:A\otimes_R B\longrightarrow C
+% \]
+% وجود دارد که \(\bar f(a\otimes b)=f(a,b)\).
+% \end{theorem}
+% \textbf{اثبات.} خاصیت جهانیِ گروهی، \(\bar f\) را می‌دهد. چون \(R\) جابجایی است، ساختارهای مدولیِ لازم را داریم و
+% \[
+% \begin{aligned}
+% \bar f\bigl(r\cdot(a\otimes b)\bigr)
+%  &=\bar f(ra\otimes b)=f(ra,b)\\
+%  &=f(ar,b)=r f(a,b)=r\bar f(a\otimes b).
+% \end{aligned}
+% \]
+% \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 6 | item: unit isomorphisms and balanced multiplication map
+% \begin{frame}[t]{ضرب تانسوری با حلقه}
+% \label{lec20:unit-isomorphisms}
+% \begin{theorem}
+% برای مدول‌های \(A_R\) و \({}_R B\)، یکریختی‌های مدولی زیر برقرارند:
+% \[
+%     R\otimes_R B\cong B,\qquad A\otimes_R R\cong A.
+% \]
+% \end{theorem}
+% \textbf{اثباتِ یکریختی اول.} بگذارید
+% \[
+%     f:R\times B\longrightarrow B,\qquad f(r,b)=rb.
+% \]
+% این تابع در هر متغیر جمع‌پذیر است و
+% \[
+%     f(rr',b)=(rr')b=r(r'b)=f(r,r'b).
+% \]
+% پس \(f\) خطی میانی است و همریختی گروهیِ
+% \(\bar f:R\otimes_R B\to B\)، با \(\bar f(r\otimes b)=rb\)، وجود دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 6 | item: linearity of multiplication-induced map
+% \begin{frame}[t]{خطی بودن نگاشتِ ضرب}
+% \label{lec20:unit-map-linear}
+% برای \(r'\in R\) داریم
+% \[
+% \begin{aligned}
+% \bar f\bigl(r'\cdot(r\otimes b)\bigr)
+%   &=\bar f(r'r\otimes b)\\
+%   &=f(r'r,b)=(r'r)b\\
+%   &=r'(rb)=r'f(r,b)\\
+%   &=r'\bar f(r\otimes b).
+% \end{aligned}
+% \]
+% بنابراین \(\bar f\) یک همریختی \(R\)-مدولی است. برای اثبات یکریختی بودن، وارون آن را تعریف می‌کنیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 7 | item: inverse g and compositions; second unit isomorphism similar
+% \begin{frame}[t]{وارون نگاشتِ ضرب}
+% \label{lec20:unit-inverse}
+% بگذارید \(g:B\to R\otimes_R B\)، \(g(b)=1\otimes b\). آنگاه
+% \[
+%     g(b_1+b_2)=1\otimes(b_1+b_2)=g(b_1)+g(b_2),
+% \]
+% \[
+%     g(rb)=1\otimes rb=r\otimes b=r(1\otimes b)=rg(b).
+% \]
+% همچنین
+% \[
+%     \bar f g(b)=\bar f(1\otimes b)=b,
+% \]
+% \[
+%     g\bar f(r\otimes b)=g(rb)=1\otimes rb=r\otimes b.
+% \]
+% پس \(\bar f\) و \(g\) وارون یکدیگرند. اثبات یکریختی دوم دقیقاً مشابه است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 7 | item: comparison of Q tensor Q over Z and over Q
+% \begin{frame}[t]{دو حلقهٔ پایه برای یک مثال}
+% \label{lec20:rational-examples}
+% \begin{example}
+% قبلاً دیدیم که به عنوان \(\mathbb Z\)-مدول،
+% \[
+%     \mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q.
+% \]
+% از قضیهٔ ضرب تانسوری با حلقه نیز، به عنوان \(\mathbb Q\)-مدول، داریم
+% \[
+%     \mathbb Q\otimes_{\mathbb Q}\mathbb Q\cong\mathbb Q.
+% \]
+% \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: tensoring an exact sequence need not preserve initial zero
+% \begin{frame}[t]{ضرب تانسوری و صفرِ ابتدای رشته}
+% \label{lec20:exactness-example}
+% رشتهٔ دقیق زیر را در نظر بگیرید:
+% \[
+%     0\longrightarrow\mathbb Z\xrightarrow{\ f\ }\mathbb Z
+%     \xrightarrow{\ g\ }\mathbb Z_2\longrightarrow0,
+% \qquad f(a)=2a,\quad g(n)=\bar n.
+% \]
+% آیا پس از ضرب تانسوری با \(\mathbb Z_2\)، رشتهٔ زیر دقیق است؟
+% \[
+% \begin{gathered}
+% 0\longrightarrow\mathbb Z\otimes_{\mathbb Z}\mathbb Z_2
+% \xrightarrow{\ f\otimes1\ }\mathbb Z\otimes_{\mathbb Z}\mathbb Z_2\\
+% \xrightarrow{\ g\otimes1\ }\mathbb Z_2\otimes_{\mathbb Z}\mathbb Z_2
+% \longrightarrow0.
+% \end{gathered}
+% \]
+% پاسخ منفی است؛ صفرِ سمت چپ لزوماً حفظ نمی‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: vanishing of f tensor identity and failure of injectivity
+% \begin{frame}[t]{از بین رفتن یک‌به‌یکی بودن}
+% \label{lec20:noninjective-tensor-map}
+% برای \(a\in\mathbb Z\) و \(b\in\mathbb Z_2\)،
+% \[
+% \begin{aligned}
+% (f\otimes1)(a\otimes b)
+%  &=f(a)\otimes b=(2a)\otimes b\\
+%  &=a\otimes(2b)=a\otimes0=0.
+% \end{aligned}
+% \]
+% پس \(\operatorname{Im}(f\otimes1)=\{0\}\). از سوی دیگر
+% \[
+%     \mathbb Z\otimes_{\mathbb Z}\mathbb Z_2\cong\mathbb Z_2.
+% \]
+% بنابراین \(f\otimes1\) یک‌به‌یک نیست و صفرِ ابتدای رشته حفظ نشده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 8 | item: quotient tensor theorem for a right ideal and a left module
+% \begin{frame}[t]{ضرب تانسوریِ خارج‌قسمتِ حلقه}
+% \label{lec20:quotient-tensor}
+% \begin{theorem}
+% فرض کنید \(R\) یک حلقه، \(I\) یک ایده‌آل راستِ \(R\) و \(M\) یک \(R\)-مدول چپ باشد. آنگاه به عنوان \(\mathbb Z\)-مدول،
+% \[
+%     (R/I)\otimes_R M\cong M/IM.
+% \]
+% اگر \(R\) جابجایی باشد، این یکریختی، \(R\)-مدولی است.
+% \end{theorem}
+% \textbf{اثبات.} تابع زیر را تعریف می‌کنیم:
+% \[
+%     f:(R/I)\times M\longrightarrow M/IM,
+%     \qquad f(r+I,m)=rm+IM.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 9 | item: well-definedness and source's balancedness verification prompt
+% \begin{frame}[t]{خوش‌تعریف بودن نگاشتِ خارج‌قسمت}
+% \label{lec20:quotient-well-defined}
+% اگر \(r+I=r'+I\)، آنگاه \(r=r'+a\) برای یک \(a\in I\). بنابراین
+% \[
+% \begin{aligned}
+%     rm+IM&=(r'+a)m+IM\\
+%           &=r'm+am+IM=r'm+IM.
+% \end{aligned}
+% \]
+% پس \(f\) خوش‌تعریف است. افزون بر این، \(f\) تابعی خطی میانی است. \alert{چرا؟}
+% \medskip
+% 
+% بنا بر خاصیت جهانی، همریختی \(\mathbb Z\)-مدولیِ زیر وجود دارد:
+% \[
+%     \bar f:(R/I)\otimes_R M\longrightarrow M/IM,
+%     \quad\bar f((r+I)\otimes m)=rm+IM.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 9 | item: surjectivity and kernel calculation setup
+% \begin{frame}[t]{پوشایی و آغاز بررسی هسته}
+% \label{lec20:quotient-kernel-setup}
+% نگاشت \(\bar f\) پوشاست؛ زیرا برای هر \(m\in M\)،
+% \[
+%     \bar f((1+I)\otimes m)=m+IM.
+% \]
+% اکنون اگر
+% \[
+%     \bar f\left(\sum_{i=1}^n(r_i+I)\otimes m_i\right)=0,
+% \]
+% آنگاه
+% \[
+%     \sum_{i=1}^n r_i m_i\in IM.
+% \]
+% پس می‌توان نوشت
+% \[
+%     \sum_{i=1}^n r_i m_i=\sum_{t=1}^k a_t m_t,\qquad a_t\in I.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF pages: 9-10 | item: injectivity of quotient tensor map
+% \begin{frame}[t]{صفر بودن هسته}
+% \label{lec20:quotient-injective}
+% با استفاده از رابطهٔ خطی میانی و جمع‌پذیری داریم
+% \[
+% \begin{aligned}
+% \sum_{i=1}^n(r_i+I)\otimes m_i
+%   &=\sum_{i=1}^n(1+I)\otimes r_i m_i\\
+%   &=(1+I)\otimes\left(\sum_{i=1}^n r_i m_i\right)\\
+%   &=(1+I)\otimes\left(\sum_{t=1}^k a_t m_t\right)\\
+%   &=\sum_{t=1}^k(a_t+I)\otimes m_t=0.
+% \end{aligned}
+% \]
+% پس \(\bar f\) یک‌به‌یک و در نتیجه یک یکریختی گروهی است.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 10 | item: R-linearity when R is commutative
+% \begin{frame}[t]{حالت حلقهٔ جابجایی}
+% \label{lec20:quotient-linear}
+% اگر \(R\) جابجایی باشد، \(R/I\) یک \(R\)-\(R\) دومدول است و عمل اسکالر روی ضرب تانسوری به صورت زیر است:
+% \[
+%     r'\cdot((r+I)\otimes m)=(r'r+I)\otimes m.
+% \]
+% در این صورت
+% \[
+% \begin{aligned}
+% \bar f\bigl(r'\cdot((r+I)\otimes m)\bigr)
+%   &=\bar f((r'r+I)\otimes m)\\
+%   &=r'rm+IM=r'(rm+IM)\\
+%   &=r'\bar f((r+I)\otimes m).
+% \end{aligned}
+% \]
+% پس یکریختیِ به‌دست‌آمده، \(R\)-مدولی است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 10 | item: tensor product of finite cyclic groups and quotient-chain proof
+% \begin{frame}[t]{ضرب تانسوریِ دو گروه دوری}
+% \label{lec20:cyclic-tensor}
+% \begin{corollary}
+% اگر \(d=(m,n)\)، آنگاه
+% \[
+%     \mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n\cong\mathbb Z_d.
+% \]
+% \end{corollary}
+% \textbf{اثبات.}
+% \[
+% \begin{aligned}
+% \mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n
+%  &\cong(\mathbb Z/m\mathbb Z)\otimes_{\mathbb Z}\mathbb Z_n
+%  \cong\mathbb Z_n/m\mathbb Z_n\\
+%  &\cong\frac{\mathbb Z/n\mathbb Z}{(m\mathbb Z+n\mathbb Z)/n\mathbb Z}\\
+%  &\cong\mathbb Z/d\mathbb Z\cong\mathbb Z_d.
+% \end{aligned}
+% \]
+% \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 11 | item: hypotheses and statement of associativity
+% \begin{frame}[t]{شرکت‌پذیریِ ضرب تانسوری}
+% \label{lec20:associativity}
+% فرض کنید \(R,S\) دو حلقه و
+% \[
+%     A_R,\qquad {}_R B_S,\qquad {}_S C
+% \]
+% مدول باشند. ساختارهای القاییِ
+% \[
+%     {}_R(B\otimes_S C),\qquad (A\otimes_R B)_S
+% \]
+% دو ضرب تانسوریِ زیر را ممکن می‌کنند.
+% \begin{theorem}
+% به عنوان \(\mathbb Z\)-مدول،
+% \[
+%     (A\otimes_R B)\otimes_S C\cong A\otimes_R(B\otimes_S C).
+% \]
+% \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 11 | item: fixed-c map T_c and both additivity checks
+% \begin{frame}[t]{نگاشتِ وابسته به یک عنصر ثابت}
+% \label{lec20:fixed-c-map}
+% \textbf{اثبات.} برای \(c\in C\)، تعریف می‌کنیم
+% \[
+%     T_c:A\times B\longrightarrow A\otimes_R(B\otimes_S C),
+%     \qquad T_c(a,b)=a\otimes(b\otimes c).
+% \]
+% این تابع در هر متغیر جمع‌پذیر است:
+% \[
+% \begin{aligned}
+% T_c(a_1+a_2,b)
+%  &=(a_1+a_2)\otimes(b\otimes c)\\
+%  &=T_c(a_1,b)+T_c(a_2,b),\\[2pt]
+% T_c(a,b_1+b_2)
+%  &=a\otimes(b_1\otimes c+b_2\otimes c)\\
+%  &=T_c(a,b_1)+T_c(a,b_2).
+% \end{aligned}
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: R-balancing of T_c and induced group homomorphism
+% \begin{frame}[t]{خطی میانی بودن نگاشتِ نخست}
+% \label{lec20:fixed-c-balanced}
+% برای \(r\in R\)،
+% \[
+% \begin{aligned}
+% T_c(ar,b)
+%   &=ar\otimes(b\otimes c)\\
+%   &=a\otimes\bigl(r(b\otimes c)\bigr)\\
+%   &=a\otimes((rb)\otimes c)=T_c(a,rb).
+% \end{aligned}
+% \]
+% بنابراین \(T_c\) خطی میانی است و همریختی گروهیِ زیر وجود دارد:
+% \[
+%     \overline{T_c}:A\otimes_R B\longrightarrow A\otimes_R(B\otimes_S C),
+% \]
+% \[
+%     \overline{T_c}(a\otimes b)=a\otimes(b\otimes c).
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: definition of f through T_c-bar
+% \begin{frame}[t]{نگاشتِ مرحلهٔ دوم}
+% \label{lec20:associativity-second-map}
+% حال تابع زیر را تعریف می‌کنیم:
+% \[
+%     f:(A\otimes_R B)\times C\longrightarrow A\otimes_R(B\otimes_S C),
+% \]
+% \[
+% \begin{aligned}
+% f\left(\sum_{i=1}^n a_i\otimes b_i,c\right)
+%   &:=\overline{T_c}\left(\sum_{i=1}^n a_i\otimes b_i\right)\\
+%   &=\sum_{i=1}^n a_i\otimes(b_i\otimes c).
+% \end{aligned}
+% \]
+% این تابع نیز خطی میانی است. \alert{چرا؟}
+% در ادامه سه شرط آن را بررسی می‌کنیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 12 | item: additivity of f in C and in A tensor B
+% \begin{frame}[t]{دو شرط جمع‌پذیری}
+% \label{lec20:associativity-additivity}
+% اگر \(x=\sum_{i=1}^n a_i\otimes b_i\)، آنگاه
+% \[
+% \begin{aligned}
+% f(x,c_1+c_2)
+%  &=\sum_{i=1}^n a_i\otimes\bigl(b_i\otimes(c_1+c_2)\bigr)\\
+%  &=\sum_{i=1}^n a_i\otimes(b_i\otimes c_1)
+%    +\sum_{i=1}^n a_i\otimes(b_i\otimes c_2)\\
+%  &=f(x,c_1)+f(x,c_2).
+% \end{aligned}
+% \]
+% همچنین، چون \(\overline{T_c}\) همریختی گروهی است،
+% \[
+% \begin{aligned}
+% f(x+x',c)&=\overline{T_c}(x+x')\\
+%  &=\overline{T_c}(x)+\overline{T_c}(x')=f(x,c)+f(x',c).
+% \end{aligned}
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: S-balancing of the second map
+% \begin{frame}[t]{شرط خطی میانی نسبت به حلقهٔ دوم}
+% \label{lec20:associativity-s-balance}
+% برای \(s\in S\) و \(x=\sum_{i=1}^n a_i\otimes b_i\)،
+% \[
+% \begin{aligned}
+% f(xs,c)
+%  &=f\left(\sum_{i=1}^n a_i\otimes(b_is),c\right)\\
+%  &=\sum_{i=1}^n a_i\otimes((b_is)\otimes c)\\
+%  &=\sum_{i=1}^n a_i\otimes(b_i\otimes(sc))\\
+%  &=f(x,sc).
+% \end{aligned}
+% \]
+% پس \(f\) تابعی خطی میانی است و می‌توان بار دیگر خاصیت جهانی را به کار برد.
+% \end{frame}
+% 
+% % Source: sources/lectures/20 tensor product 2.pdf | PDF page: 13 | item: induced associator, similarly constructed inverse, and identity compositions
+% \begin{frame}[t]{یکریختیِ شرکت‌پذیری و وارون آن}
+% \label{lec20:associator-inverse}
+% همریختی گروهیِ حاصل چنین است:
+% \[
+%     \bar f:(A\otimes_R B)\otimes_S C\longrightarrow A\otimes_R(B\otimes_S C),
+% \]
+% \[
+%     \bar f((a\otimes b)\otimes c)=a\otimes(b\otimes c).
+% \]
+% با استدلالی کاملاً مشابه، همریختی \(\bar g\) در جهت عکس وجود دارد که
+% \[
+%     \bar g(a\otimes(b\otimes c))=(a\otimes b)\otimes c.
+% \]
+% در نتیجه
+% \[
+%     \bar g\bar f=1,\qquad\bar f\bar g=1.
+% \]
+% پس \(\bar f\) یک یکریختی \(\mathbb Z\)-مدولی است. \hfill\(\qed\)
+% \end{frame}

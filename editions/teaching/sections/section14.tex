@@ -1,327 +1,781 @@
 \section{حلقه‌های ابتدایی}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: module annihilator and two-sided ideal lemma
-\begin{frame}[t]{نابودساز یک مدول}
-    \label{lec14:module-annihilator}
-    \begin{definition}
-        اگر \(M\) یک \(R\)-مدول چپ باشد، می‌گذاریم
-        \[
-            \operatorname{Ann}_R(M)=\{a\in R\mid aM=0\}.
-        \]
-    \end{definition}
-    \begin{lemma}
-        \(\operatorname{Ann}_R(M)\) یک ایده‌آل دوطرفهٔ \(R\) است.
-    \end{lemma}
-    \textbf{اثبات.} برای \(a\in\operatorname{Ann}_R(M)\) و \(r\in R\)،
-    \[
-        (ra)M=r(aM)=0\quad\Longrightarrow\quad ra\in\operatorname{Ann}_R(M),
-    \]
-    \[
-        (ar)M\subseteq aM=0\quad\Longrightarrow\quad ar\in\operatorname{Ann}_R(M).
-    \]
-    \hfill\(\qed\)
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: module annihilator and two-sided ideal
+\begin{frame}{نابودساز یک مدول}
+\label{lec14:module-annihilator}
+% Editorial: L14-E01 (complete additive closure; keep sides explicit).
+در این جلسه، حلقه‌ها یکدار و مدول‌ها یکانی و چپ‌اند.
+\begin{definition}
+\[\operatorname{Ann}_R(M)=\{a\in R:\ \forall m\in M,\ am=0\}.\]
+\end{definition}
+این مجموعه ایده‌آلی \textbf{دوطرفه} است: صفر را دارد و برای $a,b$ در آن،
+\[
+(a-b)m=am-bm=0.
+\]
+برای $r\in R$ نیز
+\[
+(ra)m=r(am)=0,\qquad (ar)m=a(rm)=0,
+\]
+زیرا $rm\in M$. پس هم $ra$ و هم $ar$ در نابودسازند.
 \end{frame}
 
 % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: element annihilator and intersection formula
-\begin{frame}[t]{نابودساز یک عنصر و نابودساز مدول}
-    \label{lec14:element-annihilator}
-    \begin{remark}[یادآوری]
-        برای \(m\in M\)،
-        \[
-            \operatorname{Ann}_R(m)=\{r\in R\mid rm=0\}
-        \]
-        یک ایده‌آل چپِ \(R\) است و لزوماً ایده‌آل دوطرفه نیست.
-    \end{remark}
-    \begin{remark}
-        \[
-            \operatorname{Ann}_R(M)=\bigcap_{m\in M}\operatorname{Ann}_R(m).
-        \]
-    \end{remark}
+\begin{frame}{نابودساز عنصر و نابودساز کل مدول}
+\label{lec14:element-annihilator}
+% Editorial: L14-E02 (separate the left ideal from the two-sided ideal).
+برای $m\in M$،
+\[
+\operatorname{Ann}_R(m)=\{a\in R:am=0\}
+\]
+ایده‌آلی چپ است: از $am=bm=0$، هم $(a-b)m=0$ و هم $(ra)m=0$ نتیجه می‌شود.
+برای ضربِ $ar$ چنین نتیجه‌ای عموماً نداریم.
+\begin{block}{صفر کردنِ همهٔ عناصر}
+\[
+a\in\operatorname{Ann}_R(M)\iff \forall m\in M:\ a\in\operatorname{Ann}_R(m),
+\qquad
+\operatorname{Ann}_R(M)=\bigcap_{m\in M}\operatorname{Ann}_R(m).
+\]
+\end{block}
+برای $M=0$، این نابودساز برابر $R$ است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: faithful module definition and all three examples
-\begin{frame}[t]{مدول باوفا}
-    \label{lec14:faithful-module}
-    \begin{definition}
-        \(R\)-مدولِ \(M\) را \textbf{باوفا} یا \textbf{صادق} \lr{(faithful)} می‌گوییم هرگاه
-        \[
-            \operatorname{Ann}_R(M)=0.
-        \]
-    \end{definition}
-    \begin{example}
-        \begin{itemize}
-            \item \(\mathbb Z\) به عنوان \(\mathbb Z\)-مدول باوفاست.
-            \item \(\mathbb Z_n\) به عنوان \(\mathbb Z\)-مدول باوفا نیست.
-            \item \(M_k(\mathbb Z_n)\) به عنوان \(\mathbb Z\)-مدول باوفا نیست.
-        \end{itemize}
-    \end{example}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: faithful definition and three examples
+\begin{frame}{مدول باوفا}
+\label{lec14:faithful-module}
+% Editorial: L14-E03 (compute annihilators and specify integer sizes).
+\begin{definition}
+$M$ را \textbf{باوفا} یا صادق می‌گوییم اگر $\operatorname{Ann}_R(M)=0$.
+\end{definition}
+در مثال‌های زیر، حلقهٔ اسکالر $\mathbb Z$ است:
+\[
+\operatorname{Ann}_{\mathbb Z}(\mathbb Z)=0,\qquad
+\operatorname{Ann}_{\mathbb Z}(\mathbb Z/n\mathbb Z)=n\mathbb Z\quad(n\geq1),
+\]
+\[
+\operatorname{Ann}_{\mathbb Z}\bigl(M_k(\mathbb Z/n\mathbb Z)\bigr)=n\mathbb Z
+\quad(n,k\geq1).
+\]
+در دو مثال آخر، $n$ همهٔ عناصر را صفر می‌کند؛ اگر یک عدد صحیح همه را صفر کند،
+با آزمودنِ $\overline1$ یا درایهٔ $(1,1)$، باید مضربِ $n$ باشد.
+پس $\mathbb Z$ باوفاست و دو مثال آخر باوفا نیستند؛ حتی برای $n=1$.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring definition, examples, and center remark
-\begin{frame}[t]{حلقهٔ ساده}
-    \label{lec14:simple-ring}
-    \begin{definition}
-        حلقهٔ \(R\) را \textbf{ساده} \lr{(simple)} می‌نامیم هرگاه تنها ایده‌آل‌های دوطرفهٔ آن، \(\{0\}\) و \(R\) باشند.
-    \end{definition}
-    \begin{example}
-        هر میدان، هر حلقهٔ تقسیم و \(M_n(D)\)، که \(D\) حلقهٔ تقسیم است، حلقهٔ ساده‌اند.
-    \end{example}
-    \begin{remark}
-        مرکز هر حلقهٔ ساده یک میدان است.
-    \end{remark}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: meaning of faithfulness, editorial explanatory diagram
+\begin{frame}{باوفا بودن یعنی عملِ متمایزِ اسکالرها}
+\label{lec14:faithful-representation}
+% Editorial: L14-E04 (explain faithfulness without an invalid Hom scalar action).
+عملِ مدول، همریختیِ حلقه‌ای زیر را می‌دهد:
+\[
+\rho:R\longrightarrow\operatorname{End}_{\mathbb Z}(M),\qquad
+\rho(r)(m)=rm,\qquad \ker\rho=\operatorname{Ann}_R(M).
+\]
+جمع و ضرب از $ (r+s)m=rm+sm$ و $(rs)m=r(sm)$، و واحد از $1m=m$ حفظ می‌شوند.
+بنابراین $M$ باوفاست دقیقاً وقتی $\rho$ یک‌به‌یک باشد.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1.3){$R$};\node(b)at(5,1.3){$\operatorname{End}_{\mathbb Z}(M)$};
+\node(c)at(0,0){$R/\operatorname{Ann}_R(M)$};
+\draw[->>](a)--node[left]{$q$}(c);\draw[->](a)--node[above]{$\rho$}(b);
+\draw[->](c)--node[below right]{$\overline\rho\ \text{injective}$}(b);
+\end{tikzpicture}\end{LTR}
+در حالت نامجابجایی، این درون‌ریختی‌ها لزوماً $R$-خطی نیستند؛ مقصد، درون‌ریختیِ گروه جمعی است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring need not be a simple left regular module; matrix example
-% AMBIGUITY[L14-Q01]: PDF page 2, matrix size condition omitted; n >= 2 is a provisional working assumption, not a resolved source reading.
-\begin{frame}[t]{سادگی حلقه و سادگی مدول چپ منظم}
-    \label{lec14:simple-ring-vs-module}
-    حلقهٔ \(R\) ممکن است ساده باشد، ولی به عنوان \(R\)-مدول چپ ساده نباشد.
-    \medskip
-
-    مثالِ جزوه: \(M_n(R)\)، با فرض میدان بودن \(R\)، ایده‌آل دوطرفهٔ غیربدیهی ندارد. خانوادهٔ ماتریس‌هایی که ستون آخرشان صفر است، عبارت است از
-    \[
-        J=\{[a_{ij}]\in M_n(R)\mid a_{in}=0\quad(1\leq i\leq n)\}.
-    \]
-    \begin{alertblock}{فرض کاری موقت: \lr{L14-Q01}}
-        با فرض موقتِ \(n\geq2\)، خانوادهٔ \(J\) یک ایده‌آل چپ نابدیهی است و مدول چپ منظم ساده نیست. شرطِ اندازه در جزوه نوشته نشده؛ این افزوده برای بازبینی بعدی ثبت شده است.
-    \end{alertblock}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring and division/matrix examples
+\begin{frame}{حلقهٔ ساده}
+\label{lec14:simple-ring}
+% Editorial: L14-E05 (exclude zero ring; prove matrix example next).
+\begin{definition}
+حلقهٔ یکدارِ \textbf{ناصفر} $R$ ساده است اگر تنها ایده‌آل‌های دوطرفهٔ آن $0$ و $R$ باشند.
+\end{definition}
+هر حلقهٔ تقسیم $D$ ساده است: اگر $0\neq a\in I$، آنگاه $1=a^{-1}a\in I$؛ پس $I=D$.
+به‌ویژه هر میدان ساده است.
+\begin{example}
+برای حلقهٔ تقسیم $D$ و $n\geq1$، حلقهٔ $M_n(D)$ ساده است.
+\end{example}
+این ادعا دربارهٔ ایده‌آل‌های \textbf{دوطرفه} است؛ ساده بودنِ مدول چپِ منظم، شرطی قوی‌تر است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple need not be semisimple; bracketed out-of-course example and red annotation
-% AMBIGUITY[L14-Q02]: PDF page 2, End_F(V) for infinite-dimensional V is written as a simple non-semisimple example; the example is explicitly deferred, general remark retained.
-\begin{frame}[t]{حلقهٔ ساده و حلقهٔ نیمه‌ساده}
-    \label{lec14:simple-vs-semisimple}
-    \begin{remark}
-        ممکن است حلقهٔ سادهٔ \(R\)، نیمه‌ساده نباشد.
-    \end{remark}
-    \begin{alertblock}{مثال موکول به بازبینی بعدی: \lr{L14-Q02}}
-        مثالِ داخل کروشهٔ جزوه، با یادداشت «خارج از درس»، چنین است:
-        \[
-            R=\operatorname{End}_F(V),\qquad \dim_F V=\infty.
-        \]
-        این مثال به عنوان نمونهٔ تأییدشدهٔ یک حلقهٔ ساده پذیرفته نشده است؛ صورتِ منبع و دلیل ابهام در پی‌دی‌اف پرسش‌ها محفوظ است.
-    \end{alertblock}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: matrix ring simplicity, essential verification
+\begin{frame}{چرا حلقهٔ ماتریسی ساده است؟}
+\label{lec14:matrix-simple-proof}
+% Editorial: L14-E06 (supply the advertised example's proof without commuting D).
+$0\neq I\triangleleft M_n(D)$ را بگیرید و $A=[a_{ij}]\in I$ با $a_{ij}\neq0$ انتخاب کنید.
+$E_{kl}$ واحدهای ماتریسی‌اند. برای هر $k,l$،
+\[
+E_{ki}AE_{jl}=a_{ij}E_{kl}\in I.
+\]
+با ضرب از چپ در ماتریسِ قطریِ $a_{ij}^{-1}E_{kk}$، نتیجه می‌شود
+\[
+E_{kl}\in I.
+\]
+پس $1=\sum_{k=1}^n E_{kk}\in I$ و $I=M_n(D)$.
+در این محاسبه فقط ضرب‌های مرتبِ درایه‌ها به کار رفت؛ جابجاییِ $D$ لازم نیست.
+\end{frame}
+
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: center of a simple ring is a field
+\begin{frame}{مرکزِ حلقهٔ ساده، میدان است}
+\label{lec14:simple-center}
+% Editorial: L14-E07 (complete the source remark; prove centrality of inverse).
+مرکز را با $Z(R)=\{c\in R:cr=rc\ \forall r\in R\}$ نشان می‌دهیم.
+این یک زیرحلقهٔ جابجایی با همان واحدِ ناصفر است.
+برای $0\neq c\in Z(R)$، مجموعهٔ $Rc$ ایده‌آلی دوطرفه و ناصفر است؛ زیرا
+\[
+(rc)s=(rs)c,\qquad t(rc)=(tr)c.
+\]
+سادگی می‌دهد $Rc=R$؛ پس $dc=1$ برای یک $d\in R$.
+چون $c$ مرکزی است، $cd=1$ نیز برقرار است. برای هر $r\in R$،
+\[
+c(dr-rd)=r-rcd=0.
+\]
+ضرب در $d$ از چپ می‌دهد $dr=rd$؛ بنابراین $d\in Z(R)$.
+هر عضو ناصفرِ مرکز، وارونِ مرکزی دارد؛ پس $Z(R)$ میدان است.
+\end{frame}
+
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring versus simple regular module, last-column ideal
+\begin{frame}{سادگی حلقه و سادگی مدول چپِ منظم}
+\label{lec14:simple-ring-vs-module}
+% Editorial: L14-E08; resolved editorially L14-Q01 (n >= 2 is necessary).
+فرض کنید $F$ میدان و $n\geq2$ باشد. حلقهٔ $R=M_n(F)$ ساده است، اما
+\[
+J=\{[a_{ij}]\in R:\ a_{in}=0\quad(1\leq i\leq n)\}
+\]
+ایده‌آلی چپ و ناصفر و سره است:
+\[
+E_{11}\in J,\quad E_{11}\neq0,\qquad 1\notin J.
+\]
+جمع و تفریق این شرط را حفظ می‌کنند؛ ستون آخرِ $BA$ نیز $B$ ضربدر ستون آخرِ $A$ است.
+پس ${}_R R$ ساده نیست. $J$ دوطرفه نیست، زیرا
+\[
+E_{11}E_{1n}=E_{1n}\notin J.
+\]
+برای $n=1$ این $J$ فقط صفر است؛ فرضِ اندازه ضروری است.
+\end{frame}
+
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: outside-course false End example, corrected by a finite-rank quotient
+\begin{frame}{ساده بودن لزوماً نیمه‌ساده بودن نیست}
+\label{lec14:simple-vs-semisimple}
+% Editorial: L14-E09; resolved L14-Q02, explicit corrected example, outside course.
+\begin{remark}[تکمیلِ مثالِ خارج از درس]
+$V$ را فضای برداری با پایهٔ شمارای $e_1,e_2,\ldots$ بر میدان $F$ بگیرید. بگذارید
+\[
+E=\operatorname{End}_F(V),\quad
+\mathcal F=\{T\in E:\dim_F T(V)<\infty\},\quad S=E/\mathcal F.
+\]
+حلقهٔ $S$ ساده است، ولی نیمه‌ساده نیست.
+\end{remark}
+خودِ $E$ ساده نیست: برای $T,U\in\mathcal F$ و $A\in E$،
+\[\operatorname{rank}(T+U)\leq\operatorname{rank}T+\operatorname{rank}U,\qquad
+\operatorname{rank}(AT),\operatorname{rank}(TA)\leq\operatorname{rank}T.\]
+پس $\mathcal F$ ایده‌آل دوطرفه است. تصویر روی $Fe_1$ ناصفر است، ولی
+$1_E\notin\mathcal F$. در نتیجه $0\neq\mathcal F\neq E$ و $S\neq0$.
+صورتِ اصلاح‌شده، خارج‌قسمتِ $E$ است؛ دو اسلاید بعد دلیلِ هر دو ادعا را می‌دهند.
+\end{frame}
+
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: editorial completion of corrected outside-course example
+\begin{frame}{سادگیِ خارج‌قسمتِ مثال}
+\label{lec14:quotient-end-simple}
+% Editorial: L14-E09 (factor the identity through an infinite-rank operator).
+اگر $T+\mathcal F\neq0$، رتبهٔ $T$ نامتناهی است. می‌توان $u_1,u_2,\ldots$ را
+طوری انتخاب کرد که $T(u_i)$ مستقل باشند: در هر مرحله تصویرِ عنصری را بیرونِ
+پوشِ متناهیِ تصاویر قبلی می‌گیریم.
+نگاشت‌های خطی $B,A\in E$ را چنین بسازید:
+\[
+B(e_i)=u_i,\qquad A(T(u_i))=e_i.
+\]
+$A$ با گسترشِ مجموعهٔ مستقل به پایه و انتخابِ مقدار صفر روی دیگر اعضای پایه تعریف می‌شود.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$V$};\node(b)at(2.2,0){$V$};\node(c)at(4.4,0){$V$};\node(d)at(6.6,0){$V$};
+\draw[->](a)--node[above]{$B$}(b);\draw[->](b)--node[above]{$T$}(c);\draw[->](c)--node[above]{$A$}(d);
+\draw[->,bend right=25](a)to node[below]{$ATB=1_V$}(d);
+\end{tikzpicture}\end{LTR}
+پس $ATB=1_E$. هر ایده‌آل دوطرفهٔ $S$ که $T+\mathcal F\neq0$ را داشته باشد،
+واحد را دارد. بنابراین $S$ ساده است.
+\end{frame}
+
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: editorial completion showing the corrected simple ring is not semisimple
+\begin{frame}{چرا این حلقه نیمه‌ساده نیست؟}
+\label{lec14:quotient-end-not-semisimple}
+% Editorial: L14-E09 (strict descending left ideals; not a mere unsupported example).
+پایه را به بی‌نهایت بلوکِ نامتناهیِ جدا از هم افراز کنید: $\mathbb N=\coprod_{j\geq1}A_j$.
+$P_n$ تصویر روی پوشِ اعضای پایه در $\bigcup_{j\geq n}A_j$، و $Q_n$ تصویر روی بلوک $A_n$ باشد.
+در $S$ کلاسِ یک نگاشت را با خط بالا نشان می‌دهیم. چون $P_{n+1}P_n=P_{n+1}$،
+\[
+S\overline P_1\supseteq S\overline P_2\supseteq\cdots.
+\]
+این شمول‌ها اکیدند. اگر $\overline Q_n=\overline T\,\overline P_{n+1}$،
+با ضرب از راست در $\overline Q_n$ می‌گیریم
+\[
+\overline Q_n=0,
+\]
+زیرا $Q_n^2=Q_n$ و $P_{n+1}Q_n=0$. اما $Q_n$ رتبهٔ نامتناهی دارد؛ تناقض.
+از طرفی $Q_nP_n=Q_n$، پس $\overline Q_n\in S\overline P_n$.
+بنابراین $S$ آرتینی چپ نیست؛ حلقهٔ نیمه‌ساده آرتینی چپ است (جلسهٔ ۱۱).
 \end{frame}
 
 % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: left primitive ring and primitive ideal definitions
-\begin{frame}[t]{حلقهٔ ابتدایی و ایده‌آل ابتدایی}
-    \label{lec14:primitive-definitions}
-    \begin{definition}
-        حلقهٔ \(R\) را \textbf{ابتدایی چپ} \lr{(left primitive)} می‌گوییم هرگاه دست‌کم یک \(R\)-مدول چپِ ساده و باوفا داشته باشد.
-    \end{definition}
-    \begin{definition}
-        ایده‌آل دوطرفهٔ \(P\) از \(R\) را \textbf{ابتدایی} می‌گوییم هرگاه حلقهٔ \(R/P\) ابتدایی باشد.
-    \end{definition}
+\begin{frame}{حلقهٔ ابتدایی و ایده‌آل ابتدایی}
+\label{lec14:primitive-definitions}
+% Editorial: L14-E10 (left, nonzero and properness explicit).
+\begin{definition}
+$R$ \textbf{ابتدایی چپ} است اگر یک $R$-مدول چپِ ساده و باوفا داشته باشد.
+\end{definition}
+مدول ساده ناصفر است؛ پس حلقهٔ صفر ابتدایی نیست، چون روی آن هر مدول یکانی صفر است.
+\begin{definition}
+ایده‌آل دوطرفهٔ $P$ \textbf{ابتدایی چپ} است اگر $R/P$ ابتدایی چپ باشد.
+\end{definition}
+چنین $P$ حتماً سره است. در ادامه، «ابتدایی» را به معنی ابتدایی چپ به کار می‌بریم.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 2-3 | item: every simple ring is primitive, choice of a maximal left ideal and simple quotient
-\begin{frame}[t]{هر حلقهٔ ساده، ابتدایی است}
-    \label{lec14:simple-implies-primitive}
-    \begin{theorem}
-        هر حلقهٔ ساده، ابتدایی است.
-    \end{theorem}
-    \textbf{اثبات.} فرض کنید \(R\) ساده باشد؛ پس تنها ایده‌آل‌های دوطرفهٔ آن، صفر و \(R\) هستند.
-    یک ایده‌آل چپ ماکسیمالِ \(R\)، مانند \(I\)، در نظر بگیرید. \alert{چرا وجود دارد؟}
-    \[
-        M=R/I
-    \]
-    یک \(R\)-مدول چپ است و به علت تناظر زیرمدول‌ها، ساده است.
-    \alert{چرا؟}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 2-3 | item: simple implies primitive, maximal left ideal and simple quotient
+\begin{frame}{هر حلقهٔ ساده، ابتدایی است}
+\label{lec14:simple-implies-primitive}
+% Editorial: L14-E11 (justify both source why prompts by established lemmas).
+\begin{theorem}
+هر حلقهٔ سادهٔ یکدارِ ناصفر، ابتدایی چپ است.
+\end{theorem}
+مدول ${}_R R=R1$ با تولید متناهی و ناصفر است. قضیهٔ وجودِ جلسهٔ ۵
+(\hyperlink{lec05:maximal-existence}{زیرمدول ماکسیمال})، ایده‌آل چپِ ماکسیمالی مانند $I\subsetneq R$ می‌دهد.
+از \hyperlink{lec05:maximal-quotient-simple}{تناظر و معیارِ خارج‌قسمت}،
+\[
+M=R/I\neq0
+\]
+مدولی ساده است. کافی است باوفاییِ آن را ثابت کنیم.
+اینجا $I$ فقط ایده‌آل چپ است؛ $R/I$ را مدول می‌گیریم، نه لزوماً حلقه.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: faithfulness of R/I and exclusion of the full annihilator
-\begin{frame}[t]{باوفا بودن مدولِ خارج‌قسمت}
-    \label{lec14:simple-quotient-faithful}
-    چون \(\operatorname{Ann}_R(R/I)\) ایده‌آلی دوطرفه از حلقهٔ سادهٔ \(R\) است،
-    \[
-        \operatorname{Ann}_R(R/I)=0
-        \quad\text{یا}\quad
-        \operatorname{Ann}_R(R/I)=R.
-    \]
-    حالت دوم ممکن نیست؛ زیرا در آن صورت
-    \[
-        1_R(1_R+I)=I\quad\Longrightarrow\quad 1_R\in I,
-    \]
-    که با سره بودنِ \(I\) تناقض دارد. بنابراین
-    \[
-        \operatorname{Ann}_R(R/I)=0.
-    \]
-    پس \(R/I\) ساده و باوفاست و \(R\) ابتدایی است. \hfill\(\qed\)
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: annihilator of simple quotient and faithfulness
+\begin{frame}{باوفاییِ خارج‌قسمت از ایده‌آل چپ}
+\label{lec14:simple-quotient-faithful}
+% Editorial: L14-E11 (exclude full annihilator using unitality/properness).
+نابودسازِ $M=R/I$ ایده‌آلی دوطرفه است؛ پس با سادگیِ $R$،
+\[
+\operatorname{Ann}_R(R/I)=0\quad\text{یا}\quad R.
+\]
+حالت دوم ناممکن است: اگر $1$ همهٔ $R/I$ را صفر کند،
+\[
+0=1(1+I)=1+I\quad\Longrightarrow\quad 1\in I\quad\Longrightarrow\quad I=R.
+\]
+پس $\operatorname{Ann}_R(R/I)=0$ و $M$ ساده و باوفاست؛ $R$ ابتدایی است.
+\begin{block}{تفاوتِ دو نابودساز}
+عموماً $\operatorname{Ann}_R(1+I)=I$، ولی $\operatorname{Ann}_R(R/I)$ دوطرفه است
+و تنها در حالت‌های مناسب با $I$ برابر می‌شود.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: annihilator of a nonzero element of a simple module; commutative quotient field remark
-\begin{frame}[t]{نابودساز عنصر ناصفر در مدول ساده}
-    \label{lec14:simple-element-maximal}
-    \begin{remark}
-        اگر \(M\) یک \(R\)-مدول ساده و \(0\ne x\in M\) باشد، آنگاه
-        \[
-            \operatorname{Ann}_R(x)
-        \]
-        یک ایده‌آل چپ ماکسیمالِ \(R\) است.
-    \end{remark}
-    \begin{remark}
-        اگر افزون بر این، \(R\) جابجایی باشد،
-        \[
-            R/\operatorname{Ann}_R(x)
-        \]
-        یک میدان است.
-    \end{remark}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: element annihilator maximal and commutative field quotient
+\begin{frame}{نابودساز عنصرِ ناصفرِ مدول ساده}
+\label{lec14:simple-element-maximal}
+% Editorial: L14-E12 (complete the cyclic map proof before its next use).
+اگر $M$ ساده و $0\neq x\in M$، آن‌گاه $Rx=M$. نگاشت
+\[
+\theta:R\longrightarrow M,\quad r\longmapsto rx
+\]
+خطی و پوشاست و هسته‌اش $\operatorname{Ann}_R(x)$ است. از همریختی اول و معیار جلسهٔ ۵،
+\[
+R/\operatorname{Ann}_R(x)\cong M.
+\]
+پس $\operatorname{Ann}_R(x)$ ایده‌آلی چپ و ماکسیمال است.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1.25){$R$};\node(b)at(4,1.25){$M$};\node(c)at(0,0){$R/\operatorname{Ann}_R(x)$};
+\draw[->>](a)--node[above]{$\theta:r\mapsto rx$}(b);\draw[->>](a)--node[left]{$q$}(c);
+\draw[->](c)--node[below right]{$\overline\theta\ \cong$}(b);
+\end{tikzpicture}\end{LTR}
+اگر $R$ جابجایی باشد، نابودساز ایده‌آلی ماکسیمالِ دوطرفه و خارج‌قسمت، میدان است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: commutative primitive iff field statement and forward proof from a field
-\begin{frame}[t]{حلقه‌های ابتدایی جابجایی}
-    \label{lec14:commutative-primitive-field}
-    \begin{theorem}
-        حلقهٔ جابجاییِ \(R\) ابتدایی است اگر و تنها اگر میدان باشد.
-    \end{theorem}
-    \textbf{اثبات یک جهت.} اگر \(R\) میدان باشد، ساده است و بنابراین ابتدایی است.
-    \medskip
-
-    \textbf{جهت عکس.} اگر \(R\) ابتدایی باشد، یک \(R\)-مدول ساده و باوفا، مانند \(M\)، وجود دارد:
-    \[
-        \operatorname{Ann}_R(M)=0.
-    \]
-    برای \(0\ne x\in M\)، چون \(M\) ساده است،
-    \[
-        M=Rx\cong R/\operatorname{Ann}_R(x).
-    \]
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: commutative primitive iff field
+\begin{frame}{حلقهٔ ابتداییِ جابجایی، همان میدان است}
+\label{lec14:commutative-primitive-field}
+% Editorial: L14-E13 (state nonzero consequences and separate the hard direction).
+\begin{theorem}
+حلقهٔ جابجاییِ یکدار $R$ ابتدایی است اگر و تنها اگر میدان باشد.
+\end{theorem}
+اگر $R$ میدان باشد، ساده و در نتیجه ابتدایی است.
+برای عکس، $M$ را مدول ساده و باوفا و $0\neq x\in M$ بگیرید. آنگاه
+\[
+M=Rx,\qquad \operatorname{Ann}_R(M)=0,
+\]
+و $R/\operatorname{Ann}_R(x)$ میدان است. اکنون جابجایی نشان می‌دهد
+$\operatorname{Ann}_R(x)=0$؛ این گام را جداگانه بررسی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 3-4 | item: maximality, equality of annihilators using commutativity, and field conclusion
-\begin{frame}[t]{پایان اثبات در حالت جابجایی}
-    \label{lec14:commutative-primitive-proof}
-    \(\operatorname{Ann}_R(x)\) ایده‌آل چپ ماکسیمالِ \(R\) است. چون \(R\) جابجایی است، ایده‌آلی ماکسیمال است؛ پس خارج‌قسمتِ زیر میدان است:
-    \[
-        R/\operatorname{Ann}_R(x).
-    \]
-    از طرفی،
-    \[
-        \operatorname{Ann}_R(M)=\bigcap_{m\in M}\operatorname{Ann}_R(m)
-        \subseteq\operatorname{Ann}_R(x).
-    \]
-    چون \(R\) جابجایی و \(M=Rx\) است، این دو نابودساز برابرند. \alert{چرا؟}
-    بنابراین، طبق فرضِ باوفا بودن،
-    \[
-        0=\operatorname{Ann}_R(M)=\operatorname{Ann}_R(x).
-    \]
-    پس \(R/\operatorname{Ann}_R(x)\cong R/(0)\cong R\) و \(R\) میدان است. \hfill\(\qed\)
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 3-4 | item: equality of annihilators and conclusion
+\begin{frame}{گامِ وابسته به جابجایی}
+\label{lec14:commutative-primitive-proof}
+% Editorial: L14-E13 (fill the essential equality proof).
+همیشه $\operatorname{Ann}_R(M)\subseteq\operatorname{Ann}_R(x)$.
+اگر $a\in\operatorname{Ann}_R(x)$ و $m=rx$ عضو دلخواهِ $M=Rx$ باشد،
+\[
+am=a(rx)=(ar)x=(ra)x=r(ax)=0.
+\]
+پس $a\in\operatorname{Ann}_R(M)$ و
+\[
+\operatorname{Ann}_R(x)=\operatorname{Ann}_R(M)=0.
+\]
+بنابراین میدانِ $R/\operatorname{Ann}_R(x)$ با $R$ یکریخت است؛ $R$ میدان است.
+\begin{alertblock}{جای دقیق فرض}
+جابجایی برای تبدیلِ $ar$ به $ra$ به کار رفت؛ در حلقهٔ نامجابجایی،
+باوفاییِ یک مدول ساده لزوماً نابودسازِ یک عنصر را صفر نمی‌کند.
+\end{alertblock}
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: characterization of primitive ideals as annihilators of simple modules
-\begin{frame}[t]{توصیف ایده‌آل‌های ابتدایی}
-    \label{lec14:primitive-ideal-characterization}
-    \begin{theorem}
-        ایده‌آل دوطرفهٔ \(P\) از حلقهٔ \(R\) ابتدایی است اگر و تنها اگر یک \(R\)-مدول ساده، مانند \(M\)، موجود باشد به طوری که
-        \[
-            P=\operatorname{Ann}_R(M).
-        \]
-    \end{theorem}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: primitive ideals as annihilators of simple modules
+\begin{frame}{توصیف ایده‌آل‌های ابتدایی}
+\label{lec14:primitive-ideal-characterization}
+% Editorial: L14-E14 (properness and full two-direction plan).
+\begin{theorem}
+ایده‌آل دوطرفهٔ $P$ ابتدایی است اگر و تنها اگر مدول سادهٔ چپی $M$ وجود داشته باشد که
+\[
+P=\operatorname{Ann}_R(M).
+\]
+\end{theorem}
+یک جهت، عملِ $R/P$ را از راهِ نگاشت خارج‌قسمت به $R$ برمی‌گرداند؛
+جهت دیگر، عملِ $R$ را از راهِ نابودساز به $R/P$ می‌فرستد.
+\begin{LTR}\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1.3){$R$};\node(b)at(5,1.3){$\operatorname{End}_{\mathbb Z}(M)$};\node(c)at(0,0){$R/P$};
+\draw[->>](a)--node[left]{$q$}(c);\draw[->](a)--node[above]{$\rho$}(b);
+\draw[->](c)--node[below right]{$\overline\rho$}(b);
+\end{tikzpicture}\end{LTR}
+در هر دو جهت، $M\neq0$ و $1m=m$، پس $P\neq R$.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: restriction of scalars from R/P to R and equality of submodule families
-\begin{frame}[t]{از ایده‌آل ابتدایی به مدول ساده}
-    \label{lec14:primitive-ideal-restriction}
-    \textbf{اثبات جهت اول.} اگر \(P\) ابتدایی باشد، \(R/P\) ابتدایی است؛ پس یک \(R/P\)-مدول ساده و باوفا، مانند \(M\)، وجود دارد:
-    \[
-        \operatorname{Ann}_{R/P}(M)=0.
-    \]
-    می‌توان \(M\) را با عمل زیر یک \(R\)-مدول نیز در نظر گرفت. \alert{چرا؟}
-    \[
-        r\cdot m:=(r+P)\cdot m.
-    \]
-    با این تعریف، زیرمدول‌های \(M\) به عنوان \(R\)-مدول، دقیقاً همان زیرمدول‌های آن به عنوان \(R/P\)-مدول هستند؛ بنابراین \(M\) یک \(R\)-مدول ساده است.
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: restriction of scalars and identical submodules
+\begin{frame}{از حلقهٔ خارج‌قسمت به حلقهٔ اصلی}
+\label{lec14:primitive-ideal-restriction}
+% Editorial: L14-E15 (verify restricted module axioms and submodule equivalence).
+اگر $P$ ابتدایی باشد، مدولِ ساده و باوفای $R/P$ مانند $M$ داریم.
+عملِ $R$ را تعریف کنید:
+\[
+r\cdot m=(r+P)m\qquad(r\in R).
+\]
+همریختیِ یکدارِ $q:R\to R/P$ جمع، ضرب و واحد را حفظ می‌کند؛ مثلاً
+\[
+(rs)\cdot m=((r+P)(s+P))m=r\cdot(s\cdot m),\qquad 1\cdot m=m.
+\]
+توزیع‌پذیری نیز از عملِ قبلی می‌آید. برای هر زیرگروه جمعی $N\leq M$،
+\[
+rN\subseteq N\ (\forall r\in R)
+\iff (r+P)N\subseteq N\ (\forall r+P\in R/P),
+\]
+زیرا هر هم‌دسته نماینده‌ای در $R$ دارد. پس زیرمدول‌ها یکسان‌اند و $M$ بر $R$ نیز ساده است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: annihilator calculation for restriction of scalars
-\begin{frame}[t]{محاسبهٔ نابودساز پس از تغییر حلقه}
-    \label{lec14:primitive-ideal-annihilator}
-    \textbf{ادعا:} \(\operatorname{Ann}_R(M)=P\).
-    \medskip
-
-    با استفاده از تعریف عمل و باوفا بودنِ \(M\) بر \(R/P\)، داریم
-    \[
-        \begin{aligned}
-            r\in\operatorname{Ann}_R(M)
-            &\Longleftrightarrow \forall m\in M:\ rm=0\\
-            &\Longleftrightarrow \forall m\in M:\ (r+P)m=0\\
-            &\Longleftrightarrow r+P\in\operatorname{Ann}_{R/P}(M)=0\\
-            &\Longleftrightarrow r\in P.
-        \end{aligned}
-    \]
-    پس ادعا ثابت شد.
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: annihilator after restriction
+\begin{frame}{نابودساز در جهتِ اول}
+\label{lec14:primitive-ideal-annihilator}
+% Editorial: L14-E15 (calculate equivalences, not only one inclusion).
+از باوفاییِ $M$ بر $R/P$ و تعریفِ عمل،
+\[
+\begin{aligned}
+r\in\operatorname{Ann}_R(M)
+&\iff \forall m\in M:\ (r+P)m=0\\
+&\iff r+P\in\operatorname{Ann}_{R/P}(M)=0\\
+&\iff r\in P.
+\end{aligned}
+\]
+پس $P=\operatorname{Ann}_R(M)$ برای مدول سادهٔ $R$ به دست آمد.
+این محاسبه همان برابریِ $\ker\rho=q^{-1}(\ker\overline\rho)=q^{-1}(0)=P$ در نمودار است.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: converse, quotient action definition
-% AMBIGUITY[L14-Q03]: PDF page 5, source writes forall r in P; forall r in R is explicitly provisional for the completed working transcription.
-\begin{frame}[t]{جهت عکس: ساختار مدولی بر خارج‌قسمت}
-    \label{lec14:quotient-action-pending}
-    فرض کنید \(M\) یک \(R\)-مدول ساده باشد و
-    \[
-        P=\operatorname{Ann}_R(M).
-    \]
-    برای تبدیل \(M\) به \(R/P\)-مدول، با خوانش کاری موقت می‌گذاریم
-    \[
-        (r+P)\cdot m:=r\cdot m,\qquad r\in R,\quad m\in M.
-    \]
-    \begin{alertblock}{خوانش کاری موقت: \lr{L14-Q03}}
-        کنار فرمول در منبع، \(\forall r\in P\) دیده می‌شود. در این پیش‌نویس، \(\forall r\in R\) به طور موقت به کار رفته است؛ این اصلاحِ منبع قطعی نشده است.
-    \end{alertblock}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: define quotient action with representatives from R
+\begin{frame}{جهت عکس: ساختِ عملِ خارج‌قسمت}
+\label{lec14:quotient-action-pending}\label{lec14:quotient-action}
+% Editorial: L14-E16; resolved L14-Q03: representatives r in R, not only r in P.
+فرض کنید $M$ ساده و $P=\operatorname{Ann}_R(M)$ باشد. برای \textbf{همهٔ} $r\in R$ می‌گذاریم
+\[
+(r+P)\cdot m=rm.
+\]
+اگر $r+P=r'+P$، آنگاه $r-r'\in P$؛ پس
+\[
+(r-r')m=0\quad\Longrightarrow\quad rm=r'm.
+\]
+بنابراین عمل از نماینده مستقل است. چون $1$ مدول ناصفر $M$ را صفر نمی‌کند،
+$1\notin P$؛ پس $R/P$ ناصفر است.
+شرطِ $r\in R$ همهٔ عناصرِ $R/P$ را پوشش می‌دهد.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: well-definedness calculation for the quotient action
-% AMBIGUITY[L14-Q03]: source calculation uses the explicitly provisional quotient action reading.
-\begin{frame}[t]{خوش‌تعریف بودن عملِ پیشنهادی}
-    \label{lec14:quotient-action-well-defined}
-    \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
-    \medskip
-
-    اگر \(r+P=r'+P\)، آنگاه \(r-r'\in P\)؛ پس برای یک \(x\in P\) می‌توان نوشت
-    \[
-        r'=r+x.
-    \]
-    چون \(x\in P=\operatorname{Ann}_R(M)\)،
-    \[
-        \begin{aligned}
-            (r'+P)\cdot m
-            &=r'\cdot m=(r+x)\cdot m\\
-            &=r\cdot m+x\cdot m=r\cdot m\\
-            &=(r+P)\cdot m.
-        \end{aligned}
-    \]
-    این محاسبه، استقلال فرمول از نمایندهٔ هم‌دسته را نشان می‌دهد.
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: quotient module action well-defined and axioms
+\begin{frame}{بررسیِ اصولِ عمل}
+\label{lec14:quotient-action-well-defined}
+% Editorial: L14-E16 (well-definedness plus essential axioms before using simplicity).
+پس از خوش‌تعریفی، برای $r,s\in R$ و $m,n\in M$ داریم
+\[
+\begin{aligned}
+((r+P)+(s+P))m&=(r+s)m=rm+sm,\\
+(r+P)(m+n)&=r(m+n)=rm+rn,\\
+((r+P)(s+P))m&=(rs)m=r(sm),\\
+(1+P)m&=1m=m.
+\end{aligned}
+\]
+دو تساوی اول، توزیع‌پذیری‌اند و سومی برابرِ $(r+P)((s+P)m)$ است.
+پس این عمل، $M$ را به مدولی یکانی و چپ بر $R/P$ تبدیل می‌کند.
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: simplicity after passing from R to R/P
-% AMBIGUITY[L14-Q03]: continues with the explicitly provisional quotient action definition.
-\begin{frame}[t]{سادگی مدول بر حلقهٔ خارج‌قسمت}
-    \label{lec14:quotient-simple}
-    \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
-    \medskip
-
-    با عملِ پیشنهادی، زیرمدول‌های \(M\) به عنوان \(R\)-مدول و \(R/P\)-مدول یکسان‌اند.
-    \medskip
-
-    از آنجا که \(M\) به عنوان \(R\)-مدول ساده است، به عنوان \(R/P\)-مدول نیز ساده خواهد بود.
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: quotient simplicity via same submodules
+\begin{frame}{سادگی پس از عبور به خارج‌قسمت}
+\label{lec14:quotient-simple}
+% Editorial: L14-E17 (explain equality of submodule sets in the reverse direction).
+برای یک زیرگروه جمعی $N\leq M$،
+\[
+rN\subseteq N\quad(\forall r\in R)\qquad\Longleftrightarrow\qquad (r+P)N\subseteq N\quad(\forall r+P\in R/P).
+\]
+این شرط‌ها به‌ترتیب زیرمدول بودن روی $R$ و $R/P$ هستند.
+علتِ برابری، $rn=(r+P)n$ و پوشاییِ $q:R\to R/P$ است.
+در نتیجه شبکهٔ زیرمدول‌ها تغییری نمی‌کند. چون $M\neq0$ و بر $R$ ساده است،
+بر $R/P$ نیز ساده است.
+\begin{block}{آنچه باید باقی بماند}
+برای ابتدایی بودنِ $R/P$، هنوز باید باوفاییِ همین مدول را بر $R/P$ بررسی کنیم.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: faithfulness over R/P and last-line annihilator subscript
-% AMBIGUITY[L14-Q03]: final source subscript appears R/I; R/P and the resulting conclusion are explicitly provisional.
-\begin{frame}[t]{باوفا بودن مدول بر خارج‌قسمت}
-    \label{lec14:quotient-faithful-pending}
-    \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
-    \medskip
-
-    برای نابودساز، جزوه محاسبه می‌کند:
-    \[
-        \begin{aligned}
-            r+P\in\operatorname{Ann}_{R/P}(M)
-            &\Longrightarrow \forall m\in M:\ (r+P)m=0\\
-            &\Longrightarrow \forall m\in M:\ rm=0\\
-            &\Longrightarrow r\in\operatorname{Ann}_R(M)=P\\
-            &\Longrightarrow r+P=P=0_{R/P}.
-        \end{aligned}
-    \]
-    \begin{alertblock}{نتیجه با خوانش موقتِ زیرنویس: \lr{L14-Q03}}
-        در سطر پایانیِ منبع، \(\operatorname{Ann}_{R/I}(M)=0\) دیده می‌شود. با جایگزینیِ موقتِ \(R/P\)، داریم \(\operatorname{Ann}_{R/P}(M)=0\)؛ پس \(M\) باوفا، \(R/P\) ابتدایی و \(P\) ابتدایی است.
-    \end{alertblock}
+% Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: faithfulness and corrected final annihilator subscript
+\begin{frame}{پایان برهان: باوفایی بر خارج‌قسمت}
+\label{lec14:quotient-faithful-pending}\label{lec14:quotient-faithful}
+% Editorial: L14-E18; resolved L14-Q03: the acting ring is R/P throughout.
+برای هر $r\in R$،
+\[
+\begin{aligned}
+r+P\in\operatorname{Ann}_{R/P}(M)
+&\iff \forall m\in M:\ (r+P)m=0\\
+&\iff \forall m\in M:\ rm=0\\
+&\iff r\in\operatorname{Ann}_R(M)=P\\
+&\iff r+P=0_{R/P}.
+\end{aligned}
+\]
+پس $\operatorname{Ann}_{R/P}(M)=0$. مدولِ ساخته‌شده ساده و باوفاست؛
+در نتیجه $R/P$ ابتدایی و $P$ ایده‌آل ابتدایی است.
+در این جهت حلقهٔ عامل همواره $R/P$ است.
 \end{frame}
+
+% Frozen input preserved below as inactive history.
+% \section{حلقه‌های ابتدایی}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: module annihilator and two-sided ideal lemma
+% \begin{frame}[t]{نابودساز یک مدول}
+%     \label{lec14:module-annihilator}
+%     \begin{definition}
+%         اگر \(M\) یک \(R\)-مدول چپ باشد، می‌گذاریم
+%         \[
+%             \operatorname{Ann}_R(M)=\{a\in R\mid aM=0\}.
+%         \]
+%     \end{definition}
+%     \begin{lemma}
+%         \(\operatorname{Ann}_R(M)\) یک ایده‌آل دوطرفهٔ \(R\) است.
+%     \end{lemma}
+%     \textbf{اثبات.} برای \(a\in\operatorname{Ann}_R(M)\) و \(r\in R\)،
+%     \[
+%         (ra)M=r(aM)=0\quad\Longrightarrow\quad ra\in\operatorname{Ann}_R(M),
+%     \]
+%     \[
+%         (ar)M\subseteq aM=0\quad\Longrightarrow\quad ar\in\operatorname{Ann}_R(M).
+%     \]
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: element annihilator and intersection formula
+% \begin{frame}[t]{نابودساز یک عنصر و نابودساز مدول}
+%     \label{lec14:element-annihilator}
+%     \begin{remark}[یادآوری]
+%         برای \(m\in M\)،
+%         \[
+%             \operatorname{Ann}_R(m)=\{r\in R\mid rm=0\}
+%         \]
+%         یک ایده‌آل چپِ \(R\) است و لزوماً ایده‌آل دوطرفه نیست.
+%     \end{remark}
+%     \begin{remark}
+%         \[
+%             \operatorname{Ann}_R(M)=\bigcap_{m\in M}\operatorname{Ann}_R(m).
+%         \]
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 1 | item: faithful module definition and all three examples
+% \begin{frame}[t]{مدول باوفا}
+%     \label{lec14:faithful-module}
+%     \begin{definition}
+%         \(R\)-مدولِ \(M\) را \textbf{باوفا} یا \textbf{صادق} \lr{(faithful)} می‌گوییم هرگاه
+%         \[
+%             \operatorname{Ann}_R(M)=0.
+%         \]
+%     \end{definition}
+%     \begin{example}
+%         \begin{itemize}
+%             \item \(\mathbb Z\) به عنوان \(\mathbb Z\)-مدول باوفاست.
+%             \item \(\mathbb Z_n\) به عنوان \(\mathbb Z\)-مدول باوفا نیست.
+%             \item \(M_k(\mathbb Z_n)\) به عنوان \(\mathbb Z\)-مدول باوفا نیست.
+%         \end{itemize}
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring definition, examples, and center remark
+% \begin{frame}[t]{حلقهٔ ساده}
+%     \label{lec14:simple-ring}
+%     \begin{definition}
+%         حلقهٔ \(R\) را \textbf{ساده} \lr{(simple)} می‌نامیم هرگاه تنها ایده‌آل‌های دوطرفهٔ آن، \(\{0\}\) و \(R\) باشند.
+%     \end{definition}
+%     \begin{example}
+%         هر میدان، هر حلقهٔ تقسیم و \(M_n(D)\)، که \(D\) حلقهٔ تقسیم است، حلقهٔ ساده‌اند.
+%     \end{example}
+%     \begin{remark}
+%         مرکز هر حلقهٔ ساده یک میدان است.
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple ring need not be a simple left regular module; matrix example
+% % AMBIGUITY[L14-Q01]: PDF page 2, matrix size condition omitted; n >= 2 is a provisional working assumption, not a resolved source reading.
+% \begin{frame}[t]{سادگی حلقه و سادگی مدول چپ منظم}
+%     \label{lec14:simple-ring-vs-module}
+%     حلقهٔ \(R\) ممکن است ساده باشد، ولی به عنوان \(R\)-مدول چپ ساده نباشد.
+%     \medskip
+% 
+%     مثالِ جزوه: \(M_n(R)\)، با فرض میدان بودن \(R\)، ایده‌آل دوطرفهٔ غیربدیهی ندارد. خانوادهٔ ماتریس‌هایی که ستون آخرشان صفر است، عبارت است از
+%     \[
+%         J=\{[a_{ij}]\in M_n(R)\mid a_{in}=0\quad(1\leq i\leq n)\}.
+%     \]
+%     \begin{alertblock}{فرض کاری موقت: \lr{L14-Q01}}
+%         با فرض موقتِ \(n\geq2\)، خانوادهٔ \(J\) یک ایده‌آل چپ نابدیهی است و مدول چپ منظم ساده نیست. شرطِ اندازه در جزوه نوشته نشده؛ این افزوده برای بازبینی بعدی ثبت شده است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: simple need not be semisimple; bracketed out-of-course example and red annotation
+% % AMBIGUITY[L14-Q02]: PDF page 2, End_F(V) for infinite-dimensional V is written as a simple non-semisimple example; the example is explicitly deferred, general remark retained.
+% \begin{frame}[t]{حلقهٔ ساده و حلقهٔ نیمه‌ساده}
+%     \label{lec14:simple-vs-semisimple}
+%     \begin{remark}
+%         ممکن است حلقهٔ سادهٔ \(R\)، نیمه‌ساده نباشد.
+%     \end{remark}
+%     \begin{alertblock}{مثال موکول به بازبینی بعدی: \lr{L14-Q02}}
+%         مثالِ داخل کروشهٔ جزوه، با یادداشت «خارج از درس»، چنین است:
+%         \[
+%             R=\operatorname{End}_F(V),\qquad \dim_F V=\infty.
+%         \]
+%         این مثال به عنوان نمونهٔ تأییدشدهٔ یک حلقهٔ ساده پذیرفته نشده است؛ صورتِ منبع و دلیل ابهام در پی‌دی‌اف پرسش‌ها محفوظ است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 2 | item: left primitive ring and primitive ideal definitions
+% \begin{frame}[t]{حلقهٔ ابتدایی و ایده‌آل ابتدایی}
+%     \label{lec14:primitive-definitions}
+%     \begin{definition}
+%         حلقهٔ \(R\) را \textbf{ابتدایی چپ} \lr{(left primitive)} می‌گوییم هرگاه دست‌کم یک \(R\)-مدول چپِ ساده و باوفا داشته باشد.
+%     \end{definition}
+%     \begin{definition}
+%         ایده‌آل دوطرفهٔ \(P\) از \(R\) را \textbf{ابتدایی} می‌گوییم هرگاه حلقهٔ \(R/P\) ابتدایی باشد.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 2-3 | item: every simple ring is primitive, choice of a maximal left ideal and simple quotient
+% \begin{frame}[t]{هر حلقهٔ ساده، ابتدایی است}
+%     \label{lec14:simple-implies-primitive}
+%     \begin{theorem}
+%         هر حلقهٔ ساده، ابتدایی است.
+%     \end{theorem}
+%     \textbf{اثبات.} فرض کنید \(R\) ساده باشد؛ پس تنها ایده‌آل‌های دوطرفهٔ آن، صفر و \(R\) هستند.
+%     یک ایده‌آل چپ ماکسیمالِ \(R\)، مانند \(I\)، در نظر بگیرید. \alert{چرا وجود دارد؟}
+%     \[
+%         M=R/I
+%     \]
+%     یک \(R\)-مدول چپ است و به علت تناظر زیرمدول‌ها، ساده است.
+%     \alert{چرا؟}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: faithfulness of R/I and exclusion of the full annihilator
+% \begin{frame}[t]{باوفا بودن مدولِ خارج‌قسمت}
+%     \label{lec14:simple-quotient-faithful}
+%     چون \(\operatorname{Ann}_R(R/I)\) ایده‌آلی دوطرفه از حلقهٔ سادهٔ \(R\) است،
+%     \[
+%         \operatorname{Ann}_R(R/I)=0
+%         \quad\text{یا}\quad
+%         \operatorname{Ann}_R(R/I)=R.
+%     \]
+%     حالت دوم ممکن نیست؛ زیرا در آن صورت
+%     \[
+%         1_R(1_R+I)=I\quad\Longrightarrow\quad 1_R\in I,
+%     \]
+%     که با سره بودنِ \(I\) تناقض دارد. بنابراین
+%     \[
+%         \operatorname{Ann}_R(R/I)=0.
+%     \]
+%     پس \(R/I\) ساده و باوفاست و \(R\) ابتدایی است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: annihilator of a nonzero element of a simple module; commutative quotient field remark
+% \begin{frame}[t]{نابودساز عنصر ناصفر در مدول ساده}
+%     \label{lec14:simple-element-maximal}
+%     \begin{remark}
+%         اگر \(M\) یک \(R\)-مدول ساده و \(0\ne x\in M\) باشد، آنگاه
+%         \[
+%             \operatorname{Ann}_R(x)
+%         \]
+%         یک ایده‌آل چپ ماکسیمالِ \(R\) است.
+%     \end{remark}
+%     \begin{remark}
+%         اگر افزون بر این، \(R\) جابجایی باشد،
+%         \[
+%             R/\operatorname{Ann}_R(x)
+%         \]
+%         یک میدان است.
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 3 | item: commutative primitive iff field statement and forward proof from a field
+% \begin{frame}[t]{حلقه‌های ابتدایی جابجایی}
+%     \label{lec14:commutative-primitive-field}
+%     \begin{theorem}
+%         حلقهٔ جابجاییِ \(R\) ابتدایی است اگر و تنها اگر میدان باشد.
+%     \end{theorem}
+%     \textbf{اثبات یک جهت.} اگر \(R\) میدان باشد، ساده است و بنابراین ابتدایی است.
+%     \medskip
+% 
+%     \textbf{جهت عکس.} اگر \(R\) ابتدایی باشد، یک \(R\)-مدول ساده و باوفا، مانند \(M\)، وجود دارد:
+%     \[
+%         \operatorname{Ann}_R(M)=0.
+%     \]
+%     برای \(0\ne x\in M\)، چون \(M\) ساده است،
+%     \[
+%         M=Rx\cong R/\operatorname{Ann}_R(x).
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF pages: 3-4 | item: maximality, equality of annihilators using commutativity, and field conclusion
+% \begin{frame}[t]{پایان اثبات در حالت جابجایی}
+%     \label{lec14:commutative-primitive-proof}
+%     \(\operatorname{Ann}_R(x)\) ایده‌آل چپ ماکسیمالِ \(R\) است. چون \(R\) جابجایی است، ایده‌آلی ماکسیمال است؛ پس خارج‌قسمتِ زیر میدان است:
+%     \[
+%         R/\operatorname{Ann}_R(x).
+%     \]
+%     از طرفی،
+%     \[
+%         \operatorname{Ann}_R(M)=\bigcap_{m\in M}\operatorname{Ann}_R(m)
+%         \subseteq\operatorname{Ann}_R(x).
+%     \]
+%     چون \(R\) جابجایی و \(M=Rx\) است، این دو نابودساز برابرند. \alert{چرا؟}
+%     بنابراین، طبق فرضِ باوفا بودن،
+%     \[
+%         0=\operatorname{Ann}_R(M)=\operatorname{Ann}_R(x).
+%     \]
+%     پس \(R/\operatorname{Ann}_R(x)\cong R/(0)\cong R\) و \(R\) میدان است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: characterization of primitive ideals as annihilators of simple modules
+% \begin{frame}[t]{توصیف ایده‌آل‌های ابتدایی}
+%     \label{lec14:primitive-ideal-characterization}
+%     \begin{theorem}
+%         ایده‌آل دوطرفهٔ \(P\) از حلقهٔ \(R\) ابتدایی است اگر و تنها اگر یک \(R\)-مدول ساده، مانند \(M\)، موجود باشد به طوری که
+%         \[
+%             P=\operatorname{Ann}_R(M).
+%         \]
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: restriction of scalars from R/P to R and equality of submodule families
+% \begin{frame}[t]{از ایده‌آل ابتدایی به مدول ساده}
+%     \label{lec14:primitive-ideal-restriction}
+%     \textbf{اثبات جهت اول.} اگر \(P\) ابتدایی باشد، \(R/P\) ابتدایی است؛ پس یک \(R/P\)-مدول ساده و باوفا، مانند \(M\)، وجود دارد:
+%     \[
+%         \operatorname{Ann}_{R/P}(M)=0.
+%     \]
+%     می‌توان \(M\) را با عمل زیر یک \(R\)-مدول نیز در نظر گرفت. \alert{چرا؟}
+%     \[
+%         r\cdot m:=(r+P)\cdot m.
+%     \]
+%     با این تعریف، زیرمدول‌های \(M\) به عنوان \(R\)-مدول، دقیقاً همان زیرمدول‌های آن به عنوان \(R/P\)-مدول هستند؛ بنابراین \(M\) یک \(R\)-مدول ساده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 4 | item: annihilator calculation for restriction of scalars
+% \begin{frame}[t]{محاسبهٔ نابودساز پس از تغییر حلقه}
+%     \label{lec14:primitive-ideal-annihilator}
+%     \textbf{ادعا:} \(\operatorname{Ann}_R(M)=P\).
+%     \medskip
+% 
+%     با استفاده از تعریف عمل و باوفا بودنِ \(M\) بر \(R/P\)، داریم
+%     \[
+%         \begin{aligned}
+%             r\in\operatorname{Ann}_R(M)
+%             &\Longleftrightarrow \forall m\in M:\ rm=0\\
+%             &\Longleftrightarrow \forall m\in M:\ (r+P)m=0\\
+%             &\Longleftrightarrow r+P\in\operatorname{Ann}_{R/P}(M)=0\\
+%             &\Longleftrightarrow r\in P.
+%         \end{aligned}
+%     \]
+%     پس ادعا ثابت شد.
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: converse, quotient action definition
+% % AMBIGUITY[L14-Q03]: PDF page 5, source writes forall r in P; forall r in R is explicitly provisional for the completed working transcription.
+% \begin{frame}[t]{جهت عکس: ساختار مدولی بر خارج‌قسمت}
+%     \label{lec14:quotient-action-pending}
+%     فرض کنید \(M\) یک \(R\)-مدول ساده باشد و
+%     \[
+%         P=\operatorname{Ann}_R(M).
+%     \]
+%     برای تبدیل \(M\) به \(R/P\)-مدول، با خوانش کاری موقت می‌گذاریم
+%     \[
+%         (r+P)\cdot m:=r\cdot m,\qquad r\in R,\quad m\in M.
+%     \]
+%     \begin{alertblock}{خوانش کاری موقت: \lr{L14-Q03}}
+%         کنار فرمول در منبع، \(\forall r\in P\) دیده می‌شود. در این پیش‌نویس، \(\forall r\in R\) به طور موقت به کار رفته است؛ این اصلاحِ منبع قطعی نشده است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: well-definedness calculation for the quotient action
+% % AMBIGUITY[L14-Q03]: source calculation uses the explicitly provisional quotient action reading.
+% \begin{frame}[t]{خوش‌تعریف بودن عملِ پیشنهادی}
+%     \label{lec14:quotient-action-well-defined}
+%     \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
+%     \medskip
+% 
+%     اگر \(r+P=r'+P\)، آنگاه \(r-r'\in P\)؛ پس برای یک \(x\in P\) می‌توان نوشت
+%     \[
+%         r'=r+x.
+%     \]
+%     چون \(x\in P=\operatorname{Ann}_R(M)\)،
+%     \[
+%         \begin{aligned}
+%             (r'+P)\cdot m
+%             &=r'\cdot m=(r+x)\cdot m\\
+%             &=r\cdot m+x\cdot m=r\cdot m\\
+%             &=(r+P)\cdot m.
+%         \end{aligned}
+%     \]
+%     این محاسبه، استقلال فرمول از نمایندهٔ هم‌دسته را نشان می‌دهد.
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: simplicity after passing from R to R/P
+% % AMBIGUITY[L14-Q03]: continues with the explicitly provisional quotient action definition.
+% \begin{frame}[t]{سادگی مدول بر حلقهٔ خارج‌قسمت}
+%     \label{lec14:quotient-simple}
+%     \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
+%     \medskip
+% 
+%     با عملِ پیشنهادی، زیرمدول‌های \(M\) به عنوان \(R\)-مدول و \(R/P\)-مدول یکسان‌اند.
+%     \medskip
+% 
+%     از آنجا که \(M\) به عنوان \(R\)-مدول ساده است، به عنوان \(R/P\)-مدول نیز ساده خواهد بود.
+% \end{frame}
+% 
+% % Source: sources/lectures/14 Primitive Rings.pdf | PDF page: 5 | item: faithfulness over R/P and last-line annihilator subscript
+% % AMBIGUITY[L14-Q03]: final source subscript appears R/I; R/P and the resulting conclusion are explicitly provisional.
+% \begin{frame}[t]{باوفا بودن مدول بر خارج‌قسمت}
+%     \label{lec14:quotient-faithful-pending}
+%     \alert{ادامهٔ برهان با خوانش کاری موقتِ \lr{L14-Q03}.}
+%     \medskip
+% 
+%     برای نابودساز، جزوه محاسبه می‌کند:
+%     \[
+%         \begin{aligned}
+%             r+P\in\operatorname{Ann}_{R/P}(M)
+%             &\Longrightarrow \forall m\in M:\ (r+P)m=0\\
+%             &\Longrightarrow \forall m\in M:\ rm=0\\
+%             &\Longrightarrow r\in\operatorname{Ann}_R(M)=P\\
+%             &\Longrightarrow r+P=P=0_{R/P}.
+%         \end{aligned}
+%     \]
+%     \begin{alertblock}{نتیجه با خوانش موقتِ زیرنویس: \lr{L14-Q03}}
+%         در سطر پایانیِ منبع، \(\operatorname{Ann}_{R/I}(M)=0\) دیده می‌شود. با جایگزینیِ موقتِ \(R/P\)، داریم \(\operatorname{Ann}_{R/P}(M)=0\)؛ پس \(M\) باوفا، \(R/P\) ابتدایی و \(P\) ابتدایی است.
+%     \end{alertblock}
+% \end{frame}

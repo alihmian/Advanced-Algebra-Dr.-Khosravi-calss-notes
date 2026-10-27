@@ -26,7 +26,7 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | 17 | Injective and Projective Modules | `copied-not-edited` | [author](editorial/17.md) | [final review](reviews/17.md) |
 | 18 | Injective and Projective Modules, continued | `copied-not-edited` | [author](editorial/18.md) | [final review](reviews/18.md) |
 | 19 | Tensor Products | `copied-not-edited` | [author](editorial/19.md) | [final review](reviews/19.md) |
-| 20 | Tensor Products, continued | `authoring` | [author](editorial/20.md) | [final review](reviews/20.md) |
+| 20 | Tensor Products, continued | `ready-for-review` | [author](editorial/20.md) | [final review](reviews/20.md) |
 
 Statuses: `copied-not-edited` -> `authoring` -> `ready-for-review` ->
 `changes-requested` / `reviewed`. The coordinator alone updates this index and
@@ -48,7 +48,10 @@ this supplied 01-20 source set; do not invent additional source lectures.
   frames, four diagrams, all 28 PDF pages self-checked.
 - Lecture 14 is stable and queued after 12 for `/root/reviewer`: all five
   source pages, 24 content frames, four diagrams and 26 PDF pages self-checked.
-- Active authors: 15 `/root/course_audit`, 16 `/root/author04`, 20 `/root`.
+- Lecture 20 is stable for `/root/reviewer`: all 13 source pages, 36 content
+  frames, four diagrams, all 38 PDF pages self-checked. Its original archived
+  source and final frame/page counts were verified after the final build.
+- Active authors: 15 `/root/course_audit`, 16 `/root/author04`.
   After reviewing 14, `/root/reviewer` authors 17; root final-reviews 15-17.
   Then course_audit authors 18 and author04 authors 19; reviewer checks 18-20.
   An author never approves their own lecture.
