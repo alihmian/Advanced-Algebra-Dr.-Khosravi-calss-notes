@@ -1,475 +1,1017 @@
 \section{طول یک مدول}
 
 % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: series and refinement
-\begin{frame}[t]{سری و تظریف سری}
-  \label{lec13:series-refinement}
-  \begin{definition}[سری]
-    زنجیری از زیرمدول‌های $M$ به شکل
-    \[
-      0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M
-    \]
-    را یک \textbf{سری به طول $n$} می‌نامیم.
-  \end{definition}
-  \begin{definition}[تظریف سری]
-    سری $\{M_i\}_{i=1}^{n}$ را تظریفی از سری
-    $\{M'_j\}_{j=1}^{m}$ گوییم هرگاه
-    \[
-      \{M'_j\}_{j=1}^{m}\subseteq\{M_i\}_{i=1}^{n}.
-    \]
-  \end{definition}
+% Editorial: L13-E01 (weak series, repetition convention and strict reduction).
+\begin{frame}{سری و تظریف سری}
+\label{lec13:series-refinement}
+در این جلسه، مدول‌ها چپ و یکانی و حلقه‌ها یکدارند؛ جابجایی فرض نشده است.
+\begin{definition}
+یک \textbf{سری به طول $r$} برای $M$، زنجیره‌ای متناهی از زیرمدول‌هاست:
+\[
+0=M_0\subseteq M_1\subseteq\cdots\subseteq M_r=M.
+\]
+اگر همهٔ شمول‌ها سره باشند، سری را \textbf{سره} می‌نامیم.
+\end{definition}
+سریِ دوم، \textbf{تظریفِ} سریِ اول است اگر همهٔ زیرمدول‌های ظاهرشده در سریِ اول
+در سریِ دوم نیز ظاهر شوند. در این قرارداد، تکرارِ یک زیرمدول نقشی در تظریف ندارد.
+\par\smallskip
+با حذف جمله‌های تکراری، از هر سری یک سریِ سره با همان زیرمدول‌های متمایز می‌سازیم.
+طولِ سریِ اولیه تعدادِ گام‌هاست و ممکن است با تکرارها افزایش یابد.
 \end{frame}
 
 % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: factors and composition series
-\begin{frame}[t]{عامل‌های سری و سری ترکیبی}
-  \label{lec13:composition-series}
-  \begin{definition}[عامل سری]
-    در سری
-    \[
-      0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M,
-    \]
-    به هر یک از مدول‌های
-    \[
-      M_{i+1}/M_i\qquad(0\leqslant i<n)
-    \]
-    یک \textbf{عامل سری} گفته می‌شود.
-  \end{definition}
-  \begin{definition}[سری ترکیبی]
-    اگر هر عامل سری یک $R$-مدول ساده باشد، آن سری را یک
-    \textbf{سری ترکیبی} برای $M$ می‌نامیم.
-  \end{definition}
+% Editorial: L13-E02 (simple factors are nonzero; zero module has empty composition series).
+\begin{frame}{عامل‌ها و سری ترکیبی}
+\label{lec13:composition-series}
+\begin{definition}
+عامل‌های سریِ $0=M_0\subseteq\cdots\subseteq M_r=M$ عبارت‌اند از
+\[
+M_i/M_{i-1}\qquad(1\le i\le r).
+\]
+اگر همهٔ این عامل‌ها ساده باشند، سری را \textbf{سری ترکیبی} می‌نامیم.
+\end{definition}
+مدول ساده ناصفر است؛ پس در یک سری ترکیبی، همهٔ شمول‌ها سره‌اند.
+همچنین از معیار جلسهٔ ۵، ساده بودنِ $M_i/M_{i-1}$ معادلِ ماکسیمال بودنِ $M_{i-1}$ در $M_i$ است.
+\par\smallskip
+برای $M=0$، سریِ تک‌جمله‌ایِ $M_0=0$ را سری ترکیبیِ طول صفر می‌گیریم؛
+عاملِ لازم برای بررسی وجود ندارد.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: finite direct sum of simple modules
-\begin{frame}[t]{سری ترکیبیِ جمع مستقیم مدول‌های ساده}
-  \label{lec13:simple-sum-example}
-  \begin{example}
-    اگر $\{M_i\}_{i=1}^{n}$ خانواده‌ای از $R$-مدول‌های ساده باشد، آنگاه
-    \[
-      0\leqslant M_1\leqslant M_1\oplus M_2
-      \leqslant\cdots\leqslant\bigoplus_{i=1}^{n}M_i
-    \]
-    یک سری ترکیبی برای
-    \[
-      \bigoplus_{i=1}^{n}M_i
-    \]
-    است.
-  \end{example}
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: finite direct sum of simples
+% Editorial: L13-E03 (justify each natural factor by projection).
+\begin{frame}{سری ترکیبیِ جمع مستقیمِ متناهی}
+\label{lec13:simple-sum-example}
+اگر $S_1,\ldots,S_r$ ساده باشند، در $D=\bigoplus_{i=1}^rS_i$ قرار دهید
+\[
+D_0=0,\qquad D_j=\bigoplus_{i=1}^jS_i\quad(1\le j\le r).
+\]
+زنجیرهٔ
+\[
+0=D_0\subsetneq D_1\subsetneq\cdots\subsetneq D_r=D
+\]
+یک سری ترکیبی است. برای هر $j$، تصویر روی مؤلفهٔ $j$ام، نگاشتِ خطیِ پوشای
+\[
+D_j\longrightarrow S_j,\qquad (s_1,\ldots,s_j)\longmapsto s_j
+\]
+است که هسته‌اش $D_{j-1}$ است. پس $D_j/D_{j-1}\modulecong S_j$ ساده است.
+ناصفر بودنِ $S_j$ نیز سره بودنِ شمولِ مربوط را می‌دهد.
+برای $r=0$، این همان سریِ طول صفرِ مدول صفر است.
 \end{frame}
 
 % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: Z9 example and Z nonexample
-\begin{frame}[t]{دو مثال از مدول‌های روی اعداد صحیح}
-  \label{lec13:integer-examples}
-  \begin{example}
-    زنجیر
-    \[
-      0\lneq\{\overline{0},\overline{3},\overline{6}\}
-      \lneq\mathbb Z_9
-    \]
-    یک سری ترکیبی برای $\mathbb Z_9$ به‌عنوان $\mathbb Z$-مدول است.
-  \end{example}
-  \begin{example}
-    $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول سری ترکیبی ندارد.
-    \hfill (چرا؟)
-  \end{example}
+% Editorial: L13-E04 (verify the displayed factors; preserve the Z exercise).
+\begin{frame}{مثال و تمرین روی اعداد صحیح}
+\label{lec13:integer-examples}
+\begin{example}
+برای $\mathbb Z_9$ با عمل معمولِ $\mathbb Z$، بگذارید $A=\{\bar0,\bar3,\bar6\}$.
+زنجیرهٔ
+\[
+0\subsetneq A\subsetneq\mathbb Z_9
+\]
+یک سری ترکیبی است: نگاشتِ $\mathbb Z_3\to A$ با $\bar a\mapsto\overline{3a}$ یکریختی است،
+و $\mathbb Z_9/A\modulecong\mathbb Z_3$ با کاهشِ پیمانهٔ ۳.
+هر دو عامل ساده‌اند، زیرا ۳ اول است.
+\end{example}
+\begin{question}
+چرا $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول سری ترکیبی ندارد؟
+\end{question}
 \end{frame}
 
 % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 2 | item: length definition
-\begin{frame}[t]{طول یک مدول}
-  \label{lec13:length-definition}
-  \begin{definition}[طول مدول]
-    فرض کنید $M$ یک $R$-مدول باشد که حداقل یک سری ترکیبی دارد.
-    طول کوتاه‌ترین سری ترکیبیِ $M$ را با $\ell(M)$ نمایش می‌دهیم و آن را
-    \textbf{طول مدول $M$} می‌گوییم.
-    \par\medskip
-    اگر سری ترکیبی برای $M$ وجود نداشته باشد، تعریف می‌کنیم
-    \[
-      \ell(M)=\infty.
-    \]
-  \end{definition}
-  در حالت اول، $M$ مدولی با طول متناهی نامیده می‌شود.
+% Editorial: L13-E05 (minimum, zero convention and isomorphism invariance).
+\begin{frame}{طول یک مدول}
+\label{lec13:length-definition}
+\begin{definition}
+اگر $M$ سری ترکیبی داشته باشد، طولِ کوتاه‌ترینِ آن‌ها را $\ell(M)$ می‌نامیم.
+اگر هیچ سری ترکیبی نداشته باشد، $\ell(M)=\infty$ می‌گذاریم.
+مدول با $\ell(M)<\infty$ را \textbf{با طول متناهی} می‌نامیم.
+\end{definition}
+در حالتِ متناهی، کمینه وجود دارد، زیرا طول‌های سری‌های ترکیبی اعداد صحیح نامنفی‌اند.
+\[
+\ell(0)=0,\qquad \ell(M)=0\Longleftrightarrow M=0.
+\]
+طول تحتِ یکریختی حفظ می‌شود: یکریختی، سری و عامل‌هایش را به سری‌ای با عامل‌های یکریخت می‌برد؛
+وارونِ آن، انتقالِ عکس را می‌دهد.
+\par\smallskip
+فعلاً طول را با \textbf{کوتاه‌ترین} سری تعریف کرده‌ایم؛ برابری طولِ همهٔ سری‌های ترکیبی را اثبات خواهیم کرد.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 2 | item: proper submodule length theorem and intersection chain
-\begin{frame}[t]{طول زیرمدول سره}
-  \label{lec13:proper-submodule-length}
-  \begin{theorem}
-    اگر $M$ یک $R$-مدول با طول متناهی و $N$ زیرمدولی سره از $M$ باشد، آنگاه
-    \[
-      \ell(N)<\ell(M).
-    \]
-  \end{theorem}
-  \textbf{آغاز اثبات.}
-  فرض کنید $\ell(M)=n$ و
-  \[
-    0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M
-  \]
-  یک سری ترکیبی به طول $n$ باشد. با اشتراک گرفتن با $N$ داریم
-  \[
-    0=M_0\cap N\leqslant M_1\cap N
-    \leqslant\cdots\leqslant M_n\cap N=N.
-  \]
-  ممکن است بعضی از جمله‌های این زنجیر برابر باشند.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 2 | item: proper-submodule length theorem and intersection series
+% Editorial: L13-E06 (delete repeated intersections to obtain a composition series).
+\begin{frame}{طول زیرمدولِ سره}
+\label{lec13:proper-submodule-length}
+\begin{theorem}
+اگر $\ell(M)=n<\infty$ و $N\subsetneq M$، آنگاه $\ell(N)<n$.
+\end{theorem}
+یک سری ترکیبیِ کوتاه‌ترین برای $M$ بگیرید:
+\[
+0=M_0\subsetneq M_1\subsetneq\cdots\subsetneq M_n=M.
+\]
+با اشتراک گرفتن با $N$، زنجیرهٔ
+\[
+0=M_0\cap N\subseteq M_1\cap N\subseteq\cdots\subseteq M_n\cap N=N
+\]
+به دست می‌آید. ابتدا نشان می‌دهیم عامل‌های این زنجیره \textbf{صفر یا ساده} هستند؛
+سپس نشان می‌دهیم دست‌کم یک عامل صفر است.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 2-3 | item: canonical homomorphism and possible images
-\begin{frame}[t]{عامل‌های زنجیر اشتراک‌ها}
-  \label{lec13:intersection-factors}
-  برای $1\leqslant i\leqslant n$ تعریف می‌کنیم
-  \[
-    \varphi_i:M_i\cap N\longrightarrow M_i/M_{i-1},
-    \qquad x\longmapsto x+M_{i-1}.
-  \]
-  بنابر قضیهٔ اول یکریختی،
-  \[
-    \ker\varphi_i=M_{i-1}\cap N,
-    \qquad
-    \frac{M_i\cap N}{M_{i-1}\cap N}
-      \cong\operatorname{Im}\varphi_i\leqslant M_i/M_{i-1}.
-  \]
-  چون $M_i/M_{i-1}$ ساده است، یا $\operatorname{Im}\varphi_i=0$، یا
-  \[
-    \operatorname{Im}\varphi_i=M_i/M_{i-1}.
-  \]
-  در حالت دوم، عامل متناظر ساده است. بنابراین $\ell(N)\leqslant\ell(M)$.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 2-3 | item: natural quotient map, kernel and image
+% Editorial: L13-E07 (typed induced injection and its image).
+\begin{frame}{عامل‌های زنجیرهٔ اشتراک‌ها}
+\label{lec13:intersection-factors}
+نگاشتِ خطیِ $\varphi_i:M_i\cap N\to M_i/M_{i-1}$، با $x\mapsto x+M_{i-1}$، هستهٔ
+$M_{i-1}\cap N$ را دارد. بنابراین نگاشتِ القاییِ زیر تزریقی است:
+\[
+\bar\varphi_i:(M_i\cap N)/(M_{i-1}\cap N)\longrightarrow M_i/M_{i-1}.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$M_i\cap N$};\node(b)at(5.8,1){$M_i$};
+\node(c)at(0,-.7){$(M_i\cap N)/(M_{i-1}\cap N)$};\node(d)at(5.8,-.7){$M_i/M_{i-1}$};
+\draw[->](a)--node[above]{$\text{inclusion}$}(b);
+\draw[->](a)--node[left]{$q$}(c);\draw[->](b)--node[right]{$q_i$}(d);
+\draw[->](c)--node[above]{$\bar\varphi_i$}(d);
+\end{tikzpicture}
+\end{LTR}
+تصویر، زیرمدولی از مدول سادهٔ $M_i/M_{i-1}$ است؛ پس صفر یا کل آن است.
+با حذف تکرارها، سری ترکیبی‌ای برای $N$ با حداکثر $n$ گام داریم؛ بنابراین $\ell(N)\le n$.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 3 | item: assume all images nonzero and induction setup
-\begin{frame}[t]{وجود یک تصویر صفر}
-  \label{lec13:zero-image-induction}
-  \textbf{ادعا.} دست‌کم یکی از تصویرهای $\operatorname{Im}\varphi_i$ صفر است.
-  \par\medskip
-  در غیر این صورت، همهٔ نگاشت‌های $\varphi_i$ روی عامل‌های ساده پوشا هستند.
-  با استقرا نشان می‌دهیم
-  \[
-    M_i\cap N=M_i\qquad(0\leqslant i\leqslant n).
-  \]
-  پایهٔ استقرا، $M_0\cap N=M_0=0$، واضح است. \hfill(چرا؟)
-  \par\medskip
-  فرض کنید $M_{i-1}\cap N=M_{i-1}$. آنگاه، با همان نگاشتِ طبیعی،
-  \[
-    \frac{M_i\cap N}{M_{i-1}\cap N}
-      \cong\frac{M_i}{M_{i-1}},
-    \qquad M_i\cap N\subseteq M_i.
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 3 | item: nonzero-images induction
+% Editorial: L13-E08 (natural surjectivity, not an abstract isomorphism, is used to prove equality).
+\begin{frame}{اگر همهٔ تصویرها ناصفر باشند}
+\label{lec13:zero-image-induction}
+فرض کنید همهٔ $\operatorname{Im}\varphi_i$ ناصفر باشند؛ پس همهٔ $\varphi_i$ها پوشایند.
+با استقرا ثابت می‌کنیم $M_i\subseteq N$ برای همهٔ $i$.
+\par\smallskip
+\textbf{پایه:} $M_0=0\subseteq N$. \textbf{تمرین جزوه:} این پایه را بررسی کنید.
+\par\smallskip
+\textbf{گام استقرا:} فرض کنید $M_{i-1}\subseteq N$ و $x\in M_i$.
+از پوشاییِ همان نگاشتِ طبیعی، عنصری $t\in M_i\cap N$ هست با
+\[
+x+M_{i-1}=t+M_{i-1}.
+\]
+پس
+\[
+x-t\in M_{i-1}\subseteq N,\qquad t\in N\quad\Longrightarrow\quad x\in N.
+\]
+بنابراین $M_i\subseteq N$ و $M_i=M_i\cap N$.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 3-4 | item: induction element calculation and contradiction
-\begin{frame}[t]{پایان اثبات نامساویِ طول}
-  \label{lec13:proper-length-proof-end}
-  اگر $x\in M_i$، از پوشایی $\varphi_i$ عنصری مانند $t\in M_i\cap N$ هست که
-  \[
-    x+M_{i-1}=t+M_{i-1}.
-  \]
-  پس با فرض استقرا،
-  \[
-    x-t\in M_{i-1}=M_{i-1}\cap N.
-  \]
-  از $t\in N$ نتیجه می‌شود $x\in N$ و در نتیجه $x\in M_i\cap N$.
-  بنابراین $M_i\subseteq M_i\cap N$ و لذا $M_i=M_i\cap N$.
-  \par\medskip
-  در انتهای استقرا،
-  \[
-    M=M_n=M_n\cap N=M\cap N=N,
-  \]
-  که با سره بودن $N$ تناقض دارد. پس یک تصویر صفر است و
-  \[
-    \ell(N)<\ell(M).\qed
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 3-4 | item: contradiction and strict length inequality
+% Editorial: L13-E08 (count surviving nonzero factors after removing repetitions).
+\begin{frame}{چرا طول واقعاً کمتر می‌شود؟}
+\label{lec13:proper-length-proof-end}
+اگر همهٔ تصویرها ناصفر بودند، استقرای قبل در گام $n$ می‌داد
+\[
+M=M_n\subseteq N\subsetneq M,
+\]
+که تناقض است. پس برای دست‌کم یک $i$، $\operatorname{Im}\varphi_i=0$؛ یعنی
+\[
+M_i\cap N=M_{i-1}\cap N.
+\]
+در زنجیرهٔ اشتراک‌ها، دست‌کم یک تکرار داریم. با حذفِ همهٔ تکرارها،
+عامل‌های باقی‌مانده ساده‌اند و تعدادشان حداکثر $n-1$ است. پس
+\[
+\ell(N)\le n-1<n=\ell(M).\qquad\square
+\]
+این استدلال همچنین وجودِ سری ترکیبی برای هر زیرمدولِ مدولِ با طول متناهی را ثابت کرد.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: Jordan-Holder statement as given (length and refinement only)
-\begin{frame}[t]{قضیهٔ جردن هولدر}
-  \label{lec13:jordan-holder}
-  \begin{theorem}[جردن هولدر]
-    اگر $M$ یک $R$-مدول با طول $n$ باشد، هر سری ترکیبیِ $M$ طول $n$ دارد.
-    \par\medskip
-    به‌علاوه، هر سری از زیرمدول‌های $M$ تظریفی دارد که یک سری ترکیبیِ $M$ است.
-  \end{theorem}
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: Jordan-Holder statement, length and refinement only
+% Editorial: L13-E09 (retain only the source's length/refinement conclusions).
+\begin{frame}{طول سری‌های ترکیبی و تظریف}
+\label{lec13:jordan-holder}
+\begin{theorem}[بخشِ طول از قضیهٔ جردن هولدر]
+اگر $\ell(M)=n<\infty$، آنگاه:
+\begin{enumerate}
+\item هر سری ترکیبیِ $M$ طول $n$ دارد.
+\item هر سریِ $M$، پس از حذف جمله‌های تکراری، تظریفی دارد که یک سری ترکیبی است.
+\end{enumerate}
+\end{theorem}
+در قسمت دوم، همهٔ زیرمدول‌های متمایزِ سریِ اولیه در تظریف حفظ می‌شوند.
+\par\smallskip
+اثبات را در دو گام انجام می‌دهیم: نخست کرانی برای تعداد شمول‌های سره،
+سپس افزودنِ زیرمدول میان هر دو جمله‌ای که عاملشان ساده نیست.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: bound on strict series and equality of composition lengths
-\begin{frame}[t]{طول سری‌های ترکیبی}
-  \label{lec13:composition-length-proof}
-  \textbf{اثبات.} داریم $\ell(M)=n$. طول هر سریِ سره از زیرمدول‌های $M$
-  حداکثر $n$ است، زیرا در زنجیر
-  \[
-    0\lneq M_1\lneq M_2\lneq\cdots\lneq M_k=M
-  \]
-  با نتیجهٔ قبل،
-  \[
-    0=\ell(0)<\ell(M_1)<\ell(M_2)<\cdots<\ell(M_k)=n.
-  \]
-  در هر گام، طول دست‌کم یک واحد افزایش می‌یابد. پس $k\leqslant n$.
-  \par\medskip
-  اگر سری ترکیبی باشد، از تعریفِ طولِ کوتاه‌ترین سری ترکیبی $n\leqslant k$.
-  بنابراین
-  \[
-    k=n=\ell(M).
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: strict-series bound and composition-length equality
+% Editorial: L13-E10 (bound arbitrary strict chains, including endpoint reduction).
+\begin{frame}{کرانِ طول زنجیره‌های سره}
+\label{lec13:composition-length-proof}
+برای سریِ سرهٔ $0=L_0\subsetneq L_1\subsetneq\cdots\subsetneq L_r=M$، نتیجهٔ قبل می‌دهد
+\[
+0=\ell(L_0)<\ell(L_1)<\cdots<\ell(L_r)=n.
+\]
+این طول‌ها صحیح‌اند؛ پس هر گام دست‌کم یک واحد افزایش می‌یابد و $r\le n$.
+\par\smallskip
+هر زنجیرهٔ متناهیِ سره را، با برعکس کردنِ ترتیب در حالت نزولی،
+می‌توان با افزودنِ $0$ و $M$ در صورتِ نیاز، به چنین سری‌ای گسترش داد. پس در \textbf{هر} زنجیره، تعدادِ شمول‌های سره حداکثر $n$ است.
+\par\smallskip
+اگر سری ترکیبی باشد و طولش $r$، از تعریفِ کمینه $n\le r$؛ و از کرانِ بالا $r\le n$.
+بنابراین $r=n$.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: refine a nonsimple factor
-\begin{frame}[t]{تظریف یک سری به سری ترکیبی}
-  \label{lec13:refinement-proof}
-  اگر عامل $M_i/M_{i-1}$ ساده نباشد، زیرمدولی دارد که
-  \[
-    0\neq N/M_{i-1}\lneq M_i/M_{i-1}.
-  \]
-  در نتیجه،
-  \[
-    M_{i-1}\lneq N\lneq M_i.
-  \]
-  با افزودن $N$ به سری، طولِ سری یک واحد افزایش می‌یابد.
-  \par\medskip
-  از طرفی طول سری‌های سره کرانِ $n$ دارد. بنابراین این فرایند سرانجام
-  به یک سری ترکیبی می‌رسد.\hfill$\qed$
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: refinement of a nonsimple factor
+% Editorial: L13-E11 (remove repetitions first; nonzero nonsimple factor has an intermediate preimage).
+% Dependency: lec05:submodule-correspondence.
+\begin{frame}{ساخت تظریف با افزودنِ زیرمدول}
+\label{lec13:refinement-proof}
+تکرارهای سری را حذف کنید. اگر عاملِ $B/A$ در دو جملهٔ متوالیِ $A\subsetneq B$ ساده نباشد،
+چون $B/A\ne0$، زیرمدولی مانند $0\subsetneq U\subsetneq B/A$ دارد.
+از تناظرِ زیرمدول‌ها، پیش‌تصویرِ $U$ تحتِ $q:B\to B/A$ زیرمدولی $L$ است با
+\[
+A\subsetneq L\subsetneq B.
+\]
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$A$};\node(b)at(5,1){$B$};
+\node(c)at(0,-.7){$A$};\node(d)at(2.5,-.7){$L=q^{-1}(U)$};\node(e)at(5,-.7){$B$};
+\draw[->](a)--node[above]{$\subsetneq$}(b);
+\draw[->](a)--node[left]{$=$}(c);\draw[->](b)--node[right]{$=$}(e);
+\draw[->](c)--node[above]{$\subsetneq$}(d);\draw[->](d)--node[above]{$\subsetneq$}(e);
+\end{tikzpicture}
+\end{LTR}
+هر بار یک شمولِ سره اضافه می‌شود. چون تعدادِ این شمول‌ها از $n$ بیشتر نمی‌شود،
+فرایند متوقف می‌شود و همهٔ عامل‌های نهایی ساده‌اند.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: isomorphic powers of simple modules and canonical series
-\begin{frame}[t]{توان‌های یکریختِ مدول‌های ساده}
-  \label{lec13:simple-powers}
-  \begin{corollary}
-    اگر $M$ و $N$ دو $R$-مدول ساده باشند و
-    \[
-      M^m\cong N^n,
-    \]
-    آنگاه $m=n$ و $M\cong N$.
-  \end{corollary}
-  \textbf{آغاز اثبات.} سری ترکیبیِ زیر برای $M^m$ را در نظر بگیرید:
-  \[
-    0\lneq M\lneq M\oplus M\lneq\cdots\lneq M^m.
-  \]
-  اگر $\varphi:M^m\longrightarrow N^n$ یک $R$-یکریختی باشد، تصویر این زنجیر
-  سری‌ای برای $N^n$ می‌دهد.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: isomorphic powers of simple modules
+% Editorial: L13-E12 (positive exponents necessary for the simple-module isomorphism).
+\begin{frame}{توان‌های یکریختِ مدول‌های ساده}
+\label{lec13:simple-powers}
+\begin{corollary}
+اگر $S,T$ ساده و $m,n\ge1$ باشند و $S^m\modulecong T^n$، آنگاه
+\[
+m=n,\qquad S\modulecong T.
+\]
+در این‌جا توان به معنی جمع مستقیمِ متناهی از نسخه‌های همان مدول است.
+\end{corollary}
+سری طبیعیِ $S^m$، با افزودنِ یک مؤلفه در هر گام، سری ترکیبیِ طول $m$ است؛
+برای $T^n$ نیز سری‌ای به طول $n$ داریم.
+\par\smallskip
+قید مثبت بودن ضروری است: اگر $m=n=0$، دو توان هر دو صفرند و از این یکریختی
+نمی‌توان یکریختیِ $S$ و $T$ را نتیجه گرفت.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: transported factors remain simple and equal powers
-\begin{frame}[t]{سادگیِ عامل‌های سریِ منتقل‌شده}
-  \label{lec13:transported-series}
-  زنجیرِ تصویرها عبارت است از
-  \[
-    0\lneq\varphi(M)\lneq\varphi(M\oplus M)
-      \lneq\cdots\lneq\varphi(M^m)=N^n.
-  \]
-  هر عامل این سری ساده است. مثلاً اگر
-  \[
-    \varphi(M)\lneq T'\lneq\varphi(M\oplus M),
-  \]
-  آنگاه
-  \[
-    M\lneq\varphi^{-1}(T')\lneq M\oplus M,
-  \]
-  که با سادگیِ عامل متناظر تناقض دارد.
-  \par\medskip
-  پس این زنجیر، سری ترکیبیِ $N^n$ به طول $m$ است. سریِ طبیعیِ
-  $0\lneq N\lneq N\oplus N\lneq\cdots\lneq N^n$ نیز طول $n$ دارد.
-  بنابراین $m=n$.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: transported composition series and equal exponents
+% Editorial: L13-E13 (explicit induced factor isomorphism, with inverse).
+\begin{frame}{انتقال سری با یکریختی}
+\label{lec13:transported-series}
+برای یکریختیِ $h:S^m\to T^n$، سریِ طبیعیِ $0=D_0\subsetneq\cdots\subsetneq D_m=S^m$
+به سریِ
+\[
+0=h(D_0)\subsetneq h(D_1)\subsetneq\cdots\subsetneq h(D_m)=T^n
+\]
+منتقل می‌شود. عامل‌ها از طریقِ نگاشتِ
+\[
+D_i/D_{i-1}\longrightarrow h(D_i)/h(D_{i-1}),
+\qquad x+D_{i-1}\longmapsto h(x)+h(D_{i-1})
+\]
+یکریخت‌اند؛ وارون با همان فرمول و $h^{-1}$ داده می‌شود. پس این هم سری ترکیبی است.
+\par\smallskip
+در $T^n$ دو سری ترکیبی به طول‌های $m$ و $n$ داریم. از برابری طولِ سری‌های ترکیبی، $m=n$.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: Hom decomposition and Schur-lemma contradiction left as why in source
-\begin{frame}[t]{یکریختیِ دو مدول ساده}
-  \label{lec13:simple-powers-hom}
-  از یکریختیِ داده‌شده و تجزیهٔ همریختی‌های جمع مستقیم داریم
-  \[
-    \operatorname{Hom}_R(N^n,N)
-      \cong\operatorname{Hom}_R(M^m,N)
-      \cong\bigoplus_{i=1}^{m}\operatorname{Hom}_R(M,N).
-  \]
-  این یکریختی‌ها، یکریختیِ $\mathbb Z$-مدولی‌اند.
-  \par\medskip
-  اگر $M\not\cong N$، بنابر لم شور به تناقض می‌رسیم. \hfill(چرا؟)
-  \par\medskip
-  در نتیجه $M\cong N$.\hfill$\qed$
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: Hom decomposition and Schur contradiction
+% Editorial: L13-E14 (additive groups only; complete the essential nonzero-Hom contradiction).
+% Dependencies: lec07:schur-lemma, lec07:hom-finite-sums; lec08:schur-proof.
+\begin{frame}{لم شور، نوعِ مدول ساده را تعیین می‌کند}
+\label{lec13:simple-powers-hom}
+پیش‌ترکیب با $h$ و تجزیهٔ متناهیِ نگاشت‌ها، یکریختی‌های \textbf{گروه‌های جمعی} می‌دهد:
+\[
+\operatorname{Hom}_R(T^n,T)\cong_{\mathbb Z}\operatorname{Hom}_R(S^m,T)
+\cong_{\mathbb Z}\bigoplus_{i=1}^{m}\operatorname{Hom}_R(S,T).
+\]
+\textbf{پرسش جزوه:} اگر $S\not\cong T$، تناقضِ لم شور چیست؟
+\par\smallskip
+در این صورت لم شور، همهٔ گروه‌های سمت راست را صفر می‌کند؛
+اما تصویرِ مؤلفهٔ اول $\pi_1:T^n\to T$ ناصفر است، زیرا $n\ge1$ و $T\ne0$.
+پس گروهِ سمت چپ صفر نیست؛ تناقض. بنابراین $S\modulecong T$.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,0){$S^m$};\node(b)at(3.5,0){$T^n$};\node(c)at(7,0){$T$};
+\draw[->](a)--node[above]{$h\ (\sim)$}(b);\draw[->](b)--node[above]{$\pi_1\ne0$}(c);
+\draw[->,bend right=24](a)to node[below]{$\pi_1h\ne0$}(c);
+\end{tikzpicture}
+\end{LTR}
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length iff Noetherian and Artinian; forward implication
-\begin{frame}[t]{طول متناهی و شرط‌های زنجیری}
-  \label{lec13:finite-length-chain-conditions}
-  \begin{theorem}
-    برای یک $R$-مدول $M$،
-    \[
-      \ell(M)<\infty
-      \quad\Longleftrightarrow\quad
-      M\text{ نوتری و آرتینی است.}
-    \]
-  \end{theorem}
-  \textbf{اثباتِ جهت اول.}
-  اگر $\ell(M)<\infty$، طول سری‌های سره کران متناهی دارد.
-  بنابراین زنجیرهای صعودی و نزولیِ زیرمدول‌ها متوقف می‌شوند و $M$ نوتری و آرتینی است.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length iff Noetherian and Artinian
+% Editorial: L13-E15 (strict-event extraction for both chain directions).
+\begin{frame}{طول متناهی و شرط‌های زنجیری}
+\label{lec13:finite-length-chain-conditions}
+\begin{theorem}
+$M$ طول متناهی دارد اگر و تنها اگر نوتری و آرتینی باشد.
+\end{theorem}
+\textbf{جهت اول.} اگر $\ell(M)=n<\infty$، هیچ زنجیرهٔ سره‌ای بیش از $n$ شمول ندارد.
+اگر یک زنجیرهٔ صعودی یا نزولی متوقف نشود، می‌توان از آن $n+1$ شمولِ سره انتخاب کرد.
+این، با کرانِ ثابت‌شده برای زنجیره‌های متناهی تناقض دارد.
+پس هر دو شرطِ زنجیری برقرارند.
+\par\smallskip
+برای $M=0$، سریِ طول صفر و هر دو شرط زنجیری برقرارند.
+برای اثباتِ عکس، از این پس $M\ne0$ فرض می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: construct minimal submodules successively in quotients
-\begin{frame}[t]{ساخت سری ترکیبی از شرط‌های زنجیری}
-  \label{lec13:chain-conditions-converse}
-  \textbf{عکس.} فرض کنید $M$ نوتری و آرتینی باشد.
-  از آرتینی بودن، یک زیرمدول مینیمال $M_1$ داریم که ساده است.
-  اگر $M=M_1$، ساخت پایان یافته است.
-  \par\medskip
-  در غیر این صورت، $M/M_1$ آرتینی است و زیرمدولی مینیمال مانند
-  $M_2/M_1$ دارد که ساده است. اگر $M=M_2$، ساخت پایان یافته است؛
-  وگرنه همین فرایند را ادامه می‌دهیم.
-  \[
-    0\lneq M_1\lneq M_2\lneq M_3\lneq\cdots
-  \]
-  چون $M$ نوتری است، زنجیر متوقف می‌شود. پس برای یک $i$، $M_i=M$ و
-  سری ترکیبی‌ای به طول $i$ داریم. در نتیجه $\ell(M)<\infty$.\hfill$\qed$
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: successive minimal submodules of quotients
+% Editorial: L13-E16 (minimal NONZERO factors, quotient preimages and strict continuation).
+% Dependencies: lec11:artinian-inheritance, lec11:artinian-simple-submodule; lec05:submodule-correspondence.
+\begin{frame}{ساخت سری ترکیبی از دو شرط زنجیری}
+\label{lec13:chain-conditions-converse}
+فرض کنید $M\ne0$ نوتری و آرتینی باشد. با $M_0=0$ آغاز می‌کنیم.
+هرگاه $M_i\ne M$، مدول $M/M_i$ آرتینی و ناصفر است؛
+پس یک زیرمدولِ ساده، یعنی مینیمالِ \textbf{ناصفر}، مانند $U_i$ دارد.
+\par\smallskip
+اگر $q_i:M\to M/M_i$، پیش‌تصویرِ $U_i$ را $M_{i+1}$ بنامیم،
+\[
+M_i\subsetneq M_{i+1},\qquad M_{i+1}/M_i=U_i\quad\text{ساده است}.
+\]
+اگر هرگز به $M$ نرسیم، زنجیرهٔ صعودیِ سره و نامتوقفِ
+\[
+0=M_0\subsetneq M_1\subsetneq M_2\subsetneq\cdots
+\]
+با نوتری بودن تناقض دارد. پس برای یک $r$، $M_r=M$ و سری ساخته‌شده ترکیبی است.
+بنابراین $\ell(M)<\infty$.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length of submodules and quotients
-\begin{frame}[t]{طول متناهیِ زیرمدول و مدول خارج‌قسمتی}
-  \label{lec13:finite-length-subquotients}
-  \begin{corollary}
-    فرض کنید $M$ یک $R$-مدول با طول متناهی و $N\leqslant M$ باشد.
-    در این صورت $N$ و $M/N$ نیز طول متناهی دارند.
-  \end{corollary}
-  \textbf{اثبات.} از نتیجهٔ قبل، $M$ نوتری و آرتینی است.
-  این دو خاصیت به $N$ و $M/N$ منتقل می‌شوند. بنابراین
-  \[
-    \ell(N)<\infty,
-    \qquad
-    \ell(M/N)<\infty.
-  \]
-  \hfill$\qed$
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length of submodule and quotient
+% Editorial: L13-E17 (use only earlier chain inheritance, no unproved additivity of length).
+\begin{frame}{طول متناهی برای زیرمدول و خارج‌قسمت}
+\label{lec13:finite-length-subquotients}
+\begin{corollary}
+اگر $\ell(M)<\infty$ و $N\le M$، آنگاه $N$ و $M/N$ نیز طول متناهی دارند.
+\end{corollary}
+\textbf{اثبات.} از قضیهٔ قبل، $M$ نوتری و آرتینی است. طبق جلسهٔ ۱۱،
+هر دو خاصیت به زیرمدول و خارج‌قسمت منتقل می‌شوند. پس دوباره از قضیهٔ قبل،
+\[
+\ell(N)<\infty,\qquad \ell(M/N)<\infty.\qquad\square
+\]
+\par\smallskip
+به‌ویژه، تصویر و هستهٔ هر توانِ یک خودهمریختیِ $M$، زیرمدول‌هایی با طول متناهی‌اند.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: image/kernel eventual sum and intersection theorem
-\begin{frame}[t]{تصویر و هستهٔ توان‌های خودهمریختی}
-  \label{lec13:eventual-image-kernel}
-  \begin{theorem}
-    فرض کنید $M$ یک $R$-مدول و $f:M\longrightarrow M$ یک $R$-همریختی باشد.
-    \par\medskip
-    \textbf{الف)} اگر $M$ آرتینی باشد، عددی مانند $a$ هست که
-    \[
-      \operatorname{Im}f^a+\ker f^a=M.
-    \]
-    \textbf{ب)} اگر $M$ نوتری باشد، عددی مانند $b$ هست که
-    \[
-      \operatorname{Im}f^b\cap\ker f^b=0.
-    \]
-  \end{theorem}
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: eventual image/kernel sum and intersection
+% Editorial: L13-E18 (positive stabilization indices, eventual quantifiers and power notation).
+\begin{frame}{تصویر و هستهٔ توان‌های خودهمریختی}
+\label{lec13:eventual-image-kernel}
+برای $f\in\operatorname{End}_R(M)$، توان‌ها نسبت به ترکیب‌اند و $f^0=1_M$.
+بگذارید
+\[
+I_r=\operatorname{Im}f^r,\qquad K_r=\ker f^r\quad(r\ge0),
+\qquad I_0=M,\ K_0=0.
+\]
+\begin{theorem}
+\begin{enumerate}
+\item اگر $M$ آرتینی باشد، برای همهٔ توان‌های به‌اندازهٔ کافی بزرگِ $a\ge1$،
+$M=I_a+K_a$.
+\item اگر $M$ نوتری باشد، برای همهٔ توان‌های به‌اندازهٔ کافی بزرگِ $b\ge1$،
+$I_b\cap K_b=0$.
+\end{enumerate}
+\end{theorem}
+در هر بخش فقط یکی از دو شرطِ زنجیری فرض می‌شود.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: stabilization of descending image chain (index renamed a)
-\begin{frame}[t]{توقف زنجیر تصویرها}
-  \label{lec13:image-stabilization}
-  \textbf{اثباتِ الف.} زنجیر نزولی
-  \[
-    \operatorname{Im}f\supseteq\operatorname{Im}f^2
-      \supseteq\operatorname{Im}f^3\supseteq\cdots
-  \]
-  را در نظر بگیرید.
-  چون $M$ آرتینی است، عددی مانند $a$ هست که
-  \[
-    \operatorname{Im}f^a=\operatorname{Im}f^{a+i}
-    \qquad(i\geqslant0).
-  \]
-  به‌ویژه،
-  \[
-    \operatorname{Im}f^a=\operatorname{Im}f^{2a}.
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: descending image chain
+% Editorial: L13-E19 (all later stabilized indices, not just one equality).
+\begin{frame}{توقف زنجیرهٔ تصویرها}
+\label{lec13:image-stabilization}
+چون $f^{r+1}(x)=f^r(f(x))$، داریم $I_{r+1}\subseteq I_r$. پس
+\[
+M=I_0\supseteq I_1\supseteq I_2\supseteq\cdots.
+\]
+اگر $M$ آرتینی باشد، برای یک $a_0\ge1$، همهٔ $I_r$ها از اندیس $a_0$ ثابت‌اند.
+در نتیجه، برای \textbf{هر} $a\ge a_0$،
+\[
+I_a=I_{2a}.
+\]
+این برابری اجازه می‌دهد تصویرِ $f^a(x)$ را به صورت $f^{2a}(y)$ بنویسیم؛
+گام بعد از همین نمایش استفاده می‌کند.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: element decomposition for the sum (index renamed a)
-\begin{frame}[t]{جمعِ تصویر و هسته}
-  \label{lec13:image-kernel-sum}
-  اگر $x\in M$، آنگاه
-  \[
-    f^a(x)\in\operatorname{Im}f^a=\operatorname{Im}f^{2a}.
-  \]
-  پس $y\in M$ هست که
-  \[
-    f^a(x)=f^{2a}(y)=f^a\bigl(f^a(y)\bigr).
-  \]
-  بنابراین $x-f^a(y)\in\ker f^a$ و
-  \[
-    x=\underbrace{f^a(y)}_{\in\operatorname{Im}f^a}
-      +\underbrace{\bigl(x-f^a(y)\bigr)}_{\in\ker f^a}.
-  \]
-  نتیجه می‌شود
-  \[
-    M=\operatorname{Im}f^a+\ker f^a.\qed
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: decomposition giving image/kernel sum
+% Editorial: L13-E20 (full element argument, valid at every stabilized positive power).
+\begin{frame}{جمعِ تصویر و هسته}
+\label{lec13:image-kernel-sum}
+اگر $a\ge a_0$ و $x\in M$، چون $f^a(x)\in I_a=I_{2a}$، عنصری $y\in M$ هست با
+\[
+f^a(x)=f^{2a}(y)=f^a(f^a(y)).
+\]
+پس $x-f^a(y)\in K_a$ و
+\[
+x=\underbrace{f^a(y)}_{\in I_a}+\underbrace{(x-f^a(y))}_{\in K_a}.
+\]
+در نتیجه $M\subseteq I_a+K_a$؛ شمولِ عکس از زیرمدول بودن روشن است. بنابراین
+\[
+M=I_a+K_a\qquad(a\ge a_0).\qquad\square
+\]
+این استدلال فقط به برابریِ $I_a=I_{2a}$ نیاز داشت.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: stabilization of ascending kernel chain (index renamed b)
-\begin{frame}[t]{توقف زنجیر هسته‌ها}
-  \label{lec13:kernel-stabilization}
-  \textbf{اثباتِ ب.} به‌طور مشابه، زنجیر صعودی
-  \[
-    \ker f\subseteq\ker f^2\subseteq\ker f^3\subseteq\cdots
-  \]
-  را داریم. \hfill(چرا؟)
-  \par\medskip
-  چون $M$ نوتری است، عددی مانند $b$ هست که
-  \[
-    \ker f^b=\ker f^{b+i}\qquad(i\geqslant0).
-  \]
-  به‌ویژه،
-  \[
-    \ker f^b=\ker f^{2b}.
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: ascending kernel chain and source “why?” prompt
+% Editorial: L13-E21 (retain the chain-inclusion prompt; state eventual equality precisely).
+\begin{frame}{توقف زنجیرهٔ هسته‌ها}
+\label{lec13:kernel-stabilization}
+\textbf{تمرین جزوه.} چرا زنجیرهٔ زیر صعودی است؟
+\[
+0=K_0\subseteq K_1\subseteq K_2\subseteq\cdots.
+\]
+اگر $M$ نوتری باشد، برای یک $b_0\ge1$، همهٔ $K_r$ها از اندیس $b_0$ ثابت‌اند.
+پس برای \textbf{هر} $b\ge b_0$،
+\[
+K_b=K_{2b}.
+\]
+این بار برابریِ دو هسته، صفر بودنِ اشتراکِ $I_b$ و $K_b$ را خواهد داد.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: zero intersection element argument (index renamed b)
-\begin{frame}[t]{اشتراکِ تصویر و هسته}
-  \label{lec13:image-kernel-intersection}
-  اگر $x\in\ker f^b\cap\operatorname{Im}f^b$، آنگاه عنصری مانند $y\in M$ هست که
-  \[
-    x=f^b(y),\qquad f^b(x)=0.
-  \]
-  در نتیجه،
-  \[
-    f^{2b}(y)=f^b\bigl(f^b(y)\bigr)=f^b(x)=0.
-  \]
-  پس $y\in\ker f^{2b}=\ker f^b$ و بنابراین
-  \[
-    x=f^b(y)=0.
-  \]
-  نتیجه می‌شود
-  \[
-    \ker f^b\cap\operatorname{Im}f^b=0.\qed
-  \]
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: zero intersection argument
+% Editorial: L13-E22 (explicit membership through the doubled power).
+\begin{frame}{اشتراکِ تصویر و هسته}
+\label{lec13:image-kernel-intersection}
+فرض کنید $b\ge b_0$ و $x\in I_b\cap K_b$. چون $x\in I_b$، برای یک $y\in M$ داریم
+\[
+x=f^b(y).
+\]
+از $x\in K_b$ نتیجه می‌شود
+\[
+f^{2b}(y)=f^b(f^b(y))=f^b(x)=0.
+\]
+پس $y\in K_{2b}=K_b$ و $x=f^b(y)=0$. بنابراین
+\[
+I_b\cap K_b=0\qquad(b\ge b_0).\qquad\square
+\]
+این استدلال فقط به برابریِ $K_b=K_{2b}$ نیاز داشت.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: literal Fitting statement, provisional exact exponent
-% AMBIGUITY[L13-Q01]: primary, PDF page 8; length n in statement versus eventual m in proof. Exact-length exponent is provisional; its proof is explicitly deferred for optional later review.
-\begin{frame}[t]{لم فیتینگ؛ صورت موقتِ دست‌نویس}
-  \label{lec13:fitting-statement}
-  \begin{question}[\lr{L13-Q01}: ابهام در توان]
-    در صورت دست‌نویس، اگر $\ell(M)=n$ و $f:M\to M$ یک $R$-همریختی باشد،
-    نتیجه به شکل زیر نوشته شده است:
-    \[
-      M=\operatorname{Im}f^n\oplus\ker f^n.
-    \]
-    اثبات همان صفحه، یک توانِ به‌اندازهٔ کافی بزرگ را انتخاب می‌کند.
-    کرانِ توان‌های توقف با $\ell(M)$ در آن تصریح نشده است.
-    \par\medskip
-    صورت با توان $n=\ell(M)$ موقت است. توضیحِ کرانِ توان‌ها به‌عنوان
-    موردی باز برای بازبینی بعدی ثبت شده است.
-  \end{question}
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: persistence needed to justify the exact Fitting exponent
+% Editorial: L13-E23; Q01 (prove persistence by image and preimage recurrences).
+\begin{frame}{یک بار برابری، همهٔ گام‌های بعدی را ثابت می‌کند}
+\label{lec13:stabilization-persistence}
+برای هر $r\ge0$،
+\[
+I_{r+1}=f(I_r),\qquad K_{r+1}=f^{-1}(K_r).
+\]
+رابطهٔ دوم از $f^r(f(x))=0\Longleftrightarrow x\in\ker f^{r+1}$ می‌آید.
+در این‌جا $f^{-1}(K_r)$ \textbf{پیش‌تصویرِ یک زیرمدول} است؛ وارون‌پذیریِ $f$ فرض نمی‌شود.
+\par\smallskip
+اگر $I_r=I_{r+1}$، با اعمالِ $f$ داریم $I_{r+1}=I_{r+2}$ و این برابری ادامه می‌یابد.
+اگر $K_r=K_{r+1}$، با گرفتنِ پیش‌تصویر داریم $K_{r+1}=K_{r+2}$ و باز برابری ادامه می‌یابد.
+\par\smallskip
+پس در هر یک از دو زنجیره، پس از نخستین گامِ برابر، دیگر گامِ سره‌ای رخ نمی‌دهد.
+این نکته، کرانِ طول زنجیره را به کرانِ \textbf{اندیسِ توقف} تبدیل می‌کند.
 \end{frame}
 
-% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: simultaneous stabilization proof (source indices n,k renamed a,b)
-% AMBIGUITY[L13-Q01]: this frame records the eventual-power proof only; it does not identify m with length(M).
-\begin{frame}[t]{توقف هم‌زمان و تجزیهٔ مستقیم}
-  \label{lec13:fitting-stabilization}
-  چون $\ell(M)<\infty$، مدول $M$ نوتری و آرتینی است.
-  توان‌های توقف تصویر و هسته را به‌ترتیب $a$ و $b$ بنامید.
-  از دو اثبات قبل،
-  \[
-    M=\operatorname{Im}f^a+\ker f^a,
-    \qquad
-    \operatorname{Im}f^b\cap\ker f^b=0.
-  \]
-  اگر $m\geqslant\max\{a,b\}$، آنگاه
-  \[
-    \operatorname{Im}f^m=\operatorname{Im}f^a,
-    \qquad
-    \ker f^m=\ker f^b.
-  \]
-  پس با توقف هم‌زمان دو زنجیر،
-  \[
-    M=\operatorname{Im}f^m\oplus\ker f^m.
-  \]
-  \textbf{پرسش بازِ \lr{L13-Q01}:} ارتباط این توان با $n=\ell(M)$.
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: Fitting lemma exact-length statement
+% Editorial: L13-E24; Q01 (exact exponent is proved, including n=0).
+\begin{frame}{لم فیتینگ با توانِ برابرِ طول}
+\label{lec13:fitting-statement}
+\begin{theorem}[لم فیتینگ]
+اگر $\ell(M)=n<\infty$ و $f\in\operatorname{End}_R(M)$، آنگاه
+\[
+M=\operatorname{Im}f^n\oplus\ker f^n.
+\]
+همین تجزیه برای هر توانِ $r\ge n$ نیز برقرار است.
+\end{theorem}
+اگر $n=0$، $M=0$ و با $f^0=1_M$ داریم $I_0=K_0=0$؛ نتیجه برقرار است.
+\par\smallskip
+از این پس $n\ge1$. نشان می‌دهیم تا اندیس $n$ هر دو زنجیره ثابت شده‌اند،
+سپس دو محاسبهٔ جمع و اشتراک را در همان توان به کار می‌بریم.
 \end{frame}
+
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: missing length bound for stabilization indices
+% Editorial: L13-E25; Q01 (n+1 strict inclusions contradict the previously proved bound).
+\begin{frame}{کرانِ دقیقِ اندیس‌های توقف}
+\label{lec13:fitting-length-bound}
+در زنجیرهٔ تصویرها، اگر هیچ‌یک از گام‌های $I_0\supseteq I_1,\ldots,I_n\supseteq I_{n+1}$ برابر نباشد،
+$n+1$ شمولِ سره داریم؛ خلافِ کرانِ $n=\ell(M)$.
+پس برای یک $a\le n$، $I_a=I_{a+1}$؛ از تداومِ برابری،
+\[
+I_n=I_{n+1}=\cdots=I_{2n}=\cdots.
+\]
+در زنجیرهٔ هسته‌ها نیز اگر همهٔ $n+1$ گامِ $K_0\subseteq\cdots\subseteq K_{n+1}$ سره باشند،
+همان تناقض رخ می‌دهد. پس برای یک $b\le n$، $K_b=K_{b+1}$ و
+\[
+K_n=K_{n+1}=\cdots=K_{2n}=\cdots.
+\]
+وجودِ یک گامِ برابر و تداومِ برابری هر دو لازم بودند؛ توقفِ نهایی به‌تنهایی کرانِ اندیس را نمی‌دهد.
+\end{frame}
+
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: simultaneous image/kernel stabilization and direct decomposition
+% Editorial: L13-E26; Q01 (apply the proved element arguments at n, and retain eventual-power proof).
+\begin{frame}{تجزیهٔ مستقیم در توانِ $n$}
+\label{lec13:fitting-stabilization}
+اکنون $I_n=I_{2n}$ و $K_n=K_{2n}$. همان دو محاسبهٔ قبل، در توانِ $n$، می‌دهند
+\[
+M=I_n+K_n,\qquad I_n\cap K_n=0.
+\]
+در نتیجه $M=I_n\oplus K_n$. برای $r\ge n$، تداومِ برابری‌ها می‌دهد $I_r=I_n$ و $K_r=K_n$؛
+پس $M=I_r\oplus K_r$ نیز برقرار است.\hfill$\square$
+\par\medskip
+روشِ انتخابِ توانِ بزرگ نیز به همین نتیجهٔ نهایی می‌رسد: از نوتری و آرتینی بودن،
+دو اندیسِ توقفِ $a_0,b_0$ داریم و هر $r\ge\max\{a_0,b_0\}$ هر دو شرطِ جمع و اشتراک را دارد.
+کرانِ طول، اکنون انتخابِ مشخصِ $r=n$ را توجیه کرده است.
+\end{frame}
+
+% Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: meaning of the internal Fitting direct sum
+% Editorial: L13-E27 (editable diagram of the addition isomorphism and both natural embeddings).
+\begin{frame}{معنای تجزیهٔ فیتینگ}
+\label{lec13:fitting-diagram}
+دو زیرمدولِ $I_n,K_n\le M$ اشتراکِ صفر دارند و مجموعشان $M$ است.
+پس نگاشتِ جمع، یکریختیِ زیر را می‌دهد:
+\[
+A:I_n\oplus K_n\longrightarrow M,\qquad (u,v)\longmapsto u+v.
+\]
+پوشایی از $I_n+K_n=M$ می‌آید. اگر $u+v=0$، آنگاه $u=-v\in I_n\cap K_n=0$؛ پس $u=v=0$.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(i)at(0,1){$I_n$};\node(k)at(0,-1){$K_n$};
+\node(d)at(4,0){$I_n\oplus K_n$};\node(m)at(8,0){$M$};
+\draw[->](i)--node[above,sloped]{$u\mapsto(u,0)$}(d);
+\draw[->](k)--node[below,sloped]{$v\mapsto(0,v)$}(d);
+\draw[->](d)--node[above]{$A\ (\sim)$}(m);
+\draw[->,bend left=23](i)to node[above]{$\text{inclusion}$}(m);
+\draw[->,bend right=23](k)to node[below]{$\text{inclusion}$}(m);
+\end{tikzpicture}
+\end{LTR}
+هر دو مسیر، عنصرِ همان زیرمدول را بدون تغییر به $M$ می‌فرستند.
+\end{frame}
+
+% ===== Frozen baseline draft preserved verbatim as comments =====
+% \section{طول یک مدول}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: series and refinement
+% \begin{frame}[t]{سری و تظریف سری}
+%   \label{lec13:series-refinement}
+%   \begin{definition}[سری]
+%     زنجیری از زیرمدول‌های $M$ به شکل
+%     \[
+%       0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M
+%     \]
+%     را یک \textbf{سری به طول $n$} می‌نامیم.
+%   \end{definition}
+%   \begin{definition}[تظریف سری]
+%     سری $\{M_i\}_{i=1}^{n}$ را تظریفی از سری
+%     $\{M'_j\}_{j=1}^{m}$ گوییم هرگاه
+%     \[
+%       \{M'_j\}_{j=1}^{m}\subseteq\{M_i\}_{i=1}^{n}.
+%     \]
+%   \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: factors and composition series
+% \begin{frame}[t]{عامل‌های سری و سری ترکیبی}
+%   \label{lec13:composition-series}
+%   \begin{definition}[عامل سری]
+%     در سری
+%     \[
+%       0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M,
+%     \]
+%     به هر یک از مدول‌های
+%     \[
+%       M_{i+1}/M_i\qquad(0\leqslant i<n)
+%     \]
+%     یک \textbf{عامل سری} گفته می‌شود.
+%   \end{definition}
+%   \begin{definition}[سری ترکیبی]
+%     اگر هر عامل سری یک $R$-مدول ساده باشد، آن سری را یک
+%     \textbf{سری ترکیبی} برای $M$ می‌نامیم.
+%   \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: finite direct sum of simple modules
+% \begin{frame}[t]{سری ترکیبیِ جمع مستقیم مدول‌های ساده}
+%   \label{lec13:simple-sum-example}
+%   \begin{example}
+%     اگر $\{M_i\}_{i=1}^{n}$ خانواده‌ای از $R$-مدول‌های ساده باشد، آنگاه
+%     \[
+%       0\leqslant M_1\leqslant M_1\oplus M_2
+%       \leqslant\cdots\leqslant\bigoplus_{i=1}^{n}M_i
+%     \]
+%     یک سری ترکیبی برای
+%     \[
+%       \bigoplus_{i=1}^{n}M_i
+%     \]
+%     است.
+%   \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 1 | item: Z9 example and Z nonexample
+% \begin{frame}[t]{دو مثال از مدول‌های روی اعداد صحیح}
+%   \label{lec13:integer-examples}
+%   \begin{example}
+%     زنجیر
+%     \[
+%       0\lneq\{\overline{0},\overline{3},\overline{6}\}
+%       \lneq\mathbb Z_9
+%     \]
+%     یک سری ترکیبی برای $\mathbb Z_9$ به‌عنوان $\mathbb Z$-مدول است.
+%   \end{example}
+%   \begin{example}
+%     $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول سری ترکیبی ندارد.
+%     \hfill (چرا؟)
+%   \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 2 | item: length definition
+% \begin{frame}[t]{طول یک مدول}
+%   \label{lec13:length-definition}
+%   \begin{definition}[طول مدول]
+%     فرض کنید $M$ یک $R$-مدول باشد که حداقل یک سری ترکیبی دارد.
+%     طول کوتاه‌ترین سری ترکیبیِ $M$ را با $\ell(M)$ نمایش می‌دهیم و آن را
+%     \textbf{طول مدول $M$} می‌گوییم.
+%     \par\medskip
+%     اگر سری ترکیبی برای $M$ وجود نداشته باشد، تعریف می‌کنیم
+%     \[
+%       \ell(M)=\infty.
+%     \]
+%   \end{definition}
+%   در حالت اول، $M$ مدولی با طول متناهی نامیده می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 2 | item: proper submodule length theorem and intersection chain
+% \begin{frame}[t]{طول زیرمدول سره}
+%   \label{lec13:proper-submodule-length}
+%   \begin{theorem}
+%     اگر $M$ یک $R$-مدول با طول متناهی و $N$ زیرمدولی سره از $M$ باشد، آنگاه
+%     \[
+%       \ell(N)<\ell(M).
+%     \]
+%   \end{theorem}
+%   \textbf{آغاز اثبات.}
+%   فرض کنید $\ell(M)=n$ و
+%   \[
+%     0=M_0\leqslant M_1\leqslant\cdots\leqslant M_n=M
+%   \]
+%   یک سری ترکیبی به طول $n$ باشد. با اشتراک گرفتن با $N$ داریم
+%   \[
+%     0=M_0\cap N\leqslant M_1\cap N
+%     \leqslant\cdots\leqslant M_n\cap N=N.
+%   \]
+%   ممکن است بعضی از جمله‌های این زنجیر برابر باشند.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 2-3 | item: canonical homomorphism and possible images
+% \begin{frame}[t]{عامل‌های زنجیر اشتراک‌ها}
+%   \label{lec13:intersection-factors}
+%   برای $1\leqslant i\leqslant n$ تعریف می‌کنیم
+%   \[
+%     \varphi_i:M_i\cap N\longrightarrow M_i/M_{i-1},
+%     \qquad x\longmapsto x+M_{i-1}.
+%   \]
+%   بنابر قضیهٔ اول یکریختی،
+%   \[
+%     \ker\varphi_i=M_{i-1}\cap N,
+%     \qquad
+%     \frac{M_i\cap N}{M_{i-1}\cap N}
+%       \cong\operatorname{Im}\varphi_i\leqslant M_i/M_{i-1}.
+%   \]
+%   چون $M_i/M_{i-1}$ ساده است، یا $\operatorname{Im}\varphi_i=0$، یا
+%   \[
+%     \operatorname{Im}\varphi_i=M_i/M_{i-1}.
+%   \]
+%   در حالت دوم، عامل متناظر ساده است. بنابراین $\ell(N)\leqslant\ell(M)$.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 3 | item: assume all images nonzero and induction setup
+% \begin{frame}[t]{وجود یک تصویر صفر}
+%   \label{lec13:zero-image-induction}
+%   \textbf{ادعا.} دست‌کم یکی از تصویرهای $\operatorname{Im}\varphi_i$ صفر است.
+%   \par\medskip
+%   در غیر این صورت، همهٔ نگاشت‌های $\varphi_i$ روی عامل‌های ساده پوشا هستند.
+%   با استقرا نشان می‌دهیم
+%   \[
+%     M_i\cap N=M_i\qquad(0\leqslant i\leqslant n).
+%   \]
+%   پایهٔ استقرا، $M_0\cap N=M_0=0$، واضح است. \hfill(چرا؟)
+%   \par\medskip
+%   فرض کنید $M_{i-1}\cap N=M_{i-1}$. آنگاه، با همان نگاشتِ طبیعی،
+%   \[
+%     \frac{M_i\cap N}{M_{i-1}\cap N}
+%       \cong\frac{M_i}{M_{i-1}},
+%     \qquad M_i\cap N\subseteq M_i.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF pages: 3-4 | item: induction element calculation and contradiction
+% \begin{frame}[t]{پایان اثبات نامساویِ طول}
+%   \label{lec13:proper-length-proof-end}
+%   اگر $x\in M_i$، از پوشایی $\varphi_i$ عنصری مانند $t\in M_i\cap N$ هست که
+%   \[
+%     x+M_{i-1}=t+M_{i-1}.
+%   \]
+%   پس با فرض استقرا،
+%   \[
+%     x-t\in M_{i-1}=M_{i-1}\cap N.
+%   \]
+%   از $t\in N$ نتیجه می‌شود $x\in N$ و در نتیجه $x\in M_i\cap N$.
+%   بنابراین $M_i\subseteq M_i\cap N$ و لذا $M_i=M_i\cap N$.
+%   \par\medskip
+%   در انتهای استقرا،
+%   \[
+%     M=M_n=M_n\cap N=M\cap N=N,
+%   \]
+%   که با سره بودن $N$ تناقض دارد. پس یک تصویر صفر است و
+%   \[
+%     \ell(N)<\ell(M).\qed
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: Jordan-Holder statement as given (length and refinement only)
+% \begin{frame}[t]{قضیهٔ جردن هولدر}
+%   \label{lec13:jordan-holder}
+%   \begin{theorem}[جردن هولدر]
+%     اگر $M$ یک $R$-مدول با طول $n$ باشد، هر سری ترکیبیِ $M$ طول $n$ دارد.
+%     \par\medskip
+%     به‌علاوه، هر سری از زیرمدول‌های $M$ تظریفی دارد که یک سری ترکیبیِ $M$ است.
+%   \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 4 | item: bound on strict series and equality of composition lengths
+% \begin{frame}[t]{طول سری‌های ترکیبی}
+%   \label{lec13:composition-length-proof}
+%   \textbf{اثبات.} داریم $\ell(M)=n$. طول هر سریِ سره از زیرمدول‌های $M$
+%   حداکثر $n$ است، زیرا در زنجیر
+%   \[
+%     0\lneq M_1\lneq M_2\lneq\cdots\lneq M_k=M
+%   \]
+%   با نتیجهٔ قبل،
+%   \[
+%     0=\ell(0)<\ell(M_1)<\ell(M_2)<\cdots<\ell(M_k)=n.
+%   \]
+%   در هر گام، طول دست‌کم یک واحد افزایش می‌یابد. پس $k\leqslant n$.
+%   \par\medskip
+%   اگر سری ترکیبی باشد، از تعریفِ طولِ کوتاه‌ترین سری ترکیبی $n\leqslant k$.
+%   بنابراین
+%   \[
+%     k=n=\ell(M).
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: refine a nonsimple factor
+% \begin{frame}[t]{تظریف یک سری به سری ترکیبی}
+%   \label{lec13:refinement-proof}
+%   اگر عامل $M_i/M_{i-1}$ ساده نباشد، زیرمدولی دارد که
+%   \[
+%     0\neq N/M_{i-1}\lneq M_i/M_{i-1}.
+%   \]
+%   در نتیجه،
+%   \[
+%     M_{i-1}\lneq N\lneq M_i.
+%   \]
+%   با افزودن $N$ به سری، طولِ سری یک واحد افزایش می‌یابد.
+%   \par\medskip
+%   از طرفی طول سری‌های سره کرانِ $n$ دارد. بنابراین این فرایند سرانجام
+%   به یک سری ترکیبی می‌رسد.\hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: isomorphic powers of simple modules and canonical series
+% \begin{frame}[t]{توان‌های یکریختِ مدول‌های ساده}
+%   \label{lec13:simple-powers}
+%   \begin{corollary}
+%     اگر $M$ و $N$ دو $R$-مدول ساده باشند و
+%     \[
+%       M^m\cong N^n,
+%     \]
+%     آنگاه $m=n$ و $M\cong N$.
+%   \end{corollary}
+%   \textbf{آغاز اثبات.} سری ترکیبیِ زیر برای $M^m$ را در نظر بگیرید:
+%   \[
+%     0\lneq M\lneq M\oplus M\lneq\cdots\lneq M^m.
+%   \]
+%   اگر $\varphi:M^m\longrightarrow N^n$ یک $R$-یکریختی باشد، تصویر این زنجیر
+%   سری‌ای برای $N^n$ می‌دهد.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: transported factors remain simple and equal powers
+% \begin{frame}[t]{سادگیِ عامل‌های سریِ منتقل‌شده}
+%   \label{lec13:transported-series}
+%   زنجیرِ تصویرها عبارت است از
+%   \[
+%     0\lneq\varphi(M)\lneq\varphi(M\oplus M)
+%       \lneq\cdots\lneq\varphi(M^m)=N^n.
+%   \]
+%   هر عامل این سری ساده است. مثلاً اگر
+%   \[
+%     \varphi(M)\lneq T'\lneq\varphi(M\oplus M),
+%   \]
+%   آنگاه
+%   \[
+%     M\lneq\varphi^{-1}(T')\lneq M\oplus M,
+%   \]
+%   که با سادگیِ عامل متناظر تناقض دارد.
+%   \par\medskip
+%   پس این زنجیر، سری ترکیبیِ $N^n$ به طول $m$ است. سریِ طبیعیِ
+%   $0\lneq N\lneq N\oplus N\lneq\cdots\lneq N^n$ نیز طول $n$ دارد.
+%   بنابراین $m=n$.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 5 | item: Hom decomposition and Schur-lemma contradiction left as why in source
+% \begin{frame}[t]{یکریختیِ دو مدول ساده}
+%   \label{lec13:simple-powers-hom}
+%   از یکریختیِ داده‌شده و تجزیهٔ همریختی‌های جمع مستقیم داریم
+%   \[
+%     \operatorname{Hom}_R(N^n,N)
+%       \cong\operatorname{Hom}_R(M^m,N)
+%       \cong\bigoplus_{i=1}^{m}\operatorname{Hom}_R(M,N).
+%   \]
+%   این یکریختی‌ها، یکریختیِ $\mathbb Z$-مدولی‌اند.
+%   \par\medskip
+%   اگر $M\not\cong N$، بنابر لم شور به تناقض می‌رسیم. \hfill(چرا؟)
+%   \par\medskip
+%   در نتیجه $M\cong N$.\hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length iff Noetherian and Artinian; forward implication
+% \begin{frame}[t]{طول متناهی و شرط‌های زنجیری}
+%   \label{lec13:finite-length-chain-conditions}
+%   \begin{theorem}
+%     برای یک $R$-مدول $M$،
+%     \[
+%       \ell(M)<\infty
+%       \quad\Longleftrightarrow\quad
+%       M\text{ نوتری و آرتینی است.}
+%     \]
+%   \end{theorem}
+%   \textbf{اثباتِ جهت اول.}
+%   اگر $\ell(M)<\infty$، طول سری‌های سره کران متناهی دارد.
+%   بنابراین زنجیرهای صعودی و نزولیِ زیرمدول‌ها متوقف می‌شوند و $M$ نوتری و آرتینی است.
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: construct minimal submodules successively in quotients
+% \begin{frame}[t]{ساخت سری ترکیبی از شرط‌های زنجیری}
+%   \label{lec13:chain-conditions-converse}
+%   \textbf{عکس.} فرض کنید $M$ نوتری و آرتینی باشد.
+%   از آرتینی بودن، یک زیرمدول مینیمال $M_1$ داریم که ساده است.
+%   اگر $M=M_1$، ساخت پایان یافته است.
+%   \par\medskip
+%   در غیر این صورت، $M/M_1$ آرتینی است و زیرمدولی مینیمال مانند
+%   $M_2/M_1$ دارد که ساده است. اگر $M=M_2$، ساخت پایان یافته است؛
+%   وگرنه همین فرایند را ادامه می‌دهیم.
+%   \[
+%     0\lneq M_1\lneq M_2\lneq M_3\lneq\cdots
+%   \]
+%   چون $M$ نوتری است، زنجیر متوقف می‌شود. پس برای یک $i$، $M_i=M$ و
+%   سری ترکیبی‌ای به طول $i$ داریم. در نتیجه $\ell(M)<\infty$.\hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: finite length of submodules and quotients
+% \begin{frame}[t]{طول متناهیِ زیرمدول و مدول خارج‌قسمتی}
+%   \label{lec13:finite-length-subquotients}
+%   \begin{corollary}
+%     فرض کنید $M$ یک $R$-مدول با طول متناهی و $N\leqslant M$ باشد.
+%     در این صورت $N$ و $M/N$ نیز طول متناهی دارند.
+%   \end{corollary}
+%   \textbf{اثبات.} از نتیجهٔ قبل، $M$ نوتری و آرتینی است.
+%   این دو خاصیت به $N$ و $M/N$ منتقل می‌شوند. بنابراین
+%   \[
+%     \ell(N)<\infty,
+%     \qquad
+%     \ell(M/N)<\infty.
+%   \]
+%   \hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 6 | item: image/kernel eventual sum and intersection theorem
+% \begin{frame}[t]{تصویر و هستهٔ توان‌های خودهمریختی}
+%   \label{lec13:eventual-image-kernel}
+%   \begin{theorem}
+%     فرض کنید $M$ یک $R$-مدول و $f:M\longrightarrow M$ یک $R$-همریختی باشد.
+%     \par\medskip
+%     \textbf{الف)} اگر $M$ آرتینی باشد، عددی مانند $a$ هست که
+%     \[
+%       \operatorname{Im}f^a+\ker f^a=M.
+%     \]
+%     \textbf{ب)} اگر $M$ نوتری باشد، عددی مانند $b$ هست که
+%     \[
+%       \operatorname{Im}f^b\cap\ker f^b=0.
+%     \]
+%   \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: stabilization of descending image chain (index renamed a)
+% \begin{frame}[t]{توقف زنجیر تصویرها}
+%   \label{lec13:image-stabilization}
+%   \textbf{اثباتِ الف.} زنجیر نزولی
+%   \[
+%     \operatorname{Im}f\supseteq\operatorname{Im}f^2
+%       \supseteq\operatorname{Im}f^3\supseteq\cdots
+%   \]
+%   را در نظر بگیرید.
+%   چون $M$ آرتینی است، عددی مانند $a$ هست که
+%   \[
+%     \operatorname{Im}f^a=\operatorname{Im}f^{a+i}
+%     \qquad(i\geqslant0).
+%   \]
+%   به‌ویژه،
+%   \[
+%     \operatorname{Im}f^a=\operatorname{Im}f^{2a}.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: element decomposition for the sum (index renamed a)
+% \begin{frame}[t]{جمعِ تصویر و هسته}
+%   \label{lec13:image-kernel-sum}
+%   اگر $x\in M$، آنگاه
+%   \[
+%     f^a(x)\in\operatorname{Im}f^a=\operatorname{Im}f^{2a}.
+%   \]
+%   پس $y\in M$ هست که
+%   \[
+%     f^a(x)=f^{2a}(y)=f^a\bigl(f^a(y)\bigr).
+%   \]
+%   بنابراین $x-f^a(y)\in\ker f^a$ و
+%   \[
+%     x=\underbrace{f^a(y)}_{\in\operatorname{Im}f^a}
+%       +\underbrace{\bigl(x-f^a(y)\bigr)}_{\in\ker f^a}.
+%   \]
+%   نتیجه می‌شود
+%   \[
+%     M=\operatorname{Im}f^a+\ker f^a.\qed
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: stabilization of ascending kernel chain (index renamed b)
+% \begin{frame}[t]{توقف زنجیر هسته‌ها}
+%   \label{lec13:kernel-stabilization}
+%   \textbf{اثباتِ ب.} به‌طور مشابه، زنجیر صعودی
+%   \[
+%     \ker f\subseteq\ker f^2\subseteq\ker f^3\subseteq\cdots
+%   \]
+%   را داریم. \hfill(چرا؟)
+%   \par\medskip
+%   چون $M$ نوتری است، عددی مانند $b$ هست که
+%   \[
+%     \ker f^b=\ker f^{b+i}\qquad(i\geqslant0).
+%   \]
+%   به‌ویژه،
+%   \[
+%     \ker f^b=\ker f^{2b}.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 7 | item: zero intersection element argument (index renamed b)
+% \begin{frame}[t]{اشتراکِ تصویر و هسته}
+%   \label{lec13:image-kernel-intersection}
+%   اگر $x\in\ker f^b\cap\operatorname{Im}f^b$، آنگاه عنصری مانند $y\in M$ هست که
+%   \[
+%     x=f^b(y),\qquad f^b(x)=0.
+%   \]
+%   در نتیجه،
+%   \[
+%     f^{2b}(y)=f^b\bigl(f^b(y)\bigr)=f^b(x)=0.
+%   \]
+%   پس $y\in\ker f^{2b}=\ker f^b$ و بنابراین
+%   \[
+%     x=f^b(y)=0.
+%   \]
+%   نتیجه می‌شود
+%   \[
+%     \ker f^b\cap\operatorname{Im}f^b=0.\qed
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: literal Fitting statement, provisional exact exponent
+% % AMBIGUITY[L13-Q01]: primary, PDF page 8; length n in statement versus eventual m in proof. Exact-length exponent is provisional; its proof is explicitly deferred for optional later review.
+% \begin{frame}[t]{لم فیتینگ؛ صورت موقتِ دست‌نویس}
+%   \label{lec13:fitting-statement}
+%   \begin{question}[\lr{L13-Q01}: ابهام در توان]
+%     در صورت دست‌نویس، اگر $\ell(M)=n$ و $f:M\to M$ یک $R$-همریختی باشد،
+%     نتیجه به شکل زیر نوشته شده است:
+%     \[
+%       M=\operatorname{Im}f^n\oplus\ker f^n.
+%     \]
+%     اثبات همان صفحه، یک توانِ به‌اندازهٔ کافی بزرگ را انتخاب می‌کند.
+%     کرانِ توان‌های توقف با $\ell(M)$ در آن تصریح نشده است.
+%     \par\medskip
+%     صورت با توان $n=\ell(M)$ موقت است. توضیحِ کرانِ توان‌ها به‌عنوان
+%     موردی باز برای بازبینی بعدی ثبت شده است.
+%   \end{question}
+% \end{frame}
+% 
+% % Source: sources/lectures/13 Length of a Module.pdf | PDF page: 8 | item: simultaneous stabilization proof (source indices n,k renamed a,b)
+% % AMBIGUITY[L13-Q01]: this frame records the eventual-power proof only; it does not identify m with length(M).
+% \begin{frame}[t]{توقف هم‌زمان و تجزیهٔ مستقیم}
+%   \label{lec13:fitting-stabilization}
+%   چون $\ell(M)<\infty$، مدول $M$ نوتری و آرتینی است.
+%   توان‌های توقف تصویر و هسته را به‌ترتیب $a$ و $b$ بنامید.
+%   از دو اثبات قبل،
+%   \[
+%     M=\operatorname{Im}f^a+\ker f^a,
+%     \qquad
+%     \operatorname{Im}f^b\cap\ker f^b=0.
+%   \]
+%   اگر $m\geqslant\max\{a,b\}$، آنگاه
+%   \[
+%     \operatorname{Im}f^m=\operatorname{Im}f^a,
+%     \qquad
+%     \ker f^m=\ker f^b.
+%   \]
+%   پس با توقف هم‌زمان دو زنجیر،
+%   \[
+%     M=\operatorname{Im}f^m\oplus\ker f^m.
+%   \]
+%   \textbf{پرسش بازِ \lr{L13-Q01}:} ارتباط این توان با $n=\ell(M)$.
+% \end{frame}
