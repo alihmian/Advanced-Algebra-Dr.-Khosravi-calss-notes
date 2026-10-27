@@ -20,13 +20,13 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | 11 | Noetherian and Artinian Modules, continued | `reviewed` | [author](editorial/11.md) | [final review](reviews/11.md) |
 | 12 | Noetherian and Artinian Rings | `ready-for-review` | [author](editorial/12.md) | [final review](reviews/12.md) |
 | 13 | Length of a Module | `reviewed` | [author](editorial/13.md) | [final review](reviews/13.md) |
-| 14 | Primitive Rings | `authoring` | [author](editorial/14.md) | [final review](reviews/14.md) |
+| 14 | Primitive Rings | `ready-for-review` | [author](editorial/14.md) | [final review](reviews/14.md) |
 | 15 | Jacobson Radical | `authoring` | [author](editorial/15.md) | [final review](reviews/15.md) |
 | 16 | Nakayama's Lemma and Exact Sequences | `authoring` | [author](editorial/16.md) | [final review](reviews/16.md) |
 | 17 | Injective and Projective Modules | `copied-not-edited` | [author](editorial/17.md) | [final review](reviews/17.md) |
 | 18 | Injective and Projective Modules, continued | `copied-not-edited` | [author](editorial/18.md) | [final review](reviews/18.md) |
 | 19 | Tensor Products | `copied-not-edited` | [author](editorial/19.md) | [final review](reviews/19.md) |
-| 20 | Tensor Products, continued | `copied-not-edited` | [author](editorial/20.md) | [final review](reviews/20.md) |
+| 20 | Tensor Products, continued | `authoring` | [author](editorial/20.md) | [final review](reviews/20.md) |
 
 Statuses: `copied-not-edited` -> `authoring` -> `ready-for-review` ->
 `changes-requested` / `reviewed`. The coordinator alone updates this index and
@@ -46,9 +46,12 @@ this supplied 01-20 source set; do not invent additional source lectures.
   Review corrections in 01, 03 and 05 were independently rechecked.
 - Lecture 12 is stable with `/root/reviewer`: all 12 source pages, 26 content
   frames, four diagrams, all 28 PDF pages self-checked.
-- Active authors: 14 `/root`, 15 `/root/course_audit`, 16 `/root/author04`.
-  The coordinator separately reviews 13 (and approved 08); `/root/reviewer`
-  reviews 10, 12 and later stable lectures. An author never approves their own.
+- Lecture 14 is stable and queued after 12 for `/root/reviewer`: all five
+  source pages, 24 content frames, four diagrams and 26 PDF pages self-checked.
+- Active authors: 15 `/root/course_audit`, 16 `/root/author04`, 20 `/root`.
+  After reviewing 14, `/root/reviewer` authors 17; root final-reviews 15-17.
+  Then course_audit authors 18 and author04 authors 19; reviewer checks 18-20.
+  An author never approves their own lecture.
 - Preserve both lecture 15 variants and compare exact pages. Lecture 13 passed
   coordinator review with all 30 pages and four diagrams checked; no fixes.
 - Environment/source verification: `make doctor` passed; all 21 immutable PDF
@@ -56,5 +59,6 @@ this supplied 01-20 source set; do not invent additional source lectures.
   in this edition's `build/source-pages/`; originals remain unchanged.
 - `scripts/review_pdf.py` with the bundled Python renders all-page evidence;
   `scripts/edition_status.py --export` refuses unapproved or changed drafts.
-- Remaining 17-20 are copied starting material. Full independent review and
-  combined consistency/build/visual checks remain before course-wide export.
+- Lectures 17-19 still contain copied starting material until their author
+  passes begin. Full independent review and combined consistency/build/visual
+  checks remain before course-wide export.
