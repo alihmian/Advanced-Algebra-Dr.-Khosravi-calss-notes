@@ -1,423 +1,854 @@
 \section{زیرمدول‌های ماکسیمال و مدول‌های ساده}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 1 | item: existence of a maximal submodule; proof setup
-\begin{frame}[t]{وجود زیرمدول ماکسیمال}
-    \label{lec05:maximal-existence}
-    \begin{theorem}
-        فرض کنید $M$ یک $R$-مدول ناصفر با \alert{تولید متناهی} باشد.
-        هر زیرمدول سرهٔ $M$ در یک زیرمدول ماکسیمال $M$ مشمول است.
-        در نتیجه $M$ دست‌کم یک زیرمدول ماکسیمال دارد.
-    \end{theorem}
-    \textbf{اثبات.} اگر $K$ زیرمدولی سره از $M$ باشد، قرار می‌دهیم
-    \[
-        \mathcal{A}=\{N\leq M\mid K\subseteq N\subsetneq M\}.
-    \]
-    این مجموعه را با رابطهٔ شمول مرتب می‌کنیم.
-    چون $K\in\mathcal{A}$، این مجموعه ناتهی است.
-
-    برای زنجیر ناتهی $\mathcal{T}\subseteq\mathcal{A}$، قرار می‌دهیم
-    \[
-        L=\bigcup_{N\in\mathcal{T}}N.
-    \]
-    $L$ زیرمدولی از $M$ است که $K$ را در بر دارد (چرا؟).
-    برای آنکه $L$ کرانی در $\mathcal{A}$ باشد، باید سره بودنش را بررسی کنیم.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 1-2 | item: maximal submodules and declared module convention
+% Editorial: L05-E01 (define maximality before the first theorem; recall the shared default).
+\begin{frame}{زیرمدول ماکسیمال: حداکثرِ سره‌بودن}
+\label{lec05:maximal-definition}
+در این جلسه، $R$ حلقه‌ای یکدار و مدول‌ها \textbf{چپ و یکانی} هستند؛
+جابجاییِ $R$ فقط در مثال‌هایی که تصریح شود فرض خواهد شد.
+\begin{definition}
+زیرمدول $N\lneq M$ را \textbf{ماکسیمال} می‌نامیم هرگاه برای هر $K\le M$،
+\[
+N\subseteq K\subseteq M
+\quad\Longrightarrow\quad K=N\ \text{یا}\ K=M.
+\]
+\end{definition}
+بنابراین ماکسیمال بودن، هم \textbf{سره‌بودن} و هم نبودنِ زیرمدول میانی را می‌طلبد.
+این مفهوم با «بزرگ‌ترین زیرمدول سره» یکسان نیست؛ ممکن است چند زیرمدول ماکسیمال داشته باشیم.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 1-2 | item: finite generation and conclusion of Zorn argument
-\begin{frame}[t]{نقش تولید متناهی در برهان}
-    \label{lec05:finite-generation-proof}
-    اگر $L=M$ باشد، چون $M$ تولید متناهی دارد، می‌نویسیم
-    \[
-        M=\langle\alpha_1,\ldots,\alpha_r\rangle.
-    \]
-    برای هر $i$، عضوی مانند $N_i\in\mathcal{T}$ هست که $\alpha_i\in N_i$.
-    چون $\mathcal{T}$ زنجیر است، شاخصی مانند $j$ وجود دارد که
-    \[
-        \alpha_i\in N_j\qquad(1\leq i\leq r)
-    \]
-    (چرا؟). پس $M=N_j$؛ این با سره بودن $N_j$ تناقض دارد.
-
-    بنابراین $L\neq M$ و $L$ کران بالای $\mathcal{T}$ در $\mathcal{A}$ است.
-    بنابر لم زورن، $\mathcal{A}$ عنصری ماکسیمال دارد؛
-    یعنی زیرمدول ماکسیمالی از $M$ وجود دارد که $K$ را در بر می‌گیرد.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 1 | item: maximal submodule existence and chain union
+% Editorial: L05-E02 (complete closure and properness mechanism).
+\begin{frame}{وجود زیرمدول ماکسیمال در مدول با تولید متناهی}
+\label{lec05:maximal-existence}
+\begin{theorem}
+اگر $M\ne0$ با تولید متناهی باشد، هر $K\lneq M$ در یک زیرمدول ماکسیمالِ $M$ مشمول است.
+به‌ویژه $M$ دست‌کم یک زیرمدول ماکسیمال دارد.
+\end{theorem}
+\textbf{ساخت مجموعهٔ مرتب.}
+\[
+\mathcal A=\{N\le M:K\subseteq N\lneq M\},
+\]
+با شمول مرتب و به علت $K\in\mathcal A$ ناتهی است.
+اگر $\mathcal T\subseteq\mathcal A$ زنجیری ناتهی باشد، قرار دهید
+\[
+L=\bigcup_{N\in\mathcal T}N.
+\]
+برای $x,y\in L$، یک عضو زنجیر هر دو را در بر دارد؛ پس $x-y\in L$.
+همچنین $0\in L$ و $rx\in L$ برای هر $r\in R$؛ بنابراین $K\le L\le M$.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: corollary for ideals; wording pending
-% AMBIGUITY[L05-Q01]: primary, PDF page 2 top; source says every ideal, properness needs user confirmation.
-\begin{frame}[t]{نتیجه برای ایده‌آل‌ها؛ نیازمند تأیید}
-    \label{lec05:ideal-corollary-pending}
-    \begin{alertblock}{پرسش از متن منبع: \lr{L05-Q01}}
-        در منبع آمده است: در حلقهٔ جابجایی و یک‌دار،
-        «هر ایده‌آل» در یک ایده‌آل ماکسیمال مشمول است.
-
-        آیا منظور «هر ایده‌آل \alert{سره}» است؟
-        این قید هنوز تأیید نشده است.
-    \end{alertblock}
-    دلیل ذکرشده در منبع برای استفاده از قضیهٔ قبل:
-    \[
-        R=(1),
-    \]
-    پس $R$ به عنوان مدولی روی خودش تولید متناهی دارد.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 1-2 | item: finite generation forces chain union proper; Zorn conclusion
+% Editorial: L05-E02 (the finite family has a largest chain member; handle the empty chain).
+\begin{frame}{چرا اجتماع زنجیر، سره باقی می‌ماند؟}
+\label{lec05:finite-generation-proof}
+اگر $L=M=\langle m_1,\ldots,m_t\rangle$، برای هر $i$ عضوی $N_i\in\mathcal T$
+می‌یابیم که $m_i\in N_i$.
+چون این خانواده متناهی و زنجیر است، با مقایسهٔ پیاپیِ اعضا، یک عضو $N_*$ همه را در بر می‌گیرد.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,0) {$m_i\in N_i\subseteq N_*\quad(1\le i\le t)$};
+\node (b) at (0,-1) {$M=\langle m_1,\ldots,m_t\rangle\subseteq N_*$};
+\node (c) at (0,-2) {$M=N_*\lneq M$};
+\draw[->] (a)--(b);\draw[->] (b)--(c);
+\end{tikzpicture}
+\end{LTR}
+این تناقض نشان می‌دهد $L\lneq M$؛ پس $L\in\mathcal A$ کران بالای زنجیر است.
+زنجیر تهی نیز با $K$ کران بالا دارد.
+لم زورن، عضو ماکسیمال $N_0\in\mathcal A$ می‌دهد؛ هر زیرمدول سرهٔ بزرگ‌تر از $N_0$
+نیز در $\mathcal A$ است، پس چنین زیرمدولی وجود ندارد.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: left unital convention and definition of simple module
-\begin{frame}[t]{قرارداد و تعریف مدول ساده}
-    \label{lec05:simple-definition}
-    \begin{remark}
-        \textbf{قرارداد.} از این پس، همواره $R$-مدول‌ها را
-        $R$-مدول‌های \alert{چپ و یک‌دار} در نظر می‌گیریم.
-    \end{remark}
-    \begin{definition}
-        $R$-مدول $M\neq(0)$ را \textbf{ساده} یا \alert{تحویل‌ناپذیر} می‌نامیم
-        هرگاه تنها زیرمدول‌های آن $(0)$ و $M$ باشند.
-    \end{definition}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: ideal corollary from the cyclic regular module
+% Editorial: L05-E03; AMBIGUITY[L05-Q01] resolved editorially by properness, without claiming confirmed handwriting.
+\begin{frame}{نتیجه برای ایده‌آل‌های چپ}
+\label{lec05:ideal-corollary}
+\begin{corollary}
+در حلقهٔ یکدار $R$، هر ایده‌آل چپِ \textbf{سره} در یک ایده‌آل چپ ماکسیمال مشمول است.
+در حالت جابجایی، هر ایده‌آل سره در یک ایده‌آل ماکسیمال مشمول است.
+\end{corollary}
+\begin{proof}
+$R$ به‌عنوان مدول چپ روی خودش با $1_R$ تولید می‌شود:
+\[
+{}_RR=R1_R=\langle1_R\rangle.
+\]
+زیرمدول‌های این مدول، ایده‌آل‌های چپ‌اند؛ قضیهٔ قبل را اعمال می‌کنیم.
+اگر ایده‌آل سره‌ای وجود داشته باشد، $R\ne0$ نیز خودبه‌خود برقرار است.
+\end{proof}
+قید سره ضروری است: خودِ $R$ نمی‌تواند در ایده‌آلی ماکسیمال مشمول باشد.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: field example and cyclicity of a simple module
-\begin{frame}[t]{نخستین نمونه و یک تذکر}
-    \label{lec05:field-and-cyclic}
-    \begin{example}
-        میدان $\mathbb{F}$ به عنوان $\mathbb{F}$-مدول ساده است.
-    \end{example}
-    \begin{remark}
-        اگر $M$ یک $R$-مدول ساده و $0\neq a\in M$ باشد، آنگاه
-        \[
-            M=Ra.
-        \]
-    \end{remark}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: simple module definition, field example, cyclicity
+% Editorial: L05-E04 (justify cyclicity with unitality and nonzero generator).
+\begin{frame}{مدول ساده؛ هر عنصر ناصفر مولد است}
+\label{lec05:simple-definition}
+\begin{definition}
+مدول $M$ را \textbf{ساده} یا \textbf{تحویل‌ناپذیر} می‌نامیم هرگاه $M\ne0$ و
+تنها زیرمدول‌های آن $0$ و $M$ باشند.
+\end{definition}
+\begin{example}
+میدان $F$ روی خودش مدولی ساده است: هر زیرمدولِ دارای $0\ne a$،
+عضو $1=a^{-1}a$ و سپس همهٔ $F$ را در بر دارد.
+\end{example}
+اگر $M$ ساده و $0\ne a\in M$ باشد، به علت یکانی بودن
+\[
+0\ne a=1_Ra\in Ra\le M\quad\Longrightarrow\quad M=Ra.
+\]
+پس هر مدول ساده، دوری است؛ جهت عکس در حالت کلی درست نیست.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: building-block analogy with explicit handwritten question mark
-% AMBIGUITY[L05-Q02]: primary, PDF page 2 middle-lower; finite-length parenthetical includes a question mark.
-\begin{frame}[t]{نقش مدول‌های ساده؛ یادداشت منبع}
-    \label{lec05:building-blocks-pending}
-    \begin{alertblock}{یادداشت نیازمند تأیید: \lr{L05-Q02}}
-        در منبع نوشته شده است:
-
-        «در مورد مدول‌ها (با طول متناهی؟)، مدول‌های ساده بلوک‌های
-        سازندهٔ آنها هستند؛ چیزی شبیه به گروه‌های ساده در نظریهٔ گروه‌ها.»
-
-        علامت سؤالِ قید «با طول متناهی» از خود منبع است و هنوز تعیین تکلیف نشده است.
-    \end{alertblock}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2-3 | item: modular simple examples and minimal ideals
+% Editorial: L05-E05; AMBIGUITY[L05-Q03] resolved with p prime; minimal means minimal nonzero.
+\begin{frame}{مثال‌ها: پیمانهٔ اول و ایده‌آل مینیمال}
+\label{lec05:ideal-examples}
+\begin{example}
+اگر $p$ عددی اول باشد، $\mathbb Z_p$ هم به‌عنوان $\mathbb Z_p$-مدول و هم
+به‌عنوان $\mathbb Z$-مدول ساده است.
+اولی از میدان بودن و دومی از این واقعیت می‌آید که هر عضو ناصفر، گروه جمعیِ مرتبهٔ $p$ را تولید می‌کند.
+\end{example}
+\begin{definition}
+ایده‌آل چپ $I\ne0$ را \textbf{مینیمالِ ناصفر} می‌گوییم هرگاه هیچ ایده‌آل چپی بین $0$ و $I$ نباشد.
+\end{definition}
+چنین $I$ای دقیقاً یک زیرمدول ساده از ${}_RR$ است؛ زیرا زیرمدول‌های $I$
+همان ایده‌آل‌های چپِ مشمول در $I$ هستند.
+در حالت جابجایی، این همان مثال ایده‌آل مینیمالِ منبع است.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: Z_p examples, primality not explicitly stated
-% AMBIGUITY[L05-Q03]: primary, PDF page 2 bottom; confirm p is prime before asserting simplicity.
-\begin{frame}[t]{نمونه‌های پیمانه‌ای؛ نیازمند تأیید}
-    \label{lec05:prime-examples-pending}
-    \begin{alertblock}{فرض مثال‌ها: \lr{L05-Q03}}
-        منبع در ادامهٔ مثال‌های مدول ساده، این دو مورد را می‌آورد:
-        \begin{itemize}
-            \item $\mathbb{Z}_p$ به عنوان $\mathbb{Z}_p$-مدول؛
-            \item $\mathbb{Z}_p$ به عنوان $\mathbb{Z}$-مدول.
-        \end{itemize}
-        اول بودن $p$ در کنار این مثال‌ها تصریح نشده است.
-        افزودن این فرض در انتظار تأیید است.
-    \end{alertblock}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: correspondence used in the maximal-submodule/simple-quotient proof
+% Editorial: L05-E17; review L05-R01 (prove the needed correspondence here, rather than attribute it to lecture 04).
+\begin{frame}{تناظر زیرمدول‌های خارج‌قسمت}
+\label{lec05:submodule-correspondence}
+برای $N\le M$، نگاشتِ خطیِ پوشای $q:M\to M/N$ را بگیرید.
+اگر $L\le M/N$، آن‌گاه $q^{-1}(L)$ زیرمدول است، زیرا پیش‌تصویر تحتِ نگاشت خطی
+نسبت به تفریق و ضرب اسکالر بسته است. همچنین $N=\ker q\subseteq q^{-1}(L)$ و از پوشاییِ $q$،
+\[
+q\bigl(q^{-1}(L)\bigr)=L.
+\]
+اگر $N\le K\le M$، تصویرِ $q(K)=K/N$ زیرمدول است و
+\[
+q^{-1}\bigl(q(K)\bigr)=K:
+\qquad q(x)=q(k),\ k\in K\ \Longrightarrow\ x-k\in N\subseteq K.
+\]
+شمولِ $K$ در پیش‌تصویر روشن است. بنابراین دو انتسابِ
+\[
+L\longmapsto q^{-1}(L),\qquad K\longmapsto q(K)=K/N
+\]
+وارونِ یکدیگر و حافظِ شمول‌اند. دو سرِ بازه نیز متناظرند: $N\leftrightarrow0$ و $M\leftrightarrow M/N$.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 2-3 | item: minimal ideal and quotient by a maximal ideal examples
-\begin{frame}[t]{مدول‌های ساده و ایده‌آل‌ها}
-    \label{lec05:ideal-examples}
-    \begin{example}
-        در حلقهٔ جابجایی و یک‌دار $R$، ایده‌آل مینیمال $I$
-        به عنوان یک $R$-مدول ساده است؛ زیرا هر $R$-زیرمدول آن
-        در واقع یک ایده‌آل است.
-    \end{example}
-    % AMBIGUITY[L05-Q06]: primary, PDF page 3 top; clarify commutative ring versus maximal left ideal.
-    \begin{alertblock}{فرض مثال خارج‌قسمت: \lr{L05-Q06}}
-        منبع $R/I$ را برای «ایده‌آل ماکسیمال $I$» ساده می‌خواند.
-        روشن نیست فرض جابجاییِ مثال قبل ادامه دارد یا منظور
-        ایده‌آل \alert{چپ} ماکسیمال در حلقه‌ای دلخواه است.
-        این مثال در انتظار تأیید فرض است.
-    \end{alertblock}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: simple quotient of maximal submodule; source quotient example
+% Editorial: L05-E06; AMBIGUITY[L05-Q06] resolved using maximal LEFT ideals and correspondence.
+\begin{frame}{ماکسیمال بودن از دید خارج‌قسمت}
+\label{lec05:maximal-quotient-simple}
+\begin{theorem}
+برای $N\le M$، زیرمدول $N$ در $M$ ماکسیمال است اگر و تنها اگر
+مدول خارج‌قسمتیِ $M/N$ ساده باشد.
+\end{theorem}
+\textbf{اثبات.} از تناظرِ ثابت‌شده، زیرمدول‌های $M/N$ دقیقاً $K/N$ها هستند، با $N\le K\le M$.
+دو مقدار $K=N,M$ به‌ترتیب زیرمدول‌های $0,M/N$ را می‌دهند؛
+و $M/N\ne0$ دقیقاً معادلِ $N\ne M$ است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (n) at (0,0) {$N$};\node (k) at (2,0) {$K$};\node (m) at (4,0) {$M$};
+\node (z) at (0,-1.1) {$0$};\node (q) at (2,-1.1) {$K/N$};\node (mq) at (4,-1.1) {$M/N$};
+\draw[->](n)--node[above]{$\subseteq$}(k);\draw[->](k)--node[above]{$\subseteq$}(m);
+\draw[->](z)--node[below]{$\subseteq$}(q);\draw[->](q)--node[below]{$\subseteq$}(mq);
+\draw[->](k)--node[right]{$q$}(q);
+\end{tikzpicture}
+\end{LTR}
+به‌ویژه اگر $I$ ایده‌آل \textbf{چپ} ماکسیمال باشد، $R/I$ یک مدول چپ ساده است.
+لازم نیست $R/I$ حلقه باشد.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: Z counterexample and classification theorem
-\begin{frame}[t]{ساختار یک مدول ساده}
-    \label{lec05:simple-classification}
-    \begin{remark}
-        هر $R$-مدول لزوماً شامل یک زیرمدول ساده نیست؛
-        مانند $\mathbb{Z}$ به عنوان $\mathbb{Z}$-مدول.
-    \end{remark}
-    \begin{theorem}
-        اگر $M$ یک $R$-مدول ساده باشد، ایده‌آل چپ ماکسیمالی
-        مانند $I$ از $R$ وجود دارد که
-        \[
-            M\modulecong R/I.
-        \]
-    \end{theorem}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: classification of simple modules by cyclic quotients
+% Editorial: L05-E07 (typed map, kernel, maximality; use lecture 04 cyclic result).
+\begin{frame}{ساختار هر مدول ساده}
+\label{lec05:simple-classification}
+\begin{theorem}
+هر مدول سادهٔ $M$ با $R/I$ برای یک ایده‌آل چپ ماکسیمال $I$ یکریخت است.
+\end{theorem}
+برای $0\ne a\in M$، نگاشتِ خطی زیر پوشاست:
+\[
+f:R\longrightarrow M=Ra,\qquad f(r)=ra,
+\qquad \ker f=\operatorname{Ann}_R(a)=I.
+\]
+قضیهٔ اول یکریختی جلسهٔ ۴ می‌دهد $R/I\modulecong M$؛
+چون این مدول ساده است، معیارِ خارج‌قسمت نشان می‌دهد $I$ چپ ماکسیمال است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(r)at(0,1){$R$};\node(m)at(4,1){$M$};\node(q)at(0,-.5){$R/I$};
+\draw[->>](r)--node[above]{$r\mapsto ra$}(m);
+\draw[->>](r)--node[left]{$q$}(q);
+\draw[->](q)--node[below right]{$r+I\mapsto ra\quad\cong$}(m);
+\end{tikzpicture}
+\end{LTR}
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: proof using a cyclic generator and its annihilator
-\begin{frame}[t]{برهان ساختار مدول ساده}
-    \label{lec05:simple-classification-proof}
-    \textbf{اثبات.} برای $0\neq a\in M$ داریم $a\in Ra\leq M$.
-    چون $M$ ساده است، $M=Ra$؛ پس $M$ دوری است و
-    \[
-        M\modulecong R/I,
-        \qquad I=\operatorname{Ann}_R(a).
-    \]
-    $M$ زیرمدول غیربدیهی ندارد؛ بنابراین $R/I$ نیز به عنوان $R$-مدول ساده است.
-    پس ایده‌آل چپی مانند $J$ وجود ندارد که
-    \[
-        I\subsetneq J\subsetneq R.
-    \]
-    در نتیجه $I$ ایده‌آل چپ ماکسیمال $R$ است.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2-3 | item: finite-length building-block analogy and Z nonexample
+% Editorial: L05-E08; AMBIGUITY[L05-Q02] resolved as a finite-factor preview, not a theorem for all modules.
+\begin{frame}{مدول‌های ساده چه چیزی را می‌سازند؟}
+\label{lec05:building-blocks}
+\begin{remark}
+وجود زیرمدول ساده برای یک مدول دلخواه تضمین نشده است.
+در $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول، هر زیرمدول ناصفر $n\mathbb Z$، $n\ge1$،
+زیرمدول ناصفرِ سرهٔ $2n\mathbb Z$ دارد؛ پس هیچ زیرمدول ساده‌ای وجود ندارد.
+\end{remark}
+تعبیرِ «بلوک‌های سازنده» را برای مدول‌های دارای زنجیر متناهیِ زیر به کار می‌بریم:
+\[
+0=M_0\lneq M_1\lneq\cdots\lneq M_t=M.
+\]
+در این زنجیر، همهٔ عامل‌های $M_i/M_{i-1}$ ساده‌اند؛ این‌ها اجزای زنجیرند
+و لازم نیست $M$ جمع مستقیم آن‌ها باشد.
+تعریف دقیقِ طول متناهی و بررسی این زنجیرها در جلسهٔ ۱۳ خواهد آمد.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: quotient by a maximal submodule and correspondence theorem
-\begin{frame}[t]{خارج‌قسمت به زیرمدول ماکسیمال}
-    \label{lec05:maximal-quotient-simple}
-    \begin{remark}
-        اگر $N$ زیرمدول ماکسیمال $M$ باشد، آنگاه $M/N$
-        یک $R$-مدول ساده است.
-    \end{remark}
-    بنابر قضیهٔ تناظر، زیرمدول‌های $M/N$ به شکل $K/N$ هستند که
-    \[
-        N\subseteq K\subseteq M.
-    \]
-    ماکسیمال بودن $N$ تنها دو حالت $K=N$ و $K=M$ را باقی می‌گذارد.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: direct summands, complements, complemented modules
+% Editorial: L05-E09 (move definitions before the decomposition theorem that uses them).
+\begin{frame}{جمعوند مستقیم، مکمل و مکمل‌پذیری}
+\label{lec05:direct-summand-definition}
+\begin{definition}
+برای $K,D\le M$، اگر
+\[
+M=K\oplus D\qquad\bigl(M=K+D,\ K\cap D=0\bigr),
+\]
+$K$ را \textbf{جمعوند مستقیم} و $D$ را \textbf{مکملِ $K$ در $M$} می‌نامیم.
+\end{definition}
+مکمل، زیرمدولی از \textbf{همین مدولِ محیط} است و لزوماً یکتا نیست.
+\begin{definition}
+مدول $M$ را \textbf{مکمل‌پذیر} می‌نامیم هرگاه هر زیرمدولِ آن مکمل داشته باشد.
+\end{definition}
+در قضیهٔ بعد، اگر $M$ مجموع زیرمدول‌های ساده باشد، برای هر $K\le M$
+مکملی از یک زیرخانوادهٔ همان زیرمدول‌ها می‌سازیم.
 \end{frame}
 
 % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4 | item: complement theorem for a sum of simple submodules
-\begin{frame}[t]{تجزیهٔ مجموع زیرمدول‌های ساده}
-    \label{lec05:simple-sum-complement}
-    \begin{theorem}
-        فرض کنید
-        \[
-            M=\sum_{i\in I}M_i,
-        \]
-        که در آن $M_i$ها زیرمدول‌های سادهٔ $M$ هستند.
-        اگر $K\leq M$ باشد، زیرمجموعه‌ای مانند $J\subseteq I$ وجود دارد
-        به طوری که $\sum_{j\in J}M_j$ یک مجموع مستقیم است و
-        \[
-            M=K\oplus\sum_{j\in J}M_j.
-        \]
-    \end{theorem}
+% Editorial: L05-E10 (distinguish original sum, selected independent sum, and ambient decomposition).
+\begin{frame}{ساخت مکمل از زیرمدول‌های ساده}
+\label{lec05:simple-sum-complement}
+\begin{theorem}
+فرض کنید $M=\sum_{i\in I}M_i$، که هر $M_i$ زیرمدولی ساده از $M$ است.
+برای هر $K\le M$، زیرمجموعه‌ای $J\subseteq I$ وجود دارد که
+\[
+D_J:=\sum_{j\in J}M_j=\bigoplus_{j\in J}M_j,
+\qquad M=K\oplus D_J.
+\]
+\end{theorem}
+خانوادهٔ اولیه ممکن است مستقل نباشد؛ \textbf{زیرخانوادهٔ انتخاب‌شده} مستقل است.
+ایدهٔ برهان: با لم زورن، خانواده‌ای مستقل و جدا از $K$ را تا حد امکان بزرگ می‌کنیم؛
+ساده‌بودنِ مؤلفه‌ها نشان می‌دهد هیچ بخشی از $M$ بیرونِ مجموعِ ساخته‌شده باقی نمی‌ماند.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4 | item: ordered set of independent subfamilies disjoint from K
-\begin{frame}[t]{آغاز برهان؛ انتخاب زیرخانواده‌ها}
-    \label{lec05:complement-poset}
-    \textbf{اثبات.} فرض کنید $\mathcal{A}$ مجموعهٔ همهٔ زیرمجموعه‌های
-    $I'\subseteq I$ با دو ویژگی زیر باشد:
-    \begin{enumerate}
-        \item مجموع $\sum_{i\in I'}M_i$ مستقیم باشد؛
-        \item این مجموع با $K$ اشتراک صفر داشته باشد:
-        \[
-            \left(\sum_{i\in I'}M_i\right)\cap K=\{0\}.
-        \]
-    \end{enumerate}
-    اگر $I'=\varnothing$ باشد، مجموع برابر $(0)$ است.
-    پس $\varnothing\in\mathcal{A}$ و $\mathcal{A}\neq\varnothing$.
-
-    $\mathcal{A}$ را با رابطهٔ شمول جزئاً مرتب می‌کنیم.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4 | item: admissible subsets ordered by inclusion
+% Editorial: L05-E10 (explicit D_H and empty-family boundary).
+\begin{frame}{خانواده‌های مجاز در برهان مکمل}
+\label{lec05:complement-poset}
+برای $H\subseteq I$ بگذارید $D_H=\sum_{i\in H}M_i$.
+مجموعهٔ $\mathcal A$ را شاملِ همهٔ $H\subseteq I$ با دو شرط زیر تعریف می‌کنیم:
+\begin{enumerate}
+\item جمعِ خانوادهٔ $\{M_i\}_{i\in H}$ مستقیم باشد.
+\item $D_H\cap K=0$.
+\end{enumerate}
+این مجموعه با شمول مرتب می‌شود. از $D_{\varnothing}=0$ داریم
+\[
+\varnothing\in\mathcal A.
+\]
+برای زنجیر ناتهی $\mathcal T\subseteq\mathcal A$، کاندیدای کران بالا عبارت است از
+\[
+S=\bigcup_{H\in\mathcal T}H.
+\]
+باید مستقیم بودن $D_S$ و اشتراک صفرِ آن با $K$ را ثابت کنیم.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 4-5 | item: upper bound for a chain of index subsets
-\begin{frame}[t]{کران بالای یک زنجیر}
-    \label{lec05:complement-chain-bound}
-    زنجیر ناتهی $\mathcal{T}\subseteq\mathcal{A}$ را در نظر بگیرید و قرار دهید
-    \[
-        S=\bigcup_{I'\in\mathcal{T}}I'.
-    \]
-    برای هر $I'\in\mathcal{T}$ داریم $I'\subseteq S$؛
-    پس $S$ کران بالای $\mathcal{T}$ است.
-
-    برای آنکه این کران در $\mathcal{A}$ باشد، دو شرط را بررسی می‌کنیم:
-    \begin{enumerate}
-        \item مجموع $\sum_{i\in S}M_i$ مستقیم باشد؛
-        \item $\left(\sum_{i\in S}M_i\right)\cap K=\{0\}$.
-    \end{enumerate}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4-5 | item: directness for the union index family
+% Editorial: L05-E11 (finite support and distinct indices; complete chain argument).
+\begin{frame}{کران زنجیر: استقلال به جمع‌های متناهی وابسته است}
+\label{lec05:chain-sum-direct}
+یک رابطهٔ متناهی با شاخص‌های متمایز در $S$ را در نظر بگیرید:
+\[
+m_{i_1}+\cdots+m_{i_t}=0,\qquad m_{i_j}\in M_{i_j}.
+\]
+برای هر $i_j$، عضوی $H_j\in\mathcal T$ هست که $i_j\in H_j$.
+چون زنجیر است، یک عضو $H_*\in\mathcal T$ همهٔ این مجموعه‌های متناهی‌تعداد را در بر می‌گیرد.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(f)at(0,0){$\{i_1,\ldots,i_t\}$};\node(h)at(3,0){$H_*$};\node(s)at(5,0){$S$};
+\draw[->](f)--node[above]{$\subseteq$}(h);\draw[->](h)--node[above]{$\subseteq$}(s);
+\end{tikzpicture}
+\end{LTR}
+از $H_*\in\mathcal A$، جمع آن خانواده مستقیم است؛ بنابراین
+\[
+m_{i_1}=\cdots=m_{i_t}=0.
+\]
+معیار جمع مستقیمِ جلسهٔ ۴ نشان می‌دهد $D_S$ نیز جمعی مستقیم است.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 5 | item: first condition, finite support lies in one chain member
-\begin{frame}[t]{شرط اول؛ مستقیم بودن مجموع}
-    \label{lec05:chain-sum-direct}
-    اگر $\sum_{i\in S}M_i$ مستقیم نباشد، عناصری مانند
-    $m_{i_1},\ldots,m_{i_n}$ وجود دارند که \alert{دست‌کم یکی ناصفر} است و
-    \[
-        m_{i_1}+\cdots+m_{i_n}=0,
-        \qquad m_{i_j}\in M_{i_j}.
-    \]
-    برای هر $j$، شاخص $i_j$ در عضوی مانند $I_j\in\mathcal{T}$ قرار دارد؛ پس
-    \[
-        \{i_1,\ldots,i_n\}\subseteq S.
-    \]
-    چون $\mathcal{T}$ زنجیر است، عضوی مانند $I_\alpha\in\mathcal{T}$ هست که
-    \[
-        \{i_1,\ldots,i_n\}\subseteq I_\alpha.
-    \]
-    اما $I_\alpha\in\mathcal{A}$ است و مجموع متناظر با آن مستقیم است؛
-    پس همهٔ $m_{i_j}$ها صفرند؛ تناقض.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 5 | item: disjointness and Zorn; source says argument as above
+% Editorial: L05-E12 (complete the omitted repeated argument).
+\begin{frame}{کران زنجیر: اشتراک با زیرمدولِ ثابت}
+\label{lec05:chain-disjoint-zorn}
+اگر $x\in D_S\cap K$، نمایش متناهیِ
+\[
+x=m_{i_1}+\cdots+m_{i_t},\qquad m_{i_j}\in M_{i_j}
+\]
+را انتخاب کنید. همان عضو $H_*$ از زنجیر را چنان بگیرید که همهٔ این شاخص‌ها در آن باشند.
+پس
+\[
+x\in D_{H_*}\cap K=0\quad\Longrightarrow\quad x=0.
+\]
+بنابراین $D_S\cap K=0$ و $S\in\mathcal A$ کران بالای $\mathcal T$ است.
+زنجیر تهی نیز با $\varnothing$ کران بالا دارد.
+\par\medskip
+لم زورن، عضوی ماکسیمال $J\in\mathcal A$ می‌دهد. قرار دهید
+\[
+N=K\oplus D_J\le M.
+\]
+تنها گام باقی‌مانده، اثبات $N=M$ است.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 5 | item: second condition and application of Zorn; source abbreviates the repeated argument
-\begin{frame}[t]{شرط دوم و کاربرد لم زورن}
-    \label{lec05:chain-disjoint-zorn}
-    باید نشان دهیم
-    \[
-        K\cap\sum_{i\in S}M_i=(0).
-    \]
-    اگر
-    \[
-        x\in\left(\sum_{i\in S}M_i\right)\cap K,
-    \]
-    آنگاه برای عناصری مانند $m_{i_j}\in M_{i_j}$ داریم
-    \[
-        x=m_{i_1}+\cdots+m_{i_n}.
-    \]
-    همانند بحث شرط اول، نتیجهٔ مورد نظر به دست می‌آید.
-    \textbf{پرسش.} استدلال مشابه را کامل کنید.
-
-    پس $S\in\mathcal{A}$ و بنابر لم زورن،
-    $\mathcal{A}$ عنصری ماکسیمال مانند $J$ دارد.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 6 | item: intersection dichotomy and adjoin a component
+% Editorial: L05-E13 (why the new index is outside J; proper enlargement).
+\begin{frame}{اگر مجموع ساخته‌شده، همهٔ مدول نباشد}
+\label{lec05:adjoin-component}
+اگر $N\ne M=\sum_iM_i$، شاخصی $\beta$ هست که $M_\beta\nsubseteq N$.
+چون $M_\beta$ ساده است،
+\[
+M_\beta\cap N=0\quad\text{یا}\quad M_\beta\cap N=M_\beta.
+\]
+حالت دوم با انتخاب $\beta$ ناسازگار است؛ پس $M_\beta\cap N=0$.
+از $M_\beta\ne0$ و $D_J\le N$ نتیجه می‌شود $\beta\notin J$.
+\par\medskip
+برای $J'=J\cup\{\beta\}$ داریم
+\[
+J\subsetneq J',\qquad M_\beta\cap D_J=0.
+\]
+پس $D_{J'}=D_J\oplus M_\beta$، و چون جمعِ مؤلفه‌های $D_J$ مستقیم است،
+کل خانوادهٔ با شاخص $J'$ نیز مستقل است.
+برای عضویت $J'$ در $\mathcal A$، باید اشتراک آن با $K$ را نیز بررسی کنیم.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 6 | item: the two claims and simple-submodule intersection dichotomy
-\begin{frame}[t]{عنصر ماکسیمال و دو ادعا}
-    \label{lec05:maximal-family-claims}
-    \begin{claim}
-        مجموع $\sum_{i\in J}M_i$ مستقیم است و
-        \[
-            M=K\oplus\sum_{i\in J}M_i.
-        \]
-    \end{claim}
-    چون $J\in\mathcal{A}$، ادعای اول و اشتراک صفر با $K$ برقرارند.
-    قرار دهید
-    \[
-        N=K\oplus\sum_{i\in J}M_i.
-    \]
-    کافی است برای هر $\beta\in I$ ثابت کنیم $M_\beta\subseteq N$.
-    چون $M_\beta$ ساده و $M_\beta\cap N$ زیرمدول آن است،
-    \[
-        M_\beta\cap N=(0)
-        \quad\text{یا}\quad
-        M_\beta\cap N=M_\beta.
-    \]
-    در حالت دوم، $M_\beta\subseteq N$.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 6-7 | item: enlarged family's intersection with K and maximality contradiction
+% Editorial: L05-E13 (explicit element calculation, no invalid distribution of intersections).
+\begin{frame}{چرا خانوادهٔ بزرگ‌تر، هنوز از $K$ جداست؟}
+\label{lec05:complement-proof-end}
+اگر $x\in K\cap D_{J'}$، می‌توان نوشت
+\[
+x=d+m_\beta,\qquad d\in D_J,\quad m_\beta\in M_\beta.
+\]
+پس
+\[
+m_\beta=x-d\in (K+D_J)\cap M_\beta=N\cap M_\beta=0.
+\]
+بنابراین $m_\beta=0$ و
+\[
+x=d\in K\cap D_J=0.
+\]
+در نتیجه $J'\in\mathcal A$، در حالی که $J\subsetneq J'$؛ این با ماکسیمال بودن $J$ تناقض دارد.
+پس $N=M$ و برهان کامل می‌شود:
+\[
+M=K\oplus D_J,\qquad D_J=\bigoplus_{j\in J}M_j.
+\]
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 6-7 | item: excluding zero intersection by adjoining beta; directness of enlarged family
-\begin{frame}[t]{افزودن یک مؤلفه به زیرخانواده}
-    \label{lec05:adjoin-component}
-    فرض کنید برای یک $\beta\in I$ داشته باشیم $M_\beta\cap N=(0)$.
-    نشان می‌دهیم $J\cup\{\beta\}\in\mathcal{A}$؛
-    این با ماکسیمال بودن $J$ در تناقض خواهد بود.
-
-    از $M_\beta\cap N=(0)$ نتیجه می‌شود
-    \[
-        M_\beta\cap K=(0),
-        \qquad
-        M_\beta\cap\sum_{i\in J}M_i=(0).
-    \]
-    پس مجموعِ زیرخانوادهٔ افزوده‌شده نیز مستقیم است.
-    برای شرط اشتراک با $K$، فرض کنید
-    \[
-        0\neq x\in\left(\sum_{i\in J\cup\{\beta\}}M_i\right)\cap K.
-    \]
-    در این صورت $x\in K$ و می‌توان نوشت
-    \[
-        x=y+m_\beta,
-        \qquad y\in\sum_{i\in J}M_i,
-        \quad m_\beta\in M_\beta.
-    \]
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: direct-sum subfamily corollary and complementedness
+% Editorial: L05-E14; AMBIGUITY[L05-Q04] resolved by selected index J, not the original I.
+\begin{frame}{دو نتیجه: زیرخانوادهٔ مستقل و مکمل‌پذیری}
+\label{lec05:direct-sum-corollary}
+\begin{corollary}
+اگر $M=\sum_{i\in I}M_i$ با $M_i$های ساده باشد، زیرمجموعه‌ای $J\subseteq I$ وجود دارد که
+\[
+M=\bigoplus_{j\in J}M_j.
+\]
+\end{corollary}
+\textbf{دلیل.} در قضیهٔ ساخت مکمل، $K=0$ قرار دهید.
+\par\medskip
+همچنین همان قضیه برای هر $K\le M$ یک مکمل می‌سازد؛
+پس هر مدولی که مجموع زیرمدول‌های ساده باشد، \textbf{مکمل‌پذیر} است.
+تمامِ خانوادهٔ اولیه لزوماً مستقل نیست: دو زیرمدول برابرِ ناصفر را می‌توان در یک خانوادهٔ مولد تکرار کرد.
+در مدول صفر، خانوادهٔ تهی و $J=\varnothing$ همین نتیجه را می‌دهند.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 7 | item: computation proving enlarged sum has zero intersection with K and concluding theorem
-\begin{frame}[t]{تکمیل برهان تجزیه}
-    \label{lec05:complement-proof-end}
-    از $x=y+m_\beta$ داریم
-    \[
-        m_\beta=x-y\in K\oplus\sum_{i\in J}M_i=N.
-    \]
-    بنابراین
-    \[
-        m_\beta\in N\cap M_\beta=(0),
-        \qquad m_\beta=0.
-    \]
-    پس $x=y$ و
-    \[
-        x\in\left(\sum_{i\in J}M_i\right)\cap K=(0),
-    \]
-    که با انتخاب $x\neq0$ تناقض دارد.
-    در نتیجه $J\cup\{\beta\}\in\mathcal{A}$ و تناقض با ماکسیمال بودن $J$
-    نشان می‌دهد حالت $M_\beta\cap N=(0)$ رخ نمی‌دهد.
-
-    پس همهٔ $M_\beta$ها در $N$ قرار دارند و حکم ثابت می‌شود.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: vector space and Klein four examples
+% Editorial: L05-E15 (identify K4 and explain compatibility of scalar conventions).
+\begin{frame}{نمونه‌های مکمل‌پذیر}
+\label{lec05:complemented-definition-examples}
+\begin{example}
+هر فضای برداری $V$ مکمل‌پذیر است: یک پایهٔ زیر‌فضا را به پایهٔ $V$ گسترش می‌دهیم؛
+پوشِ بردارهای افزوده‌شده مکمل آن زیر‌فضاست.
+\end{example}
+\begin{example}
+گروه چهارتایی کلاین،
+\[
+K_4=\mathbb Z_2\oplus\mathbb Z_2,
+\]
+به‌عنوان $\mathbb Z$-مدول مکمل‌پذیر است.
+این گروه یک فضای برداری دوبعدی بر $\mathbb F_2$ است؛
+زیرگروه‌هایش دقیقاً زیر‌فضاهای آن‌اند و مکملِ برداری، مکملِ $\mathbb Z$-مدولی نیز هست.
+\end{example}
+برای $0$ و خودِ مدول، به‌ترتیب خودِ مدول و $0$ مکمل‌اند.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: direct-sum corollary; printed index I conflicts with selected subset J
-% AMBIGUITY[L05-Q04]: primary, PDF page 8 top; confirm replacing I by J in the conclusion.
-\begin{frame}[t]{نتیجهٔ مجموع مستقیم؛ نیازمند تأیید}
-    \label{lec05:direct-sum-corollary-pending}
-    \begin{alertblock}{شاخص نتیجه: \lr{L05-Q04}}
-        منبع برای $M=\sum_{i\in I}M_i$ با $M_i$های ساده،
-        وجود $J\subseteq I$ را بیان می‌کند، اما در فرمول نتیجه نوشته است
-        \[
-            M=\bigoplus_{i\in I}M_i.
-        \]
-        آیا شاخص این فرمول باید $J$ باشد؟
-        فرمول بالا صرفاً نقلِ مورد پرسش از منبع است.
-    \end{alertblock}
-    راه اثباتِ ذکرشده در منبع: در قضیهٔ قبل $K=(0)$ قرار دهید.
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: Z has no complement in Q, and unfinished general rational decomposition
+% Editorial: L05-E16; AMBIGUITY[L05-Q05] resolved with proper nonzero submodules and essential proof completion.
+\begin{frame}{دو زیرمدول ناصفرِ گویاها همیشه تلاقی دارند}
+\label{lec05:rational-intersection}
+فرض کنید $A,B$ دو زیرمدول ناصفر از $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول باشند.
+عناصر ناصفرِ
+\[
+a/b\in A,\qquad c/d\in B
+\quad(a,b,c,d\in\mathbb Z,\ abcd\ne0)
+\]
+را انتخاب کنید. با مضرب‌های صحیح داریم
+\[
+(bc)\frac ab=ac=(ad)\frac cd.
+\]
+پس
+\[
+0\ne ac\in A\cap B.
+\]
+بنابراین دو زیرمدول ناصفر نمی‌توانند جمعی مستقیم در $\mathbb Q$ تشکیل دهند.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: definition of direct summand and complement
-\begin{frame}[t]{جمعوند مستقیم و مکمل}
-    \label{lec05:direct-summand-definition}
-    \begin{definition}
-        فرض کنید $M$ یک $R$-مدول و $M_1\leq M$ باشد.
-        $M_1$ را یک \textbf{جمعوند مستقیم} $M$ می‌نامیم هرگاه
-        زیرمدولی مانند $M_2\leq M$ وجود داشته باشد که
-        \[
-            M=M_1\oplus M_2.
-        \]
-        در این صورت می‌گوییم $M_1$ در $M$ \alert{مکمل} دارد
-        و $M_2$ را یک مکمل $M_1$ در $M$ می‌نامیم.
-    \end{definition}
+% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: rational noncomplemented examples, conclusion
+% Editorial: L05-E16 (separate proper/nonzero cases from the trivial complements).
+\begin{frame}{گویاها مکمل‌پذیر نیستند}
+\label{lec05:rationals-no-complement}
+\begin{theorem}
+در $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول، هیچ زیرمدولِ \textbf{ناصفر و سره} مکمل ندارد.
+\end{theorem}
+\begin{proof}
+اگر $0\ne A\lneq\mathbb Q$ و $\mathbb Q=A\oplus B$، از سره‌بودن $A$ داریم $B\ne0$.
+اما نتیجهٔ قبل $A\cap B\ne0$ می‌دهد، خلاف مستقیم بودن.
+\end{proof}
+به‌ویژه $\mathbb Z\lneq\mathbb Q$ مکمل ندارد؛ پس $\mathbb Q$ مکمل‌پذیر نیست.
+\par\medskip
+قید سره ضروری است: $\mathbb Q$ خودش مکمل $0$ دارد، و $0$ نیز مکمل $\mathbb Q$ دارد.
 \end{frame}
 
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: complemented module definition and vector-space/Klein-four examples
-\begin{frame}[t]{مدول مکمل‌پذیر}
-    \label{lec05:complemented-definition-examples}
-    \begin{definition}
-        مدول $M$ را \textbf{مکمل‌پذیر} می‌نامیم هرگاه
-        هر زیرمدول آن دارای مکمل باشد.
-    \end{definition}
-    \begin{example}
-        فضاهای برداری مکمل‌پذیرند.
-    \end{example}
-    \begin{example}
-        $K_4$ به عنوان $\mathbb{Z}$-مدول مکمل‌پذیر است.
-    \end{example}
-\end{frame}
-
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: Z has no complement in Q; question retained as an exercise
-\begin{frame}[t]{نمونه‌ای از نداشتن مکمل}
-    \label{lec05:integers-no-complement}
-    \begin{example}
-        در $\mathbb{Q}$ به عنوان $\mathbb{Z}$-مدول،
-        زیرمدول $\mathbb{Z}$ مکمل ندارد.
-    \end{example}
-    \textbf{پرسش.} چرا؟
-\end{frame}
-
-% Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: final nonzero-submodule example and unfinished decomposition line
-% AMBIGUITY[L05-Q05]: primary, PDF page 8 bottom; source omits properness; do not silently correct or finish proof.
-\begin{frame}[t]{زیرمدول‌های گویاها؛ نیازمند تأیید}
-    \label{lec05:rationals-complement-pending}
-    \begin{alertblock}{دامنهٔ ادعای پایانی: \lr{L05-Q05}}
-        منبع می‌گوید: «در $\mathbb{Q}$ به عنوان $\mathbb{Z}$-مدول،
-        هیچ زیرمدول ناصفری مکمل ندارد (چرا؟).»
-
-        آیا منظور زیرمدول‌های ناصفرِ \alert{سره} است؟
-        این قید هنوز تأیید نشده است.
-    \end{alertblock}
-    در پایان صفحه فقط آغازِ بررسی نوشته شده است:
-    \[
-        \mathbb{Q}=M\oplus N\qquad\ldots
-    \]
-    ادامهٔ برهان در این فایل منبع نیامده است.
-\end{frame}
+% Legacy active draft preserved verbatim as comments; audited teaching frames appear above.
+% \section{زیرمدول‌های ماکسیمال و مدول‌های ساده}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 1 | item: existence of a maximal submodule; proof setup
+% \begin{frame}[t]{وجود زیرمدول ماکسیمال}
+%     \label{lec05:maximal-existence}
+%     \begin{theorem}
+%         فرض کنید $M$ یک $R$-مدول ناصفر با \alert{تولید متناهی} باشد.
+%         هر زیرمدول سرهٔ $M$ در یک زیرمدول ماکسیمال $M$ مشمول است.
+%         در نتیجه $M$ دست‌کم یک زیرمدول ماکسیمال دارد.
+%     \end{theorem}
+%     \textbf{اثبات.} اگر $K$ زیرمدولی سره از $M$ باشد، قرار می‌دهیم
+%     \[
+%         \mathcal{A}=\{N\leq M\mid K\subseteq N\subsetneq M\}.
+%     \]
+%     این مجموعه را با رابطهٔ شمول مرتب می‌کنیم.
+%     چون $K\in\mathcal{A}$، این مجموعه ناتهی است.
+% 
+%     برای زنجیر ناتهی $\mathcal{T}\subseteq\mathcal{A}$، قرار می‌دهیم
+%     \[
+%         L=\bigcup_{N\in\mathcal{T}}N.
+%     \]
+%     $L$ زیرمدولی از $M$ است که $K$ را در بر دارد (چرا؟).
+%     برای آنکه $L$ کرانی در $\mathcal{A}$ باشد، باید سره بودنش را بررسی کنیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 1-2 | item: finite generation and conclusion of Zorn argument
+% \begin{frame}[t]{نقش تولید متناهی در برهان}
+%     \label{lec05:finite-generation-proof}
+%     اگر $L=M$ باشد، چون $M$ تولید متناهی دارد، می‌نویسیم
+%     \[
+%         M=\langle\alpha_1,\ldots,\alpha_r\rangle.
+%     \]
+%     برای هر $i$، عضوی مانند $N_i\in\mathcal{T}$ هست که $\alpha_i\in N_i$.
+%     چون $\mathcal{T}$ زنجیر است، شاخصی مانند $j$ وجود دارد که
+%     \[
+%         \alpha_i\in N_j\qquad(1\leq i\leq r)
+%     \]
+%     (چرا؟). پس $M=N_j$؛ این با سره بودن $N_j$ تناقض دارد.
+% 
+%     بنابراین $L\neq M$ و $L$ کران بالای $\mathcal{T}$ در $\mathcal{A}$ است.
+%     بنابر لم زورن، $\mathcal{A}$ عنصری ماکسیمال دارد؛
+%     یعنی زیرمدول ماکسیمالی از $M$ وجود دارد که $K$ را در بر می‌گیرد.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: corollary for ideals; wording pending
+% % AMBIGUITY[L05-Q01]: primary, PDF page 2 top; source says every ideal, properness needs user confirmation.
+% \begin{frame}[t]{نتیجه برای ایده‌آل‌ها؛ نیازمند تأیید}
+%     \label{lec05:ideal-corollary-pending}
+%     \begin{alertblock}{پرسش از متن منبع: \lr{L05-Q01}}
+%         در منبع آمده است: در حلقهٔ جابجایی و یک‌دار،
+%         «هر ایده‌آل» در یک ایده‌آل ماکسیمال مشمول است.
+% 
+%         آیا منظور «هر ایده‌آل \alert{سره}» است؟
+%         این قید هنوز تأیید نشده است.
+%     \end{alertblock}
+%     دلیل ذکرشده در منبع برای استفاده از قضیهٔ قبل:
+%     \[
+%         R=(1),
+%     \]
+%     پس $R$ به عنوان مدولی روی خودش تولید متناهی دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: left unital convention and definition of simple module
+% \begin{frame}[t]{قرارداد و تعریف مدول ساده}
+%     \label{lec05:simple-definition}
+%     \begin{remark}
+%         \textbf{قرارداد.} از این پس، همواره $R$-مدول‌ها را
+%         $R$-مدول‌های \alert{چپ و یک‌دار} در نظر می‌گیریم.
+%     \end{remark}
+%     \begin{definition}
+%         $R$-مدول $M\neq(0)$ را \textbf{ساده} یا \alert{تحویل‌ناپذیر} می‌نامیم
+%         هرگاه تنها زیرمدول‌های آن $(0)$ و $M$ باشند.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: field example and cyclicity of a simple module
+% \begin{frame}[t]{نخستین نمونه و یک تذکر}
+%     \label{lec05:field-and-cyclic}
+%     \begin{example}
+%         میدان $\mathbb{F}$ به عنوان $\mathbb{F}$-مدول ساده است.
+%     \end{example}
+%     \begin{remark}
+%         اگر $M$ یک $R$-مدول ساده و $0\neq a\in M$ باشد، آنگاه
+%         \[
+%             M=Ra.
+%         \]
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: building-block analogy with explicit handwritten question mark
+% % AMBIGUITY[L05-Q02]: primary, PDF page 2 middle-lower; finite-length parenthetical includes a question mark.
+% \begin{frame}[t]{نقش مدول‌های ساده؛ یادداشت منبع}
+%     \label{lec05:building-blocks-pending}
+%     \begin{alertblock}{یادداشت نیازمند تأیید: \lr{L05-Q02}}
+%         در منبع نوشته شده است:
+% 
+%         «در مورد مدول‌ها (با طول متناهی؟)، مدول‌های ساده بلوک‌های
+%         سازندهٔ آنها هستند؛ چیزی شبیه به گروه‌های ساده در نظریهٔ گروه‌ها.»
+% 
+%         علامت سؤالِ قید «با طول متناهی» از خود منبع است و هنوز تعیین تکلیف نشده است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 2 | item: Z_p examples, primality not explicitly stated
+% % AMBIGUITY[L05-Q03]: primary, PDF page 2 bottom; confirm p is prime before asserting simplicity.
+% \begin{frame}[t]{نمونه‌های پیمانه‌ای؛ نیازمند تأیید}
+%     \label{lec05:prime-examples-pending}
+%     \begin{alertblock}{فرض مثال‌ها: \lr{L05-Q03}}
+%         منبع در ادامهٔ مثال‌های مدول ساده، این دو مورد را می‌آورد:
+%         \begin{itemize}
+%             \item $\mathbb{Z}_p$ به عنوان $\mathbb{Z}_p$-مدول؛
+%             \item $\mathbb{Z}_p$ به عنوان $\mathbb{Z}$-مدول.
+%         \end{itemize}
+%         اول بودن $p$ در کنار این مثال‌ها تصریح نشده است.
+%         افزودن این فرض در انتظار تأیید است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 2-3 | item: minimal ideal and quotient by a maximal ideal examples
+% \begin{frame}[t]{مدول‌های ساده و ایده‌آل‌ها}
+%     \label{lec05:ideal-examples}
+%     \begin{example}
+%         در حلقهٔ جابجایی و یک‌دار $R$، ایده‌آل مینیمال $I$
+%         به عنوان یک $R$-مدول ساده است؛ زیرا هر $R$-زیرمدول آن
+%         در واقع یک ایده‌آل است.
+%     \end{example}
+%     % AMBIGUITY[L05-Q06]: primary, PDF page 3 top; clarify commutative ring versus maximal left ideal.
+%     \begin{alertblock}{فرض مثال خارج‌قسمت: \lr{L05-Q06}}
+%         منبع $R/I$ را برای «ایده‌آل ماکسیمال $I$» ساده می‌خواند.
+%         روشن نیست فرض جابجاییِ مثال قبل ادامه دارد یا منظور
+%         ایده‌آل \alert{چپ} ماکسیمال در حلقه‌ای دلخواه است.
+%         این مثال در انتظار تأیید فرض است.
+%     \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: Z counterexample and classification theorem
+% \begin{frame}[t]{ساختار یک مدول ساده}
+%     \label{lec05:simple-classification}
+%     \begin{remark}
+%         هر $R$-مدول لزوماً شامل یک زیرمدول ساده نیست؛
+%         مانند $\mathbb{Z}$ به عنوان $\mathbb{Z}$-مدول.
+%     \end{remark}
+%     \begin{theorem}
+%         اگر $M$ یک $R$-مدول ساده باشد، ایده‌آل چپ ماکسیمالی
+%         مانند $I$ از $R$ وجود دارد که
+%         \[
+%             M\modulecong R/I.
+%         \]
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: proof using a cyclic generator and its annihilator
+% \begin{frame}[t]{برهان ساختار مدول ساده}
+%     \label{lec05:simple-classification-proof}
+%     \textbf{اثبات.} برای $0\neq a\in M$ داریم $a\in Ra\leq M$.
+%     چون $M$ ساده است، $M=Ra$؛ پس $M$ دوری است و
+%     \[
+%         M\modulecong R/I,
+%         \qquad I=\operatorname{Ann}_R(a).
+%     \]
+%     $M$ زیرمدول غیربدیهی ندارد؛ بنابراین $R/I$ نیز به عنوان $R$-مدول ساده است.
+%     پس ایده‌آل چپی مانند $J$ وجود ندارد که
+%     \[
+%         I\subsetneq J\subsetneq R.
+%     \]
+%     در نتیجه $I$ ایده‌آل چپ ماکسیمال $R$ است.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 3 | item: quotient by a maximal submodule and correspondence theorem
+% \begin{frame}[t]{خارج‌قسمت به زیرمدول ماکسیمال}
+%     \label{lec05:maximal-quotient-simple}
+%     \begin{remark}
+%         اگر $N$ زیرمدول ماکسیمال $M$ باشد، آنگاه $M/N$
+%         یک $R$-مدول ساده است.
+%     \end{remark}
+%     بنابر قضیهٔ تناظر، زیرمدول‌های $M/N$ به شکل $K/N$ هستند که
+%     \[
+%         N\subseteq K\subseteq M.
+%     \]
+%     ماکسیمال بودن $N$ تنها دو حالت $K=N$ و $K=M$ را باقی می‌گذارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4 | item: complement theorem for a sum of simple submodules
+% \begin{frame}[t]{تجزیهٔ مجموع زیرمدول‌های ساده}
+%     \label{lec05:simple-sum-complement}
+%     \begin{theorem}
+%         فرض کنید
+%         \[
+%             M=\sum_{i\in I}M_i,
+%         \]
+%         که در آن $M_i$ها زیرمدول‌های سادهٔ $M$ هستند.
+%         اگر $K\leq M$ باشد، زیرمجموعه‌ای مانند $J\subseteq I$ وجود دارد
+%         به طوری که $\sum_{j\in J}M_j$ یک مجموع مستقیم است و
+%         \[
+%             M=K\oplus\sum_{j\in J}M_j.
+%         \]
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 4 | item: ordered set of independent subfamilies disjoint from K
+% \begin{frame}[t]{آغاز برهان؛ انتخاب زیرخانواده‌ها}
+%     \label{lec05:complement-poset}
+%     \textbf{اثبات.} فرض کنید $\mathcal{A}$ مجموعهٔ همهٔ زیرمجموعه‌های
+%     $I'\subseteq I$ با دو ویژگی زیر باشد:
+%     \begin{enumerate}
+%         \item مجموع $\sum_{i\in I'}M_i$ مستقیم باشد؛
+%         \item این مجموع با $K$ اشتراک صفر داشته باشد:
+%         \[
+%             \left(\sum_{i\in I'}M_i\right)\cap K=\{0\}.
+%         \]
+%     \end{enumerate}
+%     اگر $I'=\varnothing$ باشد، مجموع برابر $(0)$ است.
+%     پس $\varnothing\in\mathcal{A}$ و $\mathcal{A}\neq\varnothing$.
+% 
+%     $\mathcal{A}$ را با رابطهٔ شمول جزئاً مرتب می‌کنیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 4-5 | item: upper bound for a chain of index subsets
+% \begin{frame}[t]{کران بالای یک زنجیر}
+%     \label{lec05:complement-chain-bound}
+%     زنجیر ناتهی $\mathcal{T}\subseteq\mathcal{A}$ را در نظر بگیرید و قرار دهید
+%     \[
+%         S=\bigcup_{I'\in\mathcal{T}}I'.
+%     \]
+%     برای هر $I'\in\mathcal{T}$ داریم $I'\subseteq S$؛
+%     پس $S$ کران بالای $\mathcal{T}$ است.
+% 
+%     برای آنکه این کران در $\mathcal{A}$ باشد، دو شرط را بررسی می‌کنیم:
+%     \begin{enumerate}
+%         \item مجموع $\sum_{i\in S}M_i$ مستقیم باشد؛
+%         \item $\left(\sum_{i\in S}M_i\right)\cap K=\{0\}$.
+%     \end{enumerate}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 5 | item: first condition, finite support lies in one chain member
+% \begin{frame}[t]{شرط اول؛ مستقیم بودن مجموع}
+%     \label{lec05:chain-sum-direct}
+%     اگر $\sum_{i\in S}M_i$ مستقیم نباشد، عناصری مانند
+%     $m_{i_1},\ldots,m_{i_n}$ وجود دارند که \alert{دست‌کم یکی ناصفر} است و
+%     \[
+%         m_{i_1}+\cdots+m_{i_n}=0,
+%         \qquad m_{i_j}\in M_{i_j}.
+%     \]
+%     برای هر $j$، شاخص $i_j$ در عضوی مانند $I_j\in\mathcal{T}$ قرار دارد؛ پس
+%     \[
+%         \{i_1,\ldots,i_n\}\subseteq S.
+%     \]
+%     چون $\mathcal{T}$ زنجیر است، عضوی مانند $I_\alpha\in\mathcal{T}$ هست که
+%     \[
+%         \{i_1,\ldots,i_n\}\subseteq I_\alpha.
+%     \]
+%     اما $I_\alpha\in\mathcal{A}$ است و مجموع متناظر با آن مستقیم است؛
+%     پس همهٔ $m_{i_j}$ها صفرند؛ تناقض.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 5 | item: second condition and application of Zorn; source abbreviates the repeated argument
+% \begin{frame}[t]{شرط دوم و کاربرد لم زورن}
+%     \label{lec05:chain-disjoint-zorn}
+%     باید نشان دهیم
+%     \[
+%         K\cap\sum_{i\in S}M_i=(0).
+%     \]
+%     اگر
+%     \[
+%         x\in\left(\sum_{i\in S}M_i\right)\cap K,
+%     \]
+%     آنگاه برای عناصری مانند $m_{i_j}\in M_{i_j}$ داریم
+%     \[
+%         x=m_{i_1}+\cdots+m_{i_n}.
+%     \]
+%     همانند بحث شرط اول، نتیجهٔ مورد نظر به دست می‌آید.
+%     \textbf{پرسش.} استدلال مشابه را کامل کنید.
+% 
+%     پس $S\in\mathcal{A}$ و بنابر لم زورن،
+%     $\mathcal{A}$ عنصری ماکسیمال مانند $J$ دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 6 | item: the two claims and simple-submodule intersection dichotomy
+% \begin{frame}[t]{عنصر ماکسیمال و دو ادعا}
+%     \label{lec05:maximal-family-claims}
+%     \begin{claim}
+%         مجموع $\sum_{i\in J}M_i$ مستقیم است و
+%         \[
+%             M=K\oplus\sum_{i\in J}M_i.
+%         \]
+%     \end{claim}
+%     چون $J\in\mathcal{A}$، ادعای اول و اشتراک صفر با $K$ برقرارند.
+%     قرار دهید
+%     \[
+%         N=K\oplus\sum_{i\in J}M_i.
+%     \]
+%     کافی است برای هر $\beta\in I$ ثابت کنیم $M_\beta\subseteq N$.
+%     چون $M_\beta$ ساده و $M_\beta\cap N$ زیرمدول آن است،
+%     \[
+%         M_\beta\cap N=(0)
+%         \quad\text{یا}\quad
+%         M_\beta\cap N=M_\beta.
+%     \]
+%     در حالت دوم، $M_\beta\subseteq N$.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF pages: 6-7 | item: excluding zero intersection by adjoining beta; directness of enlarged family
+% \begin{frame}[t]{افزودن یک مؤلفه به زیرخانواده}
+%     \label{lec05:adjoin-component}
+%     فرض کنید برای یک $\beta\in I$ داشته باشیم $M_\beta\cap N=(0)$.
+%     نشان می‌دهیم $J\cup\{\beta\}\in\mathcal{A}$؛
+%     این با ماکسیمال بودن $J$ در تناقض خواهد بود.
+% 
+%     از $M_\beta\cap N=(0)$ نتیجه می‌شود
+%     \[
+%         M_\beta\cap K=(0),
+%         \qquad
+%         M_\beta\cap\sum_{i\in J}M_i=(0).
+%     \]
+%     پس مجموعِ زیرخانوادهٔ افزوده‌شده نیز مستقیم است.
+%     برای شرط اشتراک با $K$، فرض کنید
+%     \[
+%         0\neq x\in\left(\sum_{i\in J\cup\{\beta\}}M_i\right)\cap K.
+%     \]
+%     در این صورت $x\in K$ و می‌توان نوشت
+%     \[
+%         x=y+m_\beta,
+%         \qquad y\in\sum_{i\in J}M_i,
+%         \quad m_\beta\in M_\beta.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 7 | item: computation proving enlarged sum has zero intersection with K and concluding theorem
+% \begin{frame}[t]{تکمیل برهان تجزیه}
+%     \label{lec05:complement-proof-end}
+%     از $x=y+m_\beta$ داریم
+%     \[
+%         m_\beta=x-y\in K\oplus\sum_{i\in J}M_i=N.
+%     \]
+%     بنابراین
+%     \[
+%         m_\beta\in N\cap M_\beta=(0),
+%         \qquad m_\beta=0.
+%     \]
+%     پس $x=y$ و
+%     \[
+%         x\in\left(\sum_{i\in J}M_i\right)\cap K=(0),
+%     \]
+%     که با انتخاب $x\neq0$ تناقض دارد.
+%     در نتیجه $J\cup\{\beta\}\in\mathcal{A}$ و تناقض با ماکسیمال بودن $J$
+%     نشان می‌دهد حالت $M_\beta\cap N=(0)$ رخ نمی‌دهد.
+% 
+%     پس همهٔ $M_\beta$ها در $N$ قرار دارند و حکم ثابت می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: direct-sum corollary; printed index I conflicts with selected subset J
+% % AMBIGUITY[L05-Q04]: primary, PDF page 8 top; confirm replacing I by J in the conclusion.
+% \begin{frame}[t]{نتیجهٔ مجموع مستقیم؛ نیازمند تأیید}
+%     \label{lec05:direct-sum-corollary-pending}
+%     \begin{alertblock}{شاخص نتیجه: \lr{L05-Q04}}
+%         منبع برای $M=\sum_{i\in I}M_i$ با $M_i$های ساده،
+%         وجود $J\subseteq I$ را بیان می‌کند، اما در فرمول نتیجه نوشته است
+%         \[
+%             M=\bigoplus_{i\in I}M_i.
+%         \]
+%         آیا شاخص این فرمول باید $J$ باشد؟
+%         فرمول بالا صرفاً نقلِ مورد پرسش از منبع است.
+%     \end{alertblock}
+%     راه اثباتِ ذکرشده در منبع: در قضیهٔ قبل $K=(0)$ قرار دهید.
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: definition of direct summand and complement
+% \begin{frame}[t]{جمعوند مستقیم و مکمل}
+%     \label{lec05:direct-summand-definition}
+%     \begin{definition}
+%         فرض کنید $M$ یک $R$-مدول و $M_1\leq M$ باشد.
+%         $M_1$ را یک \textbf{جمعوند مستقیم} $M$ می‌نامیم هرگاه
+%         زیرمدولی مانند $M_2\leq M$ وجود داشته باشد که
+%         \[
+%             M=M_1\oplus M_2.
+%         \]
+%         در این صورت می‌گوییم $M_1$ در $M$ \alert{مکمل} دارد
+%         و $M_2$ را یک مکمل $M_1$ در $M$ می‌نامیم.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: complemented module definition and vector-space/Klein-four examples
+% \begin{frame}[t]{مدول مکمل‌پذیر}
+%     \label{lec05:complemented-definition-examples}
+%     \begin{definition}
+%         مدول $M$ را \textbf{مکمل‌پذیر} می‌نامیم هرگاه
+%         هر زیرمدول آن دارای مکمل باشد.
+%     \end{definition}
+%     \begin{example}
+%         فضاهای برداری مکمل‌پذیرند.
+%     \end{example}
+%     \begin{example}
+%         $K_4$ به عنوان $\mathbb{Z}$-مدول مکمل‌پذیر است.
+%     \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: Z has no complement in Q; question retained as an exercise
+% \begin{frame}[t]{نمونه‌ای از نداشتن مکمل}
+%     \label{lec05:integers-no-complement}
+%     \begin{example}
+%         در $\mathbb{Q}$ به عنوان $\mathbb{Z}$-مدول،
+%         زیرمدول $\mathbb{Z}$ مکمل ندارد.
+%     \end{example}
+%     \textbf{پرسش.} چرا؟
+% \end{frame}
+% 
+% % Source: sources/lectures/05 Maximal submodule.pdf | PDF page: 8 | item: final nonzero-submodule example and unfinished decomposition line
+% % AMBIGUITY[L05-Q05]: primary, PDF page 8 bottom; source omits properness; do not silently correct or finish proof.
+% \begin{frame}[t]{زیرمدول‌های گویاها؛ نیازمند تأیید}
+%     \label{lec05:rationals-complement-pending}
+%     \begin{alertblock}{دامنهٔ ادعای پایانی: \lr{L05-Q05}}
+%         منبع می‌گوید: «در $\mathbb{Q}$ به عنوان $\mathbb{Z}$-مدول،
+%         هیچ زیرمدول ناصفری مکمل ندارد (چرا؟).»
+% 
+%         آیا منظور زیرمدول‌های ناصفرِ \alert{سره} است؟
+%         این قید هنوز تأیید نشده است.
+%     \end{alertblock}
+%     در پایان صفحه فقط آغازِ بررسی نوشته شده است:
+%     \[
+%         \mathbb{Q}=M\oplus N\qquad\ldots
+%     \]
+%     ادامهٔ برهان در این فایل منبع نیامده است.
+% \end{frame}
