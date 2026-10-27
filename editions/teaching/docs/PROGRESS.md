@@ -21,8 +21,8 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 | 12 | Noetherian and Artinian Rings | `reviewed` | [author](editorial/12.md) | [final review](reviews/12.md) |
 | 13 | Length of a Module | `reviewed` | [author](editorial/13.md) | [final review](reviews/13.md) |
 | 14 | Primitive Rings | `reviewed` | [author](editorial/14.md) | [final review](reviews/14.md) |
-| 15 | Jacobson Radical | `ready-for-review` | [author](editorial/15.md) | [final review](reviews/15.md) |
-| 16 | Nakayama's Lemma and Exact Sequences | `ready-for-review` | [author](editorial/16.md) | [final review](reviews/16.md) |
+| 15 | Jacobson Radical | `reviewed` | [author](editorial/15.md) | [final review](reviews/15.md) |
+| 16 | Nakayama's Lemma and Exact Sequences | `reviewed` | [author](editorial/16.md) | [final review](reviews/16.md) |
 | 17 | Injective and Projective Modules | `authoring` | [author](editorial/17.md) | [final review](reviews/17.md) |
 | 18 | Injective and Projective Modules, continued | `authoring` | [author](editorial/18.md) | [final review](reviews/18.md) |
 | 19 | Tensor Products | `authoring` | [author](editorial/19.md) | [final review](reviews/19.md) |
@@ -41,20 +41,15 @@ this supplied 01-20 source set; do not invent additional source lectures.
 ## Active coordination, 2026-10-27
 
 - Coordinator `/root` owns shared conventions, queue, exports and integration.
-- Lectures 01-14 have separate final approval. Exported PDFs and copied
+- Lectures 01-16 have separate final approval. Exported PDFs and copied
   editorial/review records bind exact section, PDF and configuration hashes.
-  Review corrections in 01, 03 and 05 were independently rechecked.
-- Lecture 15 is in coordinator review: all 29 pages across both variants,
-  40 content frames, three diagrams and all 42 PDF pages checked. One small
-  precision (explicit prime p in the nonunital example) is being corrected;
-  final approval awaits the affected-page recheck and refreshed hashes.
-- Lecture 16 is stable for coordinator review: all nine source pages,
-  22 content frames, five diagrams and 24 PDF pages self-checked.
+  Corrections in 01, 03, 05 and the explicit prime hypothesis in 15 were
+  independently rechecked. Lecture 16 required no review correction.
 - Lecture 20 is stable for `/root/reviewer`: all 13 source pages, 36 content
   frames, four diagrams, all 38 PDF pages self-checked. Its archived baseline
   and final frame/page counts were verified after the final build.
 - Active authors: 17 `/root/reviewer`, 18 `/root/course_audit`,
-  19 `/root/author04`. Root separately reviews 15-17; reviewer then reviews
+  19 `/root/author04`. Root separately reviews 17; reviewer then reviews
   18-20. An author never approves their own lecture.
 - Both lecture 15 source variants are preserved: A1-16 is the working order,
   B1-12 duplicates its mathematics, and B13 ends after the theorem statement.

@@ -1,597 +1,1487 @@
 \section{رادیکال جیکوبسن}
-% AMBIGUITY[L15-Q01]: unresolved-a is the provisional working order. B1-12 match A1-12; B13 ends after the theorem statement on A13. Neither variant is confirmed authoritative.
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: left and right Jacobson radicals
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: unital development; radical definitions and zero-ring convention
 % Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 1
-\begin{frame}[t]{رادیکال‌های چپ و راست جیکوبسن}
+% Editorial: L15-E01.
+\begin{frame}{رادیکال‌های چپ و راست جیکوبسن}
 \label{lec15:radical-definitions}
+
+در بخش اصلیِ این جلسه، حلقه‌ها یکدار و مدول‌ها چپ و یکانی‌اند؛ جابجایی فرض نشده است.
+مثالِ حلقهٔ بدون یک، جداگانه مشخص خواهد شد.
 \begin{definition}
-فرض کنید \(R\) یک حلقهٔ دلخواه باشد. تعریف می‌کنیم:
+برای حلقهٔ $R$، تعریف می‌کنیم
 \[
- J_\ell(R)=\bigcap_{\substack{I\\\text{ایده‌آل چپ ماکسیمال}}} I,
- \qquad
- J_r(R)=\bigcap_{\substack{I\\\text{ایده‌آل راست ماکسیمال}}} I.
+J_\ell(R)=\bigcap_{L\in\operatorname{Max}_\ell(R)}L,
+\qquad J_r(R)=\bigcap_{T\in\operatorname{Max}_r(R)}T.
 \]
-این دو را به‌ترتیب \textbf{رادیکال چپ} و \textbf{رادیکال راست جیکوبسن} می‌نامیم.
+خانواده‌ها به‌ترتیب شامل همهٔ ایده‌آل‌های چپ و راستِ ماکسیمال‌اند.
 \end{definition}
-ترتیب مطالب از نسخهٔ مفصل‌تر، موقتاً انتخاب شده است: \lr{L15-Q01}.
+اشتراکِ تهی را $R$ می‌گیریم؛ به‌ویژه $J_\ell(0)=J_r(0)=0$.
+اگر $R\ne0$، طبق جلسهٔ ۵ ایده‌آل چپ ماکسیمال دارد؛ پس $J_\ell(R)\ne R$.
+حکمِ راست نیز با مدول منظمِ راست برقرار است.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: integers, division ring, matrix-ring question
-% AMBIGUITY[L15-Q03]: both subscripts in the source matrix exercise appear ell; exercise wording retained without silently replacing the second by r.
-\begin{frame}[t]{مثال‌های نخستین}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: integer and division examples; matrix exercise; Q03 normalized to both sides
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 1
+% Editorial: L15-E02.
+\begin{frame}{مثال‌ها و پرسش حلقهٔ ماتریسی}
 \label{lec15:radical-examples}
+
 \begin{example}
-چون \(\mathbb Z\) جابجایی است،
+در حلقهٔ جابجاییِ $\mathbb Z$،
 \[
- J_\ell(\mathbb Z)=J_r(\mathbb Z)
- =\bigcap_{\substack{p\\\text{اول}}}(p)=(0).
+J_\ell(\mathbb Z)=J_r(\mathbb Z)=\bigcap_{p\ \text{اول}}p\mathbb Z=0.
 \]
-زیرا اگر هر عدد اولِ \(p\) مقسوم‌علیهِ \(x\) باشد، \(x=0\).
+زیرا هیچ عدد صحیحِ ناصفری بر همهٔ اعداد اول بخش‌پذیر نیست.
 \end{example}
 \begin{example}
-اگر \(D\) حلقهٔ تقسیم باشد، \((0)\) تنها ایده‌آل چپ و راست ماکسیمال آن است؛ پس
-\[
- J_\ell(D)=J_r(D)=0.
-\]
+برای حلقهٔ تقسیمِ $D\ne0$، تنها ایده‌آلِ چپ یا راستِ ماکسیمال صفر است؛
+پس $J_\ell(D)=J_r(D)=0$.
 \end{example}
-\textbf{پرسش جزوه:} رادیکال حلقهٔ \(M_n(D)\) چیست؟
-\par\alert{زیرنویس تکراری در صورتِ پرسشِ منبع: \lr{L15-Q03}.}
+\textbf{پرسش جزوه.} برای $n\ge1$، رادیکال‌های حلقهٔ $M_n(D)$ را تعیین کنید.
+پاسخِ چپ را پیش از کاربردِ آن در معیارِ نیمه‌سادگی اثبات می‌کنیم.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: IM and its submodule property; red marginal quotient-module caution
-\begin{frame}[t]{زیرمدولِ حاصل از عمل یک ایده‌آل}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: IM definition and closure; A-only red quotient-module caution
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 2
+% Editorial: L15-E03.
+\begin{frame}{عملِ یک ایده‌آل چپ روی مدول}
 \label{lec15:ideal-times-module}
-\begin{definition}
-اگر \(M\) یک \(R\)-مدول چپ و \(I\) یک ایده‌آل چپِ \(R\) باشد، می‌نویسیم
+
+برای ایده‌آل چپِ $I\le R$ و مدول چپِ $M$، تعریف می‌کنیم
 \[
- IM=\left\{\sum_{k=1}^{n}r_km_k\;\middle|\;
- n\in\mathbb N,\ r_k\in I,\ m_k\in M\right\}.
+IM=\left\{\sum_{j=1}^t a_jm_j:\ t\ge0,\ a_j\in I,\ m_j\in M\right\}.
 \]
-\end{definition}
-به‌سادگی دیده می‌شود که \(IM\) زیرمدولی از \(M\) است.
-\begin{remark}
-اگر \(I\) تنها ایده‌آل چپ باشد، \(R/I\) یک \(R\)-مدول چپ است؛ لازم نیست حلقه باشد.
-\end{remark}
+جمعِ تهی صفر است. این مجموعه نسبت به جمع و منفی بسته است؛ همچنین برای $r\in R$،
+\[
+r\sum_j a_jm_j=\sum_j(ra_j)m_j\in IM,
+\]
+زیرا $ra_j\in I$. پس $IM$ زیرمدولی از $M$ است.
+\par\smallskip
+اگر $I$ فقط ایده‌آل چپ باشد، $R/I$ یک \textbf{مدول چپ} است و لزوماً حلقه نیست.
+برای ساختِ حلقهٔ خارج‌قسمتیِ $R/I$ باید $I$ دوطرفه باشد.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive ideals are intersections of maximal left ideals
-\begin{frame}[t]{ایده‌آل ابتدایی و ایده‌آل‌های چپ ماکسیمال}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive annihilator as intersection; justify maximality via simple quotient
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 2
+% Editorial: L15-E04.
+\begin{frame}{ایده‌آل ابتدایی، اشتراکی از ایده‌آل‌های ماکسیمال}
 \label{lec15:primitive-intersection}
-\begin{lemma}
-هر ایده‌آل ابتدایی را می‌توان به صورت اشتراک تعدادی ایده‌آل چپ ماکسیمال نوشت.
-همچنین هر ایده‌آل چپ ماکسیمال، شامل یک ایده‌آل ابتدایی است.
-\end{lemma}
-\textbf{اثبات بخش اول.} اگر \(P\) ابتدایی باشد، برای یک مدول سادهٔ \(M\) داریم
+
+از جلسهٔ ۱۴، ایده‌آل ابتدایی به شکل $P=\operatorname{Ann}_R(S)$ است، با $S$ ساده.
+برای هر $0\ne x\in S$، $S=Rx$ و نگاشتِ $r\mapsto rx$ خطی و پوشاست؛ پس
 \[
- P=\operatorname{Ann}_R(M)
- =\bigcap_{0\ne x\in M}\operatorname{Ann}_R(x).
+S\modulecong R/\operatorname{Ann}_R(x).
 \]
-برای هر \(0\ne x\in M\)،
+چون $S$ ساده است، $\operatorname{Ann}_R(x)$ ایده‌آل چپ ماکسیمال است. بنابراین
 \[
- M=Rx\cong R/\operatorname{Ann}_R(x),
+P=\operatorname{Ann}_R(S)=\bigcap_{0\ne x\in S}\operatorname{Ann}_R(x).
 \]
-پس \(\operatorname{Ann}_R(x)\) ایده‌آل چپ ماکسیمال است. \alert{چرا؟}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$R$};\node(b)at(6,1){$S$};\node(c)at(0,-.7){$R/\operatorname{Ann}_R(x)$};
+\draw[->](a)--node[above]{$r\mapsto rx$}(b);\draw[->](a)--node[left]{$q$}(c);
+\draw[->](c)--node[below right]{$r+\operatorname{Ann}_R(x)\mapsto rx\ (\sim)$}(b);
+\end{tikzpicture}
+\end{LTR}
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive ideal contained in a maximal left ideal
-\begin{frame}[t]{ایده‌آل ابتداییِ داخل یک ایده‌آل ماکسیمال}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive ideal inside each maximal left ideal; use identity coset
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 2
+% Editorial: L15-E05.
+\begin{frame}{هر ایده‌آل چپ ماکسیمال، یک ایده‌آل ابتدایی در بر دارد}
 \label{lec15:maximal-contains-primitive}
-\textbf{اثبات بخش دوم.} اگر \(I\) ایده‌آل چپ ماکسیمال باشد، \(M=R/I\) یک \(R\)-مدول ساده است.
-بنابراین \(\operatorname{Ann}_R(M)\) ایده‌آلی ابتدایی است.
-\medskip
 
-از طرفی، اگر \(a\in\operatorname{Ann}_R(R/I)\)، آنگاه
+اگر $L$ ایده‌آل چپ ماکسیمال باشد، $S=R/L$ یک مدول سادهٔ ناصفر است؛
+پس $P_L=\operatorname{Ann}_R(R/L)$ ایده‌آلی ابتدایی است.
+\par\smallskip
+برای هر $a\in P_L$، از عمل روی $1+L$ داریم
 \[
- a(1+I)=I\quad\Longrightarrow\quad a\in I.
-\]
-پس
-\[
- \operatorname{Ann}_R(R/I)\subseteq I.
-\]
-در نتیجه \(I\) شامل یک ایده‌آل ابتدایی است. \hfill\(\qed\)
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 3 | item: characterization of left radical
-\begin{frame}[t]{توصیف رادیکال با مدول‌های ساده}
-\label{lec15:radical-annihilators}
-\begin{theorem}
-برای هر حلقهٔ \(R\)،
-\[
- J_\ell(R)
- =\bigcap_{\substack{P\\\text{ابتدایی}}}P
- =\bigcap_{\substack{M\\\text{سادهٔ چپ}}}\operatorname{Ann}_R(M).
-\]
-\end{theorem}
-\textbf{اثبات.} هر ایده‌آل ابتدایی اشتراک ایده‌آل‌های چپ ماکسیمال است؛ پس
-\[
- J_\ell(R)\subseteq\bigcap_{\substack{P\\\text{ابتدایی}}}P.
-\]
-برای هر ایده‌آل چپ ماکسیمال \(I\)، ایده‌آلی ابتدایی \(P_I\subseteq I\) وجود دارد؛ بنابراین
-\[
- \bigcap_{\substack{P\\\text{ابتدایی}}}P\subseteq\bigcap_I P_I
- \subseteq\bigcap_I I=J_\ell(R).
-\]
-برابری دوم از توصیف ایده‌آل‌های ابتدایی به‌وسیلهٔ نابودسازها به دست می‌آید.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 4 | item: commutative primitive ideals, two-sidedness, matrix question, annihilation of simple modules
-\begin{frame}[t]{چند نتیجه از توصیف رادیکال}
-\label{lec15:radical-consequences}
-\begin{itemize}
-\item اگر \(R\) جابجایی و \(M\) ساده باشد، برای هر \(0\ne x\in M\)،
-\[
- \operatorname{Ann}_R(M)=\operatorname{Ann}_R(x).
-\]
-در نتیجه هر ایده‌آل ابتداییِ یک حلقهٔ جابجایی، ماکسیمال است.
-\item چون هر \(\operatorname{Ann}_R(M)\) ایده‌آلی دوطرفه است، \(J_\ell(R)\) نیز دوطرفه است.
-\item برای هر مدول چپ سادهٔ \(M\)،
-\[
- J_\ell(R)M=0.
-\]
-\end{itemize}
-\textbf{یادآوری پرسش جزوه:} اگر \(D\) حلقهٔ تقسیم باشد، \(J_\ell(M_n(D))\) چیست؟
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 4-5 | item: finite intersection for a left artinian ring
-\begin{frame}[t]{رادیکال در حلقهٔ آرتینی چپ}
-\label{lec15:finite-intersection}
-\begin{theorem}
-اگر \(R\) آرتینی چپ باشد، ایده‌آل‌های چپ ماکسیمال \(I_1,\ldots,I_m\) وجود دارند به طوری که
-\[
- J_\ell(R)=\bigcap_{i=1}^{m}I_i.
-\]
-\end{theorem}
-\textbf{اثبات.} هر حلقهٔ یکدار، ایده‌آل چپ ماکسیمال دارد. مجموعهٔ اشتراک‌های متناهیِ این ایده‌آل‌ها را در نظر بگیرید:
-\[
- \Sigma=\{I_{i_1}\cap\cdots\cap I_{i_k}\mid k\in\mathbb N\}.
-\]
-از آرتینی بودن، \(\Sigma\) عضوی مینیمال دارد؛ آن را \(K=\bigcap_{i=1}^m I_i\) بنامید.
-برای هر ایده‌آل چپ ماکسیمال \(T\)، \(T\cap K\subseteq K\) و \(T\cap K\in\Sigma\).
-پس از مینیمال بودن، \(T\cap K=K\) و \(K\subseteq T\). بنابراین \(K=J_\ell(R)\).
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: semisimple iff artinian with zero radical; forward direction
-\begin{frame}[t]{نیمه‌سادگی و صفر بودن رادیکال}
-\label{lec15:semisimple-criterion}
-\begin{theorem}
-حلقهٔ \(R\) نیمه‌ساده است اگر و تنها اگر آرتینی چپ باشد و
-\[J_\ell(R)=0.\]
-\end{theorem}
-\textbf{جهت اول.} اگر \(R\) نیمه‌ساده باشد،
-\[
- {}_RR=\bigoplus_{i=1}^{n}I_i
-\]
-که \(I_i\)ها ایده‌آل‌های چپ مینیمال‌اند. هر \(I_i\) ساده و آرتینی است؛ پس \(R\) آرتینی چپ است.
-\medskip
-
-همچنین از ساختار ودربرن برای حلقهٔ نیمه‌ساده استفاده می‌کنیم:
-\[
- R\cong M_{n_1}(D_1)\times\cdots\times M_{n_k}(D_k),
-\]
-که \(D_i\)ها حلقهٔ تقسیم‌اند.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: radical of product and matrix rings in forward proof
-\begin{frame}[t]{رادیکالِ حاصل‌ضرب حلقه‌ها}
-\label{lec15:product-radical}
-\textbf{یادآوری جزوه.} ایده‌آل‌های چپ ماکسیمالِ \(R_1\times R_2\) به شکل
-\[
- R_1\times\mathfrak m_2\quad\text{یا}\quad\mathfrak m_1\times R_2
-\]
-هستند که \(\mathfrak m_i\) ایده‌آل چپ ماکسیمالِ \(R_i\) است. پس
-\[
- J_\ell(R_1\times R_2)=J_\ell(R_1)\times J_\ell(R_2).
-\]
-در تجزیهٔ ودربرن، جزوه از \(J_\ell(M_{n_i}(D_i))=0\) استفاده می‌کند؛ در نتیجه
-\[
- J_\ell(R)\cong
- J_\ell(M_{n_1}(D_1))\times\cdots\times J_\ell(M_{n_k}(D_k))=0.
-\]
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: converse via diagonal embedding
-\begin{frame}[t]{جهت عکسِ معیار نیمه‌سادگی}
-\label{lec15:semisimple-converse}
-فرض کنید \(R\) آرتینی چپ و \(J_\ell(R)=0\) باشد. از نتیجهٔ قبل،
-\[
- J_\ell(R)=\bigcap_{i=1}^{k}I_i=0
-\]
-برای ایده‌آل‌های چپ ماکسیمال \(I_i\). همریختی زیر را تعریف می‌کنیم:
-\[
- \begin{aligned}
- \varphi:R&\longrightarrow\bigoplus_{i=1}^{k}R/I_i,\\
- r&\longmapsto(r+I_1,\ldots,r+I_k).
- \end{aligned}
-\]
-چون \(\ker\varphi=\bigcap_{i=1}^kI_i=0\)، قضیهٔ اول همریختی می‌دهد
-\[
- {}_RR\cong\operatorname{Im}\varphi.
-\]
-هر \(R/I_i\) ساده است؛ پس جمع مستقیم بالا نیمه‌ساده و زیرمدول \(\operatorname{Im}\varphi\) نیز نیمه‌ساده است. بنابراین \(R\) نیمه‌ساده است.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: simple left artinian ring is a matrix ring
-\begin{frame}[t]{حلقهٔ سادهٔ آرتینی چپ}
-\label{lec15:simple-artinian-matrix}
-\begin{theorem}
-اگر \(R\) یک حلقهٔ ساده و آرتینی چپ باشد، حلقه‌های تقسیم \(D_i\) و اعداد \(n_i\) وجود دارند که
-\[
- R\cong M_{n_1}(D_1)\times\cdots\times M_{n_k}(D_k).
-\]
-\end{theorem}
-\textbf{اثبات جزوه.} چون \(R\) ساده و \(J_\ell(R)\) ایده‌آلی دوطرفه و سره است،
-\[
- J_\ell(R)=0.
-\]
-پس با آرتینی بودنِ چپ، \(R\) نیمه‌ساده است و از قضیهٔ ودربرن، تجزیهٔ بالا حاصل می‌شود.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: radical of quotient by the radical
-\begin{frame}[t]{خارج‌قسمت بر رادیکال}
-\label{lec15:radical-quotient}
-\begin{corollary}
-برای هر حلقهٔ \(R\)،
-\[
- J_\ell\bigl(R/J_\ell(R)\bigr)=0.
-\]
-اگر \(R\) آرتینی چپ باشد، \(R/J_\ell(R)\) نیمه‌ساده است.
-\end{corollary}
-\textbf{اثبات.} از تناظر ایده‌آل‌های چپ ماکسیمال،
-\[
- J_\ell\bigl(R/J_\ell(R)\bigr)
- =\bigcap_{\substack{\mathfrak m\\\text{چپ ماکسیمال}}}\mathfrak m/J_\ell(R)
- =J_\ell(R)/J_\ell(R)=0.
-\]
-خارج‌قسمتِ حلقهٔ آرتینی چپ، آرتینی چپ است؛ پس معیار نیمه‌سادگی اعمال می‌شود.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: finiteness of maximal ideals in commutative artinian rings
-\begin{frame}[t]{تعداد ایده‌آل‌های ماکسیمال در حالت جابجایی}
-\label{lec15:finitely-many-maximals}
-\begin{theorem}
-حلقهٔ جابجایی و آرتینیِ \(R\)، تنها تعداد متناهی ایده‌آل ماکسیمال دارد.
-\end{theorem}
-\textbf{اثبات جزوه.} برای ایده‌آل‌های ماکسیمال متمایز \(I_1,I_2,\ldots\)، زنجیر
-\[
- I_1\supseteq I_1I_2\supseteq I_1I_2I_3\supseteq\cdots
-\]
-متوقف می‌شود؛ پس برای یک \(k\)،
-\[
- I_1\cdots I_k=I_1\cdots I_k I_{k+1}\subseteq I_{k+1}.
-\]
-چون \(R\) جابجایی و یکدار است، هر ایده‌آل ماکسیمال اول است؛ بنابراین
-\[
- \exists m\leq k:\ I_m\subseteq I_{k+1}.
-\]
-ماکسیمال بودن، \(I_m=I_{k+1}\) را می‌دهد که با تمایز آن‌ها تناقض دارد.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: first equivalent characterizations of radical
-\begin{frame}[t]{توصیف رادیکال با وارون چپ}
-\label{lec15:left-inverse-criterion}
-\begin{theorem}
-اگر \(a\in R\)، موارد زیر معادل‌اند:
-\begin{enumerate}
-\item \(a\in J_\ell(R)\).
-\item برای هر \(r\in R\)، عنصر \(1-ra\) وارون چپ دارد.
-\item برای هر \(R\)-مدول چپ سادهٔ \(M\)، \(aM=0\).
-\end{enumerate}
-\end{theorem}
-\textbf{\((1)\Rightarrow(2)\).} اگر \(1-ra\) وارون چپ نداشته باشد، در ایده‌آل چپ ماکسیمالی مانند \(I\) قرار می‌گیرد.
-اما \(a\in J_\ell(R)\subseteq I\)؛ پس
-\[
- (1-ra)+ra=1\in I,
-\]
-که تناقض است.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: remaining implications
-\begin{frame}[t]{وارون چپ و عمل روی مدول ساده}
-\label{lec15:left-inverse-proof}
-\textbf{\((2)\Rightarrow(3)\).} اگر \(aM\ne0\)، عنصری \(m\in M\) هست که \(am\ne0\).
-از سادگیِ \(M\)، \(M=R(am)\)؛ پس برای یک \(r\in R\)،
-\[
- m=ram\quad\Longrightarrow\quad(1-ra)m=0.
-\]
-چون \(1-ra\) وارون چپ دارد، \(m=0\)، خلاف \(am\ne0\).
-\medskip
-
-\textbf{\((3)\Rightarrow(1)\).} برای هر مدول سادهٔ \(M\)،
-\[
- aM=0\quad\Longrightarrow\quad a\in\operatorname{Ann}_R(M).
-\]
-در نتیجه
-\[
- a\in\bigcap_{\substack{M\\\text{ساده}}}\operatorname{Ann}_R(M)=J_\ell(R).
-\]
-\textbf{یادآوری پایین صفحه:} حکم متناظر برای مدول‌های راست و \(J_r(R)\)، با وارون راستِ \(1-ar\)، نیز صحیح است.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 9 | item: two-sided unit characterization
-\begin{frame}[t]{توصیف رادیکال با عناصر وارون‌پذیر}
-\label{lec15:unit-criterion}
-\begin{theorem}
-برای \(a\in R\)،
-شرطِ \(a\in J_\ell(R)\) معادل است با این‌که برای هر \(r_1,r_2\in R\)، عنصر
-\[1-r_1ar_2\]
-وارون‌پذیر باشد.
-\end{theorem}
-\textbf{جهت بازگشت.} با قرار دادن \(r_2=1\)، معیار قبلی نتیجه می‌دهد.
-\medskip
-
-\textbf{جهت رفت.} چون \(J_\ell(R)\) دوطرفه است، \(ar_2\in J_\ell(R)\)؛ پس
-\[
- \exists t\in R:\ t(1-r_1ar_2)=1.
+a(1+L)=0+L\quad\Longrightarrow\quad a\in L.
 \]
 بنابراین
 \[
- t=1+(tr_1)(ar_2).
+P_L\subseteq L.
 \]
+در کنارِ نتیجهٔ قبل: هر ایده‌آل ابتدایی اشتراکِ ایده‌آل‌های چپ ماکسیمال است،
+و هر ایده‌آل چپ ماکسیمال شامل یک ایده‌آل ابتدایی است.\hfill$\square$
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 9-10 | item: completion of unit proof and equality of radicals
-\begin{frame}[t]{برابری رادیکال‌های چپ و راست}
-\label{lec15:left-right-equality}
-چون \(ar_2\in J_\ell(R)\)، عنصر \(t=1+(tr_1)(ar_2)\) نیز وارون چپ دارد.
-با استفاده از \(t(1-r_1ar_2)=1\)، نتیجه می‌شود \(1-r_1ar_2\) وارون‌پذیر است.
-\begin{corollary}
-\[
- J_\ell(R)=J_r(R).
-\]
-\end{corollary}
-\textbf{اثبات.} معیارِ وارون‌پذیریِ \(1-r_1ar_2\) نسبت به چپ و راست متقارن است؛ پس برای هر دو رادیکال یکسان است.
-\medskip
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 3 | item: both inclusions and intersection of simple-module annihilators
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 3
+% Editorial: L15-E06.
+\begin{frame}{توصیف رادیکال با مدول‌های ساده}
+\label{lec15:radical-annihilators}
 
-از این پس این ایده‌آل را با \(J(R)\) نشان می‌دهیم و \textbf{رادیکال جیکوبسنِ \(R\)} می‌نامیم؛ نماد \(\operatorname{rad}(R)\) نیز به کار می‌رود.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 10 | item: nil and nilpotent ideals and ideal powers
-\begin{frame}[t]{ایده‌آل پوچ و ایده‌آل پوچ‌توان}
-\label{lec15:nil-definitions}
-\begin{definition}
-ایده‌آل \(I\) از \(R\) را \textbf{پوچ} می‌گوییم هرگاه هر عنصر آن پوچ‌توان باشد:
-\[
- \forall a\in I\ \exists n\in\mathbb N:\ a^n=0.
-\]
-\(I\) را \textbf{پوچ‌توان} می‌گوییم هرگاه برای یک \(n\)، \(I^n=0\).
-\end{definition}
-\textbf{یادآوری.}
-\[
- I^2=\langle ab\mid a,b\in I\rangle
- =\left\{\sum_{\text{متناهی}}a_ib_i\mid a_i,b_i\in I\right\}.
-\]
-شرط \(I^n=0\) یعنی هر حاصل‌ضربِ \(n\) عنصر از \(I\) صفر باشد.
-\begin{remark}
-هر ایده‌آل پوچ‌توان، پوچ است؛ عکس آن در حالت کلی صحیح نیست.
-\end{remark}
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 10-11 | item: nil but not nilpotent example
-\begin{frame}[t]{ایده‌آلی پوچ که پوچ‌توان نیست}
-\label{lec15:nil-not-nilpotent}
-\begin{example}
-قرار دهید
-\[
- A=\mathbb Z[x_1,x_2,x_3,\ldots],\qquad
- I=\langle x_1^2,x_2^3,x_3^4,\ldots\rangle,\qquad R=A/I,
-\]
-و در \(R\)، ایده‌آل زیر را در نظر بگیرید:
-\[
- J=\langle x_1+I,x_2+I,x_3+I,\ldots\rangle.
-\]
-نمایندهٔ هر عنصرِ \(J\)، چندجمله‌ای با متناهی متغیر است و توانی از این نماینده در \(I\) قرار می‌گیرد؛ پس \(J\) پوچ است.
-\medskip
-
-اما \(J\) پوچ‌توان نیست؛ یعنی هیچ \(n\)ای وجود ندارد که \(J^n=0\).
-\end{example}
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 11 | item: nil one-sided ideals lie in the radical
-\begin{frame}[t]{ایده‌آل‌های پوچ در رادیکال قرار دارند}
-\label{lec15:nil-contained-radical}
 \begin{theorem}
-هر ایده‌آل چپ یا راستِ پوچِ \(R\)، در \(J(R)\) قرار دارد.
+\[
+J_\ell(R)=\bigcap_{P\ \text{ابتدایی}}P
+=\bigcap_{S\ \text{سادهٔ چپ}}\operatorname{Ann}_R(S).
+\]
 \end{theorem}
-\textbf{اثبات برای ایده‌آل چپ.} اگر \(a\in I\) و \(r\in R\)، آنگاه \(ra\in I\)؛ پس برای یک \(n\)، \((ra)^n=0\). بنابراین
+\textbf{اثبات.} چون هر $P$ اشتراکی از ایده‌آل‌های چپ ماکسیمال است، $J_\ell(R)\subseteq P$؛ پس
 \[
- 1=1-(ra)^n
- =\bigl(1+ra+(ra)^2+\cdots+(ra)^{n-1}\bigr)(1-ra).
+J_\ell(R)\subseteq\bigcap_P P.
 \]
-پس \(1-ra\) وارون چپ دارد و از معیار قبل، \(a\in J(R)\).
-\medskip
+برای هر ایده‌آل چپ ماکسیمالِ $L$ نیز $P_L\subseteq L$ ابتدایی وجود دارد. بنابراین
+\[
+\bigcap_P P\subseteq P_L\subseteq L\quad\text{برای هر }L,
+\]
+و $\bigcap_P P\subseteq J_\ell(R)$. برابری دوم، همان توصیف ایده‌آل‌های ابتدایی در جلسهٔ ۱۴ است.
+برای $R=0$، همهٔ اشتراک‌ها تهی و برابر با $R=0$ هستند.\hfill$\square$
 
-حکم ایده‌آل راست به طور متناظر از معیار راست و برابری دو رادیکال به دست می‌آید.
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 11-12 | item: nilpotence of radical in a left artinian ring, stabilization and Sigma
-\begin{frame}[t]{پوچ‌توان بودن رادیکال در حلقهٔ آرتینی چپ}
-\label{lec15:artinian-radical-nilpotent}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 4 | item: two-sidedness, annihilation, commutative primitive/maximal consequence
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 4
+% Editorial: L15-E07.
+\begin{frame}{دوطرفه بودن و عملِ صفر روی مدول‌های ساده}
+\label{lec15:radical-consequences}
+
+\textbf{۱.} نابودسازِ هر مدول، ایده‌آلی دوطرفه است: اگر $aS=0$ و $r\in R$،
+\[
+(ra)S=r(aS)=0,\qquad (ar)S=a(rS)=0.
+\]
+پس از توصیفِ قبل، $J_\ell(R)$ نیز \textbf{دوطرفه} است.
+\par\smallskip
+\textbf{۲.} برای هر مدول چپِ سادهٔ $S$، $J_\ell(R)S=0$.
+\par\smallskip
+\textbf{۳.} اگر $R$ جابجایی و $0\ne x\in S$ باشد، $S=Rx$ و
+\[
+ax=0\Longrightarrow a(rx)=r(ax)=0\quad(r\in R).
+\]
+پس $\operatorname{Ann}_R(x)=\operatorname{Ann}_R(S)$؛ نابودسازِ عنصر ماکسیمال است،
+بنابراین هر ایده‌آل ابتداییِ حلقهٔ جابجایی ماکسیمال است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 1, 4 | item: matrix exercise completed only as needed for the later forward proof
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 1, 4
+% Editorial: L15-E08.
+\begin{frame}{پاسخِ لازم برای حلقهٔ ماتریسی}
+\label{lec15:matrix-radical-zero}
+
+بگذارید $A=M_n(D)$، با $D$ حلقهٔ تقسیم و $n\ge1$. مدولِ چپِ ستون‌ها $V=D^n$ را بگیرید.
+اگر $0\ne x\in V$ و $x_j\ne0$، برای هر ستون $y$، ماتریسی $B$ بسازید که
+\[
+B_{ij}=y_i x_j^{-1}\ (1\le i\le n),\qquad B_{ik}=0\ (k\ne j).
+\]
+آن‌گاه $Bx=y$. پس $Ax=V$ و $V$ ساده است.
+\par\smallskip
+این مدول وفادار است: اگر $BV=0$، با اعمالِ $B$ روی ستون‌های استاندارد، همهٔ ستون‌های $B$ صفرند.
+پس $\operatorname{Ann}_A(V)=0$، و از قضیهٔ نابودسازها،
+\[
+J_\ell(M_n(D))\subseteq\operatorname{Ann}_A(V)=0.
+\]
+بنابراین $J_\ell(M_n(D))=0$. پس از اثباتِ برابریِ دو رادیکال، پاسخِ راست نیز صفر خواهد بود.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 4-5 | item: minimal finite intersections with empty/zero case
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 4-5
+% Editorial: L15-E09.
+\begin{frame}{رادیکال به صورت یک اشتراک متناهی}
+\label{lec15:finite-intersection}
+
 \begin{theorem}
-اگر \(R\) آرتینی چپ باشد، \(J(R)\) پوچ‌توان است.
+اگر ${}_RR$ آرتینی باشد، برای تعدادی متناهی ایده‌آل چپ ماکسیمال،
+\[
+J_\ell(R)=\bigcap_{i=1}^{m}L_i\qquad(m\ge0).
+\]
 \end{theorem}
-\textbf{اثبات.} به اختصار \(J=J(R)\) بگذارید. از زنجیر نزولی
-\[
- J\supseteq J^2\supseteq J^3\supseteq\cdots
-\]
-و آرتینی بودن، برای یک \(k\)،
-\[
- J^k=J^{k+1}=J^{k+2}=\cdots.
-\]
-ادعا می‌کنیم \(J^k=0\). خلاف آن را فرض کنید و مجموعهٔ زیر را در نظر بگیرید:
-\[
- \Sigma=\{I\mid I\text{ ایده‌آل چپِ }R,\ J^kI\ne0\}.
-\]
+خانوادهٔ همهٔ اشتراک‌های متناهی، شامل اشتراکِ تهیِ $R$، ناتهی است.
+طبق شرط مینیمالِ جلسهٔ ۱۱، عضوی مینیمال مانند $K=\bigcap_{i=1}^m L_i$ دارد.
+برای هر ایده‌آل چپ ماکسیمالِ $T$، $K\cap T$ در همان خانواده است و در $K$ قرار دارد؛
+پس $K\cap T=K$ و $K\subseteq T$.
+\par\smallskip
+بنابراین $J_\ell(R)\subseteq K\subseteq\bigcap_TT=J_\ell(R)$ و برابری برقرار است.
+برای $R=0$، فهرستِ تهی کافی است.\hfill$\square$
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: minimal ideal in the nilpotence proof
-\begin{frame}[t]{انتخاب یک ایده‌آل چپ مینیمال}
-\label{lec15:radical-minimal-ideal}
-چون \(J^kJ=J^{k+1}=J^k\ne0\)، داریم \(J\in\Sigma\)؛ پس \(\Sigma\ne\varnothing\).
-از آرتینی بودن، \(\Sigma\) عضوی مینیمال مانند \(I_0\) دارد.
-\medskip
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: semisimple criterion; Artinian and Wedderburn forward setup
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 5
+% Editorial: L15-E10.
+\begin{frame}{نیمه‌سادگی و صفر بودن رادیکال}
+\label{lec15:semisimple-criterion}
 
-چون \(J^kI_0\ne0\)، عنصری \(a_0\in I_0\) وجود دارد که
-\[
- J^ka_0\ne0.
-\]
-از طرفی \(Ja_0\subseteq I_0\) و
-\[
- J^k(Ja_0)=J^{k+1}a_0=J^ka_0\ne0.
-\]
-بنابراین \(Ja_0\in\Sigma\) و از مینیمال بودنِ \(I_0\)،
-\[
- Ja_0=I_0.
-\]
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: contradiction and nil ideals corollary
-\begin{frame}[t]{پایان اثبات پوچ‌توان بودن رادیکال}
-\label{lec15:radical-nilpotent-conclusion}
-چون \(a_0\in I_0=Ja_0\)، عنصری \(t\in J\) وجود دارد که
-\[
- ta_0=a_0\quad\Longrightarrow\quad(1-t)a_0=0.
-\]
-از \(t\in J(R)\)، عنصر \(1-t\) وارون‌پذیر است؛ پس \(a_0=0\)، خلاف \(J^ka_0\ne0\).
-بنابراین \(J^k=0\). \hfill\(\qed\)
-\begin{corollary}
-در هر حلقهٔ آرتینی چپ، هر ایده‌آل چپِ پوچ، پوچ‌توان است.
-\end{corollary}
-\textbf{دلیل.} اگر \(I\) پوچ باشد، \(I\subseteq J(R)\)؛ چون \(J(R)\) پوچ‌توان است، \(I\) نیز پوچ‌توان است. \alert{چرا؟}
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: general Hopkins-Levitzki theorem statement
-% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 13 | item: statement only, no proof
-\begin{frame}[t]{قضیهٔ هاپکینز--لویتسکی}
-\label{lec15:hopkins-levitzki}
 \begin{theorem}
-فرض کنید \(J(R)\) پوچ‌توان و \(R/J(R)\) نیمه‌ساده باشد. برای یک \(R\)-مدول چپ \(M\)، موارد زیر معادل‌اند:
+$R$ نیمه‌ساده است اگر و تنها اگر ${}_RR$ آرتینی باشد و $J_\ell(R)=0$.
+\end{theorem}
+حلقهٔ صفر هر دو طرف را دارد. برای جهتِ اول، حلقهٔ نیمه‌سادهٔ ناصفر را در نظر بگیرید.
+از تجزیهٔ متناهیِ مدول منظم به مدول‌های ساده، $R$ آرتینیِ چپ است.
+\par\smallskip
+طبق قضیهٔ آرتین--ودربرنِ جلسهٔ ۱۲،
+\[
+R\cong\prod_{i=1}^{t}M_{n_i}(D_i).
+\]
+رادیکالِ هر عاملِ ماتریسی را صفر ثابت کردیم. برای پایانِ این جهت،
+اکنون فرمولِ رادیکالِ حاصل‌ضرب را با اثباتِ شکلِ ایده‌آل‌های چپ ماکسیمال به دست می‌آوریم.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: prove product ideal classification using central idempotents
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 5
+% Editorial: L15-E11.
+\begin{frame}{ایده‌آل‌های چپِ حاصل‌ضرب}
+\label{lec15:product-maximal-ideals}
+
+برای $R=A\times B$، بگذارید $e=(1,0)$ و $1-e=(0,1)$.
+اگر $L$ ایده‌آل چپ باشد، از $(a,b)\in L$ داریم
+\[
+e(a,b)=(a,0)\in L,\qquad(1-e)(a,b)=(0,b)\in L.
+\]
+پس $L=L_A\times L_B$، که $L_A\le A$ و $L_B\le B$ ایده‌آل چپ‌اند.
+\par\smallskip
+اگر هر دو عامل سره باشند،
+\[
+L_A\times L_B\subsetneq A\times L_B\subsetneq A\times B,
+\]
+پس $L$ ماکسیمال نیست. اگر فقط یک عامل سره باشد، ماکسیمال بودنِ $L$
+دقیقاً معادلِ ماکسیمال بودنِ همان عامل است، با همین تناظرِ ایده‌آل‌ها.
+بنابراین ایده‌آل‌های چپ ماکسیمال دقیقاً به صورتِ $A\times\mathfrak m_B$ یا $\mathfrak m_A\times B$ هستند.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: product radical formula with proof, isomorphism transport and zero factors
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 5
+% Editorial: L15-E12.
+\begin{frame}{رادیکالِ حاصل‌ضرب و پایان جهتِ اول}
+\label{lec15:product-radical}
+
+با اشتراک گرفتن از دو نوع ایده‌آل چپ ماکسیمالِ حاصل‌ضرب،
+\[
+J_\ell(A\times B)=J_\ell(A)\times J_\ell(B).
+\]
+برای تعدادِ متناهی عامل، همین فرمول با استقرا برقرار است.
+یکریختیِ حلقه نیز ایده‌آل‌های چپ ماکسیمال و اشتراکشان را به نظایرشان می‌برد.
+\par\smallskip
+پس در تجزیهٔ ودربرنِ حلقهٔ نیمه‌ساده،
+\[
+J_\ell(R)\cong\prod_{i=1}^{t}J_\ell(M_{n_i}(D_i))=0.
+\]
+این جهتِ اولِ معیارِ نیمه‌سادگی را کامل می‌کند.
+برای حاصل‌ضربِ تهی، حلقهٔ صفر و رادیکالِ صفر داریم؛ عاملِ صفر نیز با قراردادِ اشتراکِ تهی سازگار است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: diagonal embedding; kernel; submodule of semisimple sum
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 6
+% Editorial: L15-E13.
+\begin{frame}{جاسازیِ مدول منظم در جمعی از مدول‌های ساده}
+\label{lec15:semisimple-converse}
+
+فرض کنید ${}_RR$ آرتینی و $J_\ell(R)=0$. برای $R\ne0$، اشتراکِ متناهیِ
+$\bigcap_{i=1}^mL_i=0$ از ایده‌آل‌های چپ ماکسیمال را برگزینید. نگاشتِ خطیِ
+\[
+\varphi:R\longrightarrow D=\bigoplus_{i=1}^mR/L_i,
+\qquad r\longmapsto(r+L_i)_i
+\]
+هستهٔ صفر دارد. پس $R\modulecong\operatorname{Im}\varphi\le D$.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$R$};\node(b)at(5,1){$D$};\node(c)at(5,-.7){$R/L_i$};
+\draw[->](a)--node[above]{$\varphi$}(b);\draw[->](b)--node[right]{$\pi_i$}(c);
+\draw[->](a)--node[below left]{$q_i:r\mapsto r+L_i$}(c);
+\end{tikzpicture}
+\end{LTR}
+هر $R/L_i$ ساده است؛ پس $D$ نیمه‌ساده و زیرمدولش $\operatorname{Im}\varphi$ نیز نیمه‌ساده است.
+بنابراین ${}_RR$ نیمه‌ساده است. حالتِ $R=0$ روشن است.\hfill$\square$
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: sharpen the source product conclusion to one factor, using simplicity
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 6
+% Editorial: L15-E14.
+\begin{frame}{حلقهٔ سادهٔ آرتینی، یک حلقهٔ ماتریسی است}
+\label{lec15:simple-artinian-matrix}
+
+\begin{theorem}
+اگر $R$ ساده، ناصفر، یکدار و آرتینیِ چپ باشد، برای یک حلقهٔ تقسیمِ $D$ و $n\ge1$،
+\[
+R\cong M_n(D).
+\]
+\end{theorem}
+چون $J_\ell(R)$ دوطرفه و سره است، سادگیِ $R$ می‌دهد $J_\ell(R)=0$.
+پس $R$ نیمه‌ساده است و طبق ودربرن حاصل‌ضربی متناهی از حلقه‌های ماتریسیِ ناصفر است.
+\par\smallskip
+این حاصل‌ضرب فقط \textbf{یک} عامل دارد: اگر دست‌کم دو عامل داشته باشد،
+عاملِ اول ضرب در صفرِ بقیه، یک ایده‌آل دوطرفهٔ ناصفر و سره است؛ خلاف سادگیِ $R$.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: quotient radical; explicit correspondence and semisimple quotient
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 7
+% Editorial: L15-E15.
+\begin{frame}{خارج‌قسمت بر رادیکال، رادیکال صفر دارد}
+\label{lec15:radical-quotient}
+
+بگذارید $J=J_\ell(R)$؛ این ایده‌آل دوطرفه است. ایده‌آل‌های چپِ $R/J$ با ایده‌آل‌های چپِ
+$R$ شاملِ $J$ متناظرند و ماکسیمال بودن را حفظ می‌کنند.
+همهٔ ایده‌آل‌های چپ ماکسیمالِ $R$ شاملِ $J$ هستند. پس
+\[
+J_\ell(R/J)=\bigcap_{L\in\operatorname{Max}_\ell(R)}L/J
+=\left(\bigcap_LL\right)/J=J/J=0.
+\]
+این برابری از تناظرِ جلسهٔ ۵ می‌آید: پیش‌تصویرِ اشتراکِ سمت چپ، اشتراکِ $L$هاست.
+عملِ $R$ روی $R/J$ از حلقهٔ $R/J$ می‌گذرد، پس زیرمدول‌ها همان ایده‌آل‌های چپِ حلقهٔ خارج‌قسمتی‌اند.
+\par\smallskip
+اگر $R$ آرتینیِ چپ باشد، $R/J$ نیز آرتینیِ چپ است؛ بنابراین از معیارِ قبل، $R/J$ نیمه‌ساده است.
+حلقهٔ صفر نیز در این حکم منظور شده است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: descending products, primality and the finite ideal-product inference
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 7
+% Editorial: L15-E16.
+\begin{frame}{تعداد متناهیِ ایده‌آل ماکسیمال در حالت جابجایی}
+\label{lec15:finitely-many-maximals}
+
+\begin{theorem}
+حلقهٔ جابجاییِ یکدارِ آرتینی، فقط تعداد متناهی ایده‌آل ماکسیمال دارد.
+\end{theorem}
+اگر بی‌نهایت داشته باشد، ایده‌آل‌های متمایزِ $L_1,L_2,\ldots$ را برگزینید.
+زنجیرهٔ نزولیِ $L_1\supseteq L_1L_2\supseteq\cdots$ متوقف می‌شود؛ پس برای یک $k$،
+\[
+L_1\cdots L_k=L_1\cdots L_kL_{k+1}\subseteq L_{k+1}.
+\]
+ایده‌آل ماکسیمالِ $L_{k+1}$ اول است. اگر هیچ $L_i$ با $i\le k$ در آن قرار نگیرد،
+عناصرِ $a_i\in L_i\setminus L_{k+1}$ را انتخاب کنید. حاصل‌ضربشان در $L_{k+1}$ است،
+ولی اول بودن ایجاب می‌کند یکی از $a_i$ها در آن باشد؛ تناقض.
+پس یک $L_i\subseteq L_{k+1}$ داریم و ماکسیمال بودن، برابریِ آن دو را می‌دهد؛ خلاف تمایز.\hfill$\square$
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: left inverse criterion and proper principal left ideal step
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 8
+% Editorial: L15-E17.
+\begin{frame}{معیار رادیکال با وارونِ چپ}
+\label{lec15:left-inverse-criterion}
+
+\begin{theorem}
+برای $a\in R$، موارد زیر معادل‌اند:
 \begin{enumerate}
-\item \(M\) نوتری است.
-\item \(M\) آرتینی است.
-\item \(M\) طول متناهی دارد.
+\item $a\in J_\ell(R)$؛
+\item برای هر $r\in R$، عنصرِ $1-ra$ وارونِ چپ دارد؛
+\item $aS=0$ برای هر مدول چپِ سادهٔ $S$.
 \end{enumerate}
 \end{theorem}
-\textbf{آغاز اثبات.} قبلاً دیده‌ایم که طول متناهی، نوتری و آرتینی بودن را نتیجه می‌دهد؛ پس کافی است هر یک از \((1)\) و \((2)\) را به \((3)\) برسانیم.
+\textbf{۱ به ۲.} اگر $1-ra$ وارون چپ نداشته باشد، ایده‌آل چپِ $R(1-ra)$ سره است؛
+وگرنه $1=t(1-ra)$ برای یک $t$ بود. آن را در یک ایده‌آل چپ ماکسیمالِ $L$ قرار دهید.
+چون $a\in J_\ell(R)\subseteq L$، داریم
+\[
+1=(1-ra)+ra\in L,
+\]
+که با سره بودنِ $L$ تناقض دارد.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: radical filtration and quotient action
-\begin{frame}[t]{فیلتراسیونِ مدول با توان‌های رادیکال}
-\label{lec15:radical-filtration}
-به اختصار \(J=J(R)\) بگذارید و \(n\) را چنان بگیرید که \(J^n=0\). آنگاه
-\[
- M\supseteq JM\supseteq J^2M\supseteq\cdots\supseteq J^nM=0.
-\]
-\textbf{یادآوری جزوه.} اگر \(I\subseteq\operatorname{Ann}_R(N)\)، مدول \(N\) یک \(R/I\)-مدول نیز هست.
-\medskip
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: remaining implications and explicit right analogue
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 8
+% Editorial: L15-E18.
+\begin{frame}{وارون چپ و عمل بر مدولِ ساده}
+\label{lec15:left-inverse-proof}
 
-برای هر \(0\leq k<n\)، قرار دهید
+\textbf{۲ به ۳.} اگر $aS\ne0$، عنصری $s\in S$ با $as\ne0$ برگزینید.
+از سادگی، $R(as)=S$؛ پس برای یک $r\in R$،
 \[
- N_k=J^kM/J^{k+1}M.
+s=ras,\qquad(1-ra)s=0.
 \]
-چون \(J(J^kM)=J^{k+1}M\)، داریم \(JN_k=0\)؛ پس \(N_k\) یک \(R/J\)-مدول است.
-زیرمدول‌های آن بر \(R\) و بر \(R/J\) یکسان‌اند.
+وارون چپِ $1-ra$، با اعمال روی این تساوی، $s=0$ می‌دهد؛ خلاف $as\ne0$.
+\par\medskip
+\textbf{۳ به ۱.} از $aS=0$ برای هر $S$ ساده،
+\[
+a\in\bigcap_{S\ \text{سادهٔ چپ}}\operatorname{Ann}_R(S)=J_\ell(R).
+\]
+پس هر سه شرط معادل‌اند.\hfill$\square$
+حکمِ متناظرِ راست، با مدول‌های راست و وارونِ راستِ $1-ar$، با همین استدلال برقرار است.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 13-14 | item: semisimple factors and finite direct sum under the noetherian hypothesis
-\begin{frame}[t]{عامل‌های نیمه‌سادهٔ فیلتراسیون}
-\label{lec15:filtration-factors}
-چون \(R/J\) نیمه‌ساده است، هر \(N_k\) نیز به عنوان \(R/J\)-مدول نیمه‌ساده است؛ بنابراین
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 9 | item: unit criterion; construct a left inverse without assuming direct finiteness
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 9
+% Editorial: L15-E19.
+\begin{frame}{معیار رادیکال با عناصر وارون‌پذیر}
+\label{lec15:unit-criterion}
+
+\begin{theorem}
+برای $a\in R$،
 \[
- N_k=\bigoplus_{s\in S}N_s,
+a\in J_\ell(R)\quad\Longleftrightarrow\quad
+(\forall r_1,r_2\in R)\quad 1-r_1ar_2\in U(R).
 \]
-که \(N_s\)ها مدول‌های سادهٔ ناصفرند.
-\medskip
-
-اگر \(M\) نوتری باشد، زیرمدول \(J^kM\) و خارج‌قسمت \(N_k\) نوتری‌اند.
-پس در تجزیهٔ بالا، \(S\) متناهی است:
-\[
- |S|<\infty.
-\]
-در نتیجه \(N_k\) دارای سری ترکیبی و طول متناهی است.
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 14 | item: lifting composition series and analogous artinian argument
-% AMBIGUITY[L15-Q02]: source writes 0=J^kM/J^{k+1}M and lower quotient M_t/J^kM. Both exponents are provisionally normalized to k+1; see question evidence.
-\begin{frame}[t]{از سری عامل‌ها به طول متناهی مدول}
-\label{lec15:lift-composition-series}
-\alert{خوانش موقتِ توان‌ها در دو فرمولِ جزوه: \lr{L15-Q02}.}
-\medskip
-
-سری ترکیبیِ \(N_k\) را به صورت زیر می‌نویسیم:
-\[
- 0=\frac{J^{k+1}M}{J^{k+1}M}
- \subseteq\frac{M_1}{J^{k+1}M}\subseteq\cdots
- \subseteq\frac{J^kM}{J^{k+1}M}.
-\]
-از قضیهٔ سوم همریختی، عامل‌های آن به شکل
-\[
- \frac{M_{t+1}/J^{k+1}M}{M_t/J^{k+1}M}
- \cong M_{t+1}/M_t
-\]
-ساده‌اند. با انجام این کار برای هر \(k\)، یک سری ترکیبی برای \(M\) به دست می‌آید؛ پس \(M\) طول متناهی دارد.
-\medskip
-
-با استدلال مشابه برای \(M\) آرتینی نیز همین نتیجه به دست می‌آید. \hfill\(\qed\)
-\end{frame}
-
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 14-15 | item: Hopkins theorem for rings and proof
-\begin{frame}[t]{قضیهٔ هاپکینز برای حلقه‌ها}
-\label{lec15:artinian-implies-noetherian}
-\begin{theorem}[هاپکینز، \lr{1939}]
-هر حلقهٔ آرتینی چپ، نوتری چپ است.
 \end{theorem}
-\textbf{اثبات.} اگر \(R\) آرتینی چپ باشد، \(J(R)\) پوچ‌توان است. همچنین
+جهتِ بازگشت با $r_2=1$ از معیارِ وارون چپ به دست می‌آید.
+برای جهتِ رفت، چون $J_\ell(R)$ دوطرفه است، $ar_2\in J_\ell(R)$؛ پس با
+$x=1-r_1ar_2$، عنصری $t$ هست که
 \[
- J\bigl(R/J(R)\bigr)=0
+tx=1,\qquad t=1+tr_1ar_2.
 \]
-و \(R/J(R)\) آرتینی چپ است؛ بنابراین \(R/J(R)\) نیمه‌ساده است.
-\medskip
+این تساوی هنوز فقط وارونِ چپ می‌دهد؛ در گام بعد، وارونِ راست را نیز ثابت می‌کنیم.
 
-پس هر دو فرض قضیهٔ قبل برقرارند. آن را برای \(M={}_RR\) به کار می‌بریم؛ چون این مدول آرتینی است، نوتری نیز خواهد بود.
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 15 | item: finitely generated modules over a left artinian ring
-\begin{frame}[t]{مدول‌های با تولید متناهی روی حلقهٔ آرتینی}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 9 | item: complete the essential two-sided inverse identity
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 9
+% Editorial: L15-E20.
+\begin{frame}{چرا همان وارون، دوطرفه است؟}
+\label{lec15:unit-criterion-proof}
+
+در رابطهٔ $t=1+c$، عنصرِ $c=tr_1ar_2$ در $J_\ell(R)$ است؛ پس $-c$ نیز در آن است.
+معیارِ وارونِ چپ برای $1-(-c)=t$، عنصری $u$ می‌دهد با $ut=1$.
+اکنون از $tx=1$ و $ut=1$،
+\[
+u=u(tx)=(ut)x=x.
+\]
+بنابراین
+\[
+xt=ut=1,\qquad tx=1.
+\]
+پس $x=1-r_1ar_2$ وارون‌پذیر است و وارونش $t$ است.\hfill$\square$
+این محاسبه به شرکت‌پذیریِ ضرب تکیه دارد.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 9-10 | item: opposite-ring justification of left/right equality; common notation
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 9-10
+% Editorial: L15-E21.
+\begin{frame}{برابریِ دو رادیکال و نمادِ مشترک}
+\label{lec15:left-right-equality}
+
+در حلقهٔ مقابلِ $R^{\mathrm{op}}$ با ضربِ $x\star y=yx$، ایده‌آل چپ همان ایده‌آل راستِ $R$ است؛ پس
+\[
+J_\ell(R^{\mathrm{op}})=J_r(R).
+\]
+معیارِ وارون‌پذیری در حلقهٔ مقابل، شرطِ
+\[
+1-r_1\star a\star r_2=1-r_2ar_1\in U(R^{\mathrm{op}})
+\]
+را می‌دهد. وارون‌پذیری در $R$ و $R^{\mathrm{op}}$ یکسان است و $r_1,r_2$ دلخواه‌اند؛
+پس این همان معیارِ $a\in J_\ell(R)$ است. بنابراین
+\[
+J_\ell(R)=J_r(R).
+\]
+از این پس نمادِ مشترکِ $J(R)$، یا $\operatorname{rad}(R)$، را به کار می‌بریم:
+\textbf{رادیکال جیکوبسنِ $R$}. به‌ویژه برای $a\in J(R)$، عنصرِ $1-a$ یک واحد است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 10 | item: nil/nilpotent distinction and finite ideal products
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 10
+% Editorial: L15-E22.
+\begin{frame}{ایده‌آل پوچ و ایده‌آل پوچ‌توان}
+\label{lec15:nil-definitions}
+
+\begin{definition}
+ایده‌آلِ $I$ را \textbf{پوچ} می‌نامیم اگر هر عنصرش پوچ‌توان باشد:
+\[
+\forall a\in I\ \exists n\ge1:\ a^n=0.
+\]
+آن را \textbf{پوچ‌توان} می‌نامیم اگر برای یک $n\ge1$، $I^n=0$.
+\end{definition}
+توانِ $I^n$، مجموعهٔ جمع‌های متناهیِ حاصل‌ضرب‌های $n$ عنصر از $I$ است؛ مثلاً
+\[
+I^2=\left\{\sum_{j=1}^t a_jb_j:\ t\ge0,\ a_j,b_j\in I\right\}.
+\]
+پس $I^n=0$ یعنی \textbf{هر} حاصل‌ضربِ $n$ عنصر از $I$ صفر باشد، با یک $n$ مشترک.
+هر ایده‌آل پوچ‌توان، پوچ است؛ عکس را مثال بعد رد می‌کند.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 10-11 | item: nil but not nilpotent example; distinguish ideal from the radical notation
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 10-11
+% Editorial: L15-E23.
+\begin{frame}{مثالِ پوچ، بدون پوچ‌توان بودن}
+\label{lec15:nil-not-nilpotent}
+
+در حلقهٔ جابجاییِ زیر، بگذارید
+\[
+A=\mathbb Z[x_1,x_2,\ldots],\qquad
+I=(x_1^2,x_2^3,x_3^4,\ldots),\qquad R=A/I,
+\]
+و ایده‌آلِ
+\[
+\mathfrak a=(x_1+I,x_2+I,\ldots)\le R
+\]
+را در نظر بگیرید. نشان می‌دهیم:
+\[
+\mathfrak a\text{ پوچ است، ولی}\quad\mathfrak a^n\ne0\quad(n\ge1).
+\]
+هر عنصرِ $\mathfrak a$ نماینده‌ای دارد که جملهٔ ثابتش صفر است و فقط تعداد متناهی متغیر دارد.
+دو ادعا را جداگانه، با کرانِ توان و یک تک‌جمله‌ایِ باقی‌مانده، اثبات می‌کنیم.
+نمادِ $\mathfrak a$ در این مثال از نمادِ کلیِ $J(R)$ متمایز است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 10-11 | item: essential finite-variable degree bound
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 10-11
+% Editorial: L15-E24.
+\begin{frame}{کرانِ صریح برای توانِ هر عنصر}
+\label{lec15:nil-example-bound}
+
+اگر $f+I\in\mathfrak a$، نمایندهٔ $f$ را بدون جملهٔ ثابت و در متغیرهای $x_1,\ldots,x_m$ بگیرید.
+برای $f=0$ نتیجه روشن است؛ در غیر این صورت $m\ge1$ و قرار دهید
+\[
+N=1+\sum_{i=1}^m i.
+\]
+هر تک‌جمله‌ایِ $f^N$ درجهٔ کلِ دست‌کم $N$ دارد. اگر توانِ $x_i$ در آن برای همهٔ $i$ حداکثر $i$ باشد،
+درجهٔ کل حداکثر $\sum_{i=1}^m i=N-1$ می‌شود؛ تناقض.
+\par\smallskip
+پس هر تک‌جمله‌ایِ $f^N$ بر یکی از $x_i^{i+1}$ بخش‌پذیر است و در $I$ قرار دارد. بنابراین
+\[
+f^N\in I,\qquad (f+I)^N=0.
+\]
+کران به تعدادِ متغیرهای همان نماینده بستگی دارد، نه به همهٔ عناصرِ $\mathfrak a$؛
+این، پوچ بودنِ $\mathfrak a$ را ثابت می‌کند.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 11 | item: surviving monomial in every ideal power
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 11
+% Editorial: L15-E25.
+\begin{frame}{در هر توان، یک عنصر ناصفر باقی می‌ماند}
+\label{lec15:nil-example-nonzero-powers}
+
+برای هر $n\ge1$، عنصرِ
+\[
+(x_n+I)^n=x_n^n+I
+\]
+در $\mathfrak a^n$ است و صفر نیست.
+\par\smallskip
+زیرا هر تک‌جمله‌ایِ ظاهرشده در یک عضوِ $I=(x_i^{i+1}:i\ge1)$،
+بر یکی از مولدهای $x_i^{i+1}$ بخش‌پذیر است. تک‌جمله‌ایِ $x_n^n$ بر هیچ‌کدام بخش‌پذیر نیست.
+استقلالِ تک‌جمله‌ای‌ها در حلقهٔ چندجمله‌ایِ روی $\mathbb Z$ می‌دهد $x_n^n\notin I$.
+\par\smallskip
+پس
+\[
+\mathfrak a^n\ne0\qquad\text{برای هر }n\ge1,
+\]
+و $\mathfrak a$ پوچ‌توان نیست.\hfill$\square$
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 11 | item: geometric-sum proof for both sides
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 11
+% Editorial: L15-E26.
+\begin{frame}{ایده‌آل‌های یک‌طرفهٔ پوچ در رادیکال‌اند}
+\label{lec15:nil-contained-radical}
+
+\begin{theorem}
+هر ایده‌آل چپ یا راستِ پوچِ $R$ در $J(R)$ قرار دارد.
+\end{theorem}
+برای ایده‌آل چپِ $I$، اگر $a\in I$ و $r\in R$، آن‌گاه $ra\in I$ و برای یک $n\ge1$، $(ra)^n=0$.
+پس
+\[
+\bigl(1+ra+\cdots+(ra)^{n-1}\bigr)(1-ra)=1-(ra)^n=1.
+\]
+بنابراین $1-ra$ وارون چپ دارد و معیارِ رادیکال می‌دهد $a\in J(R)$.
+\par\smallskip
+برای ایده‌آل راست، از $ar\in I$ و
+\[
+(1-ar)\bigl(1+ar+\cdots+(ar)^{n-1}\bigr)=1
+\]
+و معیارِ راست استفاده می‌کنیم. برابریِ دو رادیکال، نتیجهٔ مشترک را می‌دهد.\hfill$\square$
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 11-12 | item: stabilization, nonempty family and relative minimality; no Nakayama
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF pages: 11-12
+% Editorial: L15-E27.
+\begin{frame}{رادیکالِ حلقهٔ آرتینیِ چپ پوچ‌توان است}
+\label{lec15:artinian-radical-nilpotent}
+
+\begin{theorem}
+اگر ${}_RR$ آرتینی باشد، $J(R)$ پوچ‌توان است.
+\end{theorem}
+بگذارید $J=J(R)$. زنجیرهٔ نزولیِ $J\supseteq J^2\supseteq\cdots$ متوقف می‌شود؛ پس برای یک $k\ge1$،
+\[
+J^k=J^{k+1}=J^{k+2}=\cdots.
+\]
+اگر $J^k\ne0$، خانوادهٔ ایده‌آل‌های چپِ زیر را بگیرید:
+\[
+\Sigma=\{L\le {}_RR:\ J^kL\ne0\}.
+\]
+این خانواده ناتهی است، زیرا $J^kJ=J^{k+1}=J^k\ne0$ و $J\in\Sigma$.
+از شرط مینیمال، عضوی مینیمال \textbf{در همین خانواده}، مانند $L_0$، وجود دارد.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: nonzero element choice, Ja closure and strict family reasoning
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 12
+% Editorial: L15-E28.
+\begin{frame}{استفاده از عضوِ مینیمالِ خانواده}
+\label{lec15:radical-minimal-ideal}
+
+چون $J^kL_0\ne0$، عنصری $a\in L_0$ هست با $J^ka\ne0$؛
+وگرنه همهٔ جمع‌های حاصل از $J^kL_0$ صفر بودند.
+\par\smallskip
+مجموعهٔ $Ja=\{ta:t\in J\}$ ایده‌آل چپ است: نسبت به تفریق بسته است و $r(ta)=(rt)a\in Ja$.
+همچنین $Ja\subseteq L_0$ و
+\[
+J^k(Ja)=J^{k+1}a=J^ka\ne0.
+\]
+پس $Ja\in\Sigma$. از مینیمال بودنِ $L_0$ در $\Sigma$،
+\[
+Ja=L_0.
+\]
+به‌ویژه $a\in Ja$؛ بنابراین عنصری $t\in J$ وجود دارد که $a=ta$.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: unit contradiction and nil one-sided ideals corollary
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 12
+% Editorial: L15-E29.
+\begin{frame}{پایانِ اثباتِ پوچ‌توان بودن}
+\label{lec15:radical-nilpotent-conclusion}
+
+از $a=ta$ با $t\in J$ داریم
+\[
+(1-t)a=0.
+\]
+چون $1-t$ یک واحد است، $a=0$؛ خلافِ $J^ka\ne0$. پس فرضِ $J^k\ne0$ نادرست بود و
+\[
+J^k=0.\qquad\square
+\]
+\begin{corollary}
+در حلقهٔ آرتینیِ چپ، هر ایده‌آلِ چپ یا راستِ پوچ، پوچ‌توان است.
+\end{corollary}
+اگر $I$ پوچ باشد، $I\subseteq J$ و از تعریفِ توان، $I^k\subseteq J^k=0$.
+\textbf{تمرین جزوه:} این شمولِ توان‌ها را با نوشتنِ حاصل‌ضرب‌ها بررسی کنید.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: general Hopkins-Levitzki statement (B13 statement only)
+% Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 13 | item: theorem statement only
+% Editorial: L15-E30.
+\begin{frame}{قضیهٔ هاپکینز--لویتسکی}
+\label{lec15:hopkins-levitzki}
+
+\begin{theorem}
+فرض کنید $J=J(R)$ پوچ‌توان و $R/J$ نیمه‌ساده باشد.
+برای هر مدول چپِ یکانیِ $M$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $M$ نوتری است؛
+\item $M$ آرتینی است؛
+\item $M$ طول متناهی دارد.
+\end{enumerate}
+\end{theorem}
+از جلسهٔ ۱۳، شرطِ سوم دو شرطِ اول را می‌دهد. برای عکس،
+فرض می‌کنیم $M$ دارای یکی از دو شرطِ زنجیری است و سری ترکیبی‌ای برای آن می‌سازیم.
+صفر بودنِ $M$ مجاز است و سریِ طول صفر دارد.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: quotient action with both representative checks; A-only proof
+% Editorial: L15-E31.
+\begin{frame}{عامل‌های فیلتراسیون، مدول‌هایی روی $R/J$ هستند}
+\label{lec15:radical-filtration}
+
+عددی $q\ge1$ بگیرید که $J^q=0$. آن‌گاه
+\[
+M\supseteq JM\supseteq\cdots\supseteq J^qM=0,
+\qquad N_k=J^kM/J^{k+1}M\quad(0\le k<q).
+\]
+روی $N_k$ تعریف کنید
+\[
+(r+J)(x+J^{k+1}M)=rx+J^{k+1}M.
+\]
+اگر $r$ را به اندازهٔ $j\in J$ عوض کنیم، اختلافِ نتیجه $jx\in J^{k+1}M$ است.
+اگر $x$ را به اندازهٔ عنصری از $J^{k+1}M$ عوض کنیم، اختلافِ نتیجه باز در همان زیرمدول است.
+پس عمل خوش‌تعریف است؛ اصول و یکانی بودن از عملِ $R$ می‌آیند.
+\par\smallskip
+این همان قاعدهٔ کلی است: اگر ایده‌آلِ دوطرفهٔ $I$ مدول را نابود کند، عمل از $R/I$ می‌گذرد.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 13-14 | item: same submodules and full proof for BOTH chain hypotheses; A-only
+% Editorial: L15-E32.
+\begin{frame}{هر عامل، طول متناهی دارد}
+\label{lec15:filtration-factors}
+
+زیرمدول‌های $N_k$ بر $R$ و بر $R/J$ یکسان‌اند، زیرا عملِ هر $r+J$ همان عملِ نمایندهٔ $r$ است.
+پس شرط زنجیری و سادگی نیز در هر دو ساختار یکسان‌اند.
+\par\smallskip
+از نیمه‌ساده بودنِ $R/J$، مدول $N_k$ نیمه‌ساده است.
+اگر $M$ \textbf{نوتری} باشد، زیرمدولِ $J^kM$ و خارج‌قسمتِ $N_k$ نوتری‌اند.
+اگر $M$ \textbf{آرتینی} باشد، همین دو انتقال، آرتینی بودنِ $N_k$ را می‌دهند.
+\par\smallskip
+در هر دو حالت، معیارِ مدول نیمه‌ساده در جلسهٔ ۱۱ می‌دهد $N_k$ جمع مستقیمی متناهی از ساده‌هاست؛
+پس طبق جلسهٔ ۱۳،
+\[
+\ell(N_k)<\infty\qquad(0\le k<q).
+\]
+این استدلال، هر دو جهتِ نوتری و آرتینی را پوشش می‌دهد.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 14 | item: Q02: correct zero numerator and common k+1 denominator; A-only
+% Editorial: L15-E33.
+\begin{frame}{بالا بردنِ سریِ ترکیبیِ هر عامل}
+\label{lec15:lift-composition-series}
+
+برای یک $k$، بگذارید $B=J^{k+1}M$ و $C=J^kM$.
+سری ترکیبیِ متناهیِ $N_k=C/B$ را با پیش‌تصویرها بنویسید:
+\[
+0=B/B=U_0/B\subsetneq U_1/B\subsetneq\cdots\subsetneq U_r/B=C/B.
+\]
+تناظرِ زیرمدول‌ها، زنجیرهٔ بالا را به زنجیرهٔ
+\[
+B=U_0\subsetneq U_1\subsetneq\cdots\subsetneq U_r=C
+\]
+بالا می‌برد. اگر $N_k=0$، آنگاه $B=C$ و این قطعه هیچ گامِ جدیدی ندارد.
+\par\smallskip
+همهٔ خارج‌قسمت‌های سطر اول بر \textbf{همان} زیرمدولِ $B=J^{k+1}M$ هستند.
+در صفحهٔ بعد نشان می‌دهیم عامل‌های زنجیرهٔ بالابرده نیز ساده‌اند.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 14 | item: Q02: explicit quotient-factor isomorphism and commuting square; A-only
+% Editorial: L15-E34.
+\begin{frame}{یکریختیِ عامل‌های دو زنجیره}
+\label{lec15:lift-factor-isomorphism}
+
+برای $B\subseteq U_t\subseteq U_{t+1}$، نگاشتِ زیر یکریختی است:
+\[
+\theta:U_{t+1}/U_t\longrightarrow (U_{t+1}/B)/(U_t/B),
+\qquad u+U_t\longmapsto(u+B)+(U_t/B).
+\]
+دو نماینده همان تصویر را دارند دقیقاً وقتی اختلافشان در $U_t$ باشد؛
+پس نگاشت خوش‌تعریف و تزریقی است. هر عنصرِ هدف چنین نماینده‌ای دارد؛ پس پوشاست، و خطی بودن از فرمول می‌آید.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node(a)at(0,1){$U_{t+1}$};\node(b)at(5.8,1){$U_{t+1}/B$};
+\node(c)at(0,-.8){$U_{t+1}/U_t$};\node(d)at(5.8,-.8){$(U_{t+1}/B)/(U_t/B)$};
+\draw[->](a)--node[above]{$q_B$}(b);\draw[->](a)--node[left]{$q_t$}(c);
+\draw[->](b)--node[right]{$q$}(d);\draw[->](c)--node[above]{$\theta\ (\sim)$}(d);
+\end{tikzpicture}
+\end{LTR}
+عاملِ هدف ساده است، پس $U_{t+1}/U_t$ نیز ساده است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 14 | item: explicit finite concatenation; delete zero/repeated blocks; A-only
+% Editorial: L15-E35.
+\begin{frame}{چسباندنِ قطعه‌ها به یک سریِ ترکیبی}
+\label{lec15:filtration-concatenation}
+
+برای هر $k=q-1,q-2,\ldots,0$، قطعهٔ متناهیِ ساخته‌شده میان $J^{k+1}M$ و $J^kM$ را جایگزین کنید.
+ترتیبِ قطعه‌ها چنین است:
+\[
+0=J^qM\subseteq J^{q-1}M\subseteq\cdots\subseteq JM\subseteq M.
+\]
+انتهای هر قطعه، ابتدای قطعهٔ بعد است. با حذفِ تکرارِ این مرزها و قطعه‌های صفر،
+یک سریِ متناهی از $0$ تا $M$ داریم که همهٔ عامل‌هایش ساده‌اند.
+\par\smallskip
+تعدادِ قطعه‌ها $q$ متناهی و طولِ هر قطعه متناهی است؛ پس طولِ سریِ نهایی نیز متناهی است.
+بنابراین در هر دو حالتِ نوتری یا آرتینی، $\ell(M)<\infty$.
+این اثباتِ قضیهٔ هاپکینز--لویتسکی را کامل می‌کند.\hfill$\square$
+\par\smallskip
+اگر همهٔ قطعه‌ها صفر باشند، $M=0$ و سریِ نهایی همان سریِ طول صفر است.
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 14-15 | item: ring theorem from earlier nilpotence/semisimple quotient; A-only
+% Editorial: L15-E36.
+\begin{frame}{حلقهٔ آرتینیِ چپ، نوتریِ چپ است}
+\label{lec15:artinian-implies-noetherian}
+
+\begin{theorem}[هاپکینز، \lr{1939}]
+هر حلقهٔ یکدارِ آرتینیِ چپ، نوتریِ چپ است.
+\end{theorem}
+اگر ${}_RR$ آرتینی باشد، پیش‌تر برای یک $q\ge1$ ثابت کردیم
+\[
+J(R)^q=0.
+\]
+همچنین حلقهٔ $R/J(R)$ نیمه‌ساده است.
+پس فرض‌های قضیهٔ هاپکینز--لویتسکی برقرارند. آن را برای $M={}_RR$ به کار می‌بریم:
+آرتینی بودنِ این مدول، نوتری بودن و طول متناهیِ آن را نتیجه می‌دهد.
+
+
+\end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 15 | item: finite cyclic sum, retained cyclic exercise, commutative consequence; A-only
+% Editorial: L15-E37.
+\begin{frame}{مدول‌های با تولید متناهی روی حلقهٔ آرتینی}
 \label{lec15:fg-modules-artinian}
+
 \begin{corollary}
-اگر \(R\) آرتینی چپ باشد، هر \(R\)-مدول چپِ با تولید متناهی، هم نوتری و هم آرتینی است.
+اگر $R$ یکدار و آرتینیِ چپ باشد، هر مدول چپِ یکانیِ با تولید متناهی،
+نوتری، آرتینی و با طول متناهی است.
 \end{corollary}
-\textbf{اثبات.} اگر \(M=\sum_{i=1}^{n}Rx_i\)، هر \(Rx_i\) به عنوان \(R\)-مدول، خارج‌قسمتی از \(R\) است:
+اگر $M=\sum_{i=1}^n Rx_i$، از ساختارِ مدولِ دوریِ جلسهٔ ۴،
 \[
- Rx_i\cong R/\operatorname{Ann}_R(x_i).
+Rx_i\modulecong R/\operatorname{Ann}_R(x_i).
 \]
-\alert{چرا؟}
-پس هر \(Rx_i\) آرتینی و در نتیجه جمع متناهی آن‌ها، یعنی \(M\)، آرتینی است.
-از قضیهٔ هاپکینز--لویتسکی، \(M\) نوتری نیز هست.
-\begin{corollary}
-هر حلقهٔ جابجایی و یکدارِ آرتینی، نوتری است.
-\end{corollary}
+\textbf{تمرین جزوه:} نگاشتِ پوشا و هسته‌ای را که این یکریختی را می‌دهند، مشخص کنید.
+هر $Rx_i$ خارج‌قسمتی از ${}_RR$ و آرتینی است؛ مجموعِ متناهیِ آن‌ها نیز آرتینی است.
+از هاپکینز--لویتسکی، $M$ نوتری و با طول متناهی است. حالتِ $n=0$، $M=0$ است.
+\par\smallskip
+به‌ویژه هر حلقهٔ \textbf{جابجاییِ یکدارِ آرتینی} نوتری است؛ این حالتِ خاصِ قضیهٔ قبل است.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 15-16 | item: nonunital zero-product Prüfer ring counterexample
-\begin{frame}[t]{ضرورتِ فرض یکدار بودن}
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 15-16 | item: explicit nonunital zero-product ring, not an exception hidden in the main convention; A-only
+% Editorial: L15-E38.
+\begin{frame}{مثالِ بدونِ یک: حلقهٔ پروفر با ضربِ صفر}
 \label{lec15:nonunital-counterexample}
-\begin{remark}
-اگر حلقه یکدار نباشد، لزوماً آرتینی بودن، نوتری بودن را نتیجه نمی‌دهد.
-\end{remark}
-\textbf{مثال جزوه.} گروه \(\mathbb Z_{p^\infty}\) را با جمع گروهی و ضرب صفر در نظر بگیرید:
+
+در این مثال، از فرضِ یکدار بودن خارج می‌شویم. برای عددِ اولِ $p$، گروهِ پروفر را بگیرید:
 \[
- xy=0\qquad(x,y\in\mathbb Z_{p^\infty}).
+P=\mathbb Z_{p^\infty}=\bigcup_{n\ge1}P_n,
+\qquad P_n=\langle1/p^n+\mathbb Z\rangle\subseteq\mathbb Q/\mathbb Z.
 \]
-این یک حلقهٔ جابجایی است که آرتینی است، اما نوتری نیست.
+با جمعِ گروهی و ضربِ $xy=0$ برای همهٔ $x,y\in P$، یک حلقهٔ جابجایی داریم.
+این حلقه یک ندارد، زیرا $1x$ همواره صفر می‌بود، در حالی که $P\ne0$.
+\par\smallskip
+هر زیرگروهِ جمعی، ایده‌آلِ چپ و راست است؛ چون ضرب‌ها همه صفرند.
+پس شرط‌های زنجیریِ ایده‌آل‌ها دقیقاً شرط‌های زنجیریِ زیرگروه‌های $P$ هستند.
+نشان می‌دهیم این حلقه آرتینی است، ولی نوتری نیست.
+
 \end{frame}
 
-% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 16 | item: semisimplicity in absence of nonzero nilpotent two-sided ideals
-\begin{frame}[t]{نیمه‌سادگی و ایده‌آل‌های دوطرفهٔ پوچ‌توان}
-\label{lec15:no-nilpotent-ideals}
-\begin{remark}
-اگر \(R\) آرتینی چپ باشد و هیچ ایده‌آل دوطرفهٔ ناصفر و پوچ‌توانی نداشته باشد، آنگاه \(R\) نیمه‌ساده است.
-\end{remark}
-\textbf{دلیل.} چون \(R\) آرتینی چپ است، \(J(R)\) یک ایده‌آل دوطرفهٔ پوچ‌توان است.
-از فرض،
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 16 | item: complete Artinian/non-Noetherian verification of the source example; A-only
+% Editorial: L15-E39.
+\begin{frame}{شرط‌های زنجیری در مثالِ بدونِ یک}
+\label{lec15:nonunital-chain-proof}
+
+اگر زیرگروهِ $H\le P$ عناصری با مرتبه‌های نامحدود داشته باشد، برای هر $n$،
+عنصری از مرتبهٔ $p^k$ با $k\ge n$ دارد. این عنصر $P_k$ را تولید می‌کند، پس $P_n\subseteq H$؛
+در نتیجه $H=P$.
+\par\smallskip
+اگر مرتبه‌ها کران داشته باشند، $H\subseteq P_N$ برای یک $N$؛ پس $H$ متناهی است.
+بنابراین هر زیرگروهِ \textbf{سره} از $P$ متناهی است. زنجیرهٔ نزولی یا همواره $P$ می‌ماند،
+یا از نخستین عضوِ سره در یک گروه متناهی قرار می‌گیرد و متوقف می‌شود.
+\par\smallskip
+اما زنجیرهٔ ایده‌آل‌ها
 \[
- J(R)=0.
+P_1\subsetneq P_2\subsetneq P_3\subsetneq\cdots
 \]
-در نتیجه از آرتینی بودنِ چپ و صفر بودن رادیکال، \(R\) نیمه‌ساده است.
+متوقف نمی‌شود، زیرا $|P_n|=p^n$. پس حلقهٔ ضربِ صفرِ $P$ آرتینی است و نوتری نیست.
+
 \end{frame}
+
+% Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 16 | item: final semisimplicity consequence; rest of A16 blank
+% Editorial: L15-E40.
+\begin{frame}{نبودِ ایده‌آل دوطرفهٔ پوچ‌توان و نیمه‌سادگی}
+\label{lec15:no-nilpotent-ideals}
+
+\begin{corollary}
+اگر $R$ یکدار و آرتینیِ چپ باشد و هیچ ایده‌آل دوطرفهٔ ناصفرِ پوچ‌توانی نداشته باشد،
+$R$ نیمه‌ساده است.
+\end{corollary}
+\textbf{اثبات.} رادیکالِ $J(R)$ ایده‌آلی دوطرفه و، از آرتینی بودن، پوچ‌توان است.
+فرضِ قضیه ایجاب می‌کند
+\[
+J(R)=0.
+\]
+اکنون معیارِ آرتینیِ چپ به‌علاوهٔ رادیکالِ صفر، نیمه‌ساده بودنِ $R$ را می‌دهد.\hfill$\square$
+حلقهٔ صفر نیز این حکم را دارد.
+
+\end{frame}
+
+% ===== Frozen baseline draft preserved verbatim as comments =====
+% \section{رادیکال جیکوبسن}
+% % AMBIGUITY[L15-Q01]: unresolved-a is the provisional working order. B1-12 match A1-12; B13 ends after the theorem statement on A13. Neither variant is confirmed authoritative.
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: left and right Jacobson radicals
+% % Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 1
+% \begin{frame}[t]{رادیکال‌های چپ و راست جیکوبسن}
+% \label{lec15:radical-definitions}
+% \begin{definition}
+% فرض کنید \(R\) یک حلقهٔ دلخواه باشد. تعریف می‌کنیم:
+% \[
+%  J_\ell(R)=\bigcap_{\substack{I\\\text{ایده‌آل چپ ماکسیمال}}} I,
+%  \qquad
+%  J_r(R)=\bigcap_{\substack{I\\\text{ایده‌آل راست ماکسیمال}}} I.
+% \]
+% این دو را به‌ترتیب \textbf{رادیکال چپ} و \textbf{رادیکال راست جیکوبسن} می‌نامیم.
+% \end{definition}
+% ترتیب مطالب از نسخهٔ مفصل‌تر، موقتاً انتخاب شده است: \lr{L15-Q01}.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 1 | item: integers, division ring, matrix-ring question
+% % AMBIGUITY[L15-Q03]: both subscripts in the source matrix exercise appear ell; exercise wording retained without silently replacing the second by r.
+% \begin{frame}[t]{مثال‌های نخستین}
+% \label{lec15:radical-examples}
+% \begin{example}
+% چون \(\mathbb Z\) جابجایی است،
+% \[
+%  J_\ell(\mathbb Z)=J_r(\mathbb Z)
+%  =\bigcap_{\substack{p\\\text{اول}}}(p)=(0).
+% \]
+% زیرا اگر هر عدد اولِ \(p\) مقسوم‌علیهِ \(x\) باشد، \(x=0\).
+% \end{example}
+% \begin{example}
+% اگر \(D\) حلقهٔ تقسیم باشد، \((0)\) تنها ایده‌آل چپ و راست ماکسیمال آن است؛ پس
+% \[
+%  J_\ell(D)=J_r(D)=0.
+% \]
+% \end{example}
+% \textbf{پرسش جزوه:} رادیکال حلقهٔ \(M_n(D)\) چیست؟
+% \par\alert{زیرنویس تکراری در صورتِ پرسشِ منبع: \lr{L15-Q03}.}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: IM and its submodule property; red marginal quotient-module caution
+% \begin{frame}[t]{زیرمدولِ حاصل از عمل یک ایده‌آل}
+% \label{lec15:ideal-times-module}
+% \begin{definition}
+% اگر \(M\) یک \(R\)-مدول چپ و \(I\) یک ایده‌آل چپِ \(R\) باشد، می‌نویسیم
+% \[
+%  IM=\left\{\sum_{k=1}^{n}r_km_k\;\middle|\;
+%  n\in\mathbb N,\ r_k\in I,\ m_k\in M\right\}.
+% \]
+% \end{definition}
+% به‌سادگی دیده می‌شود که \(IM\) زیرمدولی از \(M\) است.
+% \begin{remark}
+% اگر \(I\) تنها ایده‌آل چپ باشد، \(R/I\) یک \(R\)-مدول چپ است؛ لازم نیست حلقه باشد.
+% \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive ideals are intersections of maximal left ideals
+% \begin{frame}[t]{ایده‌آل ابتدایی و ایده‌آل‌های چپ ماکسیمال}
+% \label{lec15:primitive-intersection}
+% \begin{lemma}
+% هر ایده‌آل ابتدایی را می‌توان به صورت اشتراک تعدادی ایده‌آل چپ ماکسیمال نوشت.
+% همچنین هر ایده‌آل چپ ماکسیمال، شامل یک ایده‌آل ابتدایی است.
+% \end{lemma}
+% \textbf{اثبات بخش اول.} اگر \(P\) ابتدایی باشد، برای یک مدول سادهٔ \(M\) داریم
+% \[
+%  P=\operatorname{Ann}_R(M)
+%  =\bigcap_{0\ne x\in M}\operatorname{Ann}_R(x).
+% \]
+% برای هر \(0\ne x\in M\)،
+% \[
+%  M=Rx\cong R/\operatorname{Ann}_R(x),
+% \]
+% پس \(\operatorname{Ann}_R(x)\) ایده‌آل چپ ماکسیمال است. \alert{چرا؟}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 2 | item: primitive ideal contained in a maximal left ideal
+% \begin{frame}[t]{ایده‌آل ابتداییِ داخل یک ایده‌آل ماکسیمال}
+% \label{lec15:maximal-contains-primitive}
+% \textbf{اثبات بخش دوم.} اگر \(I\) ایده‌آل چپ ماکسیمال باشد، \(M=R/I\) یک \(R\)-مدول ساده است.
+% بنابراین \(\operatorname{Ann}_R(M)\) ایده‌آلی ابتدایی است.
+% \medskip
+% 
+% از طرفی، اگر \(a\in\operatorname{Ann}_R(R/I)\)، آنگاه
+% \[
+%  a(1+I)=I\quad\Longrightarrow\quad a\in I.
+% \]
+% پس
+% \[
+%  \operatorname{Ann}_R(R/I)\subseteq I.
+% \]
+% در نتیجه \(I\) شامل یک ایده‌آل ابتدایی است. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 3 | item: characterization of left radical
+% \begin{frame}[t]{توصیف رادیکال با مدول‌های ساده}
+% \label{lec15:radical-annihilators}
+% \begin{theorem}
+% برای هر حلقهٔ \(R\)،
+% \[
+%  J_\ell(R)
+%  =\bigcap_{\substack{P\\\text{ابتدایی}}}P
+%  =\bigcap_{\substack{M\\\text{سادهٔ چپ}}}\operatorname{Ann}_R(M).
+% \]
+% \end{theorem}
+% \textbf{اثبات.} هر ایده‌آل ابتدایی اشتراک ایده‌آل‌های چپ ماکسیمال است؛ پس
+% \[
+%  J_\ell(R)\subseteq\bigcap_{\substack{P\\\text{ابتدایی}}}P.
+% \]
+% برای هر ایده‌آل چپ ماکسیمال \(I\)، ایده‌آلی ابتدایی \(P_I\subseteq I\) وجود دارد؛ بنابراین
+% \[
+%  \bigcap_{\substack{P\\\text{ابتدایی}}}P\subseteq\bigcap_I P_I
+%  \subseteq\bigcap_I I=J_\ell(R).
+% \]
+% برابری دوم از توصیف ایده‌آل‌های ابتدایی به‌وسیلهٔ نابودسازها به دست می‌آید.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 4 | item: commutative primitive ideals, two-sidedness, matrix question, annihilation of simple modules
+% \begin{frame}[t]{چند نتیجه از توصیف رادیکال}
+% \label{lec15:radical-consequences}
+% \begin{itemize}
+% \item اگر \(R\) جابجایی و \(M\) ساده باشد، برای هر \(0\ne x\in M\)،
+% \[
+%  \operatorname{Ann}_R(M)=\operatorname{Ann}_R(x).
+% \]
+% در نتیجه هر ایده‌آل ابتداییِ یک حلقهٔ جابجایی، ماکسیمال است.
+% \item چون هر \(\operatorname{Ann}_R(M)\) ایده‌آلی دوطرفه است، \(J_\ell(R)\) نیز دوطرفه است.
+% \item برای هر مدول چپ سادهٔ \(M\)،
+% \[
+%  J_\ell(R)M=0.
+% \]
+% \end{itemize}
+% \textbf{یادآوری پرسش جزوه:} اگر \(D\) حلقهٔ تقسیم باشد، \(J_\ell(M_n(D))\) چیست؟
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 4-5 | item: finite intersection for a left artinian ring
+% \begin{frame}[t]{رادیکال در حلقهٔ آرتینی چپ}
+% \label{lec15:finite-intersection}
+% \begin{theorem}
+% اگر \(R\) آرتینی چپ باشد، ایده‌آل‌های چپ ماکسیمال \(I_1,\ldots,I_m\) وجود دارند به طوری که
+% \[
+%  J_\ell(R)=\bigcap_{i=1}^{m}I_i.
+% \]
+% \end{theorem}
+% \textbf{اثبات.} هر حلقهٔ یکدار، ایده‌آل چپ ماکسیمال دارد. مجموعهٔ اشتراک‌های متناهیِ این ایده‌آل‌ها را در نظر بگیرید:
+% \[
+%  \Sigma=\{I_{i_1}\cap\cdots\cap I_{i_k}\mid k\in\mathbb N\}.
+% \]
+% از آرتینی بودن، \(\Sigma\) عضوی مینیمال دارد؛ آن را \(K=\bigcap_{i=1}^m I_i\) بنامید.
+% برای هر ایده‌آل چپ ماکسیمال \(T\)، \(T\cap K\subseteq K\) و \(T\cap K\in\Sigma\).
+% پس از مینیمال بودن، \(T\cap K=K\) و \(K\subseteq T\). بنابراین \(K=J_\ell(R)\).
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: semisimple iff artinian with zero radical; forward direction
+% \begin{frame}[t]{نیمه‌سادگی و صفر بودن رادیکال}
+% \label{lec15:semisimple-criterion}
+% \begin{theorem}
+% حلقهٔ \(R\) نیمه‌ساده است اگر و تنها اگر آرتینی چپ باشد و
+% \[J_\ell(R)=0.\]
+% \end{theorem}
+% \textbf{جهت اول.} اگر \(R\) نیمه‌ساده باشد،
+% \[
+%  {}_RR=\bigoplus_{i=1}^{n}I_i
+% \]
+% که \(I_i\)ها ایده‌آل‌های چپ مینیمال‌اند. هر \(I_i\) ساده و آرتینی است؛ پس \(R\) آرتینی چپ است.
+% \medskip
+% 
+% همچنین از ساختار ودربرن برای حلقهٔ نیمه‌ساده استفاده می‌کنیم:
+% \[
+%  R\cong M_{n_1}(D_1)\times\cdots\times M_{n_k}(D_k),
+% \]
+% که \(D_i\)ها حلقهٔ تقسیم‌اند.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 5 | item: radical of product and matrix rings in forward proof
+% \begin{frame}[t]{رادیکالِ حاصل‌ضرب حلقه‌ها}
+% \label{lec15:product-radical}
+% \textbf{یادآوری جزوه.} ایده‌آل‌های چپ ماکسیمالِ \(R_1\times R_2\) به شکل
+% \[
+%  R_1\times\mathfrak m_2\quad\text{یا}\quad\mathfrak m_1\times R_2
+% \]
+% هستند که \(\mathfrak m_i\) ایده‌آل چپ ماکسیمالِ \(R_i\) است. پس
+% \[
+%  J_\ell(R_1\times R_2)=J_\ell(R_1)\times J_\ell(R_2).
+% \]
+% در تجزیهٔ ودربرن، جزوه از \(J_\ell(M_{n_i}(D_i))=0\) استفاده می‌کند؛ در نتیجه
+% \[
+%  J_\ell(R)\cong
+%  J_\ell(M_{n_1}(D_1))\times\cdots\times J_\ell(M_{n_k}(D_k))=0.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: converse via diagonal embedding
+% \begin{frame}[t]{جهت عکسِ معیار نیمه‌سادگی}
+% \label{lec15:semisimple-converse}
+% فرض کنید \(R\) آرتینی چپ و \(J_\ell(R)=0\) باشد. از نتیجهٔ قبل،
+% \[
+%  J_\ell(R)=\bigcap_{i=1}^{k}I_i=0
+% \]
+% برای ایده‌آل‌های چپ ماکسیمال \(I_i\). همریختی زیر را تعریف می‌کنیم:
+% \[
+%  \begin{aligned}
+%  \varphi:R&\longrightarrow\bigoplus_{i=1}^{k}R/I_i,\\
+%  r&\longmapsto(r+I_1,\ldots,r+I_k).
+%  \end{aligned}
+% \]
+% چون \(\ker\varphi=\bigcap_{i=1}^kI_i=0\)، قضیهٔ اول همریختی می‌دهد
+% \[
+%  {}_RR\cong\operatorname{Im}\varphi.
+% \]
+% هر \(R/I_i\) ساده است؛ پس جمع مستقیم بالا نیمه‌ساده و زیرمدول \(\operatorname{Im}\varphi\) نیز نیمه‌ساده است. بنابراین \(R\) نیمه‌ساده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 6 | item: simple left artinian ring is a matrix ring
+% \begin{frame}[t]{حلقهٔ سادهٔ آرتینی چپ}
+% \label{lec15:simple-artinian-matrix}
+% \begin{theorem}
+% اگر \(R\) یک حلقهٔ ساده و آرتینی چپ باشد، حلقه‌های تقسیم \(D_i\) و اعداد \(n_i\) وجود دارند که
+% \[
+%  R\cong M_{n_1}(D_1)\times\cdots\times M_{n_k}(D_k).
+% \]
+% \end{theorem}
+% \textbf{اثبات جزوه.} چون \(R\) ساده و \(J_\ell(R)\) ایده‌آلی دوطرفه و سره است،
+% \[
+%  J_\ell(R)=0.
+% \]
+% پس با آرتینی بودنِ چپ، \(R\) نیمه‌ساده است و از قضیهٔ ودربرن، تجزیهٔ بالا حاصل می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: radical of quotient by the radical
+% \begin{frame}[t]{خارج‌قسمت بر رادیکال}
+% \label{lec15:radical-quotient}
+% \begin{corollary}
+% برای هر حلقهٔ \(R\)،
+% \[
+%  J_\ell\bigl(R/J_\ell(R)\bigr)=0.
+% \]
+% اگر \(R\) آرتینی چپ باشد، \(R/J_\ell(R)\) نیمه‌ساده است.
+% \end{corollary}
+% \textbf{اثبات.} از تناظر ایده‌آل‌های چپ ماکسیمال،
+% \[
+%  J_\ell\bigl(R/J_\ell(R)\bigr)
+%  =\bigcap_{\substack{\mathfrak m\\\text{چپ ماکسیمال}}}\mathfrak m/J_\ell(R)
+%  =J_\ell(R)/J_\ell(R)=0.
+% \]
+% خارج‌قسمتِ حلقهٔ آرتینی چپ، آرتینی چپ است؛ پس معیار نیمه‌سادگی اعمال می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 7 | item: finiteness of maximal ideals in commutative artinian rings
+% \begin{frame}[t]{تعداد ایده‌آل‌های ماکسیمال در حالت جابجایی}
+% \label{lec15:finitely-many-maximals}
+% \begin{theorem}
+% حلقهٔ جابجایی و آرتینیِ \(R\)، تنها تعداد متناهی ایده‌آل ماکسیمال دارد.
+% \end{theorem}
+% \textbf{اثبات جزوه.} برای ایده‌آل‌های ماکسیمال متمایز \(I_1,I_2,\ldots\)، زنجیر
+% \[
+%  I_1\supseteq I_1I_2\supseteq I_1I_2I_3\supseteq\cdots
+% \]
+% متوقف می‌شود؛ پس برای یک \(k\)،
+% \[
+%  I_1\cdots I_k=I_1\cdots I_k I_{k+1}\subseteq I_{k+1}.
+% \]
+% چون \(R\) جابجایی و یکدار است، هر ایده‌آل ماکسیمال اول است؛ بنابراین
+% \[
+%  \exists m\leq k:\ I_m\subseteq I_{k+1}.
+% \]
+% ماکسیمال بودن، \(I_m=I_{k+1}\) را می‌دهد که با تمایز آن‌ها تناقض دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: first equivalent characterizations of radical
+% \begin{frame}[t]{توصیف رادیکال با وارون چپ}
+% \label{lec15:left-inverse-criterion}
+% \begin{theorem}
+% اگر \(a\in R\)، موارد زیر معادل‌اند:
+% \begin{enumerate}
+% \item \(a\in J_\ell(R)\).
+% \item برای هر \(r\in R\)، عنصر \(1-ra\) وارون چپ دارد.
+% \item برای هر \(R\)-مدول چپ سادهٔ \(M\)، \(aM=0\).
+% \end{enumerate}
+% \end{theorem}
+% \textbf{\((1)\Rightarrow(2)\).} اگر \(1-ra\) وارون چپ نداشته باشد، در ایده‌آل چپ ماکسیمالی مانند \(I\) قرار می‌گیرد.
+% اما \(a\in J_\ell(R)\subseteq I\)؛ پس
+% \[
+%  (1-ra)+ra=1\in I,
+% \]
+% که تناقض است.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 8 | item: remaining implications
+% \begin{frame}[t]{وارون چپ و عمل روی مدول ساده}
+% \label{lec15:left-inverse-proof}
+% \textbf{\((2)\Rightarrow(3)\).} اگر \(aM\ne0\)، عنصری \(m\in M\) هست که \(am\ne0\).
+% از سادگیِ \(M\)، \(M=R(am)\)؛ پس برای یک \(r\in R\)،
+% \[
+%  m=ram\quad\Longrightarrow\quad(1-ra)m=0.
+% \]
+% چون \(1-ra\) وارون چپ دارد، \(m=0\)، خلاف \(am\ne0\).
+% \medskip
+% 
+% \textbf{\((3)\Rightarrow(1)\).} برای هر مدول سادهٔ \(M\)،
+% \[
+%  aM=0\quad\Longrightarrow\quad a\in\operatorname{Ann}_R(M).
+% \]
+% در نتیجه
+% \[
+%  a\in\bigcap_{\substack{M\\\text{ساده}}}\operatorname{Ann}_R(M)=J_\ell(R).
+% \]
+% \textbf{یادآوری پایین صفحه:} حکم متناظر برای مدول‌های راست و \(J_r(R)\)، با وارون راستِ \(1-ar\)، نیز صحیح است.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 9 | item: two-sided unit characterization
+% \begin{frame}[t]{توصیف رادیکال با عناصر وارون‌پذیر}
+% \label{lec15:unit-criterion}
+% \begin{theorem}
+% برای \(a\in R\)،
+% شرطِ \(a\in J_\ell(R)\) معادل است با این‌که برای هر \(r_1,r_2\in R\)، عنصر
+% \[1-r_1ar_2\]
+% وارون‌پذیر باشد.
+% \end{theorem}
+% \textbf{جهت بازگشت.} با قرار دادن \(r_2=1\)، معیار قبلی نتیجه می‌دهد.
+% \medskip
+% 
+% \textbf{جهت رفت.} چون \(J_\ell(R)\) دوطرفه است، \(ar_2\in J_\ell(R)\)؛ پس
+% \[
+%  \exists t\in R:\ t(1-r_1ar_2)=1.
+% \]
+% بنابراین
+% \[
+%  t=1+(tr_1)(ar_2).
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 9-10 | item: completion of unit proof and equality of radicals
+% \begin{frame}[t]{برابری رادیکال‌های چپ و راست}
+% \label{lec15:left-right-equality}
+% چون \(ar_2\in J_\ell(R)\)، عنصر \(t=1+(tr_1)(ar_2)\) نیز وارون چپ دارد.
+% با استفاده از \(t(1-r_1ar_2)=1\)، نتیجه می‌شود \(1-r_1ar_2\) وارون‌پذیر است.
+% \begin{corollary}
+% \[
+%  J_\ell(R)=J_r(R).
+% \]
+% \end{corollary}
+% \textbf{اثبات.} معیارِ وارون‌پذیریِ \(1-r_1ar_2\) نسبت به چپ و راست متقارن است؛ پس برای هر دو رادیکال یکسان است.
+% \medskip
+% 
+% از این پس این ایده‌آل را با \(J(R)\) نشان می‌دهیم و \textbf{رادیکال جیکوبسنِ \(R\)} می‌نامیم؛ نماد \(\operatorname{rad}(R)\) نیز به کار می‌رود.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 10 | item: nil and nilpotent ideals and ideal powers
+% \begin{frame}[t]{ایده‌آل پوچ و ایده‌آل پوچ‌توان}
+% \label{lec15:nil-definitions}
+% \begin{definition}
+% ایده‌آل \(I\) از \(R\) را \textbf{پوچ} می‌گوییم هرگاه هر عنصر آن پوچ‌توان باشد:
+% \[
+%  \forall a\in I\ \exists n\in\mathbb N:\ a^n=0.
+% \]
+% \(I\) را \textbf{پوچ‌توان} می‌گوییم هرگاه برای یک \(n\)، \(I^n=0\).
+% \end{definition}
+% \textbf{یادآوری.}
+% \[
+%  I^2=\langle ab\mid a,b\in I\rangle
+%  =\left\{\sum_{\text{متناهی}}a_ib_i\mid a_i,b_i\in I\right\}.
+% \]
+% شرط \(I^n=0\) یعنی هر حاصل‌ضربِ \(n\) عنصر از \(I\) صفر باشد.
+% \begin{remark}
+% هر ایده‌آل پوچ‌توان، پوچ است؛ عکس آن در حالت کلی صحیح نیست.
+% \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 10-11 | item: nil but not nilpotent example
+% \begin{frame}[t]{ایده‌آلی پوچ که پوچ‌توان نیست}
+% \label{lec15:nil-not-nilpotent}
+% \begin{example}
+% قرار دهید
+% \[
+%  A=\mathbb Z[x_1,x_2,x_3,\ldots],\qquad
+%  I=\langle x_1^2,x_2^3,x_3^4,\ldots\rangle,\qquad R=A/I,
+% \]
+% و در \(R\)، ایده‌آل زیر را در نظر بگیرید:
+% \[
+%  J=\langle x_1+I,x_2+I,x_3+I,\ldots\rangle.
+% \]
+% نمایندهٔ هر عنصرِ \(J\)، چندجمله‌ای با متناهی متغیر است و توانی از این نماینده در \(I\) قرار می‌گیرد؛ پس \(J\) پوچ است.
+% \medskip
+% 
+% اما \(J\) پوچ‌توان نیست؛ یعنی هیچ \(n\)ای وجود ندارد که \(J^n=0\).
+% \end{example}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 11 | item: nil one-sided ideals lie in the radical
+% \begin{frame}[t]{ایده‌آل‌های پوچ در رادیکال قرار دارند}
+% \label{lec15:nil-contained-radical}
+% \begin{theorem}
+% هر ایده‌آل چپ یا راستِ پوچِ \(R\)، در \(J(R)\) قرار دارد.
+% \end{theorem}
+% \textbf{اثبات برای ایده‌آل چپ.} اگر \(a\in I\) و \(r\in R\)، آنگاه \(ra\in I\)؛ پس برای یک \(n\)، \((ra)^n=0\). بنابراین
+% \[
+%  1=1-(ra)^n
+%  =\bigl(1+ra+(ra)^2+\cdots+(ra)^{n-1}\bigr)(1-ra).
+% \]
+% پس \(1-ra\) وارون چپ دارد و از معیار قبل، \(a\in J(R)\).
+% \medskip
+% 
+% حکم ایده‌آل راست به طور متناظر از معیار راست و برابری دو رادیکال به دست می‌آید.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 11-12 | item: nilpotence of radical in a left artinian ring, stabilization and Sigma
+% \begin{frame}[t]{پوچ‌توان بودن رادیکال در حلقهٔ آرتینی چپ}
+% \label{lec15:artinian-radical-nilpotent}
+% \begin{theorem}
+% اگر \(R\) آرتینی چپ باشد، \(J(R)\) پوچ‌توان است.
+% \end{theorem}
+% \textbf{اثبات.} به اختصار \(J=J(R)\) بگذارید. از زنجیر نزولی
+% \[
+%  J\supseteq J^2\supseteq J^3\supseteq\cdots
+% \]
+% و آرتینی بودن، برای یک \(k\)،
+% \[
+%  J^k=J^{k+1}=J^{k+2}=\cdots.
+% \]
+% ادعا می‌کنیم \(J^k=0\). خلاف آن را فرض کنید و مجموعهٔ زیر را در نظر بگیرید:
+% \[
+%  \Sigma=\{I\mid I\text{ ایده‌آل چپِ }R,\ J^kI\ne0\}.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: minimal ideal in the nilpotence proof
+% \begin{frame}[t]{انتخاب یک ایده‌آل چپ مینیمال}
+% \label{lec15:radical-minimal-ideal}
+% چون \(J^kJ=J^{k+1}=J^k\ne0\)، داریم \(J\in\Sigma\)؛ پس \(\Sigma\ne\varnothing\).
+% از آرتینی بودن، \(\Sigma\) عضوی مینیمال مانند \(I_0\) دارد.
+% \medskip
+% 
+% چون \(J^kI_0\ne0\)، عنصری \(a_0\in I_0\) وجود دارد که
+% \[
+%  J^ka_0\ne0.
+% \]
+% از طرفی \(Ja_0\subseteq I_0\) و
+% \[
+%  J^k(Ja_0)=J^{k+1}a_0=J^ka_0\ne0.
+% \]
+% بنابراین \(Ja_0\in\Sigma\) و از مینیمال بودنِ \(I_0\)،
+% \[
+%  Ja_0=I_0.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 12 | item: contradiction and nil ideals corollary
+% \begin{frame}[t]{پایان اثبات پوچ‌توان بودن رادیکال}
+% \label{lec15:radical-nilpotent-conclusion}
+% چون \(a_0\in I_0=Ja_0\)، عنصری \(t\in J\) وجود دارد که
+% \[
+%  ta_0=a_0\quad\Longrightarrow\quad(1-t)a_0=0.
+% \]
+% از \(t\in J(R)\)، عنصر \(1-t\) وارون‌پذیر است؛ پس \(a_0=0\)، خلاف \(J^ka_0\ne0\).
+% بنابراین \(J^k=0\). \hfill\(\qed\)
+% \begin{corollary}
+% در هر حلقهٔ آرتینی چپ، هر ایده‌آل چپِ پوچ، پوچ‌توان است.
+% \end{corollary}
+% \textbf{دلیل.} اگر \(I\) پوچ باشد، \(I\subseteq J(R)\)؛ چون \(J(R)\) پوچ‌توان است، \(I\) نیز پوچ‌توان است. \alert{چرا؟}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: general Hopkins-Levitzki theorem statement
+% % Parallel source: sources/lectures/15 Jacobson Radical_241111_015647.pdf (unresolved-b) | PDF page: 13 | item: statement only, no proof
+% \begin{frame}[t]{قضیهٔ هاپکینز--لویتسکی}
+% \label{lec15:hopkins-levitzki}
+% \begin{theorem}
+% فرض کنید \(J(R)\) پوچ‌توان و \(R/J(R)\) نیمه‌ساده باشد. برای یک \(R\)-مدول چپ \(M\)، موارد زیر معادل‌اند:
+% \begin{enumerate}
+% \item \(M\) نوتری است.
+% \item \(M\) آرتینی است.
+% \item \(M\) طول متناهی دارد.
+% \end{enumerate}
+% \end{theorem}
+% \textbf{آغاز اثبات.} قبلاً دیده‌ایم که طول متناهی، نوتری و آرتینی بودن را نتیجه می‌دهد؛ پس کافی است هر یک از \((1)\) و \((2)\) را به \((3)\) برسانیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 13 | item: radical filtration and quotient action
+% \begin{frame}[t]{فیلتراسیونِ مدول با توان‌های رادیکال}
+% \label{lec15:radical-filtration}
+% به اختصار \(J=J(R)\) بگذارید و \(n\) را چنان بگیرید که \(J^n=0\). آنگاه
+% \[
+%  M\supseteq JM\supseteq J^2M\supseteq\cdots\supseteq J^nM=0.
+% \]
+% \textbf{یادآوری جزوه.} اگر \(I\subseteq\operatorname{Ann}_R(N)\)، مدول \(N\) یک \(R/I\)-مدول نیز هست.
+% \medskip
+% 
+% برای هر \(0\leq k<n\)، قرار دهید
+% \[
+%  N_k=J^kM/J^{k+1}M.
+% \]
+% چون \(J(J^kM)=J^{k+1}M\)، داریم \(JN_k=0\)؛ پس \(N_k\) یک \(R/J\)-مدول است.
+% زیرمدول‌های آن بر \(R\) و بر \(R/J\) یکسان‌اند.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 13-14 | item: semisimple factors and finite direct sum under the noetherian hypothesis
+% \begin{frame}[t]{عامل‌های نیمه‌سادهٔ فیلتراسیون}
+% \label{lec15:filtration-factors}
+% چون \(R/J\) نیمه‌ساده است، هر \(N_k\) نیز به عنوان \(R/J\)-مدول نیمه‌ساده است؛ بنابراین
+% \[
+%  N_k=\bigoplus_{s\in S}N_s,
+% \]
+% که \(N_s\)ها مدول‌های سادهٔ ناصفرند.
+% \medskip
+% 
+% اگر \(M\) نوتری باشد، زیرمدول \(J^kM\) و خارج‌قسمت \(N_k\) نوتری‌اند.
+% پس در تجزیهٔ بالا، \(S\) متناهی است:
+% \[
+%  |S|<\infty.
+% \]
+% در نتیجه \(N_k\) دارای سری ترکیبی و طول متناهی است.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 14 | item: lifting composition series and analogous artinian argument
+% % AMBIGUITY[L15-Q02]: source writes 0=J^kM/J^{k+1}M and lower quotient M_t/J^kM. Both exponents are provisionally normalized to k+1; see question evidence.
+% \begin{frame}[t]{از سری عامل‌ها به طول متناهی مدول}
+% \label{lec15:lift-composition-series}
+% \alert{خوانش موقتِ توان‌ها در دو فرمولِ جزوه: \lr{L15-Q02}.}
+% \medskip
+% 
+% سری ترکیبیِ \(N_k\) را به صورت زیر می‌نویسیم:
+% \[
+%  0=\frac{J^{k+1}M}{J^{k+1}M}
+%  \subseteq\frac{M_1}{J^{k+1}M}\subseteq\cdots
+%  \subseteq\frac{J^kM}{J^{k+1}M}.
+% \]
+% از قضیهٔ سوم همریختی، عامل‌های آن به شکل
+% \[
+%  \frac{M_{t+1}/J^{k+1}M}{M_t/J^{k+1}M}
+%  \cong M_{t+1}/M_t
+% \]
+% ساده‌اند. با انجام این کار برای هر \(k\)، یک سری ترکیبی برای \(M\) به دست می‌آید؛ پس \(M\) طول متناهی دارد.
+% \medskip
+% 
+% با استدلال مشابه برای \(M\) آرتینی نیز همین نتیجه به دست می‌آید. \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 14-15 | item: Hopkins theorem for rings and proof
+% \begin{frame}[t]{قضیهٔ هاپکینز برای حلقه‌ها}
+% \label{lec15:artinian-implies-noetherian}
+% \begin{theorem}[هاپکینز، \lr{1939}]
+% هر حلقهٔ آرتینی چپ، نوتری چپ است.
+% \end{theorem}
+% \textbf{اثبات.} اگر \(R\) آرتینی چپ باشد، \(J(R)\) پوچ‌توان است. همچنین
+% \[
+%  J\bigl(R/J(R)\bigr)=0
+% \]
+% و \(R/J(R)\) آرتینی چپ است؛ بنابراین \(R/J(R)\) نیمه‌ساده است.
+% \medskip
+% 
+% پس هر دو فرض قضیهٔ قبل برقرارند. آن را برای \(M={}_RR\) به کار می‌بریم؛ چون این مدول آرتینی است، نوتری نیز خواهد بود.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 15 | item: finitely generated modules over a left artinian ring
+% \begin{frame}[t]{مدول‌های با تولید متناهی روی حلقهٔ آرتینی}
+% \label{lec15:fg-modules-artinian}
+% \begin{corollary}
+% اگر \(R\) آرتینی چپ باشد، هر \(R\)-مدول چپِ با تولید متناهی، هم نوتری و هم آرتینی است.
+% \end{corollary}
+% \textbf{اثبات.} اگر \(M=\sum_{i=1}^{n}Rx_i\)، هر \(Rx_i\) به عنوان \(R\)-مدول، خارج‌قسمتی از \(R\) است:
+% \[
+%  Rx_i\cong R/\operatorname{Ann}_R(x_i).
+% \]
+% \alert{چرا؟}
+% پس هر \(Rx_i\) آرتینی و در نتیجه جمع متناهی آن‌ها، یعنی \(M\)، آرتینی است.
+% از قضیهٔ هاپکینز--لویتسکی، \(M\) نوتری نیز هست.
+% \begin{corollary}
+% هر حلقهٔ جابجایی و یکدارِ آرتینی، نوتری است.
+% \end{corollary}
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF pages: 15-16 | item: nonunital zero-product Prüfer ring counterexample
+% \begin{frame}[t]{ضرورتِ فرض یکدار بودن}
+% \label{lec15:nonunital-counterexample}
+% \begin{remark}
+% اگر حلقه یکدار نباشد، لزوماً آرتینی بودن، نوتری بودن را نتیجه نمی‌دهد.
+% \end{remark}
+% \textbf{مثال جزوه.} گروه \(\mathbb Z_{p^\infty}\) را با جمع گروهی و ضرب صفر در نظر بگیرید:
+% \[
+%  xy=0\qquad(x,y\in\mathbb Z_{p^\infty}).
+% \]
+% این یک حلقهٔ جابجایی است که آرتینی است، اما نوتری نیست.
+% \end{frame}
+% 
+% % Source: sources/lectures/15 Jacobson Radical.pdf (unresolved-a) | PDF page: 16 | item: semisimplicity in absence of nonzero nilpotent two-sided ideals
+% \begin{frame}[t]{نیمه‌سادگی و ایده‌آل‌های دوطرفهٔ پوچ‌توان}
+% \label{lec15:no-nilpotent-ideals}
+% \begin{remark}
+% اگر \(R\) آرتینی چپ باشد و هیچ ایده‌آل دوطرفهٔ ناصفر و پوچ‌توانی نداشته باشد، آنگاه \(R\) نیمه‌ساده است.
+% \end{remark}
+% \textbf{دلیل.} چون \(R\) آرتینی چپ است، \(J(R)\) یک ایده‌آل دوطرفهٔ پوچ‌توان است.
+% از فرض،
+% \[
+%  J(R)=0.
+% \]
+% در نتیجه از آرتینی بودنِ چپ و صفر بودن رادیکال، \(R\) نیمه‌ساده است.
+% \end{frame}
