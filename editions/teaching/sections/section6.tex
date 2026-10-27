@@ -1,323 +1,731 @@
 \section{مدول‌های ساده و نیمه‌ساده}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1 | item: complemented submodules and quotients; start of proof
-\begin{frame}[t]{مکمل‌پذیری زیرمدول و خارج‌قسمت}
-    \label{lec06:complemented-submodule-quotient}
-    \begin{theorem}
-        فرض کنید \(M\) یک \(R\)-مدول مکمل‌پذیر و \(N\leqslant M\) باشد.
-        در این صورت \(N\) و \(M/N\) هر دو مکمل‌پذیرند.
-    \end{theorem}
-    \textbf{اثبات برای زیرمدول.}
-    زیرمدول دلخواه \(K\leqslant N\) را در نظر بگیرید.
-    چون \(K\leqslant M\) و \(M\) مکمل‌پذیر است، زیرمدول \(L\leqslant M\) وجود دارد که
-    \[
-        M=K\oplus L.
-    \]
-    در نتیجه
-    \[
-        N=N\cap M=N\cap(K\oplus L).
-    \]
-    ادعا می‌کنیم
-    \[
-        N\cap(K\oplus L)=(N\cap K)\oplus(N\cap L).
-    \]
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1 | item: prerequisite recall for complemented-submodule theorem
+% Editorial: L06-E01 (declare unital left convention and precise definitions from lecture 05).
+\begin{frame}{یادآوری: مکمل‌پذیر و ساده}
+\label{lec06:prerequisites}
+در این جلسه، $R$ حلقه‌ای یکدار و مدول‌ها \textbf{چپ و یکانی} هستند.
+جابجایی حلقه فرض نیست.
+\begin{definition}[یادآوری جلسهٔ قبل]
+زیرمدول $K\leq M$ مکمل دارد اگر زیرمدولی $L$ باشد که
+\[
+M=K\oplus L\qquad(M=K+L,\ K\cap L=0).
+\]
+مدول $M$ مکمل‌پذیر است اگر \textbf{هر} زیرمدولش مکمل داشته باشد.
+مدول ساده، مدولی \textbf{ناصفر} با تنها زیرمدول‌های $0$ و خودش است.
+\end{definition}
+مدول ساده مکمل‌پذیر است: مکمل $0$ خودش و مکمل خودش $0$ است.
+مدول صفر نیز مکمل‌پذیر است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1 | item: first inclusion in the intersection identity
-\begin{frame}[t]{اشتراک با جمع مستقیم؛ یک شمول}
-    \label{lec06:intersection-forward}
-    فرض کنید
-    \[
-        x\in(N\cap K)\oplus(N\cap L).
-    \]
-    پس
-    \[
-        x=x_1+x_2,\qquad x_1\in N\cap K,\quad x_2\in N\cap L.
-    \]
-    بنابراین
-    \[
-        x_1,x_2\in N\quad\Longrightarrow\quad x\in N,
-    \]
-    و از طرف دیگر
-    \[
-        x_1\in K,\quad x_2\in L\quad\Longrightarrow\quad x\in K\oplus L.
-    \]
-    پس
-    \[
-        x\in N\cap(K\oplus L).
-    \]
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1-2 | item: complemented submodules and the intersection proof
+% Editorial: L06-E02 (containment K≤N is essential; complete both inclusions and directness).
+\begin{frame}{زیرمدول یک مدول مکمل‌پذیر، مکمل‌پذیر است}
+\label{lec06:complemented-submodule-quotient}
+\label{lec06:intersection-forward}
+\label{lec06:intersection-reverse}
+\begin{theorem}
+اگر $M$ مکمل‌پذیر و $N\leq M$، آنگاه $N$ و $M/N$ مکمل‌پذیرند.
+\end{theorem}
+\textbf{بخش اول.} برای $K\leq N$، مکمل $L$ را در $M$ انتخاب کنید: $M=K\oplus L$.
+ادعا می‌کنیم
+\[
+N=K\oplus(N\cap L).
+\]
+هر $k+\ell$ با $k\in K$ و $\ell\in N\cap L$ در $N$ است.
+برعکس، برای $x\in N$، تجزیهٔ $x=k+\ell$ در $M$ می‌دهد
+\[
+k\in K\subseteq N,\qquad \ell=x-k\in N\cap L.
+\]
+همچنین $K\cap(N\cap L)\subseteq K\cap L=0$؛ پس جمع مستقیم است.
+\begin{block}{نکتهٔ کلیدی}
+این استدلال از $K\subseteq N$ استفاده می‌کند؛ اشتراک در حالت دلخواه روی جمع مستقیم توزیع نمی‌شود.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 1-2 | item: reverse inclusion and complement inside N
-\begin{frame}[t]{اشتراک با جمع مستقیم؛ شمول معکوس}
-    \label{lec06:intersection-reverse}
-    برعکس، اگر \(x\in N\cap(K\oplus L)\)، آنگاه
-    \[
-        x\in N,\qquad x=k+\ell,\qquad k\in K,\quad\ell\in L.
-    \]
-    چون \(K\leqslant N\)، داریم
-    \[
-        k\in N\cap K=K,\qquad \ell=x-k\in N\cap L.
-    \]
-    پس \(x\in(N\cap K)\oplus(N\cap L)\) و دو مجموعه برابرند.
-    در نتیجه
-    \[
-        N=(K\cap N)\oplus(L\cap N)=K\oplus(L\cap N).
-    \]
-    بنابراین \(K\) در \(N\) مکمل دارد و \(N\) مکمل‌پذیر است.
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 2 | item: quotient projection and complementability
+% Editorial: L06-E03 (linearity, quotient and invariance under isomorphism explicit).
+\begin{frame}{خارج‌قسمت: یکریخت با یک مکمل}
+\label{lec06:complemented-quotient}
+چون $M$ مکمل‌پذیر است، $M=N\oplus N'$ را انتخاب کنید.
+تصویر روی مکمل را تعریف می‌کنیم:
+\[
+p:M\to N',\qquad p(n+n')=n'.
+\]
+یکتایی مؤلفه‌ها آن را خوش‌تعریف و عملیات مؤلفه‌ای آن را خطی می‌کند؛
+$p$ پوشاست و $\ker p=N$.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1) {$M=N\oplus N'$};
+\node (b) at (5,1) {$N'$};
+\node (c) at (0,-.6) {$M/N$};
+\draw[->>] (a) -- node[above] {$p$} (b);
+\draw[->>] (a) -- node[left] {$q$} (c);
+\draw[->] (c) -- node[below right] {$\bar p\;\cong$} (b);
+\end{tikzpicture}
+\end{LTR}
+$N'$ به بخش اول مکمل‌پذیر است. این خاصیت تحت یکریختی حفظ می‌شود:
+تصویر و تصویر معکوس یک تجزیهٔ مستقیم، باز تجزیهٔ مستقیم‌اند.
+پس $M/N$ مکمل‌پذیر است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 2 | item: quotient proof using projection onto a complement
-\begin{frame}[t]{مکمل‌پذیری خارج‌قسمت}
-    \label{lec06:complemented-quotient}
-    چون \(M\) مکمل‌پذیر است، زیرمدول \(N'\leqslant M\) وجود دارد که
-    \[
-        M=N\oplus N'.
-    \]
-    تعریف می‌کنیم
-    \[
-        \varphi:M\longrightarrow N',\qquad m=n+n'\longmapsto n'.
-    \]
-    این نگاشت یک \(R\)-همریختی پوشاست و \(\ker\varphi=N\). پس
-    \[
-        M/N\modulecong N'.
-    \]
-    بنا بر بخش نخست اثبات، \(N'\) مکمل‌پذیر است؛ بنابراین \(M/N\) نیز مکمل‌پذیر است.
-    \hfill\(\qed\)
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 2-3 | item: converse question and dual-number example
+% Editorial: L06-E04; resolves L06-Q01 by choosing a field and proving all claims.
+\begin{frame}{عکس حکم درست نیست: دو لایهٔ ساده}
+\label{lec06:extension-counterexample}
+\label{lec06:extension-counterexample-pending}
+آیا مکمل‌پذیری $N$ و $M/N$، مکمل‌پذیری $M$ را نتیجه می‌دهد؟
+\begin{example}
+$F$ را یک میدان بگیرید و بنویسید
+\[
+S=F[x]/(x^2),\qquad \varepsilon=x+(x^2),\quad\varepsilon^2=0.
+\]
+هر عنصر $S$ یکتا به‌شکل $a+b\varepsilon$ با $a,b\in F$ نوشته می‌شود.
+مدول محیط ${}_SS$ و زیرمدول $N=S\varepsilon=F\varepsilon$ را در نظر بگیرید.
+\[
+S/N\cong F,\qquad N\cong F
+\]
+به‌عنوان $S$-مدول، با عمل $(a+b\varepsilon)c=ac$ روی $F$.
+نگاشت‌های $a+b\varepsilon+N\mapsto a$ و $c\varepsilon\mapsto c$ این یکریختی‌ها را می‌دهند.
+\end{example}
+هر زیرمدول ناصفر این $F$-مدول یک‌بعدی، با عمل ثابت‌های $F$ تمام آن را تولید می‌کند؛
+پس $N$ و $S/N$ ساده و مکمل‌پذیرند.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 2-3 | item: converse question and red counterexample
-% AMBIGUITY[L06-Q01]: primary, PDF page 3; coefficient ring R is unspecified. Do not settle the simplicity assertions before the user's answer.
-\begin{frame}[t]{آیا مکمل‌پذیری به مدول اصلی منتقل می‌شود؟}
-    \label{lec06:extension-counterexample-pending}
-    \begin{question}
-        اگر \(N\) و \(M/N\) مکمل‌پذیر باشند، آیا \(M\) نیز مکمل‌پذیر است؟
-        اثبات کنید یا مثال نقض بیاورید.
-    \end{question}
-    \begin{block}{مثالِ متن؛ در انتظار روشن شدن فرض \(R\)}
-        در یادداشت، حلقهٔ زیر در نظر گرفته شده است:
-        \[
-            S=\frac{R[x]}{\langle x^2\rangle}.
-        \]
-        سپس آمده است که \(S/\langle x\rangle\) و \(\langle x\rangle\) دو
-        \(S\)-مدول ساده‌اند، ولی \(S\) نیمه‌ساده نیست و \(\langle x\rangle\)
-        تنها زیرمدول ماکسیمال آن است.
-    \end{block}
-    \alert{ابهام \lr{L06-Q01}: فرض حلقهٔ ضرایب مشخص نیست؛ این مثال هنوز تأیید نشده است.}
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 3 | item: nonsimple regular module, unique maximal and nonsemisimplicity
+% Editorial: L06-E04 (prove nonsplitting and unique maximal submodule; semisimple terminology deferred until defined).
+\begin{frame}{اما زیرمدول $(\varepsilon)$ در $S$ مکمل ندارد}
+\label{lec06:extension-does-not-split}
+اگر $S=N\oplus L$، بنویسید $1=n+\ell$ با $n\in N$ و $\ell\in L$.
+چون $\varepsilon n=0$،
+\[
+0\ne\varepsilon=\varepsilon\cdot1
+=\varepsilon n+\varepsilon\ell=\varepsilon\ell\in N\cap L=0,
+\]
+تناقض. بنابراین ${}_SS$ مکمل‌پذیر نیست.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,0) {$N=F\varepsilon$};
+\node (b) at (3,0) {$S$};
+\node (c) at (6,0) {$S/N\cong F$};
+\draw[->] (a) -- node[above] {$\iota$} (b);
+\draw[->>] (b) -- node[above] {$q$} (c);
+\node at (0,-.7) {$\text{simple}$};
+\node at (6,-.7) {$\text{simple}$};
+\end{tikzpicture}
+\end{LTR}
+همچنین $a+b\varepsilon$ برای $a\ne0$ وارون $a^{-1}-a^{-2}b\varepsilon$ دارد.
+پس هر ایده‌آل سره در $N$ است؛ و چون $S/N\cong F$،
+$N$ تنها زیرمدول ماکسیمال ${}_SS$ است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: existence of a simple submodule; reduction to a cyclic module
-\begin{frame}[t]{وجود زیرمدول ساده؛ کاهش به حالت دوری}
-    \label{lec06:simple-submodule-cyclic}
-    \begin{theorem}
-        هر مدول مکمل‌پذیر ناصفر شامل یک زیرمدول ساده است.
-    \end{theorem}
-    \textbf{اثبات.}
-    کافی است حکم را برای مدول‌های دوری ثابت کنیم؛ زیرا
-    \[
-        0\neq a\in M\quad\Longrightarrow\quad 0\neq Ra\leqslant M,
-    \]
-    و \(Ra\) نیز مکمل‌پذیر است. همچنین
-    \[
-        Ra\modulecong\frac{R}{\operatorname{Ann}_R(a)}=\frac{R}{I},
-    \]
-    که \(I\) یک ایده‌آل چپ \(R\) است.
-    از این پس در اثبات فرض می‌کنیم \(M=Ra\).
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: simple submodule existence and cyclic reduction
+% Editorial: L06-E05 (nonzero and left ideal hypotheses explicit).
+\begin{frame}{هر مدول مکمل‌پذیر ناصفر، زیرمدول ساده دارد}
+\label{lec06:simple-submodule-cyclic}
+\begin{theorem}
+اگر $M\ne0$ مکمل‌پذیر باشد، زیرمدول ساده‌ای در $M$ وجود دارد.
+\end{theorem}
+\textbf{کاهش به مدول دوری.} یک $0\ne a\in M$ انتخاب کنید.
+از یکانی‌بودن، $a=1_Ra\in Ra$؛ پس
+\[
+0\ne C:=Ra\leq M.
+\]
+مدول $C$ به قضیهٔ نخست مکمل‌پذیر است. از ساختار مدول دوری در جلسهٔ ۴،
+\[
+C\cong R/I,\qquad I=\operatorname{Ann}_R(a)\subsetneq R.
+\]
+$I$ ایده‌آل \textbf{چپ} است؛ $R/I$ در اینجا مدول خارج‌قسمتی است، نه لزوماً حلقه.
 \end{frame}
 
 % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: maximal left ideal and simple complement
-\begin{frame}[t]{وجود زیرمدول ساده؛ مکمل یک زیرمدول ماکسیمال}
-    \label{lec06:simple-submodule-complement}
-    بنا بر بحث‌های قبل، ایده‌آل چپ ماکسیمال \(J\) از \(R\) وجود دارد که
-    \[
-        I\subseteq J\lneq R.
-    \]
-    پس \(J/I\) یک زیرمدول ماکسیمال \(R/I\) است.
-    از طریق یکریختی \(M\modulecong R/I\)، زیرمدول متناظر آن را \(N\) بنامید.
-
-    چون \(M\) مکمل‌پذیر است، زیرمدول \(N'\leqslant M\) وجود دارد که
-    \[
-        M=N\oplus N'.
-    \]
-    بنابراین
-    \[
-        M/N\modulecong N'.
-    \]
-    از ماکسیمال بودن \(N\)، مدول \(M/N\) ساده است؛ پس \(N'\) ساده است.
-    \hfill\(\qed\)
+% Editorial: L06-E05 (uses lec05:maximal-existence and lec05:maximal-quotient-simple).
+\begin{frame}{مکمل یک زیرمدول ماکسیمال، ساده است}
+\label{lec06:simple-submodule-complement}
+به قضیهٔ وجود ماکسیمال جلسهٔ قبل، ایده‌آلی چپ $J$ وجود دارد که
+\[
+I\subseteq J\subsetneq R,\qquad J\text{ ماکسیمال چپ است}.
+\]
+در $R/I$، زیرمدول $J/I$ ماکسیمال است؛ زیرا نگاشت
+\[
+R/I\longrightarrow R/J,\qquad r+I\longmapsto r+J
+\]
+پوشا با هستهٔ $J/I$ و خارج‌قسمت ساده است.
+زیرمدول متناظر $J/I$ در $C$ را $K$ بنامید و مکملش را انتخاب کنید:
+\[
+C=K\oplus P,\qquad P\cong C/K\cong R/J.
+\]
+پس $P$ ناصفر و ساده است و $P\leq C\leq M$؛ حکم ثابت شد.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: submodule decomposition statement and first proof line
-% AMBIGUITY[L06-Q02]: primary, PDF page 4 states equality; page 5 proves isomorphism. Literal statement below is unresolved, not an endorsed theorem.
-\begin{frame}[t]{زیرمدولِ مجموع مدول‌های ساده؛ صورتِ در دست بررسی}
-    \label{lec06:submodule-decomposition-pending}
-    فرض کنید \(M\) یک \(R\)-مدول باشد و
-    \[
-        M=\sum_{i\in I}M_i,
-    \]
-    که \(M_i\)ها زیرمدول‌های سادهٔ \(M\) هستند و \(N\leqslant M\).
-    \begin{block}{صورتِ نوشته‌شده در یادداشت}
-        زیرمجموعه‌ای مانند \(J\subseteq I\) وجود دارد که
-        \[
-            N=\bigoplus_{j\in J}M_j.
-        \]
-    \end{block}
-    \alert{ابهام \lr{L06-Q02}: اثبات صفحهٔ بعد یکریختی را نتیجه می‌دهد؛ برابریِ بالا هنوز تأیید نشده است.}
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 bottom, 5 | item: submodule decomposition theorem
+% Editorial: L06-E06; resolves L06-Q02 by isomorphism and a diagonal counterexample.
+\begin{frame}{زیرمدول یک مجموع ساده: یکریختی با زیرخانواده}
+\label{lec06:submodule-decomposition}
+\label{lec06:submodule-decomposition-pending}
+\begin{theorem}
+اگر $M=\sum_{i\in I}M_i$ و $M_i$ها زیرمدول‌های ساده باشند، برای هر $N\leq M$
+زیرمجموعه‌ای $J\subseteq I$ وجود دارد که
+\[
+N\modulecong\bigoplus_{j\in J}M_j.
+\]
+\end{theorem}
+\begin{example}[چرا برابری نمی‌نویسیم؟]
+در $F^2=Fe_1\oplus Fe_2$، خط قطری $N=F(e_1+e_2)$ یک زیرمدول ساده است.
+اما $N$ برابر هیچ جمعی از زیرخانوادهٔ $\{Fe_1,Fe_2\}$ نیست:
+آن جمع‌ها فقط $0$، دو محور و کل $F^2$ هستند.
+بااین‌حال $N\cong Fe_1$.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 4-5 | item: proof using two complements and quotient isomorphisms
-% AMBIGUITY[L06-Q02]: preserve the proof's isomorphism conclusion while statement correction is pending.
-\begin{frame}[t]{تجزیهٔ زیرمدول؛ یکریختیِ حاصل از اثبات}
-    \label{lec06:submodule-decomposition-proof}
-    بنا بر بحث قبل، \(J_0\subseteq I\) وجود دارد که
-    \[
-        M=\bigoplus_{i\in J_0}M_i.
-    \]
-    همچنین برای \(N\leqslant M\)، زیرمجموعهٔ \(J_1\subseteq J_0\) وجود دارد که
-    \[
-        M=N\oplus\left(\bigoplus_{i\in J_1}M_i\right).
-    \]
-    از طرف دیگر
-    \[
-        M=\left(\bigoplus_{i\in J_1}M_i\right)
-          \oplus\left(\bigoplus_{i\in J_0\setminus J_1}M_i\right).
-    \]
-    مانند بحث قبل، نتیجهٔ اثبات چنین است:
-    \[
-        N\modulecong\frac{M}{\bigoplus_{i\in J_1}M_i}
-          \modulecong\bigoplus_{i\in J_0\setminus J_1}M_i.
-    \]
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4-5 | item: two complementary decompositions
+% Editorial: L06-E07 (explicit prior theorem and finite support; no circular use of semisimple equivalence).
+\begin{frame}{اثبات تجزیه: دو مکمل برای یک زیرمدول}
+\label{lec06:submodule-decomposition-proof}
+از قضیهٔ مجموع مدول‌های ساده در جلسهٔ قبل، زیرمجموعه‌ای $J_0\subseteq I$ داریم که
+\[
+M=\bigoplus_{i\in J_0}M_i.
+\]
+همان قضیه، برای زیرمدول $N$، یک زیرمجموعهٔ $J_1\subseteq J_0$ می‌دهد که
+\[
+M=N\oplus C,\qquad C=\bigoplus_{i\in J_1}M_i.
+\]
+با تفکیک اندیس‌ها در تجزیهٔ مستقیم اول،
+\[
+M=B\oplus C,\qquad B=\bigoplus_{i\in J_0\setminus J_1}M_i.
+\]
+تفکیک هر خانوادهٔ با تکیه‌گاه متناهی روی دو مجموعهٔ اندیس،
+این تساوی و مستقیم‌بودن آن را توجیه می‌کند.
+پس $N\cong M/C\cong B$ و می‌توان $J=J_0\setminus J_1$ گرفت.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 5 | item: three equivalent characterizations and references to earlier implications
-\begin{frame}[t]{معیارهای هم‌ارز مکمل‌پذیری}
-    \label{lec06:semisimple-equivalences}
-    \begin{theorem}
-        برای \(R\)-مدول \(M\)، موارد زیر معادل‌اند:
-        \begin{enumerate}
-            \item \(M=\sum_{i\in I}M_i\)، که \(M_i\)ها زیرمدول‌های ساده‌اند.
-            \item \(M=\bigoplus_{i\in J}M_i\)، که \(M_i\)ها زیرمدول‌های ساده‌اند.
-            \item \(M\) مکمل‌پذیر است.
-        \end{enumerate}
-    \end{theorem}
-    \textbf{اثبات.}
-    استلزام‌های
-    \[
-        (1)\Longrightarrow(2),\qquad(2)\Longrightarrow(3)
-    \]
-    در بحث‌های قبل ثابت شده‌اند.
-    استلزام \((3)\Longrightarrow(1)\) را در ادامه نشان می‌دهیم.
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 5 | item: quotient isomorphisms comparing complements
+% Editorial: L06-E07 (editable comparison-of-complements diagram with explicit map).
+\begin{frame}{یکریختی دو مکمل: مقایسه از راه خارج‌قسمت}
+\label{lec06:complement-comparison-map}
+اگر $M=N\oplus C=B\oplus C$ و $q:M\to M/C$ نگاشت طبیعی باشد،
+محدودیت‌های $q_N=q|_N$ و $q_B=q|_B$ هر دو یکریختی‌اند:
+هسته‌هایشان صفر و تصویرشان همهٔ $M/C$ است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (n) at (0,1.2) {$N$};
+\node (b) at (5,1.2) {$B$};
+\node (q) at (2.5,-.7) {$M/C$};
+\draw[->] (n) -- node[above] {$\theta=q_B^{-1}q_N\;\cong$} (b);
+\draw[->] (n) -- node[below left] {$q_N\;\cong$} (q);
+\draw[->] (b) -- node[below right] {$q_B\;\cong$} (q);
+\end{tikzpicture}
+\end{LTR}
+برای $n\in N$، تجزیهٔ یکتای $n=b+c$ می‌دهد $\theta(n)=b$.
+این نگاشت یکریختی است؛ قرار نیست دو زیرمدول $N$ و $B$ یک مجموعه باشند.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: complemented module is the sum of all its simple submodules
-\begin{frame}[t]{مجموع زیرمدول‌های ساده برابر مدول است}
-    \label{lec06:sum-of-all-simple-submodules}
-    فرض کنید \(M\neq0\) مکمل‌پذیر باشد؛ پس دست‌کم یک زیرمدول ساده دارد.
-    تعریف می‌کنیم
-    \[
-        N=\sum_{\substack{P\leqslant M\\P\;\text{ساده}}}P.
-    \]
-    \textbf{ادعا:} \(N=M\).
-    اگر \(N\lneq M\)، چون \(M\) مکمل‌پذیر است، داریم
-    \[
-        M=N\oplus N',\qquad 0\neq N'\leqslant M.
-    \]
-    مدول \(N'\) نیز مکمل‌پذیر است (چرا؟)، پس زیرمدول ساده‌ای مانند \(P'\) دارد.
-    در این صورت
-    \[
-        0\neq P'\leqslant N\cap N'=0,
-    \]
-    که تناقض است. پس \(M=N\).
-    \hfill\(\qed\)
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 5 | item: three equivalent characterizations
+% Editorial: L06-E08 (zero/empty family included).
+\begin{frame}{سه توصیف هم‌ارز یک ساختار}
+\label{lec06:semisimple-equivalences}
+\begin{theorem}
+برای هر مدول چپ یکانی $M$، موارد زیر معادل‌اند:
+\begin{enumerate}
+\item $M$ مجموع خانواده‌ای از زیرمدول‌های ساده است.
+\item $M$ مجموع مستقیم خانواده‌ای از زیرمدول‌های ساده است.
+\item هر زیرمدول $M$ مکمل دارد.
+\end{enumerate}
+\end{theorem}
+خانوادهٔ تهی مجاز است: برای $M=0$، هر دو مجموع، صفرند و تنها زیرمدول نیز مکمل دارد.
+برای $M\ne0$، اثبات را در دو گام بعدی کامل می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: definition of a semisimple module
-\begin{frame}[t]{مدول نیمه‌ساده}
-    \label{lec06:semisimple-module-definition}
-    \begin{definition}
-        \(R\)-مدول \(M\) را \textbf{نیمه‌ساده} یا \textbf{کاملاً تحویل‌پذیر}
-        می‌نامیم هرگاه در یکی از شرایط قضیهٔ قبل صدق کند.
-    \end{definition}
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 5 | item: implications already proved in earlier discussion
+% Editorial: L06-E08 (state exact earlier mechanism rather than unsupported references).
+\begin{frame}{دو استلزام از قضیهٔ جلسهٔ قبل}
+\label{lec06:sum-direct-complemented}
+\textbf{(۱) $\Rightarrow$ (۲).} قضیهٔ جلسهٔ قبل دربارهٔ مجموع ساده‌ها،
+برای زیرمدول $0$، یک زیرخانوادهٔ مستقیم می‌دهد که تمام $M$ را تولید می‌کند.
+
+\medskip
+\textbf{(۲) $\Rightarrow$ (۳).} برای هر $N\leq M=\bigoplus_iM_i$، همان قضیه
+زیرخانواده‌ای را انتخاب می‌کند که
+\[
+M=N\oplus\left(\bigoplus_{j\in J}M_j\right).
+\]
+پس هر زیرمدول $N$ مکمل دارد.
+\begin{block}{دامنهٔ نتیجهٔ قبلی}
+قضیهٔ انتخاب مکمل در جلسهٔ ۵ برای مجموع یک خانوادهٔ دلخواه از ساده‌ها ثابت شد؛
+هیچ فرض متناهی‌بودن و هیچ استفاده‌ای از هم‌ارزیِ در حال اثبات لازم نیست.
+\end{block}
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: every module over a semisimple regular ring; cyclic case
-\begin{frame}[t]{مدول‌ها روی حلقهٔ نیمه‌ساده؛ حالت دوری}
-    \label{lec06:modules-over-semisimple-ring-cyclic}
-    \begin{theorem}
-        فرض کنید حلقهٔ یک‌دار \(R\)، به عنوان \(R\)-مدول، نیمه‌ساده باشد.
-        در این صورت هر \(R\)-مدول نیمه‌ساده است.
-    \end{theorem}
-    \textbf{اثبات در حالت دوری.}
-    اگر \(M=Ra\)، آنگاه برای یک ایده‌آل چپ \(I\) داریم
-    \[
-        M\modulecong R/I.
-    \]
-    چون \(R\) نیمه‌ساده و در نتیجه مکمل‌پذیر است، \(I'\leqslant R\) وجود دارد که
-    \[
-        R=I\oplus I',\qquad R/I\modulecong I'.
-    \]
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: complemented module is sum of all simples
+% Editorial: L06-E09 (resolve essential why-prompt using hereditary theorem).
+\begin{frame}{مکمل‌پذیری: مجموع تمام ساده‌ها، همهٔ مدول است}
+\label{lec06:sum-of-all-simple-submodules}
+\textbf{(۳) $\Rightarrow$ (۱).} فرض کنید $M\ne0$ مکمل‌پذیر باشد. بگذارید
+\[
+A=\sum_{\substack{P\leq M\\P\text{ ساده}}}P.
+\]
+این خانواده ناتهی است، چون هر مدول مکمل‌پذیر ناصفر زیرمدول ساده دارد.
+اگر $A\ne M$، مکمل آن را انتخاب کنید:
+\[
+M=A\oplus L,\qquad L\ne0.
+\]
+به قضیهٔ نخست این جلسه، $L$ نیز مکمل‌پذیر است؛ پس زیرمدول ساده‌ای $P'\leq L$ دارد.
+چون $P'$ یکی از ساده‌های $M$ است، $P'\leq A$ نیز داریم. بنابراین
+\[
+0\ne P'\leq A\cap L=0,
+\]
+تناقض. پس $A=M$ و هم‌ارزی کامل است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: end of cyclic case and general case as a sum of cyclic modules
-\begin{frame}[t]{مدول‌ها روی حلقهٔ نیمه‌ساده؛ حالت کلی}
-    \label{lec06:modules-over-semisimple-ring-general}
-    در حالت دوری، \(M\modulecong I'\) و \(I'\) مکمل‌پذیر است؛
-    بنابراین \(M\) نیمه‌ساده است.
-
-    در حالت کلی
-    \[
-        M=\sum_{a\in M}Ra.
-    \]
-    هر \(Ra\) نیمه‌ساده و در نتیجه مجموعی از زیرمدول‌های ساده است.
-    پس \(\sum_{a\in M}Ra\) نیز مجموعی از زیرمدول‌های ساده است و
-    \[
-        M\quad\text{نیمه‌ساده است.}
-    \]
-    \hfill\(\qed\)
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: semisimple definition; preceding hereditary theorem applied
+% Editorial: L06-E10 (definition after proof, zero and inheritance consequences explicit).
+\begin{frame}{مدول نیمه‌ساده و نتایج بی‌واسطه}
+\label{lec06:semisimple-module-definition}
+\begin{definition}
+مدولی با سه خاصیت هم‌ارز بالا را \textbf{نیمه‌ساده} یا
+\textbf{کاملاً تحویل‌پذیر} می‌نامیم.
+\end{definition}
+\begin{corollary}
+هر زیرمدول و هر خارج‌قسمت یک مدول نیمه‌ساده، نیمه‌ساده است.
+\end{corollary}
+زیرا نیمه‌سادگی همان مکمل‌پذیری است و قضیهٔ آغاز جلسه برای هر دو برقرار است.
+\begin{example}
+مدول صفر نیمه‌ساده است، اما ساده نیست.
+برای میدان $F$، مدول ${}_SS$ با $S=F[x]/(x^2)$ که پیش‌تر دیدیم نیمه‌ساده نیست،
+هرچند $S/(\varepsilon)$ و $(\varepsilon)$ ساده‌اند.
+\end{example}
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: semisimple ring definition and finite decomposition theorem (isomorphic, not unique)
-\begin{frame}[t]{حلقهٔ نیمه‌ساده و تجزیهٔ متناهی آن}
-    \label{lec06:semisimple-ring-definition-decomposition}
-    \begin{definition}
-        حلقهٔ \(R\) را \textbf{نیمه‌ساده} می‌گوییم هرگاه به عنوان \(R\)-مدول نیمه‌ساده باشد.
-    \end{definition}
-    \begin{theorem}
-        حلقهٔ یک‌دار و نیمه‌سادهٔ \(R\) با جمع مستقیم تعداد متناهی ایده‌آل چپ مینیمال یکریخت است.
-    \end{theorem}
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6-7 | item: semisimple regular module implies all modules; cyclic case
+% Editorial: L06-E11 (specify regular left module and preserve one-sided ideal).
+\begin{frame}{از مدول منظم حلقه به همهٔ مدول‌ها: حالت دوری}
+\label{lec06:modules-over-semisimple-ring-cyclic}
+\begin{theorem}
+اگر مدول منظم چپ ${}_RR$ نیمه‌ساده باشد، هر مدول چپ یکانی روی $R$ نیمه‌ساده است.
+\end{theorem}
+اگر $M=Ra$، قضیهٔ ساختار مدول دوری می‌دهد
+\[
+M\cong R/I,\qquad I=\operatorname{Ann}_R(a)\text{ ایده‌آل چپ}.
+\]
+چون ${}_RR$ مکمل‌پذیر است، ایده‌آل چپ $I'$ وجود دارد که
+\[
+{}_RR=I\oplus I',\qquad R/I\cong I'.
+\]
+به ارث‌بری مکمل‌پذیری به زیرمدول و حفظ آن تحت یکریختی،
+$M$ مکمل‌پذیر و در نتیجه نیمه‌ساده است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: minimal left ideals and finite support of 1
-\begin{frame}[t]{متناهی بودن تجزیه؛ مؤلفه‌های واحد}
-    \label{lec06:finite-decomposition-unit}
-    \textbf{اثبات.}
-    یک \(R\)-زیرمدول سادهٔ \(R\) همان ایده‌آل چپ مینیمال است. پس
-    \[
-        R=\bigoplus_{i\in J}I_i,
-    \]
-    که \(I_i\)ها ایده‌آل‌های چپ مینیمال \(R\) هستند.
-    چون \(1\in R\)، می‌توان نوشت
-    \[
-        1=r_1+r_2+\cdots+r_n,
-        \qquad r_m\in I_{j_m}\quad(1\leqslant m\leqslant n).
-    \]
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: arbitrary module is sum of cyclic modules
+% Editorial: L06-E11 (unital generation and flattening sums explained).
+\begin{frame}{حالت کلی: هر عنصر در یک زیرمدول دوری است}
+\label{lec06:modules-over-semisimple-ring-general}
+برای مدول چپ یکانی دلخواه $M$،
+\[
+M=\sum_{a\in M}Ra,
+\]
+زیرا $a=1_Ra\in Ra$.
+هر $Ra$ به گام قبل نیمه‌ساده است و می‌توان نوشت
+\[
+Ra=\sum_{\lambda\in\Lambda_a}P_{a,\lambda},
+\qquad P_{a,\lambda}\text{ ساده}.
+\]
+هر $P_{a,\lambda}$ زیرمدول $M$ نیز هست؛ و هر عنصر هر $Ra$ یک جمع متناهی از آن‌هاست.
+پس
+\[
+M=\sum_{a\in M}\sum_{\lambda\in\Lambda_a}P_{a,\lambda}
+\]
+مجموعی از زیرمدول‌های ساده و بنابراین نیمه‌ساده است.
+برای حلقهٔ صفر، هر مدول یکانی صفر است و نتیجه همچنان برقرار است.
 \end{frame}
 
-% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 8 | item: arbitrary r lies in the finite subsum; directness question
-\begin{frame}[t]{متناهی بودن تجزیه؛ تولید تمام حلقه}
-    \label{lec06:finite-decomposition-conclusion}
-    برای هر \(r\in R\) داریم
-    \[
-        r=rr_1+rr_2+\cdots+rr_n,
-    \]
-    و چون \(I_{j_m}\) ایده‌آل چپ است،
-    \[
-        rr_m\in I_{j_m}\qquad(1\leqslant m\leqslant n).
-    \]
-    پس
-    \[
-        R=\sum_{m=1}^{n}I_{j_m}.
-    \]
-    به‌علاوه، این جمع مستقیم است (چرا؟). بنابراین حکم ثابت شد.
-    \hfill\(\qed\)
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: semisimple ring definition and finite decomposition statement
+% Editorial: L06-E12 (leftness, minimal nonzero and empty decomposition).
+\begin{frame}{حلقهٔ نیمه‌ساده و ایده‌آل‌های چپ مینیمال}
+\label{lec06:semisimple-ring-definition-decomposition}
+\begin{definition}
+در این درس، حلقهٔ یکدار $R$ را نیمه‌ساده می‌نامیم هرگاه مدول منظم چپ ${}_RR$ نیمه‌ساده باشد.
+\end{definition}
+\begin{theorem}
+اگر $R$ نیمه‌ساده باشد، ایده‌آل‌های چپ ساده‌ای $I_1,\ldots,I_n$ وجود دارند که
+\[
+{}_RR=I_1\oplus\cdots\oplus I_n\qquad(n\geq0).
+\]
+\end{theorem}
+زیرمدول سادهٔ ${}_RR$ همان ایده‌آل چپ \textbf{مینیمال ناصفر} است:
+هیچ ایده‌آل چپ ناصفر کوچک‌تری ندارد.
+اگر $R\ne0$، $n\geq1$؛ برای $R=0$ تجزیهٔ تهی را می‌گیریم.
+این تجزیه، تجزیهٔ مدولی است؛ یکریختی حلقه‌ای با حاصل‌ضرب حلقه‌ها ادعا نشده است.
 \end{frame}
+
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7-8 | item: finite support of the identity and left multiplication
+% Editorial: L06-E13 (finite support uniform for all ring elements; no right multiplication).
+\begin{frame}{متناهی‌بودن تجزیه: تکیه‌گاه واحد}
+\label{lec06:finite-decomposition-unit}
+از نیمه‌سادگی، تجزیه‌ای داخلی به زیرمدول‌های ساده داریم:
+\[
+{}_RR=\bigoplus_{i\in T}I_i.
+\]
+واحد، فقط تعداد متناهی مؤلفهٔ ناصفر دارد. پس برای $F\subseteq T$ متناهی،
+\[
+1_R=\sum_{i\in F}e_i,\qquad e_i\in I_i.
+\]
+برای هر $r\in R$، از \textbf{چپ} ضرب می‌کنیم:
+\[
+r=r1_R=\sum_{i\in F}re_i,\qquad re_i\in I_i.
+\]
+در نتیجه یک مجموعهٔ اندیس متناهی ثابت، همهٔ عناصر حلقه را پوشش می‌دهد؛
+دلیل عضویت $re_i$، چپ‌بودن ایده‌آل‌هاست.
+\end{frame}
+
+% Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 8 | item: finite sum equals R and remains direct
+% Editorial: L06-E13 (complete directness prompt and editable uniform-support diagram).
+\begin{frame}{همان زیرخانوادهٔ متناهی، تمام حلقه را می‌سازد}
+\label{lec06:finite-decomposition-conclusion}
+برای $r$ ثابت، ضرب از چپ نگاشت جمعی $\lambda_r(t)=rt$ را می‌دهد؛
+این نگاشت لزوماً $R$-خطی نیست. مربع زیر از توزیع‌پذیری جابجاست:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1.2) {$\bigoplus_{i\in F}I_i$};
+\node (b) at (5,1.2) {$R$};
+\node (c) at (0,-.5) {$\bigoplus_{i\in F}I_i$};
+\node (d) at (5,-.5) {$R$};
+\draw[->] (a) -- node[above] {$\sum$} (b);
+\draw[->] (c) -- node[below] {$\sum$} (d);
+\draw[->] (a) -- node[left] {$(t_i)\mapsto(rt_i)$} (c);
+\draw[->] (b) -- node[right] {$\lambda_r$} (d);
+\end{tikzpicture}
+\end{LTR}
+تصویر $(e_i)_{i\in F}$ در پایین، مجموعش $r1_R=r$ است؛ پس $R=\sum_{i\in F}I_i$.
+این جمع مستقیم است: هر رابطهٔ صفر میان این مؤلفه‌ها، با افزودن صفر در بقیهٔ اندیس‌ها،
+رابطه‌ای در تجزیهٔ مستقیم اولیه است؛ پس تمام مؤلفه‌ها صفرند.
+بنابراین ${}_RR=\bigoplus_{i\in F}I_i$ و قضیه ثابت شد.
+\end{frame}
+
+% Frozen baseline draft preserved as historical editorial evidence.
+% \section{مدول‌های ساده و نیمه‌ساده}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1 | item: complemented submodules and quotients; start of proof
+% \begin{frame}[t]{مکمل‌پذیری زیرمدول و خارج‌قسمت}
+%     \label{lec06:complemented-submodule-quotient}
+%     \begin{theorem}
+%         فرض کنید \(M\) یک \(R\)-مدول مکمل‌پذیر و \(N\leqslant M\) باشد.
+%         در این صورت \(N\) و \(M/N\) هر دو مکمل‌پذیرند.
+%     \end{theorem}
+%     \textbf{اثبات برای زیرمدول.}
+%     زیرمدول دلخواه \(K\leqslant N\) را در نظر بگیرید.
+%     چون \(K\leqslant M\) و \(M\) مکمل‌پذیر است، زیرمدول \(L\leqslant M\) وجود دارد که
+%     \[
+%         M=K\oplus L.
+%     \]
+%     در نتیجه
+%     \[
+%         N=N\cap M=N\cap(K\oplus L).
+%     \]
+%     ادعا می‌کنیم
+%     \[
+%         N\cap(K\oplus L)=(N\cap K)\oplus(N\cap L).
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 1 | item: first inclusion in the intersection identity
+% \begin{frame}[t]{اشتراک با جمع مستقیم؛ یک شمول}
+%     \label{lec06:intersection-forward}
+%     فرض کنید
+%     \[
+%         x\in(N\cap K)\oplus(N\cap L).
+%     \]
+%     پس
+%     \[
+%         x=x_1+x_2,\qquad x_1\in N\cap K,\quad x_2\in N\cap L.
+%     \]
+%     بنابراین
+%     \[
+%         x_1,x_2\in N\quad\Longrightarrow\quad x\in N,
+%     \]
+%     و از طرف دیگر
+%     \[
+%         x_1\in K,\quad x_2\in L\quad\Longrightarrow\quad x\in K\oplus L.
+%     \]
+%     پس
+%     \[
+%         x\in N\cap(K\oplus L).
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 1-2 | item: reverse inclusion and complement inside N
+% \begin{frame}[t]{اشتراک با جمع مستقیم؛ شمول معکوس}
+%     \label{lec06:intersection-reverse}
+%     برعکس، اگر \(x\in N\cap(K\oplus L)\)، آنگاه
+%     \[
+%         x\in N,\qquad x=k+\ell,\qquad k\in K,\quad\ell\in L.
+%     \]
+%     چون \(K\leqslant N\)، داریم
+%     \[
+%         k\in N\cap K=K,\qquad \ell=x-k\in N\cap L.
+%     \]
+%     پس \(x\in(N\cap K)\oplus(N\cap L)\) و دو مجموعه برابرند.
+%     در نتیجه
+%     \[
+%         N=(K\cap N)\oplus(L\cap N)=K\oplus(L\cap N).
+%     \]
+%     بنابراین \(K\) در \(N\) مکمل دارد و \(N\) مکمل‌پذیر است.
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 2 | item: quotient proof using projection onto a complement
+% \begin{frame}[t]{مکمل‌پذیری خارج‌قسمت}
+%     \label{lec06:complemented-quotient}
+%     چون \(M\) مکمل‌پذیر است، زیرمدول \(N'\leqslant M\) وجود دارد که
+%     \[
+%         M=N\oplus N'.
+%     \]
+%     تعریف می‌کنیم
+%     \[
+%         \varphi:M\longrightarrow N',\qquad m=n+n'\longmapsto n'.
+%     \]
+%     این نگاشت یک \(R\)-همریختی پوشاست و \(\ker\varphi=N\). پس
+%     \[
+%         M/N\modulecong N'.
+%     \]
+%     بنا بر بخش نخست اثبات، \(N'\) مکمل‌پذیر است؛ بنابراین \(M/N\) نیز مکمل‌پذیر است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 2-3 | item: converse question and red counterexample
+% % AMBIGUITY[L06-Q01]: primary, PDF page 3; coefficient ring R is unspecified. Do not settle the simplicity assertions before the user's answer.
+% \begin{frame}[t]{آیا مکمل‌پذیری به مدول اصلی منتقل می‌شود؟}
+%     \label{lec06:extension-counterexample-pending}
+%     \begin{question}
+%         اگر \(N\) و \(M/N\) مکمل‌پذیر باشند، آیا \(M\) نیز مکمل‌پذیر است؟
+%         اثبات کنید یا مثال نقض بیاورید.
+%     \end{question}
+%     \begin{block}{مثالِ متن؛ در انتظار روشن شدن فرض \(R\)}
+%         در یادداشت، حلقهٔ زیر در نظر گرفته شده است:
+%         \[
+%             S=\frac{R[x]}{\langle x^2\rangle}.
+%         \]
+%         سپس آمده است که \(S/\langle x\rangle\) و \(\langle x\rangle\) دو
+%         \(S\)-مدول ساده‌اند، ولی \(S\) نیمه‌ساده نیست و \(\langle x\rangle\)
+%         تنها زیرمدول ماکسیمال آن است.
+%     \end{block}
+%     \alert{ابهام \lr{L06-Q01}: فرض حلقهٔ ضرایب مشخص نیست؛ این مثال هنوز تأیید نشده است.}
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: existence of a simple submodule; reduction to a cyclic module
+% \begin{frame}[t]{وجود زیرمدول ساده؛ کاهش به حالت دوری}
+%     \label{lec06:simple-submodule-cyclic}
+%     \begin{theorem}
+%         هر مدول مکمل‌پذیر ناصفر شامل یک زیرمدول ساده است.
+%     \end{theorem}
+%     \textbf{اثبات.}
+%     کافی است حکم را برای مدول‌های دوری ثابت کنیم؛ زیرا
+%     \[
+%         0\neq a\in M\quad\Longrightarrow\quad 0\neq Ra\leqslant M,
+%     \]
+%     و \(Ra\) نیز مکمل‌پذیر است. همچنین
+%     \[
+%         Ra\modulecong\frac{R}{\operatorname{Ann}_R(a)}=\frac{R}{I},
+%     \]
+%     که \(I\) یک ایده‌آل چپ \(R\) است.
+%     از این پس در اثبات فرض می‌کنیم \(M=Ra\).
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: maximal left ideal and simple complement
+% \begin{frame}[t]{وجود زیرمدول ساده؛ مکمل یک زیرمدول ماکسیمال}
+%     \label{lec06:simple-submodule-complement}
+%     بنا بر بحث‌های قبل، ایده‌آل چپ ماکسیمال \(J\) از \(R\) وجود دارد که
+%     \[
+%         I\subseteq J\lneq R.
+%     \]
+%     پس \(J/I\) یک زیرمدول ماکسیمال \(R/I\) است.
+%     از طریق یکریختی \(M\modulecong R/I\)، زیرمدول متناظر آن را \(N\) بنامید.
+% 
+%     چون \(M\) مکمل‌پذیر است، زیرمدول \(N'\leqslant M\) وجود دارد که
+%     \[
+%         M=N\oplus N'.
+%     \]
+%     بنابراین
+%     \[
+%         M/N\modulecong N'.
+%     \]
+%     از ماکسیمال بودن \(N\)، مدول \(M/N\) ساده است؛ پس \(N'\) ساده است.
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 4 | item: submodule decomposition statement and first proof line
+% % AMBIGUITY[L06-Q02]: primary, PDF page 4 states equality; page 5 proves isomorphism. Literal statement below is unresolved, not an endorsed theorem.
+% \begin{frame}[t]{زیرمدولِ مجموع مدول‌های ساده؛ صورتِ در دست بررسی}
+%     \label{lec06:submodule-decomposition-pending}
+%     فرض کنید \(M\) یک \(R\)-مدول باشد و
+%     \[
+%         M=\sum_{i\in I}M_i,
+%     \]
+%     که \(M_i\)ها زیرمدول‌های سادهٔ \(M\) هستند و \(N\leqslant M\).
+%     \begin{block}{صورتِ نوشته‌شده در یادداشت}
+%         زیرمجموعه‌ای مانند \(J\subseteq I\) وجود دارد که
+%         \[
+%             N=\bigoplus_{j\in J}M_j.
+%         \]
+%     \end{block}
+%     \alert{ابهام \lr{L06-Q02}: اثبات صفحهٔ بعد یکریختی را نتیجه می‌دهد؛ برابریِ بالا هنوز تأیید نشده است.}
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF pages: 4-5 | item: proof using two complements and quotient isomorphisms
+% % AMBIGUITY[L06-Q02]: preserve the proof's isomorphism conclusion while statement correction is pending.
+% \begin{frame}[t]{تجزیهٔ زیرمدول؛ یکریختیِ حاصل از اثبات}
+%     \label{lec06:submodule-decomposition-proof}
+%     بنا بر بحث قبل، \(J_0\subseteq I\) وجود دارد که
+%     \[
+%         M=\bigoplus_{i\in J_0}M_i.
+%     \]
+%     همچنین برای \(N\leqslant M\)، زیرمجموعهٔ \(J_1\subseteq J_0\) وجود دارد که
+%     \[
+%         M=N\oplus\left(\bigoplus_{i\in J_1}M_i\right).
+%     \]
+%     از طرف دیگر
+%     \[
+%         M=\left(\bigoplus_{i\in J_1}M_i\right)
+%           \oplus\left(\bigoplus_{i\in J_0\setminus J_1}M_i\right).
+%     \]
+%     مانند بحث قبل، نتیجهٔ اثبات چنین است:
+%     \[
+%         N\modulecong\frac{M}{\bigoplus_{i\in J_1}M_i}
+%           \modulecong\bigoplus_{i\in J_0\setminus J_1}M_i.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 5 | item: three equivalent characterizations and references to earlier implications
+% \begin{frame}[t]{معیارهای هم‌ارز مکمل‌پذیری}
+%     \label{lec06:semisimple-equivalences}
+%     \begin{theorem}
+%         برای \(R\)-مدول \(M\)، موارد زیر معادل‌اند:
+%         \begin{enumerate}
+%             \item \(M=\sum_{i\in I}M_i\)، که \(M_i\)ها زیرمدول‌های ساده‌اند.
+%             \item \(M=\bigoplus_{i\in J}M_i\)، که \(M_i\)ها زیرمدول‌های ساده‌اند.
+%             \item \(M\) مکمل‌پذیر است.
+%         \end{enumerate}
+%     \end{theorem}
+%     \textbf{اثبات.}
+%     استلزام‌های
+%     \[
+%         (1)\Longrightarrow(2),\qquad(2)\Longrightarrow(3)
+%     \]
+%     در بحث‌های قبل ثابت شده‌اند.
+%     استلزام \((3)\Longrightarrow(1)\) را در ادامه نشان می‌دهیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: complemented module is the sum of all its simple submodules
+% \begin{frame}[t]{مجموع زیرمدول‌های ساده برابر مدول است}
+%     \label{lec06:sum-of-all-simple-submodules}
+%     فرض کنید \(M\neq0\) مکمل‌پذیر باشد؛ پس دست‌کم یک زیرمدول ساده دارد.
+%     تعریف می‌کنیم
+%     \[
+%         N=\sum_{\substack{P\leqslant M\\P\;\text{ساده}}}P.
+%     \]
+%     \textbf{ادعا:} \(N=M\).
+%     اگر \(N\lneq M\)، چون \(M\) مکمل‌پذیر است، داریم
+%     \[
+%         M=N\oplus N',\qquad 0\neq N'\leqslant M.
+%     \]
+%     مدول \(N'\) نیز مکمل‌پذیر است (چرا؟)، پس زیرمدول ساده‌ای مانند \(P'\) دارد.
+%     در این صورت
+%     \[
+%         0\neq P'\leqslant N\cap N'=0,
+%     \]
+%     که تناقض است. پس \(M=N\).
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: definition of a semisimple module
+% \begin{frame}[t]{مدول نیمه‌ساده}
+%     \label{lec06:semisimple-module-definition}
+%     \begin{definition}
+%         \(R\)-مدول \(M\) را \textbf{نیمه‌ساده} یا \textbf{کاملاً تحویل‌پذیر}
+%         می‌نامیم هرگاه در یکی از شرایط قضیهٔ قبل صدق کند.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 6 | item: every module over a semisimple regular ring; cyclic case
+% \begin{frame}[t]{مدول‌ها روی حلقهٔ نیمه‌ساده؛ حالت دوری}
+%     \label{lec06:modules-over-semisimple-ring-cyclic}
+%     \begin{theorem}
+%         فرض کنید حلقهٔ یک‌دار \(R\)، به عنوان \(R\)-مدول، نیمه‌ساده باشد.
+%         در این صورت هر \(R\)-مدول نیمه‌ساده است.
+%     \end{theorem}
+%     \textbf{اثبات در حالت دوری.}
+%     اگر \(M=Ra\)، آنگاه برای یک ایده‌آل چپ \(I\) داریم
+%     \[
+%         M\modulecong R/I.
+%     \]
+%     چون \(R\) نیمه‌ساده و در نتیجه مکمل‌پذیر است، \(I'\leqslant R\) وجود دارد که
+%     \[
+%         R=I\oplus I',\qquad R/I\modulecong I'.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: end of cyclic case and general case as a sum of cyclic modules
+% \begin{frame}[t]{مدول‌ها روی حلقهٔ نیمه‌ساده؛ حالت کلی}
+%     \label{lec06:modules-over-semisimple-ring-general}
+%     در حالت دوری، \(M\modulecong I'\) و \(I'\) مکمل‌پذیر است؛
+%     بنابراین \(M\) نیمه‌ساده است.
+% 
+%     در حالت کلی
+%     \[
+%         M=\sum_{a\in M}Ra.
+%     \]
+%     هر \(Ra\) نیمه‌ساده و در نتیجه مجموعی از زیرمدول‌های ساده است.
+%     پس \(\sum_{a\in M}Ra\) نیز مجموعی از زیرمدول‌های ساده است و
+%     \[
+%         M\quad\text{نیمه‌ساده است.}
+%     \]
+%     \hfill\(\qed\)
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: semisimple ring definition and finite decomposition theorem (isomorphic, not unique)
+% \begin{frame}[t]{حلقهٔ نیمه‌ساده و تجزیهٔ متناهی آن}
+%     \label{lec06:semisimple-ring-definition-decomposition}
+%     \begin{definition}
+%         حلقهٔ \(R\) را \textbf{نیمه‌ساده} می‌گوییم هرگاه به عنوان \(R\)-مدول نیمه‌ساده باشد.
+%     \end{definition}
+%     \begin{theorem}
+%         حلقهٔ یک‌دار و نیمه‌سادهٔ \(R\) با جمع مستقیم تعداد متناهی ایده‌آل چپ مینیمال یکریخت است.
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 7 | item: minimal left ideals and finite support of 1
+% \begin{frame}[t]{متناهی بودن تجزیه؛ مؤلفه‌های واحد}
+%     \label{lec06:finite-decomposition-unit}
+%     \textbf{اثبات.}
+%     یک \(R\)-زیرمدول سادهٔ \(R\) همان ایده‌آل چپ مینیمال است. پس
+%     \[
+%         R=\bigoplus_{i\in J}I_i,
+%     \]
+%     که \(I_i\)ها ایده‌آل‌های چپ مینیمال \(R\) هستند.
+%     چون \(1\in R\)، می‌توان نوشت
+%     \[
+%         1=r_1+r_2+\cdots+r_n,
+%         \qquad r_m\in I_{j_m}\quad(1\leqslant m\leqslant n).
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/06 simple and semisimple modules.pdf | PDF page: 8 | item: arbitrary r lies in the finite subsum; directness question
+% \begin{frame}[t]{متناهی بودن تجزیه؛ تولید تمام حلقه}
+%     \label{lec06:finite-decomposition-conclusion}
+%     برای هر \(r\in R\) داریم
+%     \[
+%         r=rr_1+rr_2+\cdots+rr_n,
+%     \]
+%     و چون \(I_{j_m}\) ایده‌آل چپ است،
+%     \[
+%         rr_m\in I_{j_m}\qquad(1\leqslant m\leqslant n).
+%     \]
+%     پس
+%     \[
+%         R=\sum_{m=1}^{n}I_{j_m}.
+%     \]
+%     به‌علاوه، این جمع مستقیم است (چرا؟). بنابراین حکم ثابت شد.
+%     \hfill\(\qed\)
+% \end{frame}
