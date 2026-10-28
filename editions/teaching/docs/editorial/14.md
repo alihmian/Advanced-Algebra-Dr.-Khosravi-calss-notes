@@ -33,8 +33,9 @@ an unproved or false example. No new course subject is imported.
 
 Dependencies: 04 kernels/first isomorphism/quotient actions; 05 maximal existence
 for finitely generated modules, submodule correspondence, maximal quotient
-criterion; 07 End multiplication fg=f composed with g; 09 vector-space basis
-extension from Zorn; 11 semisimple modules have both chain conditions when
+criterion; 07 End multiplication fg=f composed with g; standard vector-space
+basis extension (a linear-algebra/Zorn prerequisite, not a theorem proved in
+lecture 09); 11 semisimple modules have both chain conditions when
 finitely generated, hence a unital semisimple regular ring is left Artinian.
 The relevant 05/11 prerequisites are independently approved. No Jacobson
 radical, Nakayama, density theorem or later result is assumed. The matrix
@@ -147,3 +148,8 @@ The separate final reviewer `/root/reviewer` approved the stable lecture on
 2026-10-27 with no required correction; see `docs/reviews/14.md`. All five
 source pages, Q01-Q03, 24 content frames, 26 PDF pages and four diagrams were
 independently checked. Source/PDF/configuration fingerprints match that report.
+
+Integration metadata correction (2026-10-28): basis extension in E09 is a
+standard vector-space prerequisite; lecture 09 defines bases but is not cited
+as proving that extension theorem. Slides, mathematics and approved PDF are
+unchanged.
