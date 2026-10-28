@@ -1,652 +1,1302 @@
 \section{حاصل‌ضرب تانسوری}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: free abelian group on ordered pairs
-\begin{frame}[t]{گروه آزاد روی زوج‌های مرتب}
-    \label{lec19:free-pairs}
-    فرض کنید $A$ یک $R$-مدول راست و $B$ یک $R$-مدول چپ باشد.
-    گروه آبلی آزاد با پایهٔ
-    \[
-        \{(a,b)\mid a\in A,\ b\in B\}
-    \]
-    را با $\mathbb Z(A,B)$ نشان می‌دهیم؛ یعنی $\mathbb Z$-مدول آزادِ تولیدشده
-    توسط این زوج‌های مرتب.
-    هر عضو آن به شکل یک جمع متناهی است:
-    \[
-        \sum_i n_i(a_i,b_i),\qquad
-        n_i\in\mathbb Z,\ a_i\in A,\ b_i\in B.
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: free abelian group on pairs
+% Editorial: L19-E01 (module sides, finite support and formal symbols explicit).
+\begin{frame}{از زوج‌های مرتب به یک گروه آبلی آزاد}
+\label{lec19:free-pairs}
+حلقهٔ $R$ یکدار، $A_R$ مدولی راست و ${}_RB$ مدولی چپ و یکانی است.
+حاصل‌ضرب تانسوری را در این جلسه به‌عنوان یک \textbf{گروه آبلی} می‌سازیم.
+\[
+F=\mathbb Z^{(A\times B)}
+=\bigoplus_{(a,b)\in A\times B}\mathbb Z e_{a,b}.
+\]
+$e_{a,b}$ یک نماد رسمی برای زوج $(a,b)$ است. هر عنصر $F$ یک خانوادهٔ ضرایب صحیح با تکیه‌گاه متناهی است:
+\[
+z=\sum_{(a,b)}n_{a,b}e_{a,b},\qquad n_{a,b}\in\mathbb Z.
+\]
+پس جمع پس از تجمیع نمادهای برابر، ضرایب یکتا دارد.
+هنوز هیچ رابطه‌ای میان $e_{a+a',b}$ و $e_{a,b}+e_{a',b}$ تحمیل نشده است؛
+این رابطه‌ها در گام بعد اضافه می‌شوند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: subgroup of tensor relations
-\begin{frame}[t]{زیرگروه روابط}
-    \label{lec19:relations}
-    $Y(A,B)$ را زیرگروه آبلیِ $\mathbb Z(A,B)$ در نظر می‌گیریم که توسط
-    تمام عناصر زیر تولید می‌شود:
-    \[
-    \begin{aligned}
-        &(a_1+a_2,b)-(a_1,b)-(a_2,b),\\[3pt]
-        &(a,b_1+b_2)-(a,b_1)-(a,b_2),\\[3pt]
-        &(ar,b)-(a,rb),
-    \end{aligned}
-    \]
-    که در آن $a,a_1,a_2\in A$، $b,b_1,b_2\in B$ و $r\in R$.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: relation subgroup
+% Editorial: L19-E02 (subgroup generation over integers, not an undeclared R-action).
+\begin{frame}{سه خانوادهٔ رابطه: جمع‌پذیری و انتقال اسکالر}
+\label{lec19:relations}
+$Y\leq F$ را زیرگروهِ تولیدشده توسط همهٔ عناصر زیر بگیرید:
+\[
+\begin{aligned}
+&e_{a+a',b}-e_{a,b}-e_{a',b},\\[3pt]
+&e_{a,b+b'}-e_{a,b}-e_{a,b'},\\[3pt]
+&e_{ar,b}-e_{a,rb},
+\end{aligned}
+\]
+برای $a,a'\in A$، $b,b'\in B$ و $r\in R$.
+«تولیدشده» یعنی تمام ترکیب‌های صحیح متناهیِ این عناصر؛ پس $Y$ یک زیرگروه آبلی است.
+
+در رابطهٔ سوم، $ar$ از عمل راست روی $A$ و $rb$ از عمل چپ روی $B$ می‌آید.
+این رابطه ترتیب عوامل تانسور را حفظ می‌کند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF pages: 1-2 | item: tensor product quotient and elementary tensors
-\begin{frame}[t]{تعریف حاصل‌ضرب تانسوری}
-    \label{lec19:tensor-definition}
-    چون $\mathbb Z(A,B)$ آبلی است، گروه خارج‌قسمت زیر تعریف می‌شود:
-    \[
-        A\otimes_R B:=\frac{\mathbb Z(A,B)}{Y(A,B)}.
-    \]
-    این گروه را \textit{حاصل‌ضرب تانسوریِ $A$ و $B$ روی $R$} می‌نامیم.
-    نماد اختصاری یک هم‌دسته چنین است:
-    \[
-        a\otimes b:=(a,b)+Y(A,B).
-    \]
-    هر عنصر دلخواه $A\otimes_R B$ به شکل یک جمع متناهی نوشته می‌شود:
-    \[
-        \sum_i n_i(a_i\otimes b_i),\qquad n_i\in\mathbb Z.
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 1-2 | item: tensor quotient and generators
+% Editorial: L19-E03 (pure tensors generate additively; no arbitrary R-module structure).
+\begin{frame}{تعریف: خارج‌قسمتِ گروه آزاد به روابط}
+\label{lec19:tensor-definition}
+\begin{definition}
+گروه آبلیِ
+\[
+A\otimes_R B:=F/Y
+\]
+را حاصل‌ضرب تانسوری می‌نامیم. تصویر یک نماد رسمی را با
+\[
+a\otimes b:=e_{a,b}+Y
+\]
+نشان می‌دهیم و آن را یک \textbf{تانسور خالص} می‌نامیم.
+\end{definition}
+تانسورهای خالص گروه را تولید می‌کنند؛ هر عنصر به شکل
+\[
+\sum_{i=1}^{s}n_i(a_i\otimes b_i),\qquad n_i\in\mathbb Z
+\]
+نوشته می‌شود. این نمایش لزوماً یکتا نیست.
+ساختار فعلی فقط گروه آبلی است؛ عمل اضافیِ حلقه نیاز به تعریف و اثبات جداگانه دارد.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 2 | item: five elementary tensor identities
-\begin{frame}[t]{خواص ابتدایی تانسور}
-    \label{lec19:elementary-identities}
-    در گروه $A\otimes_R B$ روابط زیر برقرارند:
-    \[
-    \begin{aligned}
-        (a_1+a_2)\otimes b&=a_1\otimes b+a_2\otimes b,\\[3pt]
-        a\otimes(b_1+b_2)&=a\otimes b_1+a\otimes b_2,\\[3pt]
-        (ar)\otimes b&=a\otimes(rb),\\[3pt]
-        (na)\otimes b&=n(a\otimes b)\qquad(n\in\mathbb N),\\[3pt]
-        0\otimes b&=0,\qquad a\otimes0=0.
-    \end{aligned}
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 2 | item: elementary identities and second-variable coset proof
+% Editorial: L19-E04 (three relations checked via quotient, proof numbering normalized).
+\begin{frame}{روابط تعریف، به همانی‌های تانسوری تبدیل می‌شوند}
+\label{lec19:elementary-identities}
+\label{lec19:additivity-proof}
+چون مولدهای $Y$ در خارج‌قسمت صفرند، داریم
+\[
+\begin{aligned}
+(a+a')\otimes b&=a\otimes b+a'\otimes b,\\
+a\otimes(b+b')&=a\otimes b+a\otimes b',\\
+(ar)\otimes b&=a\otimes(rb)\qquad(r\in R).
+\end{aligned}
+\]
+برای نمونه، با رابطهٔ دومِ $Y$،
+\[
+\begin{aligned}
+a\otimes(b+b')
+&=e_{a,b+b'}+Y\\
+&=e_{a,b}+e_{a,b'}+Y\\
+&=(e_{a,b}+Y)+(e_{a,b'}+Y).
+\end{aligned}
+\]
+دو همانی دیگر با همان استدلال و دو خانوادهٔ دیگر روابط به دست می‌آیند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 2 | item: coset proof of additivity in second variable
-\begin{frame}[t]{اثبات جمع‌پذیری در مؤلفهٔ دوم}
-    \label{lec19:additivity-proof}
-    \begin{proof}
-    برای کوتاهی $Y=Y(A,B)$ می‌نویسیم. چون
-    \[
-        (a,b_1+b_2)-(a,b_1)-(a,b_2)\in Y,
-    \]
-    داریم
-    \[
-    \begin{aligned}
-        a\otimes(b_1+b_2)
-        &=(a,b_1+b_2)+Y\\
-        &=(a,b_1)+(a,b_2)+Y\\
-        &=\bigl((a,b_1)+Y\bigr)+\bigl((a,b_2)+Y\bigr)\\
-        &=a\otimes b_1+a\otimes b_2.
-    \end{aligned}
-    \]
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 2-3 | item: natural multiples and zero tensors
+% Editorial: L19-E05 (extend to all integer signs before suppressing coefficients).
+\begin{frame}{صفر، علامت منفی و مضرب‌های صحیح}
+\label{lec19:multiples-zero-proof}
+جمع‌پذیری می‌دهد $0\otimes b=0\otimes b+0\otimes b$؛ پس با حذف در گروه، $0\otimes b=0$.
+همچنین $a\otimes0=0$ و
+\[
+0=(a+(-a))\otimes b
+=a\otimes b+(-a)\otimes b,
+\]
+پس $(-a)\otimes b=-(a\otimes b)$؛ برای مؤلفهٔ دوم نیز همین نتیجه برقرار است.
+با جمع تکراری و سپس قاعدهٔ علامت، برای \textbf{هر $n\in\mathbb Z$} داریم
+\[
+(na)\otimes b=n(a\otimes b)=a\otimes(nb).
+\]
+بنابراین هر عنصر را می‌توان به شکل یک جمع متناهی بدون ضرایب بیرونی نوشت:
+\[
+\sum_i n_i(a_i\otimes b_i)=\sum_i(n_i a_i)\otimes b_i.
+\]
+جمع تهی صفر است. همچنین اگر یکی از دو مدول صفر باشد، همهٔ مولدها صفرند و تانسور صفر است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: proofs for natural multiples and zero tensors
-\begin{frame}[t]{مضرب طبیعی و تانسورِ صفر}
-    \label{lec19:multiples-zero-proof}
-    \begin{proof}
-    برای $n\in\mathbb N$، با استفاده از جمع‌پذیری داریم
-    \[
-        (na)\otimes b
-        =\underbrace{(a+\cdots+a)}_{n\text{ بار}}\otimes b
-        =\underbrace{a\otimes b+\cdots+a\otimes b}_{n\text{ بار}}
-        =n(a\otimes b).
-    \]
-    همچنین
-    \[
-        0\otimes b=(0+0)\otimes b=0\otimes b+0\otimes b,
-    \]
-    پس با حذف در گروه آبلی، $0\otimes b=0$.
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: balanced map definition
+% Editorial: L19-E06 (biadditivity and balance distinguished from R-linearity).
+\begin{frame}{نگاشت متوازن به یک گروه آبلی}
+\label{lec19:balanced-map}
+\begin{definition}
+برای گروه آبلی $C$، تابع $f:A\times B\to C$ را \textbf{متوازن روی $R$}
+یا «خطی میانی» می‌نامیم اگر
+\[
+\begin{aligned}
+f(a+a',b)&=f(a,b)+f(a',b),\\
+f(a,b+b')&=f(a,b)+f(a,b'),\\
+f(ar,b)&=f(a,rb)\qquad(r\in R).
+\end{aligned}
+\]
+\end{definition}
+دو شرط اول، جمع‌پذیریِ جداگانه در هر متغیرند؛ شرط سوم، توازن است.
+روی $C$ عمل $R$ فرض نشده است.
+روابط تانسوری می‌گویند تابع طبیعی
+\[
+\tau:A\times B\to A\otimes_R B,\qquad\tau(a,b)=a\otimes b
+\]
+متوازن است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: definition of balanced map
-\begin{frame}[t]{تابع خطی میانی}
-    \label{lec19:balanced-map}
-    فرض کنید $R$ حلقه‌ای یک‌دار، $A_R$ یک مدول راست، ${}_RB$ یک مدول چپ
-    و $C$ یک گروه آبلی باشد.
-    \begin{definition}
-    تابع $f:A\times B\longrightarrow C$ را \textit{خطی میانی} می‌نامیم اگر
-    \[
-    \begin{aligned}
-        f(a_1+a_2,b)&=f(a_1,b)+f(a_2,b),\\
-        f(a,b_1+b_2)&=f(a,b_1)+f(a,b_2),\\
-        f(ar,b)&=f(a,rb)
-    \end{aligned}
-    \]
-    برای تمام $a,a_1,a_2\in A$، $b,b_1,b_2\in B$ و $r\in R$ برقرار باشد.
-    \end{definition}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: universal property and triangle
+% Editorial: L19-E07 (editable triangle, arrow categories and uniqueness explicit).
+\begin{frame}{خاصیت همگانی: نگاشت متوازن از تانسور عبور می‌کند}
+\label{lec19:universal-property}
+\begin{theorem}
+برای هر تابع متوازن $f:A\times B\to C$، یک همریختی گروهیِ یکتا
+$f^*:A\otimes_R B\to C$ وجود دارد که $f^*(a\otimes b)=f(a,b)$.
+\end{theorem}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (a) at (0,1) {$A\times B$};
+\node (t) at (5,1) {$A\otimes_R B$};
+\node (c) at (5,-1.2) {$C$};
+\draw[->] (a) -- node[above] {$\tau$} (t);
+\draw[->] (a) -- node[below left] {$f$} (c);
+\draw[->,dashed] (t) -- node[right] {$\exists!\ f^*$} (c);
+\end{tikzpicture}
+\end{LTR}
+دو پیکانِ $\tau,f$ نگاشت‌های متوازنِ مجموعه‌ای‌اند؛ پیکان $f^*$ همریختی گروهی است.
+جابجاییِ مثلث یعنی $f^*\tau=f$.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: universal property statement and commuting triangle
-\begin{frame}[t]{خاصیت همگانی حاصل‌ضرب تانسوری}
-    \label{lec19:universal-property}
-    \begin{theorem}
-    اگر $f:A\times B\longrightarrow C$ خطی میانی باشد، یک همریختی گروهیِ
-    یکتا
-    \[
-        f^*:A\otimes_R B\longrightarrow C
-    \]
-    وجود دارد که برای هر $a\in A$ و $b\in B$،
-    \[
-        f^*(a\otimes b)=f(a,b).
-    \]
-    \end{theorem}
-    \[
-    \begin{tikzcd}[ampersand replacement=\&]
-        A\times B \arrow[r,"{(a,b)\mapsto a\otimes b}"] \arrow[dr,"f"']
-            \& A\otimes_R B \arrow[d,"f^*"]\\
-            \& C
-    \end{tikzcd}
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 4 | item: free extension and vanishing relations
+% Editorial: L19-E08 (finite-support well-definedness, every relation family checked).
+\begin{frame}{اثبات خاصیت همگانی: گسترش آزاد و حذف روابط}
+\label{lec19:universal-extension}
+\label{lec19:universal-relations}
+روی گروه آزاد تعریف کنید
+\[
+\overline f:F\to C,\qquad
+\overline f\left(\sum_{a,b}n_{a,b}e_{a,b}\right)
+=\sum_{a,b}n_{a,b}f(a,b).
+\]
+یکتایی ضرایبِ با تکیه‌گاه متناهی، خوش‌تعریفی را می‌دهد؛ جمع ضرایب نیز نشان می‌دهد $\overline f$ همریختی گروهی است.
+از سه شرطِ متوازن‌بودن،
+\[
+\begin{aligned}
+\overline f(e_{a+a',b}-e_{a,b}-e_{a',b})&=0,\\
+\overline f(e_{a,b+b'}-e_{a,b}-e_{a,b'})&=0,\\
+\overline f(e_{ar,b}-e_{a,rb})&=0.
+\end{aligned}
+\]
+پس همهٔ ترکیب‌های صحیح متناهیِ این روابط نیز به صفر می‌روند؛ یعنی $Y\subseteq\ker\overline f$.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 4 | item: linear extension to the free group
-\begin{frame}[t]{اثبات خاصیت همگانی: گسترش به گروه آزاد}
-    \label{lec19:universal-extension}
-    \begin{proof}
-    تابع $f$ روی زوج‌های مرتب تعریف شده است. آن را به‌طور خطی به
-    $\mathbb Z(A,B)$ گسترش می‌دهیم:
-    \[
-        \overline f\left(\sum_i n_i(a_i,b_i)\right)
-        :=\sum_i n_i f(a_i,b_i).
-    \]
-    در نتیجه $\overline f:\mathbb Z(A,B)\longrightarrow C$ یک همریختی
-    گروهی است و به‌ویژه
-    \[
-        \overline f((a,b))=f(a,b).
-    \]
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 4-5 | item: quotient map and uniqueness
+% Editorial: L19-E09 (coset independence and editable quotient-factorization diagram).
+\begin{frame}{عبور به خارج‌قسمت و دلیل یکتایی}
+\label{lec19:universal-quotient-uniqueness}
+تعریف کنید $f^*(z+Y)=\overline f(z)$.
+اگر $z+Y=z'+Y$، آنگاه $z-z'\in Y\subseteq\ker\overline f$؛ پس مقدار مستقل از نماینده است.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (f) at (0,1) {$F$};
+\node (t) at (5,1) {$F/Y=A\otimes_R B$};
+\node (c) at (5,-1.05) {$C$};
+\draw[->>] (f) -- node[above] {$q$} (t);
+\draw[->] (f) -- node[below left] {$\overline f$} (c);
+\draw[->,dashed] (t) -- node[right] {$f^*$} (c);
+\end{tikzpicture}
+\end{LTR}
+این نگاشت همریختی گروهی است و $f^*(a\otimes b)=f(a,b)$.
+هر همریختی دیگر با همین خاصیت، روی تمام مولدهای $a\otimes b$ با آن برابر است؛
+پس روی کل گروه برابر است. وجود و یکتایی ثابت شد.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 4 | item: relations vanish under the extension
-\begin{frame}[t]{اثبات خاصیت همگانی: صفرشدن روابط}
-    \label{lec19:universal-relations}
-    خطی میانی بودنِ $f$ می‌دهد
-    \[
-    \begin{aligned}
-        \overline f((a_1+a_2,b))
-        &=f(a_1+a_2,b)\\
-        &=f(a_1,b)+f(a_2,b)\\
-        &=\overline f((a_1,b))+\overline f((a_2,b)).
-    \end{aligned}
-    \]
-    به همین صورت،
-    \[
-    \begin{aligned}
-        \overline f((a,b_1+b_2))&=\overline f((a,b_1))+\overline f((a,b_2)),\\
-        \overline f((ar,b))&=\overline f((a,rb)).
-    \end{aligned}
-    \]
-    پس تمام مولدهای $Y(A,B)$ به صفر می‌روند و
-    \[
-        Y(A,B)\subseteq\ker\overline f.
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 5 | item: Z tensor Q multiplication isomorphism
+% Editorial: L19-E10 (explicit inverse replaces equivalent kernel calculation).
+\begin{frame}{نمونهٔ نخست: $\mathbb Z\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$}
+\label{lec19:z-tensor-q-map}
+\label{lec19:z-tensor-q-kernel}
+تابع ضرب $f:\mathbb Z\times\mathbb Q\to\mathbb Q$، $f(m,q)=mq$، در هر دو متغیر جمع‌پذیر است و
+\[
+f(mr,q)=(mr)q=m(rq)=f(m,rq)\qquad(r\in\mathbb Z).
+\]
+پس خاصیت همگانی، همریختی گروهی
+\[
+\mu:\mathbb Z\otimes_{\mathbb Z}\mathbb Q\to\mathbb Q,
+\qquad\mu(m\otimes q)=mq
+\]
+را می‌دهد. نگاشت $s(q)=1\otimes q$ جمع‌پذیر است و
+\[
+\mu s(q)=q,\qquad
+s\mu(m\otimes q)=1\otimes(mq)=m\otimes q.
+\]
+برابری دوم از توازن برای عدد صحیح $m$ است. چون تانسورهای خالص مولدند، $s\mu=\operatorname{id}$؛
+پس $\mu$ و $s$ وارون یکدیگرند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF pages: 4-5 | item: induced quotient homomorphism and uniqueness
-\begin{frame}[t]{اثبات خاصیت همگانی: وجود و یکتایی}
-    \label{lec19:universal-quotient-uniqueness}
-    \begin{proof}
-    بنابراین همریختی زیر خوش‌تعریف است:
-    \[
-    \begin{aligned}
-        f^*: \mathbb Z(A,B)/Y(A,B)&\longrightarrow C,\\
-        \sum_i n_i(a_i,b_i)+Y(A,B)
-            &\longmapsto\overline f\left(\sum_i n_i(a_i,b_i)\right).
-    \end{aligned}
-    \]
-    به‌ویژه $f^*(a\otimes b)=\overline f((a,b))=f(a,b)$.
-
-    اگر $g:A\otimes_R B\longrightarrow C$ نیز همین خاصیت را داشته باشد،
-    روی تمام عناصر $a\otimes b$ با $f^*$ برابر است.
-    این عناصر مولدهای گروه $A\otimes_R B$ هستند؛ پس $g=f^*$.
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: Q tensor Q multiplication map and surjectivity
+% Editorial: L19-E11 (scalar ring is Z, not Q; the example is proved in the source).
+\begin{frame}{دو عامل گویا، ولی تانسور روی اعداد صحیح}
+\label{lec19:q-tensor-q-map}
+\begin{example}
+به‌عنوان گروه‌های آبلی، $\mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$.
+\end{example}
+ضرب $f(a,b)=ab$ جمع‌پذیر است و برای $r\in\mathbb Z$،
+\[
+f(ar,b)=(ar)b=a(rb)=f(a,rb).
+\]
+بنابراین همریختی گروهی
+\[
+\mu:\mathbb Q\otimes_{\mathbb Z}\mathbb Q\to\mathbb Q,
+\qquad \mu(a\otimes b)=ab
+\]
+وجود دارد. این نگاشت پوشاست، چون $\mu(a\otimes1)=a$.
+برای یک‌به‌یکی باید رابطهٔ لازم را تنها با انتقالِ اسکالرهای \textbf{صحیح} به دست آوریم؛
+حلقهٔ زیرِ نماد تانسور $\mathbb Z$ است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 5 | item: Z tensor Q, balanced multiplication and surjectivity
-\begin{frame}[t]{مثال: تانسور اعداد صحیح و گویا}
-    \label{lec19:z-tensor-q-map}
-    \begin{example}
-        به‌عنوان گروه آبلی، $\mathbb Z\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$.
-    \end{example}
-    تابع
-    \[
-        f:\mathbb Z\times\mathbb Q\longrightarrow\mathbb Q,
-        \qquad f(a,b)=ab
-    \]
-    خطی میانی است؛ مثلاً برای $r\in\mathbb Z$،
-    \[
-        f(ar,b)=(ar)b=a(rb)=f(a,rb).
-    \]
-    پس همریختی گروهی
-    \[
-        f^*:\mathbb Z\otimes_{\mathbb Z}\mathbb Q\longrightarrow\mathbb Q,
-        \qquad f^*\left(m\otimes\frac pq\right)=\frac{mp}{q}
-    \]
-    وجود دارد و پوشاست، زیرا $f^*(1\otimes\frac pq)=\frac pq$.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: denominator manipulation proving zero kernel
+% Editorial: L19-E12 (each balance uses an integer; full inverse/generator argument).
+\begin{frame}{حذف مخرج‌ها با توازنِ صحیح}
+\label{lec19:q-tensor-q-kernel}
+برای $p,m\in\mathbb Z$ و $q,n\in\mathbb Z\setminus\{0\}$،
+\[
+\begin{aligned}
+\frac pq\otimes\frac mn
+&=\left(\frac{p}{qn}\,n\right)\otimes\frac mn\\
+&=\frac{p}{qn}\otimes\left(n\frac mn\right)
+=\frac{p}{qn}\otimes m\\
+&=\frac{pm}{qn}\otimes1.
+\end{aligned}
+\]
+در دو انتقال، اسکالرهای مورد استفاده $n$ و $m$ هستند و هر دو صحیح‌اند.
+پس برای جمع‌پذیرِ $s:\mathbb Q\to\mathbb Q\otimes_{\mathbb Z}\mathbb Q$ با $s(a)=a\otimes1$،
+\[
+s\mu(a\otimes b)=(ab)\otimes1=a\otimes b,\qquad \mu s(a)=a.
+\]
+برابری روی مولدها، $s\mu=\operatorname{id}$ را می‌دهد؛ بنابراین $\mu$ یکریختی است.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 5 | item: Z tensor Q, kernel computation
-\begin{frame}[t]{مثال: یک‌به‌یکی بودن همریختی}
-    \label{lec19:z-tensor-q-kernel}
-    \begin{proof}
-    اگر
-    \[
-        \beta=\sum_i m_i\otimes\frac{p_i}{q_i}\in\ker f^*,
-        \qquad m_i,p_i,q_i\in\mathbb Z,\quad q_i\ne0,
-    \]
-    آنگاه $\sum_i\frac{m_ip_i}{q_i}=0$. از طرفی،
-    \[
-    \begin{aligned}
-        \beta
-        &=\sum_i(1m_i)\otimes\frac{p_i}{q_i}
-          =\sum_i1\otimes\frac{m_ip_i}{q_i}\\
-        &=1\otimes\left(\sum_i\frac{m_ip_i}{q_i}\right)
-          =1\otimes0=0.
-    \end{aligned}
-    \]
-    بنابراین $f^*$ یک‌به‌یک است و همریختی مورد نظر به دست می‌آید.
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6-7 | item: induced tensor map theorem
+% Editorial: L19-E13 (typed sides and editable universal-property square).
+\begin{frame}{تانسور دو همریختی، با سمت‌های سازگار}
+\label{lec19:induced-map}
+فرض کنید $f:A_R\to A'_R$ همریختیِ راست و $g:{}_RB\to{}_RB'$ همریختیِ چپ باشد.
+\begin{theorem}
+یک همریختی گروهیِ یکتا $f\otimes g:A\otimes_R B\to A'\otimes_R B'$ وجود دارد که
+\[
+(f\otimes g)(a\otimes b)=f(a)\otimes g(b).
+\]
+\end{theorem}
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+A\times B\arrow[r,"\tau"]\arrow[d,"f\times g"']\&A\otimes_R B\arrow[d,dashed,"f\otimes g"]\\
+A'\times B'\arrow[r,"\tau'"']\&A'\otimes_R B'
+\end{tikzcd}
+\end{LTR}
+ساخت این نگاشت به متوازن‌بودنِ $h(a,b)=f(a)\otimes g(b)$ وابسته است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: Q tensor Q, multiplication and surjectivity
-\begin{frame}[t]{مثال: تانسور دو نسخه از اعداد گویا}
-    \label{lec19:q-tensor-q-map}
-    \begin{example}
-        $\mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$.
-    \end{example}
-    همانند مثال قبل، تابع $f(a,b)=ab$ خطی میانی است، پس یک همریختی گروهی
-    \[
-        f^*:\mathbb Q\otimes_{\mathbb Z}\mathbb Q\longrightarrow\mathbb Q,
-        \qquad f^*(a\otimes b)=ab
-    \]
-    وجود دارد. این تابع پوشاست، زیرا
-    \[
-        f^*(a\otimes1)=a.
-    \]
-    برای بررسی هسته، بنویسید
-    \[
-        \beta=\sum_i\frac{p_i}{q_i}\otimes\frac{m_i}{n_i}\in\ker f^*,
-        \qquad\sum_i\frac{p_im_i}{q_in_i}=0.
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 7 | item: biadditivity, balance and induced homomorphism
+% Editorial: L19-E14 (all three checks supplied, no unproved scalar action on the target).
+\begin{frame}{بررسی کامل تابعی که نگاشت تانسوری را می‌سازد}
+\label{lec19:induced-map-proof}
+\label{lec19:induced-map-balance}
+از جمع‌پذیری $f,g$ و روابط تانسور،
+\[
+\begin{aligned}
+h(a+a',b)&=(f(a)+f(a'))\otimes g(b)=h(a,b)+h(a',b),\\
+h(a,b+b')&=f(a)\otimes(g(b)+g(b'))=h(a,b)+h(a,b').
+\end{aligned}
+\]
+برای توازن، خطی‌بودن در سمت‌های درست می‌دهد
+\[
+\begin{aligned}
+h(ar,b)&=f(ar)\otimes g(b)=(f(a)r)\otimes g(b)\\
+&=f(a)\otimes(rg(b))=f(a)\otimes g(rb)=h(a,rb).
+\end{aligned}
+\]
+پس خاصیت همگانی، $h^*$ را می‌سازد و آن را $f\otimes g$ می‌نامیم.
+یکتایی نیز از مقادیرش روی تانسورهای خالص نتیجه می‌شود.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: Q tensor Q kernel calculation
-\begin{frame}[t]{مثال: محاسبهٔ هسته در تانسور گویاها}
-    \label{lec19:q-tensor-q-kernel}
-    \begin{proof}
-    با استفاده از رابطهٔ میانی برای اعداد صحیح $n_i$ و $m_i$ داریم
-    \[
-    \begin{aligned}
-        \beta
-        &=\sum_i\frac{p_in_i}{q_in_i}\otimes\frac{m_i}{n_i}\\
-        &=\sum_i\frac{p_i}{q_in_i}\otimes\frac{n_im_i}{n_i}
-          =\sum_i\frac{p_i}{q_in_i}\otimes m_i\\
-        &=\sum_i\left(\frac{p_im_i}{q_in_i}\otimes1\right)\\
-        &=\left(\sum_i\frac{p_im_i}{q_in_i}\right)\otimes1=0.
-    \end{aligned}
-    \]
-    پس $f^*$ یک‌به‌یک نیز هست.
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 7-8 | item: composition rule
+% Editorial: L19-E15 (identity and zero maps also checked on pure generators).
+\begin{frame}{ترکیب و همانی، روی مولدها تعیین می‌شوند}
+\label{lec19:composition}
+برای همریختی‌های سازگار $f:A\to A'$، $f':A'\to A''$ در سمت راست و
+$g:B\to B'$، $g':B'\to B''$ در سمت چپ،
+\[
+(f'\otimes g')(f\otimes g)=(f'f)\otimes(g'g).
+\]
+زیرا روی هر مولد، هر دو طرف مقدار
+\[
+f'(f(a))\otimes g'(g(b))
+\]
+را دارند. به همین دلیل،
+\[
+\operatorname{id}_A\otimes\operatorname{id}_B=\operatorname{id}_{A\otimes_R B},
+\qquad f\otimes0=0,\qquad0\otimes g=0.
+\]
+برای برابریِ همریختی‌های گروهی، بررسی تانسورهای خالص کافی است،
+زیرا آن‌ها کل گروه را با جمع‌های صحیح متناهی تولید می‌کنند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: induced tensor homomorphism theorem
-\begin{frame}[t]{تانسور دو همریختی}
-    \label{lec19:induced-map}
-    \begin{theorem}
-    فرض کنید $A_1,A_2$ دو $R$-مدول راست، $B_1,B_2$ دو $R$-مدول چپ و
-    \[
-        f:A_1\longrightarrow A_2,\qquad
-        g:B_1\longrightarrow B_2
-    \]
-    دو $R$-همریختی باشند. در این صورت یک $\mathbb Z$-همریختی یکتا
-    \[
-        f\otimes g:A_1\otimes_R B_1\longrightarrow A_2\otimes_R B_2
-    \]
-    وجود دارد که
-    \[
-        (f\otimes g)(a\otimes b)=f(a)\otimes g(b).
-    \]
-    \end{theorem}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: finite cyclic tensor Q is zero
+% Editorial: L19-E16 (positive order and nonzero denominator explicit).
+\begin{frame}{گروه دوری متناهی در برابر اعداد گویا}
+\label{lec19:zn-tensor-q}
+\begin{example}
+برای هر $n\geq1$، $\mathbb Z_n\otimes_{\mathbb Z}\mathbb Q=0$.
+\end{example}
+برای هر مولد و هر $q\ne0$،
+\[
+\begin{aligned}
+\overline k\otimes\frac pq
+&=\overline k\otimes\left(n\frac{p}{nq}\right)\\
+&=(\overline k\,n)\otimes\frac{p}{nq}
+=\overline0\otimes\frac{p}{nq}=0.
+\end{aligned}
+\]
+چون $n\ne0$، مخرج $nq$ معتبر است. همهٔ تانسورهای خالص صفرند؛ پس گروهی که تولید می‌کنند نیز صفر است.
+حالت $n=1$ همان تانسورِ گروه صفر است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 7 | item: balanced map used to construct tensor of homomorphisms
-\begin{frame}[t]{ساخت تانسور دو همریختی}
-    \label{lec19:induced-map-proof}
-    تعریف می‌کنیم
-    \[
-        h:A_1\times B_1\longrightarrow A_2\otimes_R B_2,
-        \qquad h(a,b)=f(a)\otimes g(b).
-    \]
-    جمع‌پذیری مؤلفهٔ اول از روابط زیر نتیجه می‌شود:
-    \[
-    \begin{aligned}
-        h(a_1+a_2,b)
-        &=(f(a_1)+f(a_2))\otimes g(b)\\
-        &=f(a_1)\otimes g(b)+f(a_2)\otimes g(b)\\
-        &=h(a_1,b)+h(a_2,b).
-    \end{aligned}
-    \]
-    به همین صورت $h(a,b_1+b_2)=h(a,b_1)+h(a,b_2)$.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: coprime cyclic tensor example
+% Editorial: L19-E17 (positive orders and Bezout's possibly signed coefficients).
+\begin{frame}{دو مرتبهٔ نسبت به هم اول، تانسور صفر می‌دهند}
+\label{lec19:coprime-cyclic}
+\begin{example}
+اگر $m,n\geq1$ و $\gcd(m,n)=1$، آنگاه $\mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n=0$.
+\end{example}
+از بزو، $r,s\in\mathbb Z$ با $rm+sn=1$ وجود دارند.
+برای $a\in\mathbb Z_m$ و $b\in\mathbb Z_n$،
+\[
+\begin{aligned}
+a\otimes b
+&=a\otimes((rm+sn)b)\\
+&=a\otimes(rmb)+a\otimes(snb)\\
+&=(am)\otimes(rb)+a\otimes0=0.
+\end{aligned}
+\]
+در اینجا $am=0$ و $nb=0$؛ ضرایب منفیِ احتمالیِ بزو با همانی‌های صحیحِ پیشین مجازند.
+پس تمام مولدها و در نتیجه کل گروه صفرند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 7 | item: balance and universal property for induced map
-\begin{frame}[t]{رابطهٔ میانی و همریختی القاشده}
-    \label{lec19:induced-map-balance}
-    همچنین برای $r\in R$ داریم
-    \[
-    \begin{aligned}
-        h(ar,b)
-        &=f(ar)\otimes g(b)=(f(a)r)\otimes g(b)\\
-        &=f(a)\otimes(rg(b))
-          =f(a)\otimes g(rb)=h(a,rb).
-    \end{aligned}
-    \]
-    پس $h$ خطی میانی است و خاصیت همگانی، همریختی یکتای $h^*$ را می‌دهد:
-    \[
-        h^*(a\otimes b)=h(a,b)=f(a)\otimes g(b).
-    \]
-    این $h^*$ را با نماد $f\otimes g$ نمایش می‌دهیم.
-\end{frame}
-
-% Source: sources/lectures/19 Tensor product .pdf | PDF pages: 7-8 | item: composition rule
-\begin{frame}[t]{ترکیب همریختی‌های تانسوری}
-    \label{lec19:composition}
-    اگر همریختی‌های سازگارِ
-    \[
-        f\otimes g:A\otimes_R B\longrightarrow A'\otimes_R B',
-        \qquad
-        f'\otimes g':A'\otimes_R B'\longrightarrow A''\otimes_R B''
-    \]
-    را داشته باشیم، آنگاه
-    \[
-        (f'\otimes g')(f\otimes g)=(f'f)\otimes(g'g).
-    \]
-    زیرا روی مولدها داریم
-    \[
-    \begin{aligned}
-        (f'\otimes g')(f\otimes g)(a\otimes b)
-        &=f'(f(a))\otimes g'(g(b))\\
-        &=\bigl((f'f)\otimes(g'g)\bigr)(a\otimes b).
-    \end{aligned}
-    \]
-\end{frame}
-
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: tensor of finite cyclic group with Q
-\begin{frame}[t]{مثال: تانسور گروه دوری متناهی با اعداد گویا}
-    \label{lec19:zn-tensor-q}
-    \begin{example}
-        $\mathbb Z_n\otimes_{\mathbb Z}\mathbb Q=0$.
-    \end{example}
-    \begin{proof}
-    برای هر مولد داریم
-    \[
-        \overline k\otimes\frac pq
-        =\overline k\otimes\frac{np}{nq}
-        =(\overline k\,n)\otimes\frac{p}{nq}
-        =\overline0\otimes\frac{p}{nq}=0.
-    \]
-    پس تمام مولدها صفرند و گروه تانسوری صفر است.
-    \end{proof}
-\end{frame}
-
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: coprime cyclic factors
-\begin{frame}[t]{مثال: دو گروه دوری با مرتبه‌های نسبت به هم اول}
-    \label{lec19:coprime-cyclic}
-    \begin{example}
-        اگر $(m,n)=1$، آنگاه $\mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n=0$.
-    \end{example}
-    \begin{proof}
-    اعداد صحیح $r,s$ وجود دارند که $rm+sn=1$. برای $a\in\mathbb Z_m$
-    و $b\in\mathbb Z_n$ داریم
-    \[
-    \begin{aligned}
-        a\otimes b
-        &=a\otimes((rm+sn)b)\\
-        &=a\otimes(rmb)+a\otimes(snb)\\
-        &=(am)\otimes(rb)+0=0.
-    \end{aligned}
-    \]
-    بنابراین مولدهای گروه همگی صفرند.
-    \end{proof}
-\end{frame}
-
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: unanswered example and exercise (no source solutions)
-\begin{frame}[t]{دو مسئلهٔ جزوه}
-    \label{lec19:tensor-exercises}
-    \begin{example}
-        حاصل‌ضرب زیر را محاسبه کنید:
-        \[
-            \mathbb Z_{p^\infty}\otimes_{\mathbb Z}\mathbb Q=\ ?
-        \]
-    \end{example}
-    \begin{block}{تمرین}
-        اگر $d=(m,n)$، نشان دهید
-        \[
-            \mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n\cong\mathbb Z_d.
-        \]
-    \end{block}
-    در این صفحهٔ جزوه، پاسخ مثال و اثبات تمرین نوشته نشده است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: unsolved Prüfer example and gcd exercise
+% Editorial: L19-E18 (source exercise boundary, prime and positive index hypotheses).
+\begin{frame}{دو مسئلهٔ جزوه برای تمرین}
+\label{lec19:tensor-exercises}
+\begin{exercise}
+برای عدد اول $p$ و گروه پروفرِ جلسهٔ ۱۰، محاسبه کنید:
+\[
+\mathbb Z_{p^\infty}\otimes_{\mathbb Z}\mathbb Q.
+\]
+\end{exercise}
+\begin{exercise}
+اگر $m,n\geq1$ و $d=\gcd(m,n)$، ثابت کنید
+\[
+\mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n\cong\mathbb Z_d.
+\]
+\end{exercise}
+این دو مورد در منبع بدون حل آمده‌اند و در اینجا نیز تمرین‌اند.
 \end{frame}
 
 % Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: right exactness theorem
-\begin{frame}[t]{دقیق راست بودن حاصل‌ضرب تانسوری}
-    \label{lec19:right-exactness}
-    \begin{theorem}
-    فرض کنید
-    \[
-        A\xrightarrow{f}B\xrightarrow{g}C\longrightarrow0
-    \]
-    دنباله‌ای دقیق از $R$-مدول‌های چپ و $R$-همریختی‌ها باشد و $D$ یک
-    $R$-مدول راست باشد. آنگاه دنبالهٔ گروه‌های آبلی و همریختی‌های گروهیِ
-    \[
-        D\otimes_R A\xrightarrow{1\otimes f}
-        D\otimes_R B\xrightarrow{1\otimes g}
-        D\otimes_R C\longrightarrow0
-    \]
-    نیز دقیق است.
-    \end{theorem}
+% Editorial: L19-E19 (typed tensor order and additive-group conclusion).
+\begin{frame}{دقیق راست بودن: تانسورِ یک رشتهٔ دقیق}
+\label{lec19:right-exactness}
+\begin{theorem}
+اگر $A\xrightarrow{f}B\xrightarrow{g}C\to0$ رشته‌ای دقیق از مدول‌های چپ باشد
+و $D_R$ مدولی راست، آنگاه رشتهٔ گروه‌های آبلیِ
+\[
+D\otimes_R A\xrightarrow{\operatorname{id}_D\otimes f}
+D\otimes_R B\xrightarrow{\operatorname{id}_D\otimes g}
+D\otimes_R C\longrightarrow0
+\]
+دقیق است.
+\end{theorem}
+در اثبات بنویسید
+\[
+u=\operatorname{id}_D\otimes f,\qquad v=\operatorname{id}_D\otimes g.
+\]
+باید $v$ پوشا و $\operatorname{Im}u=\ker v$ باشد.
+این حکم، یک‌به‌یکیِ $u$ را فرض یا نتیجه نمی‌گیرد.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: surjectivity in proof of right exactness
-\begin{frame}[t]{اثبات دقت راست: پوشایی}
-    \label{lec19:right-exact-surjective}
-    \begin{proof}
-    اگر $\alpha\in D\otimes_R C$، می‌توان نوشت
-    \[
-        \alpha=\sum_i d_i\otimes c_i.
-    \]
-    چون $g$ پوشاست، برای هر $i$ عضوی $b_i\in B$ وجود دارد که $g(b_i)=c_i$.
-    بگذارید
-    \[
-        \beta=\sum_i d_i\otimes b_i\in D\otimes_R B.
-    \]
-    آنگاه
-    \[
-        (1\otimes g)(\beta)
-        =\sum_i d_i\otimes g(b_i)
-        =\sum_i d_i\otimes c_i=\alpha.
-    \]
-    پس $1\otimes g$ پوشاست.
-    \end{proof}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: surjectivity and image-kernel inclusion
+% Editorial: L19-E20 (finite-sum normalization justified earlier; zero composition on generators).
+\begin{frame}{دو گام نخست: پوشایی و یک شمول}
+\label{lec19:right-exact-surjective}
+\label{lec19:right-exact-inclusion}
+برای هر $\alpha\in D\otimes_R C$، بنویسید $\alpha=\sum_i d_i\otimes c_i$.
+چون $g$ پوشاست، برای هر $i$ یک $b_i$ با $g(b_i)=c_i$ انتخاب کنید. آنگاه
+\[
+v\left(\sum_i d_i\otimes b_i\right)
+=\sum_i d_i\otimes g(b_i)=\alpha;
+\]
+پس $v$ پوشاست.
+از $gf=0$ و قاعدهٔ ترکیب نیز داریم
+\[
+vu=(\operatorname{id}_D\otimes g)(\operatorname{id}_D\otimes f)
+=\operatorname{id}_D\otimes(gf)=0.
+\]
+بنابراین $\operatorname{Im}u\subseteq\ker v$.
+برای شمول عکس، باید اثرِ انتخابِ پیش‌تصویرهای $g$ را در خارج‌قسمت حذف کنیم.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: image inclusion in kernel
-\begin{frame}[t]{اثبات دقت راست: شمول اول}
-    \label{lec19:right-exact-inclusion}
-    چون $gf=0$، رابطهٔ ترکیب می‌دهد
-    \[
-        (1\otimes g)(1\otimes f)
-        =1\otimes(gf)=1\otimes0=0.
-    \]
-    در نتیجه
-    \[
-        \operatorname{Im}(1\otimes f)\subseteq\ker(1\otimes g).
-    \]
-    باید شمول عکس را ثابت کنیم.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: induced quotient map
+% Editorial: L19-E21 (well-defined quotient map and editable factorization diagram).
+\begin{frame}{خارج‌قسمتی که انتخابِ پیش‌تصویر را جذب می‌کند}
+\label{lec19:right-exact-quotient}
+بگذارید $H=\operatorname{Im}u$ و $T=(D\otimes_R B)/H$، با نگاشت طبیعی $q$.
+از $H\subseteq\ker v$، همریختیِ خوش‌تعریف
+\[
+\overline v:T\to D\otimes_R C,\qquad
+\overline v(z+H)=v(z)
+\]
+وجود دارد: تفاوت نماینده‌ها در $H$ به صفر می‌رود.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (b) at (0,1) {$D\otimes_R B$};
+\node (t) at (5.5,1) {$T=(D\otimes_R B)/H$};
+\node (c) at (5.5,-1.1) {$D\otimes_R C$};
+\draw[->>] (b) -- node[above] {$q$} (t);
+\draw[->>] (b) -- node[below left] {$v$} (c);
+\draw[->] (t) -- node[right] {$\overline v$} (c);
+\end{tikzpicture}
+\end{LTR}
+برای یک‌به‌یکیِ $\overline v$، وارون آن را به کمک خاصیت همگانی می‌سازیم.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: quotient homomorphism and construction of inverse candidate
-\begin{frame}[t]{اثبات دقت راست: گذر به خارج‌قسمت}
-    \label{lec19:right-exact-quotient}
-    برای کوتاهی بنویسید $I=\operatorname{Im}(1\otimes f)$. شمول قبل اجازه می‌دهد
-    همریختی زیر را تعریف کنیم:
-    \[
-    \begin{aligned}
-        \overline g:(D\otimes_R B)/I&\longrightarrow D\otimes_R C,\\
-        d\otimes b+I&\longmapsto(1\otimes g)(d\otimes b).
-    \end{aligned}
-    \]
-    برای اثبات یک‌به‌یکی بودن آن، تابعی از سمت چپ می‌سازیم. تعریف می‌کنیم
-    \[
-    \begin{aligned}
-        h:D\times C&\longrightarrow(D\otimes_R B)/I,\\
-        h(d,c)&=d\otimes b+I,\qquad g(b)=c.
-    \end{aligned}
-    \]
-    انتخاب چنین $b$ای به‌دلیل پوشاییِ $g$ ممکن است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: independence of a lift under g
+% Editorial: L19-E22 (explicit membership in image u, not just an asserted difference).
+\begin{frame}{تابعِ ساخته‌شده از یک بلندکردن، مستقل از انتخاب است}
+\label{lec19:right-exact-well-defined}
+برای $d\in D$ و $c\in C$، یک $b\in B$ با $g(b)=c$ بگیرید و تعریف کنید
+\[
+h:D\times C\to T,\qquad h(d,c)=d\otimes b+H.
+\]
+اگر $b'$ نیز پیش‌تصویر $c$ باشد،
+\[
+b-b'\in\ker g=\operatorname{Im}f.
+\]
+پس برای یک $a\in A$، $b-b'=f(a)$ و
+\[
+\begin{aligned}
+d\otimes b-d\otimes b'
+&=d\otimes(b-b')=d\otimes f(a)\\
+&=u(d\otimes a)\in H.
+\end{aligned}
+\]
+در نتیجه دو انتخاب، همان هم‌دسته را می‌دهند و $h$ خوش‌تعریف است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: well-definedness and balance of h; source's why prompts
-\begin{frame}[t]{اثبات دقت راست: خوش‌تعریفی تابع میانی}
-    \label{lec19:right-exact-well-defined}
-    اگر $g(b)=g(b')=c$، آنگاه
-    \[
-        b-b'\in\ker g=\operatorname{Im}f.
-    \]
-    پس، همان‌گونه که در جزوه آمده است،
-    \[
-        d\otimes(b-b')=d\otimes b-d\otimes b'\in I.
-    \]
-    بنابراین $h$ خوش‌تعریف است. جزوه بررسی خطی میانی بودنِ $h$ را با
-    پرسش «چرا؟» واگذار می‌کند و برای جمع‌پذیری مؤلفهٔ دوم می‌نویسد:
-    \[
-    \begin{aligned}
-        g(b_1)=c_1,\quad g(b_2)=c_2
-        &\ \Longrightarrow\ g(b_1+b_2)=c_1+c_2,\\
-        h(d,c_1+c_2)
-        &=d\otimes(b_1+b_2)+I\\
-        &=h(d,c_1)+h(d,c_2).
-    \end{aligned}
-    \]
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: source why-prompts for biadditivity and balance
+% Editorial: L19-E23 (complete essential first-variable, second-variable and scalar checks).
+\begin{frame}{هر سه شرطِ متوازن‌بودنِ تابعِ بلندکردن}
+\label{lec19:right-exact-balanced}
+اگر $g(b)=c$، با استفاده از همان پیش‌تصویر $b$ داریم
+\[
+h(d+d',c)=(d+d')\otimes b+H=h(d,c)+h(d',c).
+\]
+اگر $g(b_1)=c_1$ و $g(b_2)=c_2$، آنگاه $g(b_1+b_2)=c_1+c_2$؛ پس
+\[
+h(d,c_1+c_2)=d\otimes(b_1+b_2)+H=h(d,c_1)+h(d,c_2).
+\]
+برای $r\in R$، چون $g(rb)=rc$،
+\[
+\begin{aligned}
+h(dr,c)&=(dr)\otimes b+H\\
+&=d\otimes(rb)+H=h(d,rc).
+\end{aligned}
+\]
+استقلال از انتخاب که در گام قبل ثابت شد، استفاده از این پیش‌تصویرهای مناسب را مجاز می‌کند.
+پس خاصیت همگانی روی $h$ قابل اعمال است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF pages: 10-11 | item: induced h star and left inverse of g bar
-\begin{frame}[t]{اثبات دقت راست: یک‌به‌یکی بودن نگاشت خارج‌قسمت}
-    \label{lec19:right-exact-left-inverse}
-    خاصیت همگانی، همریختی
-    \[
-        h^*:D\otimes_R C\longrightarrow(D\otimes_R B)/I,
-        \qquad h^*(d\otimes c)=d\otimes b+I\quad(g(b)=c)
-    \]
-    را می‌دهد. بنابراین
-    \[
-    \begin{aligned}
-        h^*\overline g(d\otimes b+I)
-        &=h^*\bigl((1\otimes g)(d\otimes b)\bigr)\\
-        &=h^*(d\otimes g(b))=d\otimes b+I.
-    \end{aligned}
-    \]
-    پس $h^*\overline g=\operatorname{id}$ و $\overline g$ یک‌به‌یک است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 10-11 | item: h-star is inverse to quotient map
+% Editorial: L19-E24 (both inverse identities, on generators of the correct groups).
+\begin{frame}{وارونِ نگاشت خارج‌قسمت و برابریِ تصویر و هسته}
+\label{lec19:right-exact-left-inverse}
+از خاصیت همگانی، همریختی گروهی $h^*:D\otimes_R C\to T$ وجود دارد که
+\[
+h^*(d\otimes c)=d\otimes b+H\qquad(g(b)=c).
+\]
+روی مولدهای $T$،
+\[
+h^*\overline v(d\otimes b+H)
+=h^*(d\otimes g(b))=d\otimes b+H.
+\]
+روی مولدهای $D\otimes_R C$ نیز
+\[
+\overline v h^*(d\otimes c)
+=\overline v(d\otimes b+H)=d\otimes g(b)=d\otimes c.
+\]
+پس $h^*\overline v=\operatorname{id}_T$ و $\overline v h^*=\operatorname{id}$؛
+بنابراین $\overline v$ یکریختی است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: kernel equality
+% Editorial: L19-E25 (direct kernel argument after the inverse calculation).
+\label{lec19:right-exact-conclusion}
+اگر $z\in\ker v$، آنگاه $\overline v(q(z))=0$.
+یک‌به‌یکیِ $\overline v$ می‌دهد $q(z)=0$؛ پس $z\in\ker q=H$.
+بنابراین
+\[
+\ker v=H=\operatorname{Im}u,
+\]
+و دقت راست ثابت شد.\hfill$\square$
+
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: final kernel equality and analogous tensor order
-\begin{frame}[t]{پایان اثبات دقت راست}
-    \label{lec19:right-exact-conclusion}
-    از یک‌به‌یکی بودنِ $\overline g$ نتیجه می‌شود
-    \[
-        \{0\}=\ker\overline g
-        =\frac{\ker(1\otimes g)}{\operatorname{Im}(1\otimes f)}.
-    \]
-    در نتیجه
-    \[
-        \ker(1\otimes g)=\operatorname{Im}(1\otimes f).
-    \]
-    \begin{remark}
-    جزوه حالت دیگر را نیز به همین صورت بیان می‌کند: برای دنبالهٔ دقیقِ
-    مدول‌های راست و یک مدول چپ $D$، دنبالهٔ
-    \[
-        A\otimes_R D\xrightarrow{f\otimes1}
-        B\otimes_R D\xrightarrow{g\otimes1}
-        C\otimes_R D\longrightarrow0
-    \]
-    دقیق است.
-    \end{remark}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: right exactness in the first tensor factor
+% Editorial: L19-E25 (same lift proof with right-linear maps and every balance term typed).
+\begin{frame}{دقت راست در عامل اول، با مدول‌های راست}
+\label{lec19:right-exact-first-factor}
+اگر $A\xrightarrow{f}B\xrightarrow{g}C\to0$ از مدول‌های راست و ${}_RD$ مدولی چپ باشد،
+\[
+A\otimes_R D\xrightarrow{f\otimes\operatorname{id}_D}
+B\otimes_R D\xrightarrow{g\otimes\operatorname{id}_D}
+C\otimes_R D\longrightarrow0
+\]
+نیز دقیق است. برای همان اثبات بگذارید $H'=\operatorname{Im}(f\otimes\operatorname{id}_D)$ و
+\[
+h'(c,d)=b\otimes d+H'\qquad(g(b)=c).
+\]
+تفاوت دو بلندکردن برابر $f(a)$ است؛ پس تفاوت مقدارها
+$f(a)\otimes d=(f\otimes\operatorname{id}_D)(a\otimes d)\in H'$ است.
+جمع‌پذیری با بلندکردن $c+c'$ به $b+b'$ و جمع‌پذیری در $d$ ثابت می‌شود.
+برای توازن، از $g(br)=cr$ داریم
+\[
+h'(cr,d)=(br)\otimes d+H'=b\otimes(rd)+H'=h'(c,rd).
+\]
+پس همان ساختِ وارون در خارج‌قسمت و همان بررسی روی مولدها، دقت را می‌دهد.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: preservation of split exact sequence
-\begin{frame}[t]{حفظ دنبالهٔ دقیق شکافته}
-    \label{lec19:split-exactness}
-    \begin{theorem}
-    اگر دنبالهٔ سازگارِ
-    \[
-        0\longrightarrow A\xrightarrow{f}B\xrightarrow{g}C\longrightarrow0
-    \]
-    دقیق و شکافته باشد، آنگاه دنبالهٔ زیر نیز دقیق و شکافته است:
-    \[
-        0\longrightarrow A\otimes_R D\xrightarrow{f\otimes1}
-        B\otimes_R D\xrightarrow{g\otimes1}
-        C\otimes_R D\longrightarrow0.
-    \]
-    \end{theorem}
-    در این ترتیب، $A,B,C$ مدول‌های راست و $D$ مدول چپ است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: split exact sequence preservation
+% Editorial: L19-E26 (right input modules, left D, additive output and map order).
+\begin{frame}{تانسور، شکافتگیِ رشتهٔ دقیق را حفظ می‌کند}
+\label{lec19:split-exactness}
+\begin{theorem}
+اگر $0\to A\xrightarrow{f}B\xrightarrow{g}C\to0$ رشته‌ای دقیق و شکافته
+از مدول‌های راست، و ${}_RD$ مدولی چپ باشد، رشتهٔ گروه‌های آبلیِ
+\[
+0\longrightarrow A\otimes_R D\xrightarrow{f\otimes\operatorname{id}_D}
+B\otimes_R D\xrightarrow{g\otimes\operatorname{id}_D}
+C\otimes_R D\longrightarrow0
+\]
+نیز دقیق و شکافته است.
+\end{theorem}
+دقت راست پیش‌تر ثابت شد. برای صفرِ ابتدای رشته و شکافتگی باید از وارونِ یک‌طرفهٔ همان $f$ استفاده کنیم.
+نتیجهٔ شکافتن جلسهٔ ۱۶ برای مدول‌های راست نیز با همان اثباتِ خطی برقرار است.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12, upper third | item: retraction proof; conflicting opening map notation
-\begin{frame}[t]{اثبات حفظ شکافتگی}
-    \label{lec19:split-exactness-proof}
-    % AMBIGUITY[L19-Q01]: primary, PDF page 12 upper third; opening says 1 tensor f, calculation uses f tensor 1.
-    \begin{alertblock}{نماد آغاز اثبات: خوانش موقت \lr{L19-Q01}}
-        سطر اول منبع $1\otimes f$ دارد، اما محاسبه و قضیه از $f\otimes1$
-        استفاده می‌کنند. این ناسازگاری در پروندهٔ پرسش‌ها ثبت شده است.
-    \end{alertblock}
-    چون دنبالهٔ اصلی شکافته است، همریختی $h:B\longrightarrow A$ وجود دارد
-    که $hf=1_A$. محاسبهٔ نوشته‌شده در منبع چنین است:
-    \[
-        (h\otimes1)(f\otimes1)
-        =(hf)\otimes1=1\otimes1=\operatorname{id}.
-    \]
-    پس $f\otimes1$ یک‌به‌یک است و، با دقت راست و این بازپس‌گیری،
-    دنبالهٔ تانسوری نیز شکافته است.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: split proof with conflicting opening tensor order
+% Editorial: L19-E27; resolves L19-Q01 (f tensor id_D, with typed retraction diagram).
+\begin{frame}{وارون چپِ تانسوری، صفرِ ابتدا را تأمین می‌کند}
+\label{lec19:split-exactness-proof}
+چون رشتهٔ اصلی شکافته است، همریختیِ راست $h:B\to A$ با $hf=\operatorname{id}_A$ وجود دارد.
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=huge]
+A\otimes_R D\arrow[r,bend left=20,"f\otimes\operatorname{id}_D"]\&
+B\otimes_R D\arrow[l,bend left=20,"h\otimes\operatorname{id}_D"]
+\end{tikzcd}
+\end{LTR}
+قاعدهٔ ترکیب می‌دهد
+\[
+(h\otimes\operatorname{id}_D)(f\otimes\operatorname{id}_D)
+=(hf)\otimes\operatorname{id}_D=\operatorname{id}_{A\otimes_R D}.
+\]
+پس $f\otimes\operatorname{id}_D$ یک‌به‌یک است و وارون چپ دارد.
+با دقت راست، رشته دقیق کوتاه می‌شود؛ با لم شکافتن برای گروه‌های آبلی، شکافته نیز هست.
+ترتیب درستِ نگاشت، $f\otimes\operatorname{id}_D$ است: عامل متغیر در جایگاه اول قرار دارد.\hfill$\square$
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: finite direct-sum distributivity statement
-\begin{frame}[t]{تانسور و مجموع مستقیم متناهی}
-    \label{lec19:finite-direct-sum}
-    \begin{corollary}
-    برای گروه‌های آبلی $A_1,\ldots,A_n$ و $B$، به‌عنوان گروه،
-    \[
-        \left(\bigoplus_{i=1}^{n}A_i\right)\otimes_{\mathbb Z} B
-        \cong
-        \bigoplus_{i=1}^{n}(A_i\otimes_{\mathbb Z} B).
-    \]
-    \end{corollary}
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: finite direct-sum tensor corollary
+% Editorial: L19-E28 (retain the source's abelian-group/Z scope, include empty family).
+\begin{frame}{توزیع روی جمع مستقیم متناهیِ گروه‌های آبلی}
+\label{lec19:finite-direct-sum}
+\begin{corollary}
+برای گروه‌های آبلی $A_1,\ldots,A_n,B$ و $n\geq0$، یکریختیِ گروهیِ طبیعی داریم:
+\[
+\left(\bigoplus_{i=1}^{n}A_i\right)\otimes_{\mathbb Z}B
+\cong\bigoplus_{i=1}^{n}(A_i\otimes_{\mathbb Z}B).
+\]
+\end{corollary}
+برای $n=2$، رشتهٔ
+\[
+0\longrightarrow A_1\xrightarrow{i_1}A_1\oplus A_2
+\xrightarrow{\pi_2}A_2\longrightarrow0
+\]
+با وارون چپ $\pi_1$ برای $i_1$ شکافته است.
+پس رشتهٔ تانسوری نیز شکافته است و مدول میانی با جمع مستقیمِ دو سر یکریخت می‌شود.
+این استدلال با استقرا، هر $n\geq1$ را پوشش می‌دهد؛ برای $n=0$ دو طرف صفرند.
 \end{frame}
 
-% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: proof using canonical split sequence and finite iteration
-\begin{frame}[t]{اثبات توزیع تانسور روی مجموع مستقیم}
-    \label{lec19:finite-direct-sum-proof}
-    دنبالهٔ زیر دقیق و شکافته است:
-    \[
-        0\longrightarrow A_1\xrightarrow{\alpha}A_1\oplus A_2
-        \xrightarrow{\pi_2}A_2\longrightarrow0,
-    \]
-    که در آن $\alpha(a)=(a,0)$ و $\pi_2(a,b)=b$. بنا بر قضیهٔ قبل،
-    \[
-        0\longrightarrow A_1\otimes_{\mathbb Z} B
-        \longrightarrow(A_1\oplus A_2)\otimes_{\mathbb Z} B
-        \longrightarrow A_2\otimes_{\mathbb Z} B\longrightarrow0
-    \]
-    نیز دقیق و شکافته است. پس
-    \[
-        (A_1\oplus A_2)\otimes_{\mathbb Z} B
-        \cong(A_1\otimes_{\mathbb Z} B)\oplus(A_2\otimes_{\mathbb Z} B).
-    \]
-    با تکرار این استدلال، نتیجه برای مجموع مستقیم متناهی به دست می‌آید.
+% Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: direct-sum consequence and maps
+% Editorial: L19-E29 (explicit coordinate isomorphism and its inverse, editable proof triangle).
+\begin{frame}{یکریختیِ توزیع، با تصویرهای مختصاتی}
+\label{lec19:finite-direct-sum-proof}
+بگذارید $S=\bigoplus_i A_i$ و $T=\bigoplus_i(A_i\otimes_{\mathbb Z}B)$.
+همریختی‌های $\pi_i\otimes\operatorname{id}_B$، چون تعدادشان متناهی است، نگاشت مختصاتی می‌دهند:
+\[
+\Phi:S\otimes_{\mathbb Z}B\to T,\qquad
+\Phi((a_i)_i\otimes b)=(a_i\otimes b)_i.
+\]
+وارونِ پیشنهادی روی $i$اُمین مؤلفه، $a_i\otimes b\mapsto i_i(a_i)\otimes b$ است؛
+این نگاشت از $i_i\otimes\operatorname{id}_B$ و خاصیت جمع مستقیم ساخته می‌شود.
+\begin{LTR}
+\centering
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+S\otimes_{\mathbb Z}B\arrow[r,"\Phi"]\arrow[dr,"\pi_i\otimes\operatorname{id}_B"']\&T\arrow[d,"p_i"]\\
+\&A_i\otimes_{\mathbb Z}B
+\end{tikzcd}
+\end{LTR}
+دو ترکیب روی مولدها همانی‌اند، چون $\pi_i i_j=0$ برای $i\ne j$ و $\sum_i i_i\pi_i=\operatorname{id}_S$.
+پس یکریختی دقیقاً با مختصات و تزریق‌های طبیعی سازگار است.
 \end{frame}
+
+% Frozen baseline draft preserved as historical editorial evidence.
+% \section{حاصل‌ضرب تانسوری}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: free abelian group on ordered pairs
+% \begin{frame}[t]{گروه آزاد روی زوج‌های مرتب}
+%     \label{lec19:free-pairs}
+%     فرض کنید $A$ یک $R$-مدول راست و $B$ یک $R$-مدول چپ باشد.
+%     گروه آبلی آزاد با پایهٔ
+%     \[
+%         \{(a,b)\mid a\in A,\ b\in B\}
+%     \]
+%     را با $\mathbb Z(A,B)$ نشان می‌دهیم؛ یعنی $\mathbb Z$-مدول آزادِ تولیدشده
+%     توسط این زوج‌های مرتب.
+%     هر عضو آن به شکل یک جمع متناهی است:
+%     \[
+%         \sum_i n_i(a_i,b_i),\qquad
+%         n_i\in\mathbb Z,\ a_i\in A,\ b_i\in B.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 1 | item: subgroup of tensor relations
+% \begin{frame}[t]{زیرگروه روابط}
+%     \label{lec19:relations}
+%     $Y(A,B)$ را زیرگروه آبلیِ $\mathbb Z(A,B)$ در نظر می‌گیریم که توسط
+%     تمام عناصر زیر تولید می‌شود:
+%     \[
+%     \begin{aligned}
+%         &(a_1+a_2,b)-(a_1,b)-(a_2,b),\\[3pt]
+%         &(a,b_1+b_2)-(a,b_1)-(a,b_2),\\[3pt]
+%         &(ar,b)-(a,rb),
+%     \end{aligned}
+%     \]
+%     که در آن $a,a_1,a_2\in A$، $b,b_1,b_2\in B$ و $r\in R$.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF pages: 1-2 | item: tensor product quotient and elementary tensors
+% \begin{frame}[t]{تعریف حاصل‌ضرب تانسوری}
+%     \label{lec19:tensor-definition}
+%     چون $\mathbb Z(A,B)$ آبلی است، گروه خارج‌قسمت زیر تعریف می‌شود:
+%     \[
+%         A\otimes_R B:=\frac{\mathbb Z(A,B)}{Y(A,B)}.
+%     \]
+%     این گروه را \textit{حاصل‌ضرب تانسوریِ $A$ و $B$ روی $R$} می‌نامیم.
+%     نماد اختصاری یک هم‌دسته چنین است:
+%     \[
+%         a\otimes b:=(a,b)+Y(A,B).
+%     \]
+%     هر عنصر دلخواه $A\otimes_R B$ به شکل یک جمع متناهی نوشته می‌شود:
+%     \[
+%         \sum_i n_i(a_i\otimes b_i),\qquad n_i\in\mathbb Z.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 2 | item: five elementary tensor identities
+% \begin{frame}[t]{خواص ابتدایی تانسور}
+%     \label{lec19:elementary-identities}
+%     در گروه $A\otimes_R B$ روابط زیر برقرارند:
+%     \[
+%     \begin{aligned}
+%         (a_1+a_2)\otimes b&=a_1\otimes b+a_2\otimes b,\\[3pt]
+%         a\otimes(b_1+b_2)&=a\otimes b_1+a\otimes b_2,\\[3pt]
+%         (ar)\otimes b&=a\otimes(rb),\\[3pt]
+%         (na)\otimes b&=n(a\otimes b)\qquad(n\in\mathbb N),\\[3pt]
+%         0\otimes b&=0,\qquad a\otimes0=0.
+%     \end{aligned}
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 2 | item: coset proof of additivity in second variable
+% \begin{frame}[t]{اثبات جمع‌پذیری در مؤلفهٔ دوم}
+%     \label{lec19:additivity-proof}
+%     \begin{proof}
+%     برای کوتاهی $Y=Y(A,B)$ می‌نویسیم. چون
+%     \[
+%         (a,b_1+b_2)-(a,b_1)-(a,b_2)\in Y,
+%     \]
+%     داریم
+%     \[
+%     \begin{aligned}
+%         a\otimes(b_1+b_2)
+%         &=(a,b_1+b_2)+Y\\
+%         &=(a,b_1)+(a,b_2)+Y\\
+%         &=\bigl((a,b_1)+Y\bigr)+\bigl((a,b_2)+Y\bigr)\\
+%         &=a\otimes b_1+a\otimes b_2.
+%     \end{aligned}
+%     \]
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: proofs for natural multiples and zero tensors
+% \begin{frame}[t]{مضرب طبیعی و تانسورِ صفر}
+%     \label{lec19:multiples-zero-proof}
+%     \begin{proof}
+%     برای $n\in\mathbb N$، با استفاده از جمع‌پذیری داریم
+%     \[
+%         (na)\otimes b
+%         =\underbrace{(a+\cdots+a)}_{n\text{ بار}}\otimes b
+%         =\underbrace{a\otimes b+\cdots+a\otimes b}_{n\text{ بار}}
+%         =n(a\otimes b).
+%     \]
+%     همچنین
+%     \[
+%         0\otimes b=(0+0)\otimes b=0\otimes b+0\otimes b,
+%     \]
+%     پس با حذف در گروه آبلی، $0\otimes b=0$.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: definition of balanced map
+% \begin{frame}[t]{تابع خطی میانی}
+%     \label{lec19:balanced-map}
+%     فرض کنید $R$ حلقه‌ای یک‌دار، $A_R$ یک مدول راست، ${}_RB$ یک مدول چپ
+%     و $C$ یک گروه آبلی باشد.
+%     \begin{definition}
+%     تابع $f:A\times B\longrightarrow C$ را \textit{خطی میانی} می‌نامیم اگر
+%     \[
+%     \begin{aligned}
+%         f(a_1+a_2,b)&=f(a_1,b)+f(a_2,b),\\
+%         f(a,b_1+b_2)&=f(a,b_1)+f(a,b_2),\\
+%         f(ar,b)&=f(a,rb)
+%     \end{aligned}
+%     \]
+%     برای تمام $a,a_1,a_2\in A$، $b,b_1,b_2\in B$ و $r\in R$ برقرار باشد.
+%     \end{definition}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 3 | item: universal property statement and commuting triangle
+% \begin{frame}[t]{خاصیت همگانی حاصل‌ضرب تانسوری}
+%     \label{lec19:universal-property}
+%     \begin{theorem}
+%     اگر $f:A\times B\longrightarrow C$ خطی میانی باشد، یک همریختی گروهیِ
+%     یکتا
+%     \[
+%         f^*:A\otimes_R B\longrightarrow C
+%     \]
+%     وجود دارد که برای هر $a\in A$ و $b\in B$،
+%     \[
+%         f^*(a\otimes b)=f(a,b).
+%     \]
+%     \end{theorem}
+%     \[
+%     \begin{tikzcd}[ampersand replacement=\&]
+%         A\times B \arrow[r,"{(a,b)\mapsto a\otimes b}"] \arrow[dr,"f"']
+%             \& A\otimes_R B \arrow[d,"f^*"]\\
+%             \& C
+%     \end{tikzcd}
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 4 | item: linear extension to the free group
+% \begin{frame}[t]{اثبات خاصیت همگانی: گسترش به گروه آزاد}
+%     \label{lec19:universal-extension}
+%     \begin{proof}
+%     تابع $f$ روی زوج‌های مرتب تعریف شده است. آن را به‌طور خطی به
+%     $\mathbb Z(A,B)$ گسترش می‌دهیم:
+%     \[
+%         \overline f\left(\sum_i n_i(a_i,b_i)\right)
+%         :=\sum_i n_i f(a_i,b_i).
+%     \]
+%     در نتیجه $\overline f:\mathbb Z(A,B)\longrightarrow C$ یک همریختی
+%     گروهی است و به‌ویژه
+%     \[
+%         \overline f((a,b))=f(a,b).
+%     \]
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 4 | item: relations vanish under the extension
+% \begin{frame}[t]{اثبات خاصیت همگانی: صفرشدن روابط}
+%     \label{lec19:universal-relations}
+%     خطی میانی بودنِ $f$ می‌دهد
+%     \[
+%     \begin{aligned}
+%         \overline f((a_1+a_2,b))
+%         &=f(a_1+a_2,b)\\
+%         &=f(a_1,b)+f(a_2,b)\\
+%         &=\overline f((a_1,b))+\overline f((a_2,b)).
+%     \end{aligned}
+%     \]
+%     به همین صورت،
+%     \[
+%     \begin{aligned}
+%         \overline f((a,b_1+b_2))&=\overline f((a,b_1))+\overline f((a,b_2)),\\
+%         \overline f((ar,b))&=\overline f((a,rb)).
+%     \end{aligned}
+%     \]
+%     پس تمام مولدهای $Y(A,B)$ به صفر می‌روند و
+%     \[
+%         Y(A,B)\subseteq\ker\overline f.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF pages: 4-5 | item: induced quotient homomorphism and uniqueness
+% \begin{frame}[t]{اثبات خاصیت همگانی: وجود و یکتایی}
+%     \label{lec19:universal-quotient-uniqueness}
+%     \begin{proof}
+%     بنابراین همریختی زیر خوش‌تعریف است:
+%     \[
+%     \begin{aligned}
+%         f^*: \mathbb Z(A,B)/Y(A,B)&\longrightarrow C,\\
+%         \sum_i n_i(a_i,b_i)+Y(A,B)
+%             &\longmapsto\overline f\left(\sum_i n_i(a_i,b_i)\right).
+%     \end{aligned}
+%     \]
+%     به‌ویژه $f^*(a\otimes b)=\overline f((a,b))=f(a,b)$.
+% 
+%     اگر $g:A\otimes_R B\longrightarrow C$ نیز همین خاصیت را داشته باشد،
+%     روی تمام عناصر $a\otimes b$ با $f^*$ برابر است.
+%     این عناصر مولدهای گروه $A\otimes_R B$ هستند؛ پس $g=f^*$.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 5 | item: Z tensor Q, balanced multiplication and surjectivity
+% \begin{frame}[t]{مثال: تانسور اعداد صحیح و گویا}
+%     \label{lec19:z-tensor-q-map}
+%     \begin{example}
+%         به‌عنوان گروه آبلی، $\mathbb Z\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$.
+%     \end{example}
+%     تابع
+%     \[
+%         f:\mathbb Z\times\mathbb Q\longrightarrow\mathbb Q,
+%         \qquad f(a,b)=ab
+%     \]
+%     خطی میانی است؛ مثلاً برای $r\in\mathbb Z$،
+%     \[
+%         f(ar,b)=(ar)b=a(rb)=f(a,rb).
+%     \]
+%     پس همریختی گروهی
+%     \[
+%         f^*:\mathbb Z\otimes_{\mathbb Z}\mathbb Q\longrightarrow\mathbb Q,
+%         \qquad f^*\left(m\otimes\frac pq\right)=\frac{mp}{q}
+%     \]
+%     وجود دارد و پوشاست، زیرا $f^*(1\otimes\frac pq)=\frac pq$.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 5 | item: Z tensor Q, kernel computation
+% \begin{frame}[t]{مثال: یک‌به‌یکی بودن همریختی}
+%     \label{lec19:z-tensor-q-kernel}
+%     \begin{proof}
+%     اگر
+%     \[
+%         \beta=\sum_i m_i\otimes\frac{p_i}{q_i}\in\ker f^*,
+%         \qquad m_i,p_i,q_i\in\mathbb Z,\quad q_i\ne0,
+%     \]
+%     آنگاه $\sum_i\frac{m_ip_i}{q_i}=0$. از طرفی،
+%     \[
+%     \begin{aligned}
+%         \beta
+%         &=\sum_i(1m_i)\otimes\frac{p_i}{q_i}
+%           =\sum_i1\otimes\frac{m_ip_i}{q_i}\\
+%         &=1\otimes\left(\sum_i\frac{m_ip_i}{q_i}\right)
+%           =1\otimes0=0.
+%     \end{aligned}
+%     \]
+%     بنابراین $f^*$ یک‌به‌یک است و همریختی مورد نظر به دست می‌آید.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: Q tensor Q, multiplication and surjectivity
+% \begin{frame}[t]{مثال: تانسور دو نسخه از اعداد گویا}
+%     \label{lec19:q-tensor-q-map}
+%     \begin{example}
+%         $\mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$.
+%     \end{example}
+%     همانند مثال قبل، تابع $f(a,b)=ab$ خطی میانی است، پس یک همریختی گروهی
+%     \[
+%         f^*:\mathbb Q\otimes_{\mathbb Z}\mathbb Q\longrightarrow\mathbb Q,
+%         \qquad f^*(a\otimes b)=ab
+%     \]
+%     وجود دارد. این تابع پوشاست، زیرا
+%     \[
+%         f^*(a\otimes1)=a.
+%     \]
+%     برای بررسی هسته، بنویسید
+%     \[
+%         \beta=\sum_i\frac{p_i}{q_i}\otimes\frac{m_i}{n_i}\in\ker f^*,
+%         \qquad\sum_i\frac{p_im_i}{q_in_i}=0.
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: Q tensor Q kernel calculation
+% \begin{frame}[t]{مثال: محاسبهٔ هسته در تانسور گویاها}
+%     \label{lec19:q-tensor-q-kernel}
+%     \begin{proof}
+%     با استفاده از رابطهٔ میانی برای اعداد صحیح $n_i$ و $m_i$ داریم
+%     \[
+%     \begin{aligned}
+%         \beta
+%         &=\sum_i\frac{p_in_i}{q_in_i}\otimes\frac{m_i}{n_i}\\
+%         &=\sum_i\frac{p_i}{q_in_i}\otimes\frac{n_im_i}{n_i}
+%           =\sum_i\frac{p_i}{q_in_i}\otimes m_i\\
+%         &=\sum_i\left(\frac{p_im_i}{q_in_i}\otimes1\right)\\
+%         &=\left(\sum_i\frac{p_im_i}{q_in_i}\right)\otimes1=0.
+%     \end{aligned}
+%     \]
+%     پس $f^*$ یک‌به‌یک نیز هست.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 6 | item: induced tensor homomorphism theorem
+% \begin{frame}[t]{تانسور دو همریختی}
+%     \label{lec19:induced-map}
+%     \begin{theorem}
+%     فرض کنید $A_1,A_2$ دو $R$-مدول راست، $B_1,B_2$ دو $R$-مدول چپ و
+%     \[
+%         f:A_1\longrightarrow A_2,\qquad
+%         g:B_1\longrightarrow B_2
+%     \]
+%     دو $R$-همریختی باشند. در این صورت یک $\mathbb Z$-همریختی یکتا
+%     \[
+%         f\otimes g:A_1\otimes_R B_1\longrightarrow A_2\otimes_R B_2
+%     \]
+%     وجود دارد که
+%     \[
+%         (f\otimes g)(a\otimes b)=f(a)\otimes g(b).
+%     \]
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 7 | item: balanced map used to construct tensor of homomorphisms
+% \begin{frame}[t]{ساخت تانسور دو همریختی}
+%     \label{lec19:induced-map-proof}
+%     تعریف می‌کنیم
+%     \[
+%         h:A_1\times B_1\longrightarrow A_2\otimes_R B_2,
+%         \qquad h(a,b)=f(a)\otimes g(b).
+%     \]
+%     جمع‌پذیری مؤلفهٔ اول از روابط زیر نتیجه می‌شود:
+%     \[
+%     \begin{aligned}
+%         h(a_1+a_2,b)
+%         &=(f(a_1)+f(a_2))\otimes g(b)\\
+%         &=f(a_1)\otimes g(b)+f(a_2)\otimes g(b)\\
+%         &=h(a_1,b)+h(a_2,b).
+%     \end{aligned}
+%     \]
+%     به همین صورت $h(a,b_1+b_2)=h(a,b_1)+h(a,b_2)$.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 7 | item: balance and universal property for induced map
+% \begin{frame}[t]{رابطهٔ میانی و همریختی القاشده}
+%     \label{lec19:induced-map-balance}
+%     همچنین برای $r\in R$ داریم
+%     \[
+%     \begin{aligned}
+%         h(ar,b)
+%         &=f(ar)\otimes g(b)=(f(a)r)\otimes g(b)\\
+%         &=f(a)\otimes(rg(b))
+%           =f(a)\otimes g(rb)=h(a,rb).
+%     \end{aligned}
+%     \]
+%     پس $h$ خطی میانی است و خاصیت همگانی، همریختی یکتای $h^*$ را می‌دهد:
+%     \[
+%         h^*(a\otimes b)=h(a,b)=f(a)\otimes g(b).
+%     \]
+%     این $h^*$ را با نماد $f\otimes g$ نمایش می‌دهیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF pages: 7-8 | item: composition rule
+% \begin{frame}[t]{ترکیب همریختی‌های تانسوری}
+%     \label{lec19:composition}
+%     اگر همریختی‌های سازگارِ
+%     \[
+%         f\otimes g:A\otimes_R B\longrightarrow A'\otimes_R B',
+%         \qquad
+%         f'\otimes g':A'\otimes_R B'\longrightarrow A''\otimes_R B''
+%     \]
+%     را داشته باشیم، آنگاه
+%     \[
+%         (f'\otimes g')(f\otimes g)=(f'f)\otimes(g'g).
+%     \]
+%     زیرا روی مولدها داریم
+%     \[
+%     \begin{aligned}
+%         (f'\otimes g')(f\otimes g)(a\otimes b)
+%         &=f'(f(a))\otimes g'(g(b))\\
+%         &=\bigl((f'f)\otimes(g'g)\bigr)(a\otimes b).
+%     \end{aligned}
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: tensor of finite cyclic group with Q
+% \begin{frame}[t]{مثال: تانسور گروه دوری متناهی با اعداد گویا}
+%     \label{lec19:zn-tensor-q}
+%     \begin{example}
+%         $\mathbb Z_n\otimes_{\mathbb Z}\mathbb Q=0$.
+%     \end{example}
+%     \begin{proof}
+%     برای هر مولد داریم
+%     \[
+%         \overline k\otimes\frac pq
+%         =\overline k\otimes\frac{np}{nq}
+%         =(\overline k\,n)\otimes\frac{p}{nq}
+%         =\overline0\otimes\frac{p}{nq}=0.
+%     \]
+%     پس تمام مولدها صفرند و گروه تانسوری صفر است.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: coprime cyclic factors
+% \begin{frame}[t]{مثال: دو گروه دوری با مرتبه‌های نسبت به هم اول}
+%     \label{lec19:coprime-cyclic}
+%     \begin{example}
+%         اگر $(m,n)=1$، آنگاه $\mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n=0$.
+%     \end{example}
+%     \begin{proof}
+%     اعداد صحیح $r,s$ وجود دارند که $rm+sn=1$. برای $a\in\mathbb Z_m$
+%     و $b\in\mathbb Z_n$ داریم
+%     \[
+%     \begin{aligned}
+%         a\otimes b
+%         &=a\otimes((rm+sn)b)\\
+%         &=a\otimes(rmb)+a\otimes(snb)\\
+%         &=(am)\otimes(rb)+0=0.
+%     \end{aligned}
+%     \]
+%     بنابراین مولدهای گروه همگی صفرند.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 8 | item: unanswered example and exercise (no source solutions)
+% \begin{frame}[t]{دو مسئلهٔ جزوه}
+%     \label{lec19:tensor-exercises}
+%     \begin{example}
+%         حاصل‌ضرب زیر را محاسبه کنید:
+%         \[
+%             \mathbb Z_{p^\infty}\otimes_{\mathbb Z}\mathbb Q=\ ?
+%         \]
+%     \end{example}
+%     \begin{block}{تمرین}
+%         اگر $d=(m,n)$، نشان دهید
+%         \[
+%             \mathbb Z_m\otimes_{\mathbb Z}\mathbb Z_n\cong\mathbb Z_d.
+%         \]
+%     \end{block}
+%     در این صفحهٔ جزوه، پاسخ مثال و اثبات تمرین نوشته نشده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: right exactness theorem
+% \begin{frame}[t]{دقیق راست بودن حاصل‌ضرب تانسوری}
+%     \label{lec19:right-exactness}
+%     \begin{theorem}
+%     فرض کنید
+%     \[
+%         A\xrightarrow{f}B\xrightarrow{g}C\longrightarrow0
+%     \]
+%     دنباله‌ای دقیق از $R$-مدول‌های چپ و $R$-همریختی‌ها باشد و $D$ یک
+%     $R$-مدول راست باشد. آنگاه دنبالهٔ گروه‌های آبلی و همریختی‌های گروهیِ
+%     \[
+%         D\otimes_R A\xrightarrow{1\otimes f}
+%         D\otimes_R B\xrightarrow{1\otimes g}
+%         D\otimes_R C\longrightarrow0
+%     \]
+%     نیز دقیق است.
+%     \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: surjectivity in proof of right exactness
+% \begin{frame}[t]{اثبات دقت راست: پوشایی}
+%     \label{lec19:right-exact-surjective}
+%     \begin{proof}
+%     اگر $\alpha\in D\otimes_R C$، می‌توان نوشت
+%     \[
+%         \alpha=\sum_i d_i\otimes c_i.
+%     \]
+%     چون $g$ پوشاست، برای هر $i$ عضوی $b_i\in B$ وجود دارد که $g(b_i)=c_i$.
+%     بگذارید
+%     \[
+%         \beta=\sum_i d_i\otimes b_i\in D\otimes_R B.
+%     \]
+%     آنگاه
+%     \[
+%         (1\otimes g)(\beta)
+%         =\sum_i d_i\otimes g(b_i)
+%         =\sum_i d_i\otimes c_i=\alpha.
+%     \]
+%     پس $1\otimes g$ پوشاست.
+%     \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 9 | item: image inclusion in kernel
+% \begin{frame}[t]{اثبات دقت راست: شمول اول}
+%     \label{lec19:right-exact-inclusion}
+%     چون $gf=0$، رابطهٔ ترکیب می‌دهد
+%     \[
+%         (1\otimes g)(1\otimes f)
+%         =1\otimes(gf)=1\otimes0=0.
+%     \]
+%     در نتیجه
+%     \[
+%         \operatorname{Im}(1\otimes f)\subseteq\ker(1\otimes g).
+%     \]
+%     باید شمول عکس را ثابت کنیم.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: quotient homomorphism and construction of inverse candidate
+% \begin{frame}[t]{اثبات دقت راست: گذر به خارج‌قسمت}
+%     \label{lec19:right-exact-quotient}
+%     برای کوتاهی بنویسید $I=\operatorname{Im}(1\otimes f)$. شمول قبل اجازه می‌دهد
+%     همریختی زیر را تعریف کنیم:
+%     \[
+%     \begin{aligned}
+%         \overline g:(D\otimes_R B)/I&\longrightarrow D\otimes_R C,\\
+%         d\otimes b+I&\longmapsto(1\otimes g)(d\otimes b).
+%     \end{aligned}
+%     \]
+%     برای اثبات یک‌به‌یکی بودن آن، تابعی از سمت چپ می‌سازیم. تعریف می‌کنیم
+%     \[
+%     \begin{aligned}
+%         h:D\times C&\longrightarrow(D\otimes_R B)/I,\\
+%         h(d,c)&=d\otimes b+I,\qquad g(b)=c.
+%     \end{aligned}
+%     \]
+%     انتخاب چنین $b$ای به‌دلیل پوشاییِ $g$ ممکن است.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 10 | item: well-definedness and balance of h; source's why prompts
+% \begin{frame}[t]{اثبات دقت راست: خوش‌تعریفی تابع میانی}
+%     \label{lec19:right-exact-well-defined}
+%     اگر $g(b)=g(b')=c$، آنگاه
+%     \[
+%         b-b'\in\ker g=\operatorname{Im}f.
+%     \]
+%     پس، همان‌گونه که در جزوه آمده است،
+%     \[
+%         d\otimes(b-b')=d\otimes b-d\otimes b'\in I.
+%     \]
+%     بنابراین $h$ خوش‌تعریف است. جزوه بررسی خطی میانی بودنِ $h$ را با
+%     پرسش «چرا؟» واگذار می‌کند و برای جمع‌پذیری مؤلفهٔ دوم می‌نویسد:
+%     \[
+%     \begin{aligned}
+%         g(b_1)=c_1,\quad g(b_2)=c_2
+%         &\ \Longrightarrow\ g(b_1+b_2)=c_1+c_2,\\
+%         h(d,c_1+c_2)
+%         &=d\otimes(b_1+b_2)+I\\
+%         &=h(d,c_1)+h(d,c_2).
+%     \end{aligned}
+%     \]
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF pages: 10-11 | item: induced h star and left inverse of g bar
+% \begin{frame}[t]{اثبات دقت راست: یک‌به‌یکی بودن نگاشت خارج‌قسمت}
+%     \label{lec19:right-exact-left-inverse}
+%     خاصیت همگانی، همریختی
+%     \[
+%         h^*:D\otimes_R C\longrightarrow(D\otimes_R B)/I,
+%         \qquad h^*(d\otimes c)=d\otimes b+I\quad(g(b)=c)
+%     \]
+%     را می‌دهد. بنابراین
+%     \[
+%     \begin{aligned}
+%         h^*\overline g(d\otimes b+I)
+%         &=h^*\bigl((1\otimes g)(d\otimes b)\bigr)\\
+%         &=h^*(d\otimes g(b))=d\otimes b+I.
+%     \end{aligned}
+%     \]
+%     پس $h^*\overline g=\operatorname{id}$ و $\overline g$ یک‌به‌یک است.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: final kernel equality and analogous tensor order
+% \begin{frame}[t]{پایان اثبات دقت راست}
+%     \label{lec19:right-exact-conclusion}
+%     از یک‌به‌یکی بودنِ $\overline g$ نتیجه می‌شود
+%     \[
+%         \{0\}=\ker\overline g
+%         =\frac{\ker(1\otimes g)}{\operatorname{Im}(1\otimes f)}.
+%     \]
+%     در نتیجه
+%     \[
+%         \ker(1\otimes g)=\operatorname{Im}(1\otimes f).
+%     \]
+%     \begin{remark}
+%     جزوه حالت دیگر را نیز به همین صورت بیان می‌کند: برای دنبالهٔ دقیقِ
+%     مدول‌های راست و یک مدول چپ $D$، دنبالهٔ
+%     \[
+%         A\otimes_R D\xrightarrow{f\otimes1}
+%         B\otimes_R D\xrightarrow{g\otimes1}
+%         C\otimes_R D\longrightarrow0
+%     \]
+%     دقیق است.
+%     \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 11 | item: preservation of split exact sequence
+% \begin{frame}[t]{حفظ دنبالهٔ دقیق شکافته}
+%     \label{lec19:split-exactness}
+%     \begin{theorem}
+%     اگر دنبالهٔ سازگارِ
+%     \[
+%         0\longrightarrow A\xrightarrow{f}B\xrightarrow{g}C\longrightarrow0
+%     \]
+%     دقیق و شکافته باشد، آنگاه دنبالهٔ زیر نیز دقیق و شکافته است:
+%     \[
+%         0\longrightarrow A\otimes_R D\xrightarrow{f\otimes1}
+%         B\otimes_R D\xrightarrow{g\otimes1}
+%         C\otimes_R D\longrightarrow0.
+%     \]
+%     \end{theorem}
+%     در این ترتیب، $A,B,C$ مدول‌های راست و $D$ مدول چپ است.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 12, upper third | item: retraction proof; conflicting opening map notation
+% \begin{frame}[t]{اثبات حفظ شکافتگی}
+%     \label{lec19:split-exactness-proof}
+%     % AMBIGUITY[L19-Q01]: primary, PDF page 12 upper third; opening says 1 tensor f, calculation uses f tensor 1.
+%     \begin{alertblock}{نماد آغاز اثبات: خوانش موقت \lr{L19-Q01}}
+%         سطر اول منبع $1\otimes f$ دارد، اما محاسبه و قضیه از $f\otimes1$
+%         استفاده می‌کنند. این ناسازگاری در پروندهٔ پرسش‌ها ثبت شده است.
+%     \end{alertblock}
+%     چون دنبالهٔ اصلی شکافته است، همریختی $h:B\longrightarrow A$ وجود دارد
+%     که $hf=1_A$. محاسبهٔ نوشته‌شده در منبع چنین است:
+%     \[
+%         (h\otimes1)(f\otimes1)
+%         =(hf)\otimes1=1\otimes1=\operatorname{id}.
+%     \]
+%     پس $f\otimes1$ یک‌به‌یک است و، با دقت راست و این بازپس‌گیری،
+%     دنبالهٔ تانسوری نیز شکافته است.
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: finite direct-sum distributivity statement
+% \begin{frame}[t]{تانسور و مجموع مستقیم متناهی}
+%     \label{lec19:finite-direct-sum}
+%     \begin{corollary}
+%     برای گروه‌های آبلی $A_1,\ldots,A_n$ و $B$، به‌عنوان گروه،
+%     \[
+%         \left(\bigoplus_{i=1}^{n}A_i\right)\otimes_{\mathbb Z} B
+%         \cong
+%         \bigoplus_{i=1}^{n}(A_i\otimes_{\mathbb Z} B).
+%     \]
+%     \end{corollary}
+% \end{frame}
+% 
+% % Source: sources/lectures/19 Tensor product .pdf | PDF page: 12 | item: proof using canonical split sequence and finite iteration
+% \begin{frame}[t]{اثبات توزیع تانسور روی مجموع مستقیم}
+%     \label{lec19:finite-direct-sum-proof}
+%     دنبالهٔ زیر دقیق و شکافته است:
+%     \[
+%         0\longrightarrow A_1\xrightarrow{\alpha}A_1\oplus A_2
+%         \xrightarrow{\pi_2}A_2\longrightarrow0,
+%     \]
+%     که در آن $\alpha(a)=(a,0)$ و $\pi_2(a,b)=b$. بنا بر قضیهٔ قبل،
+%     \[
+%         0\longrightarrow A_1\otimes_{\mathbb Z} B
+%         \longrightarrow(A_1\oplus A_2)\otimes_{\mathbb Z} B
+%         \longrightarrow A_2\otimes_{\mathbb Z} B\longrightarrow0
+%     \]
+%     نیز دقیق و شکافته است. پس
+%     \[
+%         (A_1\oplus A_2)\otimes_{\mathbb Z} B
+%         \cong(A_1\otimes_{\mathbb Z} B)\oplus(A_2\otimes_{\mathbb Z} B).
+%     \]
+%     با تکرار این استدلال، نتیجه برای مجموع مستقیم متناهی به دست می‌آید.
+% \end{frame}

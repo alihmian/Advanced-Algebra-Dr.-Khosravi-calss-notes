@@ -1,39 +1,59 @@
 \section{مدول‌های تصویری و انژکتیو}
 
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF pages: 1-11 | item: conventions for projective and injective modules
+% Editorial: L17-E01 | Declare unital left modules and the zero-ring boundary.
+\begin{frame}[t]{قراردادهای این جلسه}
+\label{lec17:conventions}
+در سراسر جلسه، $R$ حلقه‌ای یک‌دار و همهٔ مدول‌ها، مدول‌های چپِ یک‌دارند؛
+جابجاییِ $R$ فرض نمی‌شود. همهٔ نگاشت‌های نمودارها $R$-خطی‌اند.
+\begin{itemize}
+\item ترکیب $fg$ یعنی $f\circ g$؛ ابتدا $g$ اعمال می‌شود.
+\item پایه یک زیرمجموعه است و نمایش هر بردار نسبت به آن، ضرایبِ یکتای
+با تکیه‌گاه متناهی دارد؛ تعریفِ جلسهٔ نهم.
+\item دنبالهٔ دقیق کوتاه و شکافتن آن را به معنای جلسهٔ شانزدهم به کار می‌بریم.
+به \hyperlink{lec16:splitting-lemma}{لم شکافتن} ارجاع خواهیم داد.
+\end{itemize}
+مدول صفر هم تصویری و هم انژکتیو است: نگاشتِ صفر، هر مسئلهٔ بالابری یا
+گسترش مربوط به آن را حل می‌کند. اگر $R=0$ باشد، تنها مدولِ یک‌دار همان صفر
+است؛ پایهٔ تهی و حتی $\{0\}$ با تعریفِ استقلال روی حلقهٔ صفر سازگارند.
+در برهان‌های مبتنی بر پایه، این حالت با نگاشتِ صفر حل می‌شود.
+\end{frame}
+
 % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 1 | item: projective module definition and lifting diagram
 \begin{frame}[t]{تعریف مدول تصویری}
 \label{lec17:projective-definition}
 \begin{definition}
 $R$-مدول $P$ را \textit{تصویری} یا \textit{پروژکتیو} می‌نامیم هرگاه برای هر
-دو $R$-مدول $M,N$، هر $R$-همریختی $f:P\to N$ و هر دنبالهٔ دقیق
-\[
-M\xrightarrow{\varphi}N\longrightarrow0,
-\]
-یک $R$-همریختی $\psi:P\to M$ وجود داشته باشد به‌طوری‌که
-$\varphi\psi=f$.
+همریختیِ پوشای $\varphi:M\to N$ و هر همریختی $f:P\to N$،
+همریختی‌ای $\psi:P\to M$ وجود داشته باشد که $\varphi\psi=f$.
 \end{definition}
+\begin{LTR}
 \[
 \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-\& P\arrow[d,"f"]\arrow[dl,dashed,"\psi"'] \& \\
-M\arrow[r,"\varphi"']\&N\arrow[r]\&0
+\&P\arrow[d,"f"]\arrow[dl,dashed,"\psi"']\&\\
+M\arrow[r,two heads,"\varphi"']\&N\arrow[r]\&0
 \end{tikzcd}
 \]
+\end{LTR}
+$\psi$ را \textit{بالابریِ} $f$ از طریق $\varphi$ می‌نامیم؛ یکتاییِ آن لازم نیست.
 \end{frame}
 
 % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 1 | item: Z is projective over Z
+% Editorial: L17-E02 | Verify the constructed lift is linear.
 \begin{frame}[t]{تصویری‌بودن مدول اعداد صحیح}
 \label{lec17:integers-projective}
 \begin{example}
 $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول تصویری است.
 \end{example}
 \begin{proof}
-فرض کنید $\varphi:M\to N$ پوشا و $f:\mathbb Z\to N$ همریختی باشد.
-چون $f(1)\in N$، عضوی $m\in M$ هست که $\varphi(m)=f(1)$.
-تعریف می‌کنیم
+اگر $\varphi:M\to N$ پوشا و $f:\mathbb Z\to N$ خطی باشد،
+عضوی $m\in M$ انتخاب می‌کنیم که $\varphi(m)=f(1)$.
+تعریف کنید
 \[
 \psi:\mathbb Z\longrightarrow M,\qquad \psi(n)=nm.
 \]
-برای هر $n\in\mathbb Z$ داریم $f(n)=nf(1)$ و
+رابطه‌های $(a+b)m=am+bm$ و $(ab)m=a(bm)$، خطی‌بودن $\psi$ را می‌دهند.
+برای هر $n\in\mathbb Z$ نیز
 \[
 \varphi\psi(n)=\varphi(nm)=n\varphi(m)=nf(1)=f(n).
 \]
@@ -41,29 +61,28 @@ $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول تصویری است.
 \end{proof}
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: free modules are projective, basis lift and linear extension
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: basis lift and linear extension
+% Editorial: L17-E03 | Check finite support, uniqueness and left linearity.
 \begin{frame}[t]{هر مدول آزاد تصویری است}
 \label{lec17:free-is-projective}
-\begin{theorem}
-هر $R$-مدول آزاد، تصویری است.
-\end{theorem}
-\begin{proof}
-فرض کنید $L$ آزاد و $\{x_i\}_{i\in I}$ پایهٔ آن باشد.
-برای $\varphi:M\to N$ پوشا و $f:L\to N$، برای هر $i\in I$ عضوی
-$m_i\in M$ انتخاب می‌کنیم که
+فرض کنید $L$ آزاد با پایهٔ $\{x_i\mid i\in I\}$ باشد.
+برای $\varphi:M\to N$ پوشا و $f:L\to N$، برای هر $i$ عضوی $m_i\in M$
+انتخاب می‌کنیم که $\varphi(m_i)=f(x_i)$ و می‌گذاریم
 \[
-\varphi(m_i)=f(x_i).
+\psi\!\left(\sum_i r_i x_i\right)=\sum_i r_i m_i.
 \]
-با قرار دادن $\psi(x_i)=m_i$ و گسترش خطی، تعریف می‌کنیم
+جمع‌ها تکیه‌گاه متناهی دارند؛ یکتاییِ ضرایب، خوش‌تعریفی را می‌دهد.
+جمعِ ضرایب و رابطهٔ $a(r_i m_i)=(ar_i)m_i$ نشان می‌دهند $\psi$ خطی است.
+اکنون برای هر نمایش متناهی داریم
 \[
-\psi\!\left(\sum_{i\in I}r_ix_i\right)=\sum_{i\in I}r_im_i
-\qquad\text{(جمع‌ها متناهی‌اند).}
+\varphi\psi\!\left(\sum_i r_i x_i\right)
+=\sum_i r_i\varphi(m_i)=\sum_i r_i f(x_i)
+=f\!\left(\sum_i r_i x_i\right).
 \]
-آنگاه $\varphi\psi(x_i)=\varphi(m_i)=f(x_i)$؛ پس $\varphi\psi=f$.
-\end{proof}
+پس $L$ تصویری است. پایهٔ تهی نیز مدول صفر را می‌دهد و همین نتیجه برقرار است.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: three equivalent characterizations of a projective module
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: equivalent characterizations
 \begin{frame}[t]{مشخصه‌های مدول تصویری}
 \label{lec17:projective-characterizations}
 \begin{theorem}
@@ -72,245 +91,313 @@ $m_i\in M$ انتخاب می‌کنیم که
 \item $P$ تصویری است.
 \item هر دنبالهٔ دقیق کوتاهِ زیر شکافته می‌شود:
 \[
-0\longrightarrow M\xrightarrow{\varphi}N\xrightarrow{\psi}P
-\longrightarrow0.
+0\longrightarrow M\xrightarrow{\alpha}N\xrightarrow{q}P\longrightarrow0.
 \]
-\item یک $R$-مدول آزاد $F$ وجود دارد که برای یک $R$-مدول $A$،
+\item یک مدول آزاد $F$ و یک مدول $A$ وجود دارند که
 \[
 F\cong A\oplus P.
 \]
 \end{enumerate}
 \end{theorem}
+در شرطِ سوم، $P$ با یک جمعوندِ مستقیمِ $F$ یکریخت است؛
+برابریِ لفظیِ این مدول‌ها منظور نیست.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: projectivity implies splitting via identity lift
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: identity lift splits the sequence
+% Editorial: L17-E04 | Use the previously proved splitting lemma.
 \begin{frame}[t]{از تصویری‌بودن به شکافتن دنباله}
 \label{lec17:projective-implies-split}
 \begin{proof}[اثباتِ $\text{(۱)}\Rightarrow\text{(۲)}$]
-در تعریف تصویری‌بودن، همریختی $\operatorname{id}_P:P\to P$ را در نظر بگیرید.
+برای دنبالهٔ دقیقِ کوتاه، همانیِ $P$ را از طریق $q$ بالا می‌بریم:
+\begin{LTR}
 \[
 \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-\&\&\&P\arrow[d,"\operatorname{id}_P"]\arrow[dl,dashed,"\theta"']\&\\
-0\arrow[r]\&M\arrow[r]\&N\arrow[r,"\psi"']\&P\arrow[r]\&0
+\&\&\&P\arrow[d,"\operatorname{id}_P"]\arrow[dl,dashed,"s"']\&\\
+0\arrow[r]\&M\arrow[r,"\alpha"']\&N\arrow[r,"q"']\&P\arrow[r]\&0
 \end{tikzcd}
 \]
-همریختی $\theta:P\to N$ موجود است که
-\[
-\psi\theta=\operatorname{id}_P.
-\]
-پس دنباله شکافته می‌شود.
+\end{LTR}
+تصویری‌بودن، همریختی $s:P\to N$ با $qs=\operatorname{id}_P$ می‌دهد.
+به \hyperlink{lec16:splitting-lemma}{لم شکافتنِ جلسهٔ شانزدهم}، دنباله شکافته است؛
+به‌طور مشخص، نگاشت $(m,p)\mapsto\alpha(m)+s(p)$ یکریختیِ $M\oplus P\to N$ است.
 \end{proof}
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: construct free module indexed by elements of P and epimorphism to P
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: free cover indexed by elements of P
+% Editorial: L17-E05 | Construct the free module rather than presupposing it.
 \begin{frame}[t]{ساخت مدول آزاد روی اعضای مدول}
 \label{lec17:free-cover}
 \begin{proof}[آغازِ اثباتِ $\text{(۲)}\Rightarrow\text{(۳)}$]
-مجموعهٔ نمادهای $\mathcal X=\{x_p\}_{p\in P}$ را در نظر بگیرید و
-$F$ را $R$-مدول آزاد با این پایه بگیرید:
+برای $R\ne0$، مدول $F=R^{(P)}$ شاملِ خانواده‌های $(r_p)_{p\in P}$ با تکیه‌گاه
+متناهی و با اعمال مؤلفه‌ای است. بردار $x_p$ در مؤلفهٔ $p$ مقدار $1$
+و در بقیهٔ مؤلفه‌ها مقدار صفر دارد.
 \[
-F=\left\{\sum_{p\in P}r_px_p\ \middle|\ r_p\in R,
-\ \text{تنها متناهی ضریب ناصفر است}\right\}.
+(r_p)_{p\in P}=\sum_{p\in P}r_p x_p.
 \]
-تعریف $\varphi(x_p)=p$ با گسترش خطی، همریختیِ پوشای زیر را می‌دهد:
+پس این بردارها مولدند؛ با مقایسهٔ مؤلفهٔ $p$ در یک رابطهٔ متناهی،
+استقلال و یکتاییِ ضرایب نیز به دست می‌آید. بنابراین $\{x_p\mid p\in P\}$ پایه است.
+تعریف کنید
 \[
-\varphi:F\longrightarrow P,\qquad
-\varphi\!\left(\sum_{p\in P}r_px_p\right)=\sum_{p\in P}r_pp.
+q:F\longrightarrow P,\qquad q((r_p))=\sum_{p\in P}r_p p.
 \]
+تکیه‌گاه متناهی و اعمال مؤلفه‌ای، خطی‌بودن را می‌دهند؛ $q(x_p)=p$، پس $q$ پوشاست.
+اگر $R=0$، آنگاه $P=0$ و پوشش $0\to0$ کافی است.
 \end{proof}
 \end{frame}
 
 % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: kernel exact sequence and split free cover
+% Editorial: L17-E06 | State that a free cover exists for every module.
 \begin{frame}[t]{شکافتن پوشش آزاد}
 \label{lec17:split-free-cover}
 \begin{proof}[پایانِ اثباتِ $\text{(۲)}\Rightarrow\text{(۳)}$]
-چون $\varphi:F\to P$ پوشاست، دنبالهٔ زیر دقیق است:
+برای پوششِ آزادِ ساخته‌شده، دنبالهٔ زیر دقیق است:
 \[
-0\longrightarrow\ker\varphi\longrightarrow F
-\xrightarrow{\varphi}P\longrightarrow0.
+0\longrightarrow\ker q\longrightarrow F\xrightarrow{q}P\longrightarrow0.
 \]
-به فرضِ شرطِ (۲)، این دنباله شکافته می‌شود. بنابراین
+شرطِ (۲) و لم شکافتن می‌دهند
 \[
-F\cong\ker\varphi\oplus P.
+F\cong\ker q\oplus P.
 \]
-با قرار دادن $A=\ker\varphi$، شرطِ (۳) به دست می‌آید.
+با $A=\ker q$، شرطِ (۳) حاصل می‌شود.
 \end{proof}
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: free direct summand implies projectivity, projection and inclusion diagram
-\begin{frame}[t]{جمعوند مستقیمِ مدول آزاد}
-\label{lec17:summand-implies-projective}
-\begin{proof}[اثباتِ $\text{(۳)}\Rightarrow\text{(۱)}$]
-$F\cong A\oplus P$ آزاد است. تصویر و شمول متناظر را به‌ترتیب
-$\pi_P:F\to P$ و $i_P:P\to F$ بنامید.
-برای $\varphi:M\to N$ پوشا و $f:P\to N$، چون $F$ تصویری است،
-همریختی $\psi:F\to M$ موجود است که $\varphi\psi=f\pi_P$.
-\[
-\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-\&F\arrow[d,"\pi_P"]\arrow[ddl,bend right=15,"\psi"']\&\\
-\&P\arrow[u,bend right=35,"i_P"']\arrow[d,"f"]\arrow[dl,dashed,"\psi_1"']\&\\
-M\arrow[r,"\varphi"']\&N\arrow[r]\&0
-\end{tikzcd}
-\]
-\end{proof}
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: restriction of lift and two corollaries
-\begin{frame}[t]{تکمیل مشخصهٔ جمعوند مستقیم}
-\label{lec17:summand-proof-conclusion}
-با تعریف $\psi_1=\psi i_P$، برای هر $p\in P$ داریم
-\[
-\begin{aligned}
-\varphi\psi_1(p)
-&=\varphi\psi i_P(p)\\
-&=\varphi\psi(0,p)\\
-&=f\pi_P(0,p)=f(p).
-\end{aligned}
-\]
-پس $P$ تصویری است.
-\begin{corollary}
-هر $R$-مدول تصویری، جمعوند مستقیمِ یک $R$-مدول آزاد است.
-\end{corollary}
-\begin{corollary}
-هر جمعوند مستقیمِ یک $R$-مدول آزاد، تصویری است.
-\end{corollary}
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: direct summand of a projective module is projective
-\begin{frame}[t]{جمعوند مستقیمِ مدول تصویری}
-\label{lec17:projective-summand-corollary}
-\begin{corollary}
-هر جمعوند مستقیمِ یک $R$-مدول تصویری، تصویری است.
-\end{corollary}
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: Q is not projective over Z, basis coefficient proof
-\begin{frame}[t]{اعداد گویا به‌عنوان مدول تصویری نیستند}
-\label{lec17:rationals-not-projective}
-\begin{example}
-$\mathbb Q$ به‌عنوان $\mathbb Z$-مدول تصویری نیست.
-\end{example}
-\begin{proof}[آغاز برهان]
-اگر تصویری باشد، برای مدول آزاد $F$ و مدول $A$ داریم
-$A\oplus\mathbb Q\cong F$.
-یک یکریختی $\theta:A\oplus\mathbb Q\to F$ و پایهٔ
-$\{x_i\}_{i\in I}$ برای $F$ در نظر بگیرید. بنویسید
-\[
-\theta(0,1)=\sum_{i\in I}r_ix_i,\qquad r_i\in\mathbb Z.
-\]
-برای هر عدد صحیح مثبت $n$ نیز می‌توان نوشت
-\[
-\theta(0,1/n)=\sum_{i\in I}r'_ix_i.
-\]
-هر جمع تنها متناهی ضریب ناصفر دارد؛ ضرایبِ نوشته‌نشده را صفر می‌گیریم.
-\end{proof}
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: all coefficients divisible by every n, contradiction, red marginal alternative
-\begin{frame}[t]{برهانِ ناتصویری‌بودن اعداد گویا}
-\label{lec17:rationals-coefficients}
-\begin{proof}[ادامهٔ برهان]
-برای هر $n\ge1$، از خطی‌بودن $\theta$ داریم
-\[
-\theta(0,1)=\theta\bigl(n(0,1/n)\bigr)
-=n\theta(0,1/n)=\sum_i nr'_ix_i.
-\]
-یکتایی ضرایب نسبت به پایه می‌دهد
-\[
-r_i=nr'_i\quad\Longrightarrow\quad n\mid r_i
-\qquad\text{برای هر }n\ge1.
-\]
-پس همهٔ $r_i$ها صفرند؛ در نتیجه $\theta(0,1)=0$،
-که با یک‌به‌یک‌بودن $\theta$ تناقض دارد.
-\end{proof}
-\textbf{یادداشت حاشیهٔ جزوه.}
-برای همریختی $\psi:\mathbb Q\to F$ با همین استدلال
-$\psi(1)=0$ و سپس $\psi=0$؛ بنابراین شمولِ جمعوندِ $\mathbb Q$ ممکن نیست.
-\end{frame}
-
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: annihilating ideal allows quotient-ring module structure
-\begin{frame}[t]{تغییر حلقه به خارج‌قسمت}
-\label{lec17:quotient-ring-module}
 \begin{remark}
-اگر $M$ یک $R$-مدول و $I$ ایده‌آلی دوطرفه از $R$ باشد که
-\[
-I\subseteq\operatorname{Ann}_R(M),
-\]
-آنگاه $M$ یک $R/I$-مدول نیز هست.
+ساختِ پوششِ آزاد به شرطِ (۲) وابسته نبود: \textbf{هر مدول} تصویرِ همریختِ یک
+مدول آزاد است. شرطِ (۲) فقط شکافتنِ این پوشش را تضمین می‌کند.
 \end{remark}
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5-6 | item: Z6 decomposition and projective nonfree modules; two conclusions
-\begin{frame}[t]{مدول تصویریِ ناآزاد}
-\label{lec17:z6-projective-nonfree}
-% AMBIGUITY[L17-Q02]: primary, page 5 bottom; ring subscript and red quotient denominator unclear. Working reading 6 is provisional.
-\begin{alertblock}{عدد حلقه با خوانش موقتِ \lr{L17-Q02}}
-زیرنویس حلقه و مخرجِ کسر در دست‌نویس روشن نیست.
-خوانش $6$ با تجزیهٔ نوشته‌شده سازگار است و اینجا موقتاً به کار می‌رود.
-\end{alertblock}
-می‌توان $\mathbb Z_2$ و $\mathbb Z_3$ را به‌عنوان
-$\mathbb Z_6$-مدول در نظر گرفت. جزوه یادآوری می‌کند که
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: free direct summand, projection and lift
+% Editorial: L17-E07 | Keep inclusion and retraction maps under the isomorphism.
+\begin{frame}[t]{جمعوند مستقیمِ مدول آزاد}
+\label{lec17:summand-implies-projective}
+\begin{proof}[آغازِ اثباتِ $\text{(۳)}\Rightarrow\text{(۱)}$]
+از $F\cong A\oplus P$، نگاشت‌های $i:P\to F$ و $\pi:F\to P$ را داریم که
+$\pi i=\operatorname{id}_P$.
+برای $\varphi:M\to N$ پوشا و $f:P\to N$، تصویری‌بودنِ $F$،
+بالابریِ $u:F\to M$ برای $f\pi$ می‌دهد:
+\begin{LTR}
 \[
-\mathbb Z_6=\mathbb Z/6\mathbb Z,\qquad
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+P\arrow[r,"i"]\arrow[rrd,bend right=20,"f"']\&F\arrow[r,dashed,"u"]\arrow[rd,"f\pi"']\&M\arrow[d,two heads,"\varphi"]\\
+\&\&N
+\end{tikzcd}
+\]
+\end{LTR}
+بالابریِ مورد نیاز از $P$ به $M$ را با ترکیبِ $u$ و $i$ می‌سازیم.
+\end{proof}
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: lift restriction and corollaries
+% Editorial: L17-E07 | Avoid identifying an abstract F literally with A plus P.
+\begin{frame}[t]{تکمیل مشخصهٔ جمعوند مستقیم}
+\label{lec17:summand-proof-conclusion}
+با $\psi=ui:P\to M$ داریم
+\[
+\varphi\psi=\varphi ui=f\pi i=f.
+\]
+پس $P$ تصویری است و سه شرط هم‌ارزند.
+\begin{corollary}
+هر مدول تصویری، با جمعوندِ مستقیمِ یک مدول آزاد یکریخت است.
+\end{corollary}
+\begin{corollary}
+هر جمعوند مستقیمِ یک مدول آزاد، تصویری است.
+\end{corollary}
+همین محاسبه، انتقالِ ویژگیِ تصویری‌بودن تحت یکریختی را نیز نشان می‌دهد:
+بالابری را با یکریختی و وارونش ترکیب می‌کنیم.
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: projective summands
+% Editorial: L17-E08 | Supply the omitted proof with the retract identity.
+\begin{frame}[t]{جمعوند مستقیمِ مدول تصویری}
+\label{lec17:projective-summand-corollary}
+\begin{corollary}
+هر جمعوند مستقیمِ یک مدول تصویری، تصویری است.
+\end{corollary}
+\begin{proof}
+اگر $Q$ تصویری و $P$ جمعوندی از آن باشد، نگاشت‌های
+\[
+i:P\to Q,\qquad \pi:Q\to P,\qquad \pi i=\operatorname{id}_P
+\]
+داریم. برای $\varphi:M\to N$ پوشا و $f:P\to N$،
+از تصویری‌بودن $Q$، نگاشت $u:Q\to M$ با $\varphi u=f\pi$ به دست می‌آید.
+آنگاه
+\[
+\varphi(ui)=f\pi i=f.
+\]
+پس $ui$ بالابریِ مطلوب و $P$ تصویری است.
+\end{proof}
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: Q is not projective over Z
+% Editorial: L17-E09 | Make the coefficient dependence on n explicit.
+\begin{frame}[t]{اعداد گویا به‌عنوان مدول تصویری نیستند}
+\label{lec17:rationals-not-projective}
+اگر $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول تصویری بود، برای یک مدول آزاد $F$
+یکریختی‌ای $\theta:A\oplus\mathbb Q\to F$ داشتیم.
+نسبت به پایهٔ $\{x_i\mid i\in I\}$ بنویسید
+\[
+\theta(0,1)=\sum_i a_i x_i,\qquad
+\theta(0,1/n)=\sum_i b_i^{(n)}x_i\quad(n\ge1).
+\]
+همهٔ ضرایب صحیح‌اند و هر نمایش تکیه‌گاه متناهی دارد؛ ضرایبِ نوشته‌نشده صفرند.
+خطی‌بودن و یکتاییِ ضرایب می‌دهند
+\[
+\sum_i a_i x_i=n\theta(0,1/n)=\sum_i n b_i^{(n)}x_i,
+\qquad a_i=n b_i^{(n)}.
+\]
+بنابراین هر $a_i$ بر هر عدد صحیح مثبت بخش‌پذیر است.
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: coefficient contradiction and red marginal alternative
+% Editorial: L17-E10 | Supply the torsion-free step in the marginal alternative.
+\begin{frame}[t]{برهانِ ناتصویری‌بودن اعداد گویا}
+\label{lec17:rationals-coefficients}
+اگر $a_i\ne0$، عدد $n>|a_i|$ نمی‌تواند مقسوم‌علیهِ آن باشد؛ پس همهٔ $a_i=0$.
+در نتیجه $\theta(0,1)=0$، برخلافِ یک‌به‌یک‌بودنِ $\theta$ و $(0,1)\ne0$.
+پس $\mathbb Q$ تصویری نیست.
+\begin{block}{استدلالِ حاشیهٔ جزوه}
+برای هر مدول آزادِ $\mathbb Z$-مدولی $F$ داریم
+$\operatorname{Hom}_{\mathbb Z}(\mathbb Q,F)=0$.
+\end{block}
+برای $v:\mathbb Q\to F$، همان استدلالِ ضرایب می‌دهد $v(1)=0$.
+اگر $a\in\mathbb Z$ و $b\ge1$، آنگاه
+\[
+b\,v(a/b)=a\,v(1)=0.
+\]
+مدول آزادِ $\mathbb Z$-مدولی بدونِ تاب است: از $b\sum c_i x_i=0$،
+یکتاییِ ضرایب $bc_i=0$ و سپس $c_i=0$ می‌دهد.
+پس $v(a/b)=0$ و $v=0$؛ یک شمولِ $\mathbb Q\hookrightarrow F$ ناممکن است.
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: annihilator and quotient-ring action
+% Editorial: L17-E11 | Recall the proved quotient action and specify two-sidedness.
+\begin{frame}[t]{تغییر حلقه به خارج‌قسمت}
+\label{lec17:quotient-ring-module}
+اگر $I$ ایده‌آلی دوطرفه و $I\subseteq\operatorname{Ann}_R(M)$ باشد، فرمول
+\[
+(r+I)m=rm
+\]
+یک ساختارِ $R/I$-مدولی روی $M$ می‌دهد؛
+\hyperlink{lec14:quotient-action-well-defined}{خوش‌تعریفی و اصولِ این عمل} در جلسهٔ چهاردهم ثابت شد.
+\begin{example}
+روی $\mathbb Z_2=\mathbb Z/2\mathbb Z$ و $\mathbb Z_3=\mathbb Z/3\mathbb Z$،
+عملِ $\mathbb Z_6=\mathbb Z/6\mathbb Z$ از کاهشِ پیمانه حاصل می‌شود:
+\[
+\overline r_6\,\overline a_2=\overline{ra}_2,
+\qquad \overline r_6\,\overline b_3=\overline{rb}_3.
+\]
+چون $6\mathbb Z$ هر دو گروه را نابود می‌کند، این اعمال خوش‌تعریف‌اند.
+\end{example}
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: cyclic decomposition with ambiguous ring subscript
+% Editorial: L17-E12 | L17-Q02 resolved by the valid Z6 decomposition, not by a claim about handwriting.
+\begin{frame}[t]{تجزیهٔ مدولِ اعداد صحیحِ پیمانهٔ شش}
+\label{lec17:z6-decomposition}
+به‌عنوان $\mathbb Z_6$-مدول داریم
+\[
+\eta:\mathbb Z_6\longrightarrow\mathbb Z_2\oplus\mathbb Z_3,
+\qquad \eta(\overline k_6)=(\overline k_2,\overline k_3).
+\]
+تغییر $k$ به اندازهٔ مضربی از $6$، هیچ‌یک از مؤلفه‌ها را تغییر نمی‌دهد؛
+و فرمولِ عمل نشان می‌دهد $\eta$ خطی است.
+اگر $\eta(\overline k_6)=0$، آنگاه $2\mid k$ و $3\mid k$، پس $6\mid k$.
+بنابراین $\eta$ یک‌به‌یک است. از طرف دیگر
+\[
+\eta(\overline{3a+4b}_6)=(\overline a_2,\overline b_3),
+\]
+پس پوشا نیز هست. نتیجه:
+\[
 \mathbb Z_6\cong\mathbb Z_2\oplus\mathbb Z_3.
 \]
-$\mathbb Z_6$ به‌عنوان $\mathbb Z_6$-مدول آزاد و در نتیجه تصویری است؛
-پس هر دو جمعوند $\mathbb Z_2$ و $\mathbb Z_3$ تصویری‌اند، ولی آزاد نیستند.
-\textbf{پرسش جزوه.} چرا این دو مدول آزاد نیستند؟
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: projective and free-summand nonfreeness conclusions following ambiguous example
-\begin{frame}[t]{نتیجه‌های جزوه و شاهدِ موقت}
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF pages: 5-6 | item: projective nonfree examples and original exercise
+% Editorial: L17-E13 | State the valid example while preserving the nonfreeness exercise.
+\begin{frame}[t]{مدول تصویریِ ناآزاد}
+\label{lec17:z6-projective-nonfree}
+$\mathbb Z_6$ روی خودش آزاد، با پایهٔ $\{\overline1_6\}$، و در نتیجه تصویری است.
+تجزیهٔ پیشین نشان می‌دهد $\mathbb Z_2$ و $\mathbb Z_3$ جمعوندهای مستقیم آن‌اند؛
+پس هر دو به‌عنوان $\mathbb Z_6$-مدول تصویری‌اند.
+\begin{block}{تمرینِ جزوه}
+نشان دهید این دو $\mathbb Z_6$-مدول آزاد نیستند.
+\end{block}
+راهنما: در هر کدام، یک اسکالرِ ناصفر تمامِ مدول را نابود می‌کند.
+این وضع با استقلالِ یک پایهٔ ناتهی چه نسبتی دارد؟ پایهٔ تهی چه مدولی را تولید می‌کند؟
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: two nonfreeness consequences
+% Editorial: L17-E13 | Replace provisional conclusions by a proved projectivity example and its exercise.
+\begin{frame}[t]{نتیجه‌های مثالِ پیمانهٔ شش}
 \label{lec17:nonfree-consequences}
-% AMBIGUITY[L17-Q02]: these source conclusions follow the provisional cyclic example on page 5.
-جزوه پس از مثال پیشین دو نتیجهٔ زیر را بیان می‌کند.
-شاهدِ مثال برای این نتیجه‌ها تا روشن‌شدن عدد حلقه موقت است (\lr{L17-Q02}).
+پس از حلِ تمرینِ پیشین، $\mathbb Z_2$ و $\mathbb Z_3$ شاهدهای هر دو گزاره‌اند:
 \begin{corollary}
-هر $R$-مدول تصویری لزوماً آزاد نیست.
+مدول تصویری لزوماً آزاد نیست.
 \end{corollary}
 \begin{corollary}
-هر جمعوندِ یک $R$-مدول آزاد لزوماً آزاد نیست.
+جمعوند مستقیمِ یک مدول آزاد لزوماً آزاد نیست.
 \end{corollary}
+آزادبودنِ مدولِ بزرگ‌تر، بالابری را به جمعوند منتقل می‌کند؛
+اما الزاماً پایه‌ای برای آن جمعوند به دست نمی‌دهد.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: direct sum of projectives iff every summand projective
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: direct sum of projectives iff each summand projective
+% Editorial: L17-E14 | Use the proved projective-summand result directly.
 \begin{frame}[t]{جمع مستقیمِ مدول‌های تصویری}
 \label{lec17:projective-direct-sum}
 \begin{theorem}
-برای خانوادهٔ $\{P_i\}_{i\in I}$ از $R$-مدول‌ها، جمع مستقیم
-$\bigoplus_{i\in I}P_i$ تصویری است اگر و تنها اگر هر یک از مدول‌های
-$P_i$ تصویری باشد.
+برای هر خانوادهٔ $\{P_i\}_{i\in I}$، مدول $\bigoplus_{i\in I}P_i$ تصویری است
+اگر و تنها اگر هر $P_i$ تصویری باشد.
 \end{theorem}
 \begin{proof}[جهتِ نخست]
-اگر $\bigoplus_{i\in I}P_i$ تصویری باشد، برای $F$ آزاد و مدول $A$ داریم
+برای هر $j\in I$، شمول و تصویرِ مؤلفهٔ $j$ نگاشت‌هایی با رابطهٔ زیرند:
 \[
-\begin{aligned}
-F&\cong\left(\bigoplus_{i\in I}P_i\right)\oplus A\\
-&\cong P_j\oplus\left(\left(\bigoplus_{i\in I\setminus\{j\}}P_i\right)\oplus A\right).
-\end{aligned}
+P_j\xrightarrow{i_j}\bigoplus_{i\in I}P_i\xrightarrow{\pi_j}P_j,
+\qquad \pi_j i_j=\operatorname{id}_{P_j}.
 \]
-پس هر $P_j$ جمعوندی از یک مدول آزاد و بنابراین تصویری است.
+پس $P_j$ جمعوندِ مستقیم و به نتیجهٔ قبلی تصویری است.
 \end{proof}
+اگر $I=\varnothing$، جمع مستقیم صفر است و شرطِ «هر $P_i$ تصویری است» تهی است؛
+قضیه در این حالت نیز درست است.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: converse direct-sum proof and homomorphic-image remark
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: implicit freeness of the sum of free modules
+% Editorial: L17-E15 | Supply the finite-support basis argument required by the source proof.
+\begin{frame}[t]{جمع مستقیمِ مدول‌های آزاد}
+\label{lec17:free-direct-sum}
+برای $R\ne0$، اگر هر $F_i$ پایهٔ $B_i$ داشته باشد، در $F=\bigoplus_i F_i$
+بردارهای زیر را در نظر بگیرید:
+\[
+B=\{\iota_i(b)\mid i\in I,\ b\in B_i\},
+\]
+که $\iota_i$ شمولِ مؤلفهٔ $i$ است.
+هر عضوِ $F$ تنها متناهی مؤلفهٔ ناصفر دارد؛ هر مؤلفه نیز ترکیبِ متناهی از $B_i$ است.
+پس $B$ مولد است.
+در یک رابطهٔ متناهی بین اعضای متمایزِ $B$، تصویر روی مؤلفهٔ $i$ می‌دهد
+\[
+\sum_{b\in B_i}r_{i,b}b=0.
+\]
+استقلالِ $B_i$ همهٔ $r_{i,b}$ها را صفر می‌کند. بنابراین $B$ پایه و $F$ آزاد است.
+اعضای پایه‌ها ناصفرند؛ پس شمول‌هایِ مؤلفه‌هایِ متفاوت، بردارهای متمایز می‌دهند.
+برای $R=0$ یا خانوادهٔ تهی، مدولِ حاصل صفر و آزاد است.
+\end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: converse and homomorphic-image remark
+% Editorial: L17-E16 | Justify coordinate regrouping and strengthen the source reminder correctly.
 \begin{frame}[t]{جهتِ عکسِ قضیهٔ جمع مستقیم}
 \label{lec17:projective-direct-sum-converse}
-\begin{proof}
-اگر هر $P_i$ تصویری باشد، مدول آزاد $F_i$ و مدول $A_i$ موجودند که
+اگر هر $P_i$ تصویری باشد، مدول‌های آزاد $F_i$ و مدول‌های $A_i$ داریم که
+$F_i\cong P_i\oplus A_i$. با اعمالِ این یکریختی‌ها روی مؤلفه‌ها،
 \[
-F_i\cong P_i\oplus A_i.
+\bigoplus_i F_i\cong\bigoplus_i(P_i\oplus A_i)
+\cong\left(\bigoplus_i P_i\right)\oplus\left(\bigoplus_i A_i\right).
 \]
-در نتیجه
-\[
-\bigoplus_{i\in I}F_i
-\cong\left(\bigoplus_{i\in I}P_i\right)
-\oplus\left(\bigoplus_{i\in I}A_i\right).
-\]
-مدول سمت چپ آزاد است؛ بنابراین $\bigoplus_{i\in I}P_i$ تصویری است.
-\end{proof}
+یکریختیِ دوم، $((p_i,a_i))_i$ را به $((p_i)_i,(a_i)_i)$ می‌فرستد؛
+این نگاشت و وارونش تکیه‌گاهِ متناهی را حفظ می‌کنند.
+سمتِ چپ آزاد است، پس $\bigoplus_i P_i$ جمعوندِ مدول آزاد و تصویری است.
 \begin{remark}
-هر $R$-مدول تصویری، تصویر همریختِ یک $R$-مدول آزاد است.
+هر مدول تصویری، تصویرِ همریختِ یک مدول آزاد است؛ در واقع قبلاً نشان دادیم
+این گزاره برای \textbf{هر مدول} برقرار است.
 \end{remark}
 \end{frame}
 
@@ -318,196 +405,745 @@ F_i\cong P_i\oplus A_i.
 \begin{frame}[t]{تعریف مدول انژکتیو}
 \label{lec17:injective-definition}
 \begin{definition}
-$R$-مدول $J$ را \textit{انژکتیو} می‌نامیم هرگاه برای هر دنبالهٔ دقیق
-$0\to M\xrightarrow{\varphi}N$ و هر $R$-همریختی $f:M\to J$،
-یک $R$-همریختی $\psi:N\to J$ موجود باشد که
-\[
-\psi\varphi=f.
-\]
+$R$-مدول $J$ را \textit{انژکتیو} می‌نامیم هرگاه برای هر همریختیِ یک‌به‌یکِ
+$\varphi:M\to N$ و هر $f:M\to J$، همریختی‌ای $\psi:N\to J$ وجود داشته باشد
+که $\psi\varphi=f$.
 \end{definition}
+\begin{LTR}
 \[
 \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-0\arrow[r]\&M\arrow[r,"\varphi"]\arrow[d,"f"']\&N\arrow[dl,dashed,"\psi"]\\
+0\arrow[r]\&M\arrow[r,hook,"\varphi"]\arrow[d,"f"']\&N\arrow[dl,dashed,"\psi"]\\
 \&J\&
 \end{tikzcd}
 \]
+\end{LTR}
+این‌بار مسئله، \textit{گسترشِ} نگاشت از دامنه‌ای کوچک‌تر است؛ یکتاییِ گسترش لازم نیست.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 7 | item: Z is not injective, inclusion Z to Q, Hom(Q,Z)=0 argument
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 7 | item: Z is not injective and Hom(Q,Z)=0
+% Editorial: L17-E17 | Include the final rational-denominator argument.
 \begin{frame}[t]{اعداد صحیح انژکتیو نیستند}
 \label{lec17:integers-not-injective}
-\begin{example}
-$\mathbb Z$ به‌عنوان $\mathbb Z$-مدول انژکتیو نیست.
-\end{example}
+شمول $\mathbb Z\hookrightarrow\mathbb Q$ و همانیِ $\mathbb Z$ را در نظر بگیرید:
+\begin{LTR}
 \[
 \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-0\arrow[r]\&\mathbb Z\arrow[r,hook]\arrow[d,"\operatorname{id}"']
-\&\mathbb Q\arrow[dl,dashed,"\psi"]\\
+0\arrow[r]\&\mathbb Z\arrow[r,hook]\arrow[d,"\operatorname{id}"']\&\mathbb Q\arrow[dl,dashed,"\psi"]\\
 \&\mathbb Z\&
 \end{tikzcd}
 \]
-اگر $\psi\in\operatorname{Hom}_{\mathbb Z}(\mathbb Q,\mathbb Z)$ و
-$\psi(1)=n$ باشد، برای هر عدد صحیح مثبت $m$ داریم
+\end{LTR}
+برای هر $\psi:\mathbb Q\to\mathbb Z$ و $m\ge1$ داریم
 \[
-n=\psi\!\left(m\frac1m\right)=m\psi\!\left(\frac1m\right).
+\psi(1)=m\psi(1/m).
 \]
-پس هر $m$ مقسوم‌علیهِ $n$ است و $n=0$؛ در نتیجه $\psi=0$.
-بنابراین هیچ $\psi$ای نمی‌تواند همانیِ $\mathbb Z$ را گسترش دهد.
+پس $\psi(1)$ بر هر $m$ بخش‌پذیر و در نتیجه صفر است.
+برای $a\in\mathbb Z$ و $b\ge1$ نیز $b\psi(a/b)=a\psi(1)=0$؛
+چون گروهِ جمعیِ $\mathbb Z$ بدون تاب است، $\psi(a/b)=0$.
+پس $\operatorname{Hom}_{\mathbb Z}(\mathbb Q,\mathbb Z)=0$ و همانی قابل گسترش نیست؛
+$\mathbb Z$ انژکتیو نیست.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 8 | item: Baer criterion and forward implication
-\begin{frame}[t]{محک بئر}
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 8 | item: Baer criterion and forward direction
+% Editorial: L17-E18 | Include all left ideals, including zero, and correct map types.
+\begin{frame}[t]{معیار بئر}
 \label{lec17:baer-criterion}
 \begin{theorem}
-$R$-مدول $J$ انژکتیو است اگر و تنها اگر برای هر ایده‌آل چپ $I$ از $R$،
-هر $R$-همریختی $f:I\to J$ را بتوان به $R$ گسترش داد.
+$R$-مدول $J$ انژکتیو است اگر و تنها اگر برای هر ایده‌آلِ چپِ $I\le {}_RR$،
+هر همریختیِ $f:I\to J$ به همریختی‌ای از $R$ به $J$ گسترش یابد.
 \end{theorem}
-\begin{proof}[جهتِ مستقیم]
-اگر $J$ انژکتیو باشد، دنبالهٔ دقیق $0\to I\hookrightarrow R$ را در نظر بگیرید.
+اگر $J$ انژکتیو باشد، شرط با شمولِ $I\hookrightarrow R$ فوراً حاصل می‌شود:
+\begin{LTR}
 \[
 \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
 0\arrow[r]\&I\arrow[r,hook]\arrow[d,"f"']\&R\arrow[dl,dashed,"g"]\\
 \&J\&
 \end{tikzcd}
 \]
-آنگاه همریختی $g:R\to J$ موجود است که $g|_I=f$.
-\end{proof}
+\end{LTR}
+یعنی $g|_I=f$. شرط، ایده‌آلِ صفر را نیز شامل می‌شود؛ در آن حالت نگاشتِ صفر گسترش است.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 8-9 | item: reverse Baer proof, set of partial extensions and nonemptiness
-\begin{frame}[t]{گسترش‌های جزئی در اثبات محک بئر}
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF pages: 8-9 | item: partial extensions and nonemptiness
+% Editorial: L17-E19 | Make domains part of each ordered object.
+\begin{frame}[t]{گسترش‌های جزئی در اثبات معیار بئر}
 \label{lec17:baer-partial-extensions}
-فرض کنید شرط گسترش از ایده‌آل‌های چپ برقرار است. برای دنبالهٔ دقیق
+جهتِ عکس را ثابت می‌کنیم. $\varphi:M\to N$ یک‌به‌یک و $f:M\to J$ خطی باشد.
+با قرار دادن $D_0=\operatorname{Im}\varphi$، نگاشتِ
 \[
-0\longrightarrow M\xrightarrow{\varphi}N
+h_0=f\varphi^{-1}:D_0\longrightarrow J
 \]
-و همریختی $f:M\to J$، مجموعهٔ زیر را در نظر بگیرید:
+خطی است. زوج‌های $(D,h)$ را در نظر بگیرید که
 \[
-\Sigma=\left\{h:M'\to J\ \middle|\
-\operatorname{Im}\varphi\le M'\le N,\ h\in\operatorname{Hom}_R(M',J),\ h\varphi=f
-\right\}.
+D_0\le D\le N,\qquad h:D\to J\text{ خطی},\qquad h|_{D_0}=h_0.
 \]
-چون $\varphi:M\to\operatorname{Im}\varphi$ یکریختی است، همریختی
+مجموعهٔ این زوج‌ها را $\Sigma$ بنامید. چون $(D_0,h_0)\in\Sigma$، ناتهی است.
+ترتیبِ جزئی را با گسترش تعریف می‌کنیم:
 \[
-f\varphi^{-1}:\operatorname{Im}\varphi\longrightarrow J
+(D_1,h_1)\le(D_2,h_2)
+\quad\Longleftrightarrow\quad D_1\le D_2,\quad h_2|_{D_1}=h_1.
 \]
-در $\Sigma$ قرار دارد. پس $\Sigma\ne\varnothing$.
+بازتابی و تعدی از محدودسازی؛ پادمتقارنی از برابریِ دامنه‌ها و نگاشت‌ها حاصل می‌شود.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 9 | item: extension partial order and upper bound for a chain
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 9 | item: chain union construction
+% Editorial: L17-E20 | Prove closure, consistency, and linearity of the chain upper bound.
 \begin{frame}[t]{ترتیب گسترش و کران بالای زنجیر}
 \label{lec17:baer-chain-upper-bound}
-برای $h_1:M'_1\to J$ و $h_2:M'_2\to J$ در $\Sigma$ تعریف می‌کنیم
+برای یک زنجیرِ ناتهی $\{(D_i,h_i)\}_{i\in A}$، تعریف کنید
 \[
-h_1\le h_2\quad\Longleftrightarrow\quad
-M'_1\le M'_2\ \text{و}\ h_2|_{M'_1}=h_1.
+D=\bigcup_{i\in A}D_i,\qquad h(x)=h_i(x)\quad(x\in D_i).
 \]
-یک زنجیر $\{h_i\}_{i\in I}$ در $\Sigma$ را در نظر بگیرید. تعریف می‌کنیم
+اگر $x\in D_i\cap D_j$، یکی از دو زوج دیگری را گسترش می‌دهد؛ پس دو مقدار برابرند.
+بنابراین $h$ خوش‌تعریف است.
+برای $x,y\in D$، یک عضوِ زنجیر هر دو را در دامنهٔ خود دارد. در همان دامنه،
+برای هر $a\in R$ داریم
 \[
-h:\bigcup_{i\in I}M'_i\longrightarrow J,\qquad
-h(x)=h_i(x)\quad(x\in M'_i).
+x+y,\ ax\in D,\qquad h(x+y)=h(x)+h(y),\quad h(ax)=a h(x).
 \]
-چون اعضای زنجیر روی دامنه‌های مشترک توافق دارند، $h$ خوش‌تعریف است.
-این $R$-همریختی در $\Sigma$ قرار دارد و کران بالای زنجیر است.
+پس $D$ زیرمدول و $h$ خطی است. همچنین $h|_{D_0}=h_0$ و $h|_{D_i}=h_i$،
+پس $(D,h)\in\Sigma$ کران بالاست.
+برای زنجیرِ تهی نیز $(D_0,h_0)$ کران بالاست. به لم زورن، $\Sigma$ عضوِ ماکسیمال دارد.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 9-10 | item: Zorn maximal extension and left ideal I
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF pages: 9-10 | item: maximal extension and the associated left ideal
+% Editorial: L17-E21 | Prove ideal closure with correct left multiplication.
 \begin{frame}[t]{عنصر ماکسیمال و ایده‌آل وابسته به آن}
 \label{lec17:baer-maximal-extension}
-به لم زورن، $\Sigma$ عنصری ماکسیمال مانند
-\[
-\widetilde h:\widetilde M\longrightarrow J
-\]
-دارد. اگر $\widetilde M=N$، گسترش مطلوب به دست آمده است.
-در غیر این صورت، $n\in N\setminus\widetilde M$ انتخاب و تعریف می‌کنیم
+عضوِ ماکسیمال را $(\widetilde M,\widetilde h)$ بنامید.
+اگر $\widetilde M=N$، گسترش حاصل شده است؛ در غیر این صورت،
+$n\in N\setminus\widetilde M$ انتخاب و تعریف کنید
 \[
 I=\{r\in R\mid rn\in\widetilde M\}.
 \]
-$0\in I$، پس $I\ne\varnothing$؛ همچنین $I$ یک ایده‌آل چپ از $R$ است.
+$0\in I$ و برای $r,s\in I$ و $a\in R$ داریم
+\[
+(r-s)n=rn-sn\in\widetilde M,\qquad
+(ar)n=a(rn)\in\widetilde M.
+\]
+پس $I$ ایده‌آلِ چپ است. همچنین $1\notin I$، چون $1n=n\notin\widetilde M$.
+ممکن است $I=0$ باشد؛ فرضِ معیار بئر این حالت را هم شامل می‌شود.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 10 | item: define theta on I and extend it to R
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 10 | item: define theta and extend to R
+% Editorial: L17-E22 | Verify linearity of theta before applying the hypothesis.
 \begin{frame}[t]{گسترش از ایده‌آل چپ}
 \label{lec17:baer-ideal-extension}
-تعریف می‌کنیم
+تعریف کنید
 \[
-\theta:I\longrightarrow J,\qquad \theta(r)=\widetilde h(rn).
+\theta:I\to J,\qquad \theta(r)=\widetilde h(rn).
 \]
-چون برای $r\in I$ داریم $rn\in\widetilde M$، این نگاشت خوش‌تعریف و
-یک $R$-همریختی است.
-به فرضِ محک بئر، $\theta$ را می‌توان به همریختی‌ای مانند
+این نگاشت خوش‌تعریف است و برای $r,s\in I$ و $a\in R$،
 \[
-\widetilde\theta:R\longrightarrow J,\qquad
-\widetilde\theta|_I=\theta
+\theta(r+s)=\theta(r)+\theta(s),\qquad
+\theta(ar)=\widetilde h(a(rn))=a\theta(r).
 \]
-گسترش داد.
+به فرضِ معیار، همریختیِ $\mu:R\to J$ با $\mu|_I=\theta$ وجود دارد:
+\begin{LTR}
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+I\arrow[r,hook]\arrow[d,"\theta"']\&R\arrow[dl,dashed,"\mu"]\\
+J\&
+\end{tikzcd}
+\]
+\end{LTR}
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 10-11 | item: define larger-domain extension, provisional scalar argument in formula
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF pages: 10-11 | item: larger extension with the scalar argument
+% Editorial: L17-E23 | L17-Q01: mu has domain R, so its argument is r, not rn.
 \begin{frame}[t]{ساخت گسترش روی دامنهٔ بزرگ‌تر}
 \label{lec17:baer-larger-extension}
-% AMBIGUITY[L17-Q01]: primary, page 10 lower formula has theta-tilde(rn); page 11 uses theta-tilde(r). Provisional scalar argument below.
-\begin{alertblock}{خوانش موقتِ فرمول \lr{L17-Q01}}
-صفحهٔ ۱۰ در آرگومانِ $\widetilde\theta$ عبارت $rn$ دارد؛
-صفحهٔ ۱۱ از $r$ استفاده می‌کند. در ادامه، خوانش دوم موقتاً به کار می‌رود.
-\end{alertblock}
-با این خوانش، نگاشت زیر را در نظر می‌گیریم:
+دامنهٔ بزرگ‌تر را $K=\widetilde M+Rn$ بگیرید و فرمولِ زیر را پیشنهاد کنید:
 \[
-\overline h:\widetilde M+\langle n\rangle\longrightarrow J,
-\qquad
-\overline h(m'+rn)=\widetilde h(m')+\widetilde\theta(r).
+\overline h:K\longrightarrow J,\qquad
+\overline h(m+rn)=\widetilde h(m)+\mu(r).
 \]
-برای $m'\in\widetilde M$ داریم
-\[
-\overline h(m')=\overline h(m'+0n)=\widetilde h(m'),
-\qquad \overline h|_{\widetilde M}=\widetilde h.
-\]
+در این فرمول، $m\in\widetilde M$ و $r\in R$ است؛
+آرگومانِ $\mu$ یک \textbf{اسکالر} است، چون $\mu:R\to J$.
+\begin{itemize}
+\item نمایشِ $m+rn$ ممکن است یکتا نباشد؛ ابتدا باید استقلال از نمایش را ثابت کنیم.
+\item سپس جمع‌پذیری و خطی‌بودن را بررسی می‌کنیم.
+\item در پایان، این نگاشت باید گسترشِ واقعیِ $\widetilde h$ باشد تا با ماکسیمال‌بودن تناقض بسازیم.
+\end{itemize}
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: well-definedness computation of larger-domain extension
-\begin{frame}[t]{خوش‌تعریفی گسترش؛ با خوانش موقت}
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: well-definedness calculation
+% Editorial: L17-E24 | Complete the scalar-argument calculation without a provisional marker.
+\begin{frame}[t]{خوش‌تعریفیِ گسترش}
 \label{lec17:baer-well-defined}
-% AMBIGUITY[L17-Q01]: dependent proof, provisional theta-tilde(r) formula from page 11.
-\textbf{ادامه با خوانش موقتِ \lr{L17-Q01}.}
-اگر $m'_1+r_1n=m'_2+r_2n$، آنگاه
+اگر $m_1+r_1n=m_2+r_2n$، آنگاه
 \[
-(r_1-r_2)n=m'_2-m'_1\in\widetilde M,
-\qquad r_1-r_2\in I.
+(r_1-r_2)n=m_2-m_1\in\widetilde M,\qquad r_1-r_2\in I.
 \]
 بنابراین
 \[
 \begin{aligned}
-\widetilde h(m'_2)-\widetilde h(m'_1)
+\widetilde h(m_2)-\widetilde h(m_1)
 &=\widetilde h\bigl((r_1-r_2)n\bigr)\\
-&=\theta(r_1-r_2)=\widetilde\theta(r_1-r_2)\\
-&=\widetilde\theta(r_1)-\widetilde\theta(r_2).
+&=\theta(r_1-r_2)=\mu(r_1-r_2)\\
+&=\mu(r_1)-\mu(r_2).
 \end{aligned}
 \]
-پس
+با جابه‌جاییِ طرفین در گروهِ جمعیِ $J$،
 \[
-\widetilde h(m'_1)+\widetilde\theta(r_1)
-=\widetilde h(m'_2)+\widetilde\theta(r_2),
+\widetilde h(m_1)+\mu(r_1)=\widetilde h(m_2)+\mu(r_2).
 \]
-و $\overline h$ خوش‌تعریف است.
+پس فرمولِ $\overline h$ از انتخابِ نمایش مستقل است.
 \end{frame}
 
-% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: linearity, membership in Sigma, maximality contradiction and conclusion
-\begin{frame}[t]{پایان برهان محک بئر؛ با خوانش موقت}
-\label{lec17:baer-maximality-contradiction}
-% AMBIGUITY[L17-Q01]: conclusion remains provisional pending formula review.
-\textbf{ادامه با خوانش موقتِ \lr{L17-Q01}.}
-چون $\widetilde h$ و $\widetilde\theta$ هر دو $R$-همریختی‌اند،
-$\overline h$ نیز $R$-همریختی است. همچنین
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: asserted linearity of the larger extension
+% Editorial: L17-E25 | Supply both linearity identities, preserving left coefficient order.
+\begin{frame}[t]{خطی‌بودن و خاصیتِ گسترش}
+\label{lec17:baer-larger-linearity}
+برای $m,m'\in\widetilde M$ و $r,s,a\in R$ داریم
 \[
-\widetilde M\lneq\widetilde M+\langle n\rangle.
+\begin{aligned}
+\overline h\bigl((m+rn)+(m'+sn)\bigr)
+&=\widetilde h(m+m')+\mu(r+s)\\
+&=\overline h(m+rn)+\overline h(m'+sn),\\[3pt]
+\overline h\bigl(a(m+rn)\bigr)
+&=\widetilde h(am)+\mu(ar)\\
+&=a\bigl(\widetilde h(m)+\mu(r)\bigr)=a\overline h(m+rn).
+\end{aligned}
 \]
-از $\operatorname{Im}\varphi\le\widetilde M$، برای هر $m\in M$ داریم
+پس $\overline h$ خطی است. با نمایشِ $m=m+0n$ نیز
 \[
-\overline h\varphi(m)
-=\overline h(\varphi(m))
-=\widetilde h(\varphi(m))=f(m).
+\overline h(m)=\widetilde h(m)+\mu(0)=\widetilde h(m),
+\qquad \overline h|_{\widetilde M}=\widetilde h.
 \]
-بنابراین $\overline h\in\Sigma$ و گسترشی با دامنهٔ بزرگ‌تر از
-$\widetilde h$ است؛ این با ماکسیمال‌بودن $\widetilde h$ تناقض دارد.
-پس $\widetilde M=N$ و گسترش مطلوب حاصل می‌شود.
+هیچ جابه‌جاییِ ضرایب در $R$ به کار نرفت؛ ضریبِ $n$ در سطر دوم $ar$ است.
 \end{frame}
+
+% Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: maximality contradiction and conclusion
+% Editorial: L17-E26 | Prove strictness by the identity and finish the original extension problem.
+\begin{frame}[t]{پایان برهان معیار بئر}
+\label{lec17:baer-maximality-contradiction}
+چون $n=0+1n\in K$ و $n\notin\widetilde M$، داریم $\widetilde M\lneq K$.
+از طرفی $\overline h$ روی $\widetilde M$ با $\widetilde h$ برابر است؛ بنابراین
+\[
+\overline h|_{D_0}=\widetilde h|_{D_0}=h_0.
+\]
+پس $(K,\overline h)\in\Sigma$ عضوِ بزرگ‌تری از $(\widetilde M,\widetilde h)$ است،
+برخلافِ ماکسیمال‌بودن.
+نتیجه می‌گیریم $\widetilde M=N$ و برای هر $m\in M$ داریم
+\[
+\widetilde h\varphi(m)=h_0\varphi(m)=f(m).
+\]
+پس $f$ به $N$ گسترش یافته و $J$ انژکتیو است؛ جهتِ عکس نیز ثابت شد.
+\end{frame}
+
+% BEGIN FROZEN BASELINE 17 (verbatim original, each line prefixed percent-space)
+% \section{مدول‌های تصویری و انژکتیو}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 1 | item: projective module definition and lifting diagram
+% \begin{frame}[t]{تعریف مدول تصویری}
+% \label{lec17:projective-definition}
+% \begin{definition}
+% $R$-مدول $P$ را \textit{تصویری} یا \textit{پروژکتیو} می‌نامیم هرگاه برای هر
+% دو $R$-مدول $M,N$، هر $R$-همریختی $f:P\to N$ و هر دنبالهٔ دقیق
+% \[
+% M\xrightarrow{\varphi}N\longrightarrow0,
+% \]
+% یک $R$-همریختی $\psi:P\to M$ وجود داشته باشد به‌طوری‌که
+% $\varphi\psi=f$.
+% \end{definition}
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% \& P\arrow[d,"f"]\arrow[dl,dashed,"\psi"'] \& \\
+% M\arrow[r,"\varphi"']\&N\arrow[r]\&0
+% \end{tikzcd}
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 1 | item: Z is projective over Z
+% \begin{frame}[t]{تصویری‌بودن مدول اعداد صحیح}
+% \label{lec17:integers-projective}
+% \begin{example}
+% $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول تصویری است.
+% \end{example}
+% \begin{proof}
+% فرض کنید $\varphi:M\to N$ پوشا و $f:\mathbb Z\to N$ همریختی باشد.
+% چون $f(1)\in N$، عضوی $m\in M$ هست که $\varphi(m)=f(1)$.
+% تعریف می‌کنیم
+% \[
+% \psi:\mathbb Z\longrightarrow M,\qquad \psi(n)=nm.
+% \]
+% برای هر $n\in\mathbb Z$ داریم $f(n)=nf(1)$ و
+% \[
+% \varphi\psi(n)=\varphi(nm)=n\varphi(m)=nf(1)=f(n).
+% \]
+% پس $\varphi\psi=f$.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: free modules are projective, basis lift and linear extension
+% \begin{frame}[t]{هر مدول آزاد تصویری است}
+% \label{lec17:free-is-projective}
+% \begin{theorem}
+% هر $R$-مدول آزاد، تصویری است.
+% \end{theorem}
+% \begin{proof}
+% فرض کنید $L$ آزاد و $\{x_i\}_{i\in I}$ پایهٔ آن باشد.
+% برای $\varphi:M\to N$ پوشا و $f:L\to N$، برای هر $i\in I$ عضوی
+% $m_i\in M$ انتخاب می‌کنیم که
+% \[
+% \varphi(m_i)=f(x_i).
+% \]
+% با قرار دادن $\psi(x_i)=m_i$ و گسترش خطی، تعریف می‌کنیم
+% \[
+% \psi\!\left(\sum_{i\in I}r_ix_i\right)=\sum_{i\in I}r_im_i
+% \qquad\text{(جمع‌ها متناهی‌اند).}
+% \]
+% آنگاه $\varphi\psi(x_i)=\varphi(m_i)=f(x_i)$؛ پس $\varphi\psi=f$.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 2 | item: three equivalent characterizations of a projective module
+% \begin{frame}[t]{مشخصه‌های مدول تصویری}
+% \label{lec17:projective-characterizations}
+% \begin{theorem}
+% برای $R$-مدول $P$، شرط‌های زیر هم‌ارزند:
+% \begin{enumerate}
+% \item $P$ تصویری است.
+% \item هر دنبالهٔ دقیق کوتاهِ زیر شکافته می‌شود:
+% \[
+% 0\longrightarrow M\xrightarrow{\varphi}N\xrightarrow{\psi}P
+% \longrightarrow0.
+% \]
+% \item یک $R$-مدول آزاد $F$ وجود دارد که برای یک $R$-مدول $A$،
+% \[
+% F\cong A\oplus P.
+% \]
+% \end{enumerate}
+% \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: projectivity implies splitting via identity lift
+% \begin{frame}[t]{از تصویری‌بودن به شکافتن دنباله}
+% \label{lec17:projective-implies-split}
+% \begin{proof}[اثباتِ $\text{(۱)}\Rightarrow\text{(۲)}$]
+% در تعریف تصویری‌بودن، همریختی $\operatorname{id}_P:P\to P$ را در نظر بگیرید.
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% \&\&\&P\arrow[d,"\operatorname{id}_P"]\arrow[dl,dashed,"\theta"']\&\\
+% 0\arrow[r]\&M\arrow[r]\&N\arrow[r,"\psi"']\&P\arrow[r]\&0
+% \end{tikzcd}
+% \]
+% همریختی $\theta:P\to N$ موجود است که
+% \[
+% \psi\theta=\operatorname{id}_P.
+% \]
+% پس دنباله شکافته می‌شود.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: construct free module indexed by elements of P and epimorphism to P
+% \begin{frame}[t]{ساخت مدول آزاد روی اعضای مدول}
+% \label{lec17:free-cover}
+% \begin{proof}[آغازِ اثباتِ $\text{(۲)}\Rightarrow\text{(۳)}$]
+% مجموعهٔ نمادهای $\mathcal X=\{x_p\}_{p\in P}$ را در نظر بگیرید و
+% $F$ را $R$-مدول آزاد با این پایه بگیرید:
+% \[
+% F=\left\{\sum_{p\in P}r_px_p\ \middle|\ r_p\in R,
+% \ \text{تنها متناهی ضریب ناصفر است}\right\}.
+% \]
+% تعریف $\varphi(x_p)=p$ با گسترش خطی، همریختیِ پوشای زیر را می‌دهد:
+% \[
+% \varphi:F\longrightarrow P,\qquad
+% \varphi\!\left(\sum_{p\in P}r_px_p\right)=\sum_{p\in P}r_pp.
+% \]
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 3 | item: kernel exact sequence and split free cover
+% \begin{frame}[t]{شکافتن پوشش آزاد}
+% \label{lec17:split-free-cover}
+% \begin{proof}[پایانِ اثباتِ $\text{(۲)}\Rightarrow\text{(۳)}$]
+% چون $\varphi:F\to P$ پوشاست، دنبالهٔ زیر دقیق است:
+% \[
+% 0\longrightarrow\ker\varphi\longrightarrow F
+% \xrightarrow{\varphi}P\longrightarrow0.
+% \]
+% به فرضِ شرطِ (۲)، این دنباله شکافته می‌شود. بنابراین
+% \[
+% F\cong\ker\varphi\oplus P.
+% \]
+% با قرار دادن $A=\ker\varphi$، شرطِ (۳) به دست می‌آید.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: free direct summand implies projectivity, projection and inclusion diagram
+% \begin{frame}[t]{جمعوند مستقیمِ مدول آزاد}
+% \label{lec17:summand-implies-projective}
+% \begin{proof}[اثباتِ $\text{(۳)}\Rightarrow\text{(۱)}$]
+% $F\cong A\oplus P$ آزاد است. تصویر و شمول متناظر را به‌ترتیب
+% $\pi_P:F\to P$ و $i_P:P\to F$ بنامید.
+% برای $\varphi:M\to N$ پوشا و $f:P\to N$، چون $F$ تصویری است،
+% همریختی $\psi:F\to M$ موجود است که $\varphi\psi=f\pi_P$.
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% \&F\arrow[d,"\pi_P"]\arrow[ddl,bend right=15,"\psi"']\&\\
+% \&P\arrow[u,bend right=35,"i_P"']\arrow[d,"f"]\arrow[dl,dashed,"\psi_1"']\&\\
+% M\arrow[r,"\varphi"']\&N\arrow[r]\&0
+% \end{tikzcd}
+% \]
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 4 | item: restriction of lift and two corollaries
+% \begin{frame}[t]{تکمیل مشخصهٔ جمعوند مستقیم}
+% \label{lec17:summand-proof-conclusion}
+% با تعریف $\psi_1=\psi i_P$، برای هر $p\in P$ داریم
+% \[
+% \begin{aligned}
+% \varphi\psi_1(p)
+% &=\varphi\psi i_P(p)\\
+% &=\varphi\psi(0,p)\\
+% &=f\pi_P(0,p)=f(p).
+% \end{aligned}
+% \]
+% پس $P$ تصویری است.
+% \begin{corollary}
+% هر $R$-مدول تصویری، جمعوند مستقیمِ یک $R$-مدول آزاد است.
+% \end{corollary}
+% \begin{corollary}
+% هر جمعوند مستقیمِ یک $R$-مدول آزاد، تصویری است.
+% \end{corollary}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: direct summand of a projective module is projective
+% \begin{frame}[t]{جمعوند مستقیمِ مدول تصویری}
+% \label{lec17:projective-summand-corollary}
+% \begin{corollary}
+% هر جمعوند مستقیمِ یک $R$-مدول تصویری، تصویری است.
+% \end{corollary}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: Q is not projective over Z, basis coefficient proof
+% \begin{frame}[t]{اعداد گویا به‌عنوان مدول تصویری نیستند}
+% \label{lec17:rationals-not-projective}
+% \begin{example}
+% $\mathbb Q$ به‌عنوان $\mathbb Z$-مدول تصویری نیست.
+% \end{example}
+% \begin{proof}[آغاز برهان]
+% اگر تصویری باشد، برای مدول آزاد $F$ و مدول $A$ داریم
+% $A\oplus\mathbb Q\cong F$.
+% یک یکریختی $\theta:A\oplus\mathbb Q\to F$ و پایهٔ
+% $\{x_i\}_{i\in I}$ برای $F$ در نظر بگیرید. بنویسید
+% \[
+% \theta(0,1)=\sum_{i\in I}r_ix_i,\qquad r_i\in\mathbb Z.
+% \]
+% برای هر عدد صحیح مثبت $n$ نیز می‌توان نوشت
+% \[
+% \theta(0,1/n)=\sum_{i\in I}r'_ix_i.
+% \]
+% هر جمع تنها متناهی ضریب ناصفر دارد؛ ضرایبِ نوشته‌نشده را صفر می‌گیریم.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: all coefficients divisible by every n, contradiction, red marginal alternative
+% \begin{frame}[t]{برهانِ ناتصویری‌بودن اعداد گویا}
+% \label{lec17:rationals-coefficients}
+% \begin{proof}[ادامهٔ برهان]
+% برای هر $n\ge1$، از خطی‌بودن $\theta$ داریم
+% \[
+% \theta(0,1)=\theta\bigl(n(0,1/n)\bigr)
+% =n\theta(0,1/n)=\sum_i nr'_ix_i.
+% \]
+% یکتایی ضرایب نسبت به پایه می‌دهد
+% \[
+% r_i=nr'_i\quad\Longrightarrow\quad n\mid r_i
+% \qquad\text{برای هر }n\ge1.
+% \]
+% پس همهٔ $r_i$ها صفرند؛ در نتیجه $\theta(0,1)=0$،
+% که با یک‌به‌یک‌بودن $\theta$ تناقض دارد.
+% \end{proof}
+% \textbf{یادداشت حاشیهٔ جزوه.}
+% برای همریختی $\psi:\mathbb Q\to F$ با همین استدلال
+% $\psi(1)=0$ و سپس $\psi=0$؛ بنابراین شمولِ جمعوندِ $\mathbb Q$ ممکن نیست.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5 | item: annihilating ideal allows quotient-ring module structure
+% \begin{frame}[t]{تغییر حلقه به خارج‌قسمت}
+% \label{lec17:quotient-ring-module}
+% \begin{remark}
+% اگر $M$ یک $R$-مدول و $I$ ایده‌آلی دوطرفه از $R$ باشد که
+% \[
+% I\subseteq\operatorname{Ann}_R(M),
+% \]
+% آنگاه $M$ یک $R/I$-مدول نیز هست.
+% \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 5-6 | item: Z6 decomposition and projective nonfree modules; two conclusions
+% \begin{frame}[t]{مدول تصویریِ ناآزاد}
+% \label{lec17:z6-projective-nonfree}
+% % AMBIGUITY[L17-Q02]: primary, page 5 bottom; ring subscript and red quotient denominator unclear. Working reading 6 is provisional.
+% \begin{alertblock}{عدد حلقه با خوانش موقتِ \lr{L17-Q02}}
+% زیرنویس حلقه و مخرجِ کسر در دست‌نویس روشن نیست.
+% خوانش $6$ با تجزیهٔ نوشته‌شده سازگار است و اینجا موقتاً به کار می‌رود.
+% \end{alertblock}
+% می‌توان $\mathbb Z_2$ و $\mathbb Z_3$ را به‌عنوان
+% $\mathbb Z_6$-مدول در نظر گرفت. جزوه یادآوری می‌کند که
+% \[
+% \mathbb Z_6=\mathbb Z/6\mathbb Z,\qquad
+% \mathbb Z_6\cong\mathbb Z_2\oplus\mathbb Z_3.
+% \]
+% $\mathbb Z_6$ به‌عنوان $\mathbb Z_6$-مدول آزاد و در نتیجه تصویری است؛
+% پس هر دو جمعوند $\mathbb Z_2$ و $\mathbb Z_3$ تصویری‌اند، ولی آزاد نیستند.
+% \textbf{پرسش جزوه.} چرا این دو مدول آزاد نیستند؟
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: projective and free-summand nonfreeness conclusions following ambiguous example
+% \begin{frame}[t]{نتیجه‌های جزوه و شاهدِ موقت}
+% \label{lec17:nonfree-consequences}
+% % AMBIGUITY[L17-Q02]: these source conclusions follow the provisional cyclic example on page 5.
+% جزوه پس از مثال پیشین دو نتیجهٔ زیر را بیان می‌کند.
+% شاهدِ مثال برای این نتیجه‌ها تا روشن‌شدن عدد حلقه موقت است (\lr{L17-Q02}).
+% \begin{corollary}
+% هر $R$-مدول تصویری لزوماً آزاد نیست.
+% \end{corollary}
+% \begin{corollary}
+% هر جمعوندِ یک $R$-مدول آزاد لزوماً آزاد نیست.
+% \end{corollary}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: direct sum of projectives iff every summand projective
+% \begin{frame}[t]{جمع مستقیمِ مدول‌های تصویری}
+% \label{lec17:projective-direct-sum}
+% \begin{theorem}
+% برای خانوادهٔ $\{P_i\}_{i\in I}$ از $R$-مدول‌ها، جمع مستقیم
+% $\bigoplus_{i\in I}P_i$ تصویری است اگر و تنها اگر هر یک از مدول‌های
+% $P_i$ تصویری باشد.
+% \end{theorem}
+% \begin{proof}[جهتِ نخست]
+% اگر $\bigoplus_{i\in I}P_i$ تصویری باشد، برای $F$ آزاد و مدول $A$ داریم
+% \[
+% \begin{aligned}
+% F&\cong\left(\bigoplus_{i\in I}P_i\right)\oplus A\\
+% &\cong P_j\oplus\left(\left(\bigoplus_{i\in I\setminus\{j\}}P_i\right)\oplus A\right).
+% \end{aligned}
+% \]
+% پس هر $P_j$ جمعوندی از یک مدول آزاد و بنابراین تصویری است.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 6 | item: converse direct-sum proof and homomorphic-image remark
+% \begin{frame}[t]{جهتِ عکسِ قضیهٔ جمع مستقیم}
+% \label{lec17:projective-direct-sum-converse}
+% \begin{proof}
+% اگر هر $P_i$ تصویری باشد، مدول آزاد $F_i$ و مدول $A_i$ موجودند که
+% \[
+% F_i\cong P_i\oplus A_i.
+% \]
+% در نتیجه
+% \[
+% \bigoplus_{i\in I}F_i
+% \cong\left(\bigoplus_{i\in I}P_i\right)
+% \oplus\left(\bigoplus_{i\in I}A_i\right).
+% \]
+% مدول سمت چپ آزاد است؛ بنابراین $\bigoplus_{i\in I}P_i$ تصویری است.
+% \end{proof}
+% \begin{remark}
+% هر $R$-مدول تصویری، تصویر همریختِ یک $R$-مدول آزاد است.
+% \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 7 | item: injective definition and extension diagram
+% \begin{frame}[t]{تعریف مدول انژکتیو}
+% \label{lec17:injective-definition}
+% \begin{definition}
+% $R$-مدول $J$ را \textit{انژکتیو} می‌نامیم هرگاه برای هر دنبالهٔ دقیق
+% $0\to M\xrightarrow{\varphi}N$ و هر $R$-همریختی $f:M\to J$،
+% یک $R$-همریختی $\psi:N\to J$ موجود باشد که
+% \[
+% \psi\varphi=f.
+% \]
+% \end{definition}
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% 0\arrow[r]\&M\arrow[r,"\varphi"]\arrow[d,"f"']\&N\arrow[dl,dashed,"\psi"]\\
+% \&J\&
+% \end{tikzcd}
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 7 | item: Z is not injective, inclusion Z to Q, Hom(Q,Z)=0 argument
+% \begin{frame}[t]{اعداد صحیح انژکتیو نیستند}
+% \label{lec17:integers-not-injective}
+% \begin{example}
+% $\mathbb Z$ به‌عنوان $\mathbb Z$-مدول انژکتیو نیست.
+% \end{example}
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% 0\arrow[r]\&\mathbb Z\arrow[r,hook]\arrow[d,"\operatorname{id}"']
+% \&\mathbb Q\arrow[dl,dashed,"\psi"]\\
+% \&\mathbb Z\&
+% \end{tikzcd}
+% \]
+% اگر $\psi\in\operatorname{Hom}_{\mathbb Z}(\mathbb Q,\mathbb Z)$ و
+% $\psi(1)=n$ باشد، برای هر عدد صحیح مثبت $m$ داریم
+% \[
+% n=\psi\!\left(m\frac1m\right)=m\psi\!\left(\frac1m\right).
+% \]
+% پس هر $m$ مقسوم‌علیهِ $n$ است و $n=0$؛ در نتیجه $\psi=0$.
+% بنابراین هیچ $\psi$ای نمی‌تواند همانیِ $\mathbb Z$ را گسترش دهد.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 8 | item: Baer criterion and forward implication
+% \begin{frame}[t]{محک بئر}
+% \label{lec17:baer-criterion}
+% \begin{theorem}
+% $R$-مدول $J$ انژکتیو است اگر و تنها اگر برای هر ایده‌آل چپ $I$ از $R$،
+% هر $R$-همریختی $f:I\to J$ را بتوان به $R$ گسترش داد.
+% \end{theorem}
+% \begin{proof}[جهتِ مستقیم]
+% اگر $J$ انژکتیو باشد، دنبالهٔ دقیق $0\to I\hookrightarrow R$ را در نظر بگیرید.
+% \[
+% \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+% 0\arrow[r]\&I\arrow[r,hook]\arrow[d,"f"']\&R\arrow[dl,dashed,"g"]\\
+% \&J\&
+% \end{tikzcd}
+% \]
+% آنگاه همریختی $g:R\to J$ موجود است که $g|_I=f$.
+% \end{proof}
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 8-9 | item: reverse Baer proof, set of partial extensions and nonemptiness
+% \begin{frame}[t]{گسترش‌های جزئی در اثبات محک بئر}
+% \label{lec17:baer-partial-extensions}
+% فرض کنید شرط گسترش از ایده‌آل‌های چپ برقرار است. برای دنبالهٔ دقیق
+% \[
+% 0\longrightarrow M\xrightarrow{\varphi}N
+% \]
+% و همریختی $f:M\to J$، مجموعهٔ زیر را در نظر بگیرید:
+% \[
+% \Sigma=\left\{h:M'\to J\ \middle|\
+% \operatorname{Im}\varphi\le M'\le N,\ h\in\operatorname{Hom}_R(M',J),\ h\varphi=f
+% \right\}.
+% \]
+% چون $\varphi:M\to\operatorname{Im}\varphi$ یکریختی است، همریختی
+% \[
+% f\varphi^{-1}:\operatorname{Im}\varphi\longrightarrow J
+% \]
+% در $\Sigma$ قرار دارد. پس $\Sigma\ne\varnothing$.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 9 | item: extension partial order and upper bound for a chain
+% \begin{frame}[t]{ترتیب گسترش و کران بالای زنجیر}
+% \label{lec17:baer-chain-upper-bound}
+% برای $h_1:M'_1\to J$ و $h_2:M'_2\to J$ در $\Sigma$ تعریف می‌کنیم
+% \[
+% h_1\le h_2\quad\Longleftrightarrow\quad
+% M'_1\le M'_2\ \text{و}\ h_2|_{M'_1}=h_1.
+% \]
+% یک زنجیر $\{h_i\}_{i\in I}$ در $\Sigma$ را در نظر بگیرید. تعریف می‌کنیم
+% \[
+% h:\bigcup_{i\in I}M'_i\longrightarrow J,\qquad
+% h(x)=h_i(x)\quad(x\in M'_i).
+% \]
+% چون اعضای زنجیر روی دامنه‌های مشترک توافق دارند، $h$ خوش‌تعریف است.
+% این $R$-همریختی در $\Sigma$ قرار دارد و کران بالای زنجیر است.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 9-10 | item: Zorn maximal extension and left ideal I
+% \begin{frame}[t]{عنصر ماکسیمال و ایده‌آل وابسته به آن}
+% \label{lec17:baer-maximal-extension}
+% به لم زورن، $\Sigma$ عنصری ماکسیمال مانند
+% \[
+% \widetilde h:\widetilde M\longrightarrow J
+% \]
+% دارد. اگر $\widetilde M=N$، گسترش مطلوب به دست آمده است.
+% در غیر این صورت، $n\in N\setminus\widetilde M$ انتخاب و تعریف می‌کنیم
+% \[
+% I=\{r\in R\mid rn\in\widetilde M\}.
+% \]
+% $0\in I$، پس $I\ne\varnothing$؛ همچنین $I$ یک ایده‌آل چپ از $R$ است.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 10 | item: define theta on I and extend it to R
+% \begin{frame}[t]{گسترش از ایده‌آل چپ}
+% \label{lec17:baer-ideal-extension}
+% تعریف می‌کنیم
+% \[
+% \theta:I\longrightarrow J,\qquad \theta(r)=\widetilde h(rn).
+% \]
+% چون برای $r\in I$ داریم $rn\in\widetilde M$، این نگاشت خوش‌تعریف و
+% یک $R$-همریختی است.
+% به فرضِ محک بئر، $\theta$ را می‌توان به همریختی‌ای مانند
+% \[
+% \widetilde\theta:R\longrightarrow J,\qquad
+% \widetilde\theta|_I=\theta
+% \]
+% گسترش داد.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 10-11 | item: define larger-domain extension, provisional scalar argument in formula
+% \begin{frame}[t]{ساخت گسترش روی دامنهٔ بزرگ‌تر}
+% \label{lec17:baer-larger-extension}
+% % AMBIGUITY[L17-Q01]: primary, page 10 lower formula has theta-tilde(rn); page 11 uses theta-tilde(r). Provisional scalar argument below.
+% \begin{alertblock}{خوانش موقتِ فرمول \lr{L17-Q01}}
+% صفحهٔ ۱۰ در آرگومانِ $\widetilde\theta$ عبارت $rn$ دارد؛
+% صفحهٔ ۱۱ از $r$ استفاده می‌کند. در ادامه، خوانش دوم موقتاً به کار می‌رود.
+% \end{alertblock}
+% با این خوانش، نگاشت زیر را در نظر می‌گیریم:
+% \[
+% \overline h:\widetilde M+\langle n\rangle\longrightarrow J,
+% \qquad
+% \overline h(m'+rn)=\widetilde h(m')+\widetilde\theta(r).
+% \]
+% برای $m'\in\widetilde M$ داریم
+% \[
+% \overline h(m')=\overline h(m'+0n)=\widetilde h(m'),
+% \qquad \overline h|_{\widetilde M}=\widetilde h.
+% \]
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: well-definedness computation of larger-domain extension
+% \begin{frame}[t]{خوش‌تعریفی گسترش؛ با خوانش موقت}
+% \label{lec17:baer-well-defined}
+% % AMBIGUITY[L17-Q01]: dependent proof, provisional theta-tilde(r) formula from page 11.
+% \textbf{ادامه با خوانش موقتِ \lr{L17-Q01}.}
+% اگر $m'_1+r_1n=m'_2+r_2n$، آنگاه
+% \[
+% (r_1-r_2)n=m'_2-m'_1\in\widetilde M,
+% \qquad r_1-r_2\in I.
+% \]
+% بنابراین
+% \[
+% \begin{aligned}
+% \widetilde h(m'_2)-\widetilde h(m'_1)
+% &=\widetilde h\bigl((r_1-r_2)n\bigr)\\
+% &=\theta(r_1-r_2)=\widetilde\theta(r_1-r_2)\\
+% &=\widetilde\theta(r_1)-\widetilde\theta(r_2).
+% \end{aligned}
+% \]
+% پس
+% \[
+% \widetilde h(m'_1)+\widetilde\theta(r_1)
+% =\widetilde h(m'_2)+\widetilde\theta(r_2),
+% \]
+% و $\overline h$ خوش‌تعریف است.
+% \end{frame}
+% 
+% % Source: sources/lectures/17 Injective and Projective Modules.pdf | PDF page: 11 | item: linearity, membership in Sigma, maximality contradiction and conclusion
+% \begin{frame}[t]{پایان برهان محک بئر؛ با خوانش موقت}
+% \label{lec17:baer-maximality-contradiction}
+% % AMBIGUITY[L17-Q01]: conclusion remains provisional pending formula review.
+% \textbf{ادامه با خوانش موقتِ \lr{L17-Q01}.}
+% چون $\widetilde h$ و $\widetilde\theta$ هر دو $R$-همریختی‌اند،
+% $\overline h$ نیز $R$-همریختی است. همچنین
+% \[
+% \widetilde M\lneq\widetilde M+\langle n\rangle.
+% \]
+% از $\operatorname{Im}\varphi\le\widetilde M$، برای هر $m\in M$ داریم
+% \[
+% \overline h\varphi(m)
+% =\overline h(\varphi(m))
+% =\widetilde h(\varphi(m))=f(m).
+% \]
+% بنابراین $\overline h\in\Sigma$ و گسترشی با دامنهٔ بزرگ‌تر از
+% $\widetilde h$ است؛ این با ماکسیمال‌بودن $\widetilde h$ تناقض دارد.
+% پس $\widetilde M=N$ و گسترش مطلوب حاصل می‌شود.
+% \end{frame}
+% END FROZEN BASELINE 17

@@ -1,397 +1,986 @@
 \section{مدول‌های انژکتیو و پروژکتیو؛ ادامه}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: divisible abelian group, examples
-% AMBIGUITY[L18-Q01]: source writes y in D while naming the group A; y in A is an explicitly provisional reading.
-\begin{frame}[t]{گروه آبلی بخش‌پذیر}
-  \label{lec18:divisible-definition}
-  \begin{definition}[خوانش موقت]
-    گروه آبلیِ $A$ را \textbf{بخش‌پذیر} \lr{(divisible)} می‌گوییم هرگاه
-    \[
-      \forall y\in A\quad\forall n\in\mathbb Z\setminus\{0\}
-      \quad\exists x\in A:\quad y=nx.
-    \]
-  \end{definition}
-  \begin{example}
-    $(\mathbb Q,+)$ بخش‌پذیر است، ولی $(\mathbb Z,+)$ بخش‌پذیر نیست.
-  \end{example}
-  \begin{alertblock}{خوانش موقتِ \lr{L18-Q01}}
-    در سطر تعریفِ منبع، $y\in D$ نوشته شده است؛ در این‌جا به طور موقت
-    $y\in A$ خوانده‌ایم. حرفِ نام گروه برای بازبینی ثبت شده است.
-  \end{alertblock}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: divisible abelian group and examples
+% Editorial: L18-E01 (consistent group name, quantified definition and zero case).
+\begin{frame}{گروه آبلی بخش‌پذیر}
+\label{lec18:divisible-definition}
+در این جلسه، حلقه‌ها یکدار و مدول‌ها چپ و یکانی‌اند؛ جابجایی فرض نشده است.
+هر گروه آبلی را با عمل معمولِ اعداد صحیح، یک $\mathbb Z$-مدول می‌گیریم.
+\begin{definition}
+گروه آبلیِ $A$ را \textbf{بخش‌پذیر} می‌نامیم هرگاه
+\[
+\forall y\in A\quad\forall n\in\mathbb Z\setminus\{0\}\quad
+\exists x\in A:\quad nx=y.
+\]
+\end{definition}
+\begin{example}
+گروهِ $(\mathbb Q,+)$ بخش‌پذیر است: $x=y/n$ را بگیرید.
+گروهِ $(\mathbb Z,+)$ بخش‌پذیر نیست، زیرا $2x=1$ در آن جواب ندارد.
+گروهِ صفر نیز بخش‌پذیر است، با انتخابِ $x=0$.
+\end{example}
 \end{frame}
 
 % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: divisible iff injective Z-module theorem
-% AMBIGUITY[L18-Q01]: uses the provisional consistent group name in the preceding definition.
-\begin{frame}[t]{بخش‌پذیری و انژکتیو بودن}
-  \label{lec18:divisible-iff-injective}
-  \begin{theorem}
-    فرض کنید $A$ یک گروه آبلی باشد. در این صورت
-    $A$ بخش‌پذیر است اگر و تنها اگر به عنوان $\mathbb Z$-مدول انژکتیو باشد.
-  \end{theorem}
-  \textbf{جهت اولِ اثبات در جزوه.}
-  فرض کنید $A$ به عنوان $\mathbb Z$-مدول انژکتیو باشد.
-  برای $y\in A$ و $0\ne n\in\mathbb Z$ باید $x\in A$ بیابیم که $y=nx$.
+% Editorial: L18-E02 (identify the scalar ring and recall the extension criterion).
+\begin{frame}{بخش‌پذیری و انژکتیو بودن}
+\label{lec18:divisible-iff-injective}
+\begin{theorem}
+گروه آبلیِ $A$ بخش‌پذیر است اگر و تنها اگر به‌عنوان
+$\mathbb Z$-مدول انژکتیو باشد.
+\end{theorem}
+طبق تعریفِ جلسهٔ ۱۷، انژکتیو بودن یعنی هر همریختی از زیرمدول،
+به مدولِ شامل آن گسترش یابد.
+\par\medskip
+در جهت عکس از \textbf{معیار بائر} استفاده می‌کنیم: کافی است هر همریختی
+از هر ایده‌آلِ $\mathbb Z$ به $A$، به تمامِ $\mathbb Z$ گسترش یابد.
+این معیار در جلسهٔ ۱۷ بدون استفاده از قضیهٔ حاضر ثابت شد.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: f on (n), additive map and extension by injectivity
-\begin{frame}[t]{گسترش همریختی از ایده‌آلِ $(n)$}
-  \label{lec18:injective-divisible-extension}
-  تعریف کنید
-  \[
-    f:(n)\longrightarrow A,\qquad kn\longmapsto ky.
-  \]
-  این نگاشت یک $\mathbb Z$-همریختی است؛ جمع را حفظ می‌کند.
-  از انژکتیو بودنِ $A$، همریختیِ $g$ وجود دارد که نمودار زیر جابجایی است:
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& (n) \arrow[r,hook] \arrow[d,"f"']
-        \& \mathbb Z \arrow[dl,"g"] \\
-      \& A \&
-    \end{tikzcd}
-    \qquad g|_{(n)}=f.
-  \]
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: map on (n) and its extension
+% Editorial: L18-E03 (well-definedness and Z-linearity; editable extension triangle).
+\begin{frame}{از انژکتیو بودن به بخش‌پذیری: ساختِ گسترش}
+\label{lec18:injective-divisible-extension}
+فرض کنید $A$ انژکتیو، $y\in A$ و $0\ne n\in\mathbb Z$ باشد. تعریف کنید
+\[
+f:n\mathbb Z\longrightarrow A,\qquad f(kn)=ky.
+\]
+چون $n\ne0$، نمایشِ $kn$ یکتاست؛ پس $f$ خوش‌تعریف است.
+برای $k,\ell,r\in\mathbb Z$ داریم
+\[
+f((k+\ell)n)=ky+\ell y,\qquad f(rkn)=r(ky).
+\]
+پس $f$ یک $\mathbb Z$-همریختی است. انژکتیو بودنِ $A$ گسترشِ $g$ را می‌دهد:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (i) at (0,1.1) {$n\mathbb Z$};
+\node (z) at (4.4,1.1) {$\mathbb Z$};
+\node (a) at (0,-.45) {$A$};
+\draw[->] (i) -- node[above] {$\iota$} (z);
+\draw[->] (i) -- node[left] {$f$} (a);
+\draw[->] (z) -- node[below right] {$g$} (a);
+\end{tikzpicture}
+\end{LTR}
+\[
+g\iota=f.
+\]
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: g(n)=ng(1), marked x, and source why-f-alone question
-\begin{frame}[t]{یافتن عنصرِ مورد نیاز}
-  \label{lec18:injective-divisible-element}
-  چون $g$ گسترشِ $f$ است،
-  \[
-    g(n)=f(n)=y.
-  \]
-  از طرفی $g$ یک $\mathbb Z$-همریختی است، پس
-  \[
-    y=g(n)=n\,g(1).
-  \]
-  با انتخابِ $x=g(1)$، داریم $y=nx$؛ بنابراین $A$ بخش‌پذیر است.
-  \hfill$\qed$
-  \medskip
-
-  \alert{پرسشِ خودِ جزوه: چرا این کار فقط با $f$ انجام نمی‌شد؟}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: x=g(1) and why f alone is insufficient
+% Editorial: L18-E04 (finish the implication and preserve the source exercise).
+\begin{frame}{عنصرِ حل‌کننده از تصویرِ یک به دست می‌آید}
+\label{lec18:injective-divisible-element}
+از $g|_{n\mathbb Z}=f$ و $\mathbb Z$-خطی بودنِ $g$ نتیجه می‌شود
+\[
+y=f(n)=g(n)=n\,g(1).
+\]
+پس با انتخابِ $x=g(1)\in A$، معادلهٔ $nx=y$ حل می‌شود.
+این استدلال برای هر $y$ و هر $n\ne0$ برقرار است؛ بنابراین $A$ بخش‌پذیر است.
+\hfill$\qed$
+\begin{exercise}
+چرا در این استدلال به گسترشِ $g$ نیاز داریم و نمی‌توان همیشه همین کار را
+فقط با $f:n\mathbb Z\to A$ انجام داد؟
+\end{exercise}
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: converse, ideal I=(n), f(n)=y=nx, g(k)=kx
-% AMBIGUITY[L18-Q02]: source omits I=0; transcription of this argument is restricted to n != 0 and does not supply the missing case.
-\begin{frame}[t]{از بخش‌پذیری به گسترش همریختی}
-  \label{lec18:divisible-injective-setup}
-  فرض کنید $A$ بخش‌پذیر، $I$ ایده‌آلی از $\mathbb Z$ و
-  $f:I\to A$ یک $\mathbb Z$-همریختی باشد.
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& I \arrow[r,hook] \arrow[d,"f"'] \& \mathbb Z \\
-      \& A \&
-    \end{tikzcd}
-  \]
-  جزوه می‌نویسد $I=(n)$. در حالتِ $n\ne0$، اگر $f(n)=y$،
-  از بخش‌پذیری عنصری مانند $x\in A$ هست که $y=nx$.
-  اکنون تعریف می‌کنیم
-  \[
-    g:\mathbb Z\longrightarrow A,\qquad k\longmapsto kx.
-  \]
-  \alert{\lr{L18-Q02}: حالتِ $I=0$ در این برهانِ منبع تصریح نشده است.}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: converse and ideal I=(n)
+% Editorial: L18-E05 (Baer criterion covers zero ideal separately; positive generator otherwise).
+\begin{frame}{از بخش‌پذیری به انژکتیو بودن: همهٔ ایده‌آل‌ها}
+\label{lec18:divisible-injective-setup}
+فرض کنید $A$ بخش‌پذیر باشد. برای کاربردِ معیار بائر، ایده‌آلِ دلخواهِ
+$I\leq\mathbb Z$ و همریختیِ $f:I\to A$ را در نظر بگیرید.
+\begin{block}{حالتِ $I=0$}
+نگاشتِ $f$ صفر است؛ نگاشتِ صفرِ $g:\mathbb Z\to A$ آن را گسترش می‌دهد.
+در این حالت از بخش‌پذیری برای عددِ صفر استفاده نمی‌کنیم.
+\end{block}
+اگر $I\ne0$، برای عدد صحیحِ $n>0$ داریم $I=n\mathbb Z$.
+بگذارید $y=f(n)$. بخش‌پذیری، عنصری $x\in A$ می‌دهد که $nx=y$.
+اکنون قرار دهید
+\[
+g:\mathbb Z\longrightarrow A,\qquad g(k)=kx.
+\]
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: restriction calculation and injectivity conclusion by ideal-extension criterion
-% AMBIGUITY[L18-Q02]: zero ideal case of the source proof remains explicitly deferred.
-\begin{frame}[t]{بررسیِ گسترش روی ایده‌آلِ ناصفر}
-  \label{lec18:divisible-injective-restriction}
-  نگاشتِ $g(k)=kx$ یک $\mathbb Z$-همریختی است.
-  اگر $m\in(n)$، آنگاه $m=kn$ و
-  \[
-    \begin{aligned}
-      g(m)&=mx=knx=k(nx)\\
-          &=ky=f(kn)=f(m).
-    \end{aligned}
-  \]
-  پس $g|_{(n)}=f$ و نمودار جابجایی است.
-  \begin{alertblock}{بخشِ موکول به بازبینی: \lr{L18-Q02}}
-    جزوه از این محاسبه، انژکتیو بودنِ $A$ را نتیجه می‌گیرد.
-    این محاسبه برای ایده‌آل ناصفر رونویسی شده است؛ تکمیلِ حالتِ ایده‌آل صفر
-    و در نتیجه تکمیل این جهت از اثبات، برای بازبینی بعدی ثبت شده است.
-  \end{alertblock}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: restriction calculation and injectivity conclusion
+% Editorial: L18-E06 (linearity, restriction identity and complete Baer conclusion).
+\begin{frame}{بررسیِ گسترش و کاربردِ معیار بائر}
+\label{lec18:divisible-injective-restriction}
+نگاشتِ $g(k)=kx$ جمع و ضربِ عدد صحیح را حفظ می‌کند، پس $\mathbb Z$-خطی است.
+برای هر $m=kn\in I$،
+\[
+g(m)=knx=k(nx)=ky=kf(n)=f(kn)=f(m).
+\]
+پس $g|_I=f$ و نمودار جابجاست:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (i) at (0,1.1) {$I=n\mathbb Z$};
+\node (z) at (4.4,1.1) {$\mathbb Z$};
+\node (a) at (0,-.45) {$A$};
+\draw[->] (i) -- node[above] {$\iota$} (z);
+\draw[->] (i) -- node[left] {$f$} (a);
+\draw[->] (z) -- node[below right] {$g$} (a);
+\end{tikzpicture}
+\end{LTR}
+حالتِ ایده‌آل صفر نیز بررسی شد؛ بنابراین معیار بائر، انژکتیو بودنِ $A$ را می‌دهد.
+\hfill$\qed$
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: two prove-that exercises on projective abelian groups and PID modules
-\begin{frame}[t]{دو تمرین دربارهٔ مدول‌های پروژکتیو}
-  \label{lec18:projective-free-exercises}
-  ثابت کنید:
-  \begin{exercise}
-    یک گروه آبلی پروژکتیو است اگر و تنها اگر آزاد باشد.
-  \end{exercise}
-  \begin{exercise}
-    اگر $R$ یک دامنهٔ ایده‌آل اصلی \lr{(PID)} و $M$ یک $R$-مدول باشد، آنگاه
-    $M$ پروژکتیو است اگر و تنها اگر آزاد باشد.
-  \end{exercise}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: two projective/free exercises
+% Editorial: L18-E07 (preserve both exercises without importing their solutions).
+\begin{frame}{دو تمرین دربارهٔ مدول‌های پروژکتیو}
+\label{lec18:projective-free-exercises}
+\begin{exercise}
+ثابت کنید یک گروه آبلی، به‌عنوان $\mathbb Z$-مدول پروژکتیو است
+اگر و تنها اگر آزاد باشد.
+\end{exercise}
+\begin{exercise}
+فرض کنید $R$ یک دامنهٔ ایده‌آل اصلیِ جابجایی و $M$ یک $R$-مدول باشد.
+ثابت کنید $M$ پروژکتیو است اگر و تنها اگر آزاد باشد.
+\end{exercise}
+در هر دو تمرین، گروه یا مدولِ صفر مجاز است و پایهٔ تهی دارد.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: injectivity iff every short exact sequence beginning in J splits
-\begin{frame}[t]{معیار شکافته شدن برای مدول انژکتیو}
-  \label{lec18:injective-splitting-theorem}
-  \begin{theorem}
-    فرض کنید $R$ یک حلقه و $J$ یک $R$-مدول باشد.
-    شرط‌های زیر معادل‌اند:
-    \begin{enumerate}
-      \item $J$ انژکتیو است.
-      \item هر رشتهٔ دقیق کوتاه به شکل
-        \[
-          0\longrightarrow J\longrightarrow B\longrightarrow C\longrightarrow0
-        \]
-        شکافته می‌شود.
-    \end{enumerate}
-  \end{theorem}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: injectivity iff all short exact sequences beginning in J split
+% Editorial: L18-E08 (quantify over actual exact sequences and cite the splitting lemma).
+\begin{frame}{معیار شکافتن برای مدول انژکتیو}
+\label{lec18:injective-splitting-theorem}
+\begin{theorem}
+برای یک $R$-مدولِ $J$، شرط‌های زیر معادل‌اند:
+\begin{enumerate}
+\item $J$ انژکتیو است.
+\item هر رشتهٔ دقیق کوتاهِ زیر شکافته می‌شود:
+\[
+0\longrightarrow J\xrightarrow{\varphi}B\xrightarrow{q}C\longrightarrow0.
+\]
+\end{enumerate}
+\end{theorem}
+طبق لمِ شکافتنِ جلسهٔ ۱۶، شکافتنِ همین رشته معادلِ وجودِ همریختیِ
+$\rho:B\to J$ با $\rho\varphi=\operatorname{id}_J$ است.
+این شرط، سازگاری با نگاشتِ داده‌شدهٔ $\varphi$ را نیز در بر دارد.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: forward implication, identity map and retraction g phi = 1_J
-\begin{frame}[t]{انژکتیو بودن، رشته را می‌شکافد}
-  \label{lec18:injective-splitting-forward}
-  \textbf{اثباتِ $(1)\Rightarrow(2)$.}
-  کافی است نمودار زیر را بنویسیم:
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& J \arrow[r,"\varphi"] \arrow[d,"1_J"']
-        \& B \arrow[r] \arrow[dl,"g"] \& C \arrow[r] \& 0 \\
-      \& J \& \& \&
-    \end{tikzcd}
-  \]
-  از انژکتیو بودن، $g:B\to J$ وجود دارد به طوری که
-  \[
-    g\varphi=1_J.
-  \]
-  پس رشته شکافته می‌شود.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: forward implication using identity on J
+% Editorial: L18-E09 (typed identity extension gives the retraction of the specified injection).
+\begin{frame}{انژکتیو بودن، بازکِش می‌سازد}
+\label{lec18:injective-splitting-forward}
+فرض کنید $J$ انژکتیو و رشتهٔ داده‌شده دقیق باشد؛ پس $\varphi$ یک‌به‌یک است.
+همریختیِ $\operatorname{id}_J:J\to J$ را در امتدادِ $\varphi$ گسترش می‌دهیم:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (j) at (0,1.1) {$J$};
+\node (b) at (4.4,1.1) {$B$};
+\node (k) at (0,-.6) {$J$};
+\draw[->] (j) -- node[above] {$\varphi$} (b);
+\draw[->] (j) -- node[left] {$\operatorname{id}_J$} (k);
+\draw[->] (b) -- node[below right] {$\rho$} (k);
+\end{tikzpicture}
+\end{LTR}
+\[
+\rho\varphi=\operatorname{id}_J.
+\]
+پس لمِ شکافتن، شکافته بودنِ رشته را نتیجه می‌دهد.\hfill$\qed$
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: reverse implication initial extension problem
-\begin{frame}[t]{جهت عکس: مسئلهٔ گسترش}
-  \label{lec18:splitting-injective-problem}
-  \textbf{اثباتِ $(2)\Rightarrow(1)$.}
-  نمودار زیر را در نظر بگیرید؛ $g$ یک‌به‌یک است:
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
-        \& B \arrow[dl,dashed,"\theta\;?"] \\
-      \& J \&
-    \end{tikzcd}
-  \]
-  می‌خواهیم همریختیِ $\theta:B\to J$ بیابیم که
-  \[
-    \theta g=f.
-  \]
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: reverse implication extension problem
+% Editorial: L18-E10 (arbitrary monomorphism and arbitrary map, not just literal inclusions).
+\begin{frame}{جهت عکس: مسئلهٔ دلخواهِ گسترش}
+\label{lec18:splitting-injective-problem}
+فرض کنید هر رشتهٔ دقیقِ کوتاه که از $J$ آغاز می‌شود شکافته باشد.
+همریختیِ دلخواهِ $f:A\to J$ و همریختیِ یک‌به‌یکِ $g:A\to B$ را بگیرید.
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (a) at (0,1.1) {$A$};
+\node (b) at (4.6,1.1) {$B$};
+\node (j) at (0,-.8) {$J$};
+\draw[->] (a) -- node[above] {$g$} (b);
+\draw[->] (a) -- node[left] {$f$} (j);
+\draw[->,dashed] (b) -- node[below right] {$\theta\;?$} (j);
+\end{tikzpicture}
+\end{LTR}
+باید همریختیِ $\theta:B\to J$ را بسازیم که $\theta g=f$.
+برای استفاده از فرض، ابتدا $J$ را در یک مدولِ کمکی جاسازی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: W submodule of J direct sum B and quotient M
-\begin{frame}[t]{ساخت یک مدول خارج‌قسمتی}
-  \label{lec18:pushout-quotient}
-  ابتدا $J\oplus B$ را در نظر بگیرید و بگذارید
-  \[
-    W=\{(f(a),-g(a))\mid a\in A\}\subseteq J\oplus B.
-  \]
-  در این صورت $W$ زیرمدولی از $J\oplus B$ است.
-  سپس تعریف می‌کنیم
-  \[
-    M=\frac{J\oplus B}{W}.
-  \]
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: W and quotient M
+% Editorial: L18-E11 (prove W is a submodule as a linear image).
+\begin{frame}{مدولِ کمکی از یک خارج‌قسمت}
+\label{lec18:pushout-quotient}
+نگاشتِ
+\[
+w:A\longrightarrow J\oplus B,\qquad w(a)=(f(a),-g(a))
+\]
+خطی است؛ زیرا برای $a,a'\in A$ و $r\in R$،
+\[
+w(a+a')=w(a)+w(a'),\qquad w(ra)=r\,w(a).
+\]
+پس تصویر آن یک زیرمدول است:
+\[
+W=\operatorname{Im}w=\{(f(a),-g(a)):a\in A\}\leq J\oplus B.
+\]
+مدولِ کمکی و نگاشتِ طبیعیِ خارج‌قسمت را تعریف می‌کنیم:
+\[
+M=(J\oplus B)/W,\qquad q_0:J\oplus B\longrightarrow M.
+\]
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: maps T and S with canonical inclusion annotations
-\begin{frame}[t]{دو همریختی به مدولِ $M$}
-  \label{lec18:pushout-maps}
-  دو $R$-همریختیِ زیر را در نظر بگیرید:
-  \[
-    \begin{aligned}
-      T:J&\longrightarrow M=\frac{J\oplus B}{W},\\
-      j&\longmapsto(j,0)+W=i_J(j)+W,
-    \end{aligned}
-  \]
-  \[
-    \begin{aligned}
-      S:B&\longrightarrow M=\frac{J\oplus B}{W},\\
-      b&\longmapsto(0,b)+W=i_B(b)+W.
-    \end{aligned}
-  \]
-  در این‌جا $i_J$ و $i_B$ تزریق‌های طبیعی به جمع مستقیم‌اند.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: T and S as quotient compositions
+% Editorial: L18-E12 (justify both maps' linearity before using them).
+\begin{frame}{دو نگاشتِ طبیعی به مدولِ کمکی}
+\label{lec18:pushout-maps}
+تزریق‌های طبیعیِ جمع مستقیم را با $i_J(j)=(j,0)$ و $i_B(b)=(0,b)$ نشان دهید.
+بگذارید
+\[
+\begin{aligned}
+T=q_0i_J:J&\longrightarrow M,& T(j)&=(j,0)+W,\\
+S=q_0i_B:B&\longrightarrow M,& S(b)&=(0,b)+W.
+\end{aligned}
+\]
+هر دو همریختی‌اند، چون ترکیبِ همریختی‌های خطی‌اند.
+\par\medskip
+دو نکتهٔ لازم برای ادامه را جداگانه ثابت می‌کنیم:
+نخست، رابطهٔ $Sg=Tf$ برقرار است؛ دوم، $T$ یک‌به‌یک است.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: square with Sg=Tf
-\begin{frame}[t]{نمودارِ حاصل از خارج‌قسمت}
-  \label{lec18:pushout-square}
-  نمودار زیر جابجایی است:
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
-        \& B \arrow[d,"S"] \\
-      \& J \arrow[r,"T"'] \& M=(J\oplus B)/W
-    \end{tikzcd}
-  \]
-  یعنی
-  \[
-    Sg=Tf.
-  \]
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: quotient square
+% Editorial: L18-E13 (typed editable square; T not drawn as an injection before proof).
+\begin{frame}{مربعی که از تعریفِ $W$ به دست می‌آید}
+\label{lec18:pushout-square}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (a) at (0,1.35) {$A$};
+\node (b) at (5,1.35) {$B$};
+\node (j) at (0,-1.1) {$J$};
+\node (m) at (5,-1.1) {$M=(J\oplus B)/W$};
+\draw[->] (a) -- node[above] {$g$} (b);
+\draw[->] (a) -- node[left] {$f$} (j);
+\draw[->] (b) -- node[right] {$S$} (m);
+\draw[->] (j) -- node[below] {$T$} (m);
+\end{tikzpicture}
+\end{LTR}
+این مربع جابجاست: هر دو مسیر از $A$ به $M$ یک نگاشت می‌دهند.
+رابطهٔ $Sg=Tf$ را در گام بعد، با برابریِ هم‌دسته‌ها بررسی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: coset calculation proving Sg=Tf
-\begin{frame}[t]{بررسیِ جابجاییِ نمودار}
-  \label{lec18:pushout-commutativity}
-  برای هر $a\in A$ داریم
-  \[
-    \begin{aligned}
-      Sg(a)&=S(g(a))=(0,g(a))+W\\
-       &=(0,g(a))+(f(a),-g(a))+W\\
-       &=(f(a),0)+W\\
-       &=T(f(a))=Tf(a).
-    \end{aligned}
-  \]
-  در گام دوم از $(f(a),-g(a))\in W$ استفاده شده است.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: coset calculation for Sg=Tf
+% Editorial: L18-E14 (justify coset replacement by the defining element of W).
+\begin{frame}{بررسیِ دو مسیرِ مربع}
+\label{lec18:pushout-commutativity}
+برای هر $a\in A$، عنصرِ $(f(a),-g(a))$ در $W$ است؛ پس افزودنِ آن
+هم‌دسته را تغییر نمی‌دهد. بنابراین
+\[
+\begin{aligned}
+Sg(a)&=(0,g(a))+W\\
+&=(0,g(a))+(f(a),-g(a))+W\\
+&=(f(a),0)+W\\
+&=Tf(a).
+\end{aligned}
+\]
+در نتیجه $Sg=Tf$. علامتِ منفی در تعریفِ $W$ دقیقاً همین جابجایی را فراهم می‌کند.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF pages: 4-5 | item: T injective via g injective
-\begin{frame}[t]{یک‌به‌یک بودنِ $T$}
-  \label{lec18:pushout-monomorphism}
-  اگر $T(j)=0$، آنگاه
-  \[
-    (j,0)+W=W.
-  \]
-  پس عنصری مانند $a\in A$ هست که
-  \[
-    (j,0)=(f(a),-g(a)).
-  \]
-  از $-g(a)=0$ و یک‌به‌یک بودنِ $g$ نتیجه می‌شود $a=0$.
-  بنابراین
-  \[
-    j=f(a)=0.
-  \]
-  پس $T$ یک‌به‌یک است.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4-5 | item: proof that T is a monomorphism
+% Editorial: L18-E15 (unpack membership in W and use injectivity of g).
+\begin{frame}{چرا $T$ یک‌به‌یک است؟}
+\label{lec18:pushout-monomorphism}
+فرض کنید $T(j)=0$. از تعریفِ خارج‌قسمت،
+\[
+(j,0)\in W.
+\]
+پس برای عنصری $a\in A$ داریم
+\[
+(j,0)=(f(a),-g(a)).
+\]
+برابریِ مؤلفهٔ دوم می‌دهد $g(a)=0$. چون $g$ یک‌به‌یک است، $a=0$؛
+اکنون مؤلفهٔ اول می‌دهد $j=f(0)=0$.
+\par\medskip
+بنابراین $\ker T=0$ و $T:J\to M$ یک‌به‌یک است.
+در این استدلال، هیچ فرضی دربارهٔ یک‌به‌یک بودنِ $f$ لازم نبود.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: short exact sequence with T and quotient by Im T; retraction U
-\begin{frame}[t]{استفاده از فرضِ شکافته شدن}
-  \label{lec18:pushout-retraction}
-  اکنون رشتهٔ دقیق کوتاهِ زیر را در نظر بگیرید:
-  \[
-    0\longrightarrow J\xrightarrow{\ T\ }M
-    \xrightarrow{\text{طبیعی}}M/\operatorname{Im}T\longrightarrow0.
-  \]
-  بنابر فرض، این رشته شکافته می‌شود. بنابراین همریختیِ
-  \[
-    U:M\longrightarrow J
-  \]
-  وجود دارد به طوری که
-  \[
-    UT=1_J.
-  \]
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: short exact sequence and retraction U
+% Editorial: L18-E16 (canonical quotient and exactness justify use of the hypothesis).
+\begin{frame}{فرضِ شکافتن را به مدولِ کمکی اعمال می‌کنیم}
+\label{lec18:pushout-retraction}
+چون $T$ یک‌به‌یک است، با نگاشتِ طبیعیِ $p$ رشتهٔ زیر دقیق است:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (o) at (-1,0) {$0$};
+\node (j) at (0,0) {$J$};
+\node (m) at (3.1,0) {$M$};
+\node (q) at (6.6,0) {$M/T(J)$};
+\node (z) at (8.1,0) {$0$};
+\draw[->] (o) -- (j);
+\draw[->] (j) -- node[above] {$T$} (m);
+\draw[->] (m) -- node[above] {$p$} (q);
+\draw[->] (q) -- (z);
+\draw[->] (m) to[bend left=35] node[below] {$U$} (j);
+\end{tikzpicture}
+\end{LTR}
+در واقع $p$ پوشاست و $\ker p=T(J)$.
+طبق فرض، این رشته شکافته است؛ پس به لمِ شکافتن، همریختی‌ای وجود دارد:
+\[
+U:M\longrightarrow J,\qquad UT=\operatorname{id}_J.
+\]
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: return to square, theta=US and extension conclusion
-\begin{frame}[t]{ساختِ گسترش و پایان اثبات}
-  \label{lec18:pushout-extension}
-  به نمودار قبلی بازمی‌گردیم:
-  \[
-    \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
-      0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
-        \& B \arrow[d,"S"] \\
-      \& J \arrow[r,shift left,"T"]
-        \& M \arrow[l,shift left,"U"]
-    \end{tikzcd}
-  \]
-  از $Sg=Tf$ و $UT=1_J$ داریم
-  \[
-    USg=(UT)f=1_Jf=f.
-  \]
-  با تعریف $\theta=US:B\to J$، رابطهٔ $\theta g=f$ برقرار است.
-  پس $J$ انژکتیو است.\hfill$\qed$
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: theta=US and the extension identity
+% Editorial: L18-E17 (composition is typed and both path identities are checked).
+\begin{frame}{گسترشِ نهایی و پایانِ اثبات}
+\label{lec18:pushout-extension}
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (a) at (0,1.2) {$A$};
+\node (b) at (4.8,1.2) {$B$};
+\node (j) at (0,-1) {$J$};
+\node (m) at (4.8,-1) {$M$};
+\draw[->] (a) -- node[above] {$g$} (b);
+\draw[->] (a) -- node[left] {$f$} (j);
+\draw[->] (b) -- node[right] {$S$} (m);
+\draw[->] (j) to[bend left=13] node[above] {$T$} (m);
+\draw[->] (m) to[bend left=13] node[below] {$U$} (j);
+\end{tikzpicture}
+\end{LTR}
+قرار دهید $\theta=US:B\to J$. این نگاشت خطی است و
+\[
+\theta g=USg=U(Tf)=(UT)f=\operatorname{id}_Jf=f.
+\]
+پس مسئلهٔ دلخواهِ گسترش حل شد؛ بنابراین $J$ انژکتیو است.\hfill$\qed$
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: product of injective modules iff each factor injective
-\begin{frame}[t]{حاصل‌ضرب مدول‌های انژکتیو}
-  \label{lec18:product-injectives}
-  \begin{remark}
-    برای خانوادهٔ $\{J_\alpha\}_{\alpha\in I}$ از $R$-مدول‌ها، حاصل‌ضربِ
-    \[
-      \prod_{\alpha\in I}J_\alpha
-    \]
-    انژکتیو است اگر و تنها اگر برای هر $\alpha\in I$، مدولِ $J_\alpha$ انژکتیو باشد.
-  \end{remark}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: product of injectives iff all factors are injective
+% Editorial: L18-E18 (arbitrary product, including empty index set).
+\begin{frame}{حاصل‌ضربِ مدول‌های انژکتیو}
+\label{lec18:product-injectives}
+\begin{theorem}
+فرض کنید $\{J_\alpha\}_{\alpha\in\Lambda}$ خانواده‌ای از $R$-مدول‌ها باشد.
+حاصل‌ضربِ $\prod_{\alpha\in\Lambda}J_\alpha$ انژکتیو است
+اگر و تنها اگر برای هر $\alpha\in\Lambda$، مدولِ $J_\alpha$ انژکتیو باشد.
+\end{theorem}
+حاصل‌ضرب با عملِ مؤلفه‌ای، یک مدول است. برای اعضای آن هیچ شرطِ
+تکیه‌گاهِ متناهی نداریم.
+\par\medskip
+اگر $\Lambda=\varnothing$، حاصل‌ضرب مدولِ صفر است و شرطِ سمت راست تهی است.
+مدولِ صفر انژکتیو است: هر نگاشت به آن، با نگاشتِ صفر گسترش می‌یابد.
+اکنون دو جهت را برای خانوادهٔ ناتهی بررسی می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: unital R semisimple iff every module semisimple iff every module projective
-\begin{frame}[t]{مشخصه‌ای برای حلقه‌های نیمه‌ساده}
-  \label{lec18:semisimple-equivalences}
-  \begin{theorem}
-    فرض کنید $R$ حلقه‌ای یکدار باشد. شرط‌های زیر معادل‌اند:
-    \begin{enumerate}
-      \item $R$ نیمه‌ساده است.
-      \item هر $R$-مدول نیمه‌ساده است.
-      \item هر $R$-مدول پروژکتیو است.
-    \end{enumerate}
-  \end{theorem}
-  \textbf{اثبات.} هم‌ارزیِ $(1)$ و $(2)$ قبلاً ثابت شده است.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: product remark, essential proof completion
+% Editorial: L18-E19 (component extensions assemble into a linear product map).
+\begin{frame}{گسترشِ مؤلفه‌ها، گسترشِ حاصل‌ضرب را می‌دهد}
+\label{lec18:product-extension-proof}
+فرض کنید همهٔ $J_\alpha$ انژکتیو باشند و $P=\prod_\alpha J_\alpha$.
+برای همریختیِ یک‌به‌یکِ $g:A\to B$ و $f:A\to P$، قرار دهید
+\[
+f_\alpha=\pi_\alpha f:A\to J_\alpha.
+\]
+برای هر $\alpha$ گسترشی $\theta_\alpha:B\to J_\alpha$ انتخاب کنید که
+$\theta_\alpha g=f_\alpha$. سپس تعریف کنید
+\[
+\theta:B\longrightarrow P,\qquad \theta(b)=(\theta_\alpha(b))_\alpha.
+\]
+این نگاشت خطی است، زیرا جمع و عملِ $R$ مؤلفه‌ای‌اند و هر $\theta_\alpha$ خطی است.
+همچنین برای هر $a\in A$،
+\[
+\theta g(a)=(\theta_\alpha g(a))_\alpha
+=(f_\alpha(a))_\alpha=f(a).
+\]
+پس $P$ انژکتیو است.\hfill$\qed$
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: 2=>3, arbitrary P, exact sequence, complementary submodule B'
-\begin{frame}[t]{از نیمه‌سادگیِ همهٔ مدول‌ها به پروژکتیو بودن}
-  \label{lec18:semisimple-projective-complement}
-  \textbf{اثباتِ $(2)\Rightarrow(3)$.}
-  فرض کنید $P$ یک $R$-مدول دلخواه باشد. نشان می‌دهیم هر رشتهٔ دقیقِ
-  \[
-    0\longrightarrow A\xrightarrow{\ f\ }B
-      \xrightarrow{\ g\ }P\longrightarrow0
-  \]
-  شکافته می‌شود.
-  چون $B$ نیمه‌ساده است، $f(A)\leqslant B$ مکملی دارد. \alert{چرا؟}
-  پس زیرمدولی مانند $B'\leqslant B$ وجود دارد که
-  \[
-    B=f(A)\oplus B'.
-  \]
-  بنابراین هر $b\in B$ نمایش یکتایی به شکل $b=f(a)+b'$ دارد.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: product remark, converse proof completion
+% Editorial: L18-E20 (factor inclusion/projection and explicit extension, no unproved duality).
+\begin{frame}{انژکتیو بودنِ حاصل‌ضرب به هر عامل منتقل می‌شود}
+\label{lec18:product-factor-proof}
+فرض کنید $P=\prod_\alpha J_\alpha$ انژکتیو باشد و $\beta\in\Lambda$ را ثابت کنید.
+تزریقِ مؤلفه‌ایِ $i_\beta:J_\beta\to P$ در مؤلفه‌های دیگر صفر است و
+تصویرِ طبیعیِ $\pi_\beta:P\to J_\beta$ دارد:
+\[
+\pi_\beta i_\beta=\operatorname{id}_{J_\beta}.
+\]
+اگر $g:A\to B$ یک‌به‌یک و $f:A\to J_\beta$ خطی باشد، انژکتیو بودنِ $P$
+گسترشِ $\Theta:B\to P$ را می‌دهد که
+\[
+\Theta g=i_\beta f.
+\]
+حال $\theta=\pi_\beta\Theta:B\to J_\beta$ خطی است و
+\[
+\theta g=\pi_\beta\Theta g=\pi_\beta i_\beta f=f.
+\]
+پس $J_\beta$ انژکتیو است.\hfill$\qed$
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: h:B=>A, well-definedness prompt, hf=1_A and splitting
-\begin{frame}[t]{ساختِ بازگشت به $A$}
-  \label{lec18:semisimple-projective-retraction}
-  تعریف کنید
-  \[
-    h:B\longrightarrow A,\qquad f(a)+b'\longmapsto a.
-  \]
-  چون $f$ یک‌به‌یک است، $h$ خوش‌تعریف است. \alert{چرا؟}
-  \medskip
-
-  برای هر $a\in A$،
-  \[
-    hf(a)=h(f(a))=h(f(a)+0)=a.
-  \]
-  پس $hf=1_A$ و رشته شکافته می‌شود. بنابراین $P$ پروژکتیو است.
-  \hfill$\qed$
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: semisimple ring/module/projective equivalences
+% Editorial: L18-E21 (unital left modules; cite proved semisimplicity equivalences).
+\begin{frame}{مشخصه‌ای برای حلقه‌های نیمه‌ساده}
+\label{lec18:semisimple-equivalences}
+\begin{theorem}
+برای یک حلقهٔ یکدارِ $R$، شرط‌های زیر معادل‌اند:
+\begin{enumerate}
+\item $R$ نیمه‌ساده است؛ یعنی مدولِ چپِ ${}_RR$ نیمه‌ساده است.
+\item هر مدولِ چپِ یکانیِ $R$ نیمه‌ساده است.
+\item هر مدولِ چپِ یکانیِ $R$ پروژکتیو است.
+\end{enumerate}
+\end{theorem}
+هم‌ارزیِ (۱) و (۲) در جلسهٔ ۶ ثابت شد. همچنین در همان جلسه ثابت شد که
+نیمه‌سادگیِ یک مدول معادلِ مکمل داشتنِ همهٔ زیرمدول‌های آن است.
+دو استلزامِ باقی‌مانده را با معیارِ شکافتن برای پروژکتیو بودنِ جلسهٔ ۱۷ اثبات می‌کنیم.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: 3=>1, arbitrary submodule I of R, R/I projective, splitting and external decomposition
-\begin{frame}[t]{از پروژکتیو بودنِ همهٔ مدول‌ها به نیمه‌سادگی}
-  \label{lec18:projective-semisimple-splitting}
-  \textbf{اثباتِ $(3)\Rightarrow(1)$.}
-  طبق فرض، $R$ به عنوان $R$-مدول پروژکتیو است.
-  اگر $I$ یک زیرمدول دلخواه از $R$ باشد، رشتهٔ
-  \[
-    0\longrightarrow I\lhook\joinrel\longrightarrow R
-      \longrightarrow R/I\longrightarrow0
-  \]
-  دقیق است. چون $R/I$ پروژکتیو است، این رشته شکافته می‌شود؛ بنابراین
-  \[
-    R\cong I\oplus R/I.
-  \]
-  یک یکریختی مانند $\theta:R\longrightarrow I\oplus R/I$ در نظر بگیرید.
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: 2=>3, complement to f(A)
+% Editorial: L18-E22 (resolve the source why-complement prompt by the earlier theorem).
+\begin{frame}{نیمه‌سادگی، مکملِ هسته را فراهم می‌کند}
+\label{lec18:semisimple-projective-complement}
+\textbf{اثباتِ (۲) $\Rightarrow$ (۳).}
+مدولِ دلخواهِ $P$ و رشتهٔ دقیق کوتاهِ
+\[
+0\longrightarrow A\xrightarrow{f}B\xrightarrow{g}P\longrightarrow0
+\]
+را بگیرید. طبق فرض، $B$ نیمه‌ساده است. به معیارِ مکمل‌پذیریِ جلسهٔ ۶،
+زیرمدولِ $f(A)=\ker g$ مکملی مانند $B'\leq B$ دارد:
+\[
+B=f(A)\oplus B'.
+\]
+پس هر $b\in B$ به‌طور یکتا مجموعِ عضوی از $f(A)$ و عضوی از $B'$ است.
+چون $f$ نیز یک‌به‌یک است، نمایشِ
+\[
+b=f(a)+b'\qquad(a\in A,\ b'\in B')
+\]
+هر دو مؤلفهٔ $a$ و $b'$ را به‌طور یکتا تعیین می‌کند.
 \end{frame}
 
-% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: literal theta inverse decomposition and complement conclusion
-% AMBIGUITY[L18-Q03]: source does not specify theta's compatibility with I; theta^{-1}(R/I) also suppresses the summand embedding. The complement inference is deferred rather than silently repaired.
-\begin{frame}[t]{گامِ مکمل‌پذیری؛ موکول به بازبینی}
-  \label{lec18:projective-semisimple-complement-pending}
-  جزوه پس از انتخابِ $\theta:R\to I\oplus R/I$ می‌نویسد
-  \[
-    R\cong I\oplus\theta^{-1}(R/I),
-  \]
-  و نتیجه می‌گیرد که $R$ مکمل‌پذیر و در نتیجه نیمه‌ساده است.
-  \begin{alertblock}{گامِ موکول به بازبینی: \lr{L18-Q03}}
-    تزریقِ عاملِ $R/I$ به جمع مستقیم و سازگاریِ $\theta$ با زیرمدولِ
-    مشخصِ $I\subseteq R$ در منبع تصریح نشده‌اند.
-    گذار از یکریختیِ خارجی به مکملِ همین $I$، در این رونویسی به عنوان
-    گامی کامل‌شده تأیید نشده است.
-  \end{alertblock}
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: retraction h and well-definedness prompt
+% Editorial: L18-E23 (uniqueness needs complementarity as well as injectivity).
+\begin{frame}{ساختِ بازکِش: چرا خوش‌تعریف است؟}
+\label{lec18:semisimple-projective-retraction}
+قرار دهید
+\[
+h:B\longrightarrow A,\qquad h(f(a)+b')=a.
+\]
+اگر $f(a)+b'=f(a_1)+b'_1$، آنگاه
+\[
+f(a-a_1)=b'_1-b'\in f(A)\cap B'=0.
+\]
+پس به یک‌به‌یک بودنِ $f$، داریم $a=a_1$ و در نتیجه $b'=b'_1$.
+بنابراین $h$ خوش‌تعریف است.
+\par\medskip
+در این بررسی، هم \textbf{مستقیم بودنِ جمع} و هم \textbf{یک‌به‌یک بودنِ $f$}
+نقش دارند. اکنون باید خطی بودنِ $h$ را نیز بررسی کنیم.
 \end{frame}
+
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: h linearity and splitting conclusion, proof completion
+% Editorial: L18-E24 (verify the linearity omitted in the source before applying splitting).
+\begin{frame}{خطی بودنِ بازکِش و پروژکتیو بودنِ $P$}
+\label{lec18:semisimple-projective-linearity}
+اگر $b_i=f(a_i)+b'_i$ برای $i=1,2$ و $r\in R$، آنگاه
+\[
+\begin{aligned}
+b_1+b_2&=f(a_1+a_2)+(b'_1+b'_2),\\
+rb_1&=f(ra_1)+rb'_1.
+\end{aligned}
+\]
+چون $B'$ زیرمدول است، این‌ها تجزیه‌های مربوط به همان جمع مستقیم‌اند؛ پس
+\[
+h(b_1+b_2)=h(b_1)+h(b_2),\qquad h(rb_1)=r\,h(b_1).
+\]
+همچنین $hf(a)=h(f(a)+0)=a$، یعنی $hf=\operatorname{id}_A$.
+پس رشته به لمِ شکافتن شکافته است. چون رشتهٔ پایان‌یافته به $P$ دلخواه بود،
+معیارِ جلسهٔ ۱۷ نشان می‌دهد $P$ پروژکتیو است.\hfill$\qed$
+\end{frame}
+
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: 3=>1, quotient R/I projective and split exact sequence
+% Editorial: L18-E25 (the section belongs to the specified quotient map).
+\begin{frame}{پروژکتیو بودنِ همهٔ مدول‌ها: مقطعِ خارج‌قسمت}
+\label{lec18:projective-semisimple-splitting}
+\textbf{اثباتِ (۳) $\Rightarrow$ (۱).}
+ایده‌آلِ چپِ دلخواهِ $I\leq{}_RR$ را بگیرید و $p(r)=r+I$ بگذارید.
+طبق فرض، مدولِ $R/I$ پروژکتیو است؛ پس رشتهٔ زیر شکافته می‌شود:
+\begin{LTR}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node (o) at (-1,0) {$0$};
+\node (i) at (0,0) {$I$};
+\node (r) at (2.9,0) {$R$};
+\node (q) at (5.8,0) {$R/I$};
+\node (z) at (7.2,0) {$0$};
+\draw[->] (o) -- (i);
+\draw[->] (i) -- node[above] {$\iota$} (r);
+\draw[->] (r) -- node[above] {$p$} (q);
+\draw[->] (q) -- (z);
+\draw[->] (q) to[bend left=35] node[below] {$s$} (r);
+\end{tikzpicture}
+\end{LTR}
+بنابراین مقطعی خطی داریم:
+\[
+s:R/I\longrightarrow R,\qquad ps=\operatorname{id}_{R/I}.
+\]
+این رابطه به همین نگاشتِ خارج‌قسمتِ $p$ مربوط است.
+\end{frame}
+
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: complement of the specified ideal, corrected formulation
+% Editorial: L18-E26 (internal sum equality and intersection proof; resolves Q03).
+\begin{frame}{مکملِ همان ایده‌آلِ داده‌شده}
+\label{lec18:projective-semisimple-complement-pending}
+\label{lec18:projective-semisimple-complement}
+بگذارید $C=s(R/I)\leq R$. برای هر $r\in R$،
+\[
+r=\bigl(r-s(p(r))\bigr)+s(p(r)).
+\]
+جملهٔ اول در $I=\ker p$ است، زیرا
+\[
+p\bigl(r-s(p(r))\bigr)=p(r)-ps(p(r))=0.
+\]
+همچنین اگر $s(z)\in I\cap C$، آنگاه $z=ps(z)=0$ و در نتیجه $s(z)=0$.
+پس تجزیهٔ \textbf{داخلیِ} زیر برقرار است:
+\[
+R=I\oplus C.
+\]
+چون $I$ دلخواه بود، همهٔ زیرمدول‌های ${}_RR$ مکمل دارند؛ به معیارِ جلسهٔ ۶،
+$R$ نیمه‌ساده است.\hfill$\qed$
+\end{frame}
+
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: external isomorphism theta and its compatibility, editorial completion
+% Editorial: L18-E27 (construct the specific splitting-compatible isomorphism and inverse).
+\begin{frame}{یکریختیِ خارجیِ سازگار با این شکافتن}
+\label{lec18:compatible-splitting-isomorphism}
+برای توضیحِ نگاشتِ $\theta$ در جزوه، از همان مقطعِ $s$ استفاده کنید:
+\[
+\begin{aligned}
+\theta:R&\longrightarrow I\oplus R/I,&
+\theta(r)&=\bigl(r-s(p(r)),\,p(r)\bigr),\\
+\eta:I\oplus R/I&\longrightarrow R,&
+\eta(i,z)&=i+s(z).
+\end{aligned}
+\]
+مؤلفهٔ اولِ $\theta(r)$ در $I$ است، چنان‌که پیش‌تر بررسی کردیم.
+هر دو نگاشت خطی‌اند، زیرا $p,s$ خطی‌اند و جمع و عمل در جمع مستقیم مؤلفه‌ای است.
+\par\medskip
+در گام بعد، هر دو همانیِ وارون و سازگاری با زیرمدولِ مشخصِ $I$ را بررسی می‌کنیم.
+\end{frame}
+
+% Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: theta inverse image of quotient summand
+% Editorial: L18-E28 (both inverse identities, summand embedding, zero and endpoint cases).
+\begin{frame}{دو همانیِ وارون و شناساییِ دقیقِ مکمل}
+\label{lec18:compatible-splitting-identities}
+برای $r\in R$ و $(i,z)\in I\oplus R/I$، از $p(i)=0$ و $ps(z)=z$ داریم
+\[
+\begin{aligned}
+\eta\theta(r)&=r-s(p(r))+s(p(r))=r,\\
+\theta\eta(i,z)&=\bigl(i+s(z)-s(z),\,z\bigr)=(i,z).
+\end{aligned}
+\]
+پس $\theta$ یکریختی است. افزون بر آن، $\theta(i)=(i,0)$ و
+\[
+\theta^{-1}(0\oplus R/I)=s(R/I)=C.
+\]
+بنابراین صورتِ دقیقِ تجزیهٔ جزوه این است:
+\[
+R=I\oplus\theta^{-1}(0\oplus R/I).
+\]
+حالت‌های $I=0$ و $I=R$ نیز معتبرند. برای حلقهٔ صفر، تنها مدولِ یکانی صفر است؛
+هر سه شرطِ قضیه برقرارند.
+\end{frame}
+
+% ===== Frozen baseline draft preserved verbatim as comments =====
+% \section{مدول‌های انژکتیو و پروژکتیو؛ ادامه}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: divisible abelian group, examples
+% % AMBIGUITY[L18-Q01]: source writes y in D while naming the group A; y in A is an explicitly provisional reading.
+% \begin{frame}[t]{گروه آبلی بخش‌پذیر}
+%   \label{lec18:divisible-definition}
+%   \begin{definition}[خوانش موقت]
+%     گروه آبلیِ $A$ را \textbf{بخش‌پذیر} \lr{(divisible)} می‌گوییم هرگاه
+%     \[
+%       \forall y\in A\quad\forall n\in\mathbb Z\setminus\{0\}
+%       \quad\exists x\in A:\quad y=nx.
+%     \]
+%   \end{definition}
+%   \begin{example}
+%     $(\mathbb Q,+)$ بخش‌پذیر است، ولی $(\mathbb Z,+)$ بخش‌پذیر نیست.
+%   \end{example}
+%   \begin{alertblock}{خوانش موقتِ \lr{L18-Q01}}
+%     در سطر تعریفِ منبع، $y\in D$ نوشته شده است؛ در این‌جا به طور موقت
+%     $y\in A$ خوانده‌ایم. حرفِ نام گروه برای بازبینی ثبت شده است.
+%   \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: divisible iff injective Z-module theorem
+% % AMBIGUITY[L18-Q01]: uses the provisional consistent group name in the preceding definition.
+% \begin{frame}[t]{بخش‌پذیری و انژکتیو بودن}
+%   \label{lec18:divisible-iff-injective}
+%   \begin{theorem}
+%     فرض کنید $A$ یک گروه آبلی باشد. در این صورت
+%     $A$ بخش‌پذیر است اگر و تنها اگر به عنوان $\mathbb Z$-مدول انژکتیو باشد.
+%   \end{theorem}
+%   \textbf{جهت اولِ اثبات در جزوه.}
+%   فرض کنید $A$ به عنوان $\mathbb Z$-مدول انژکتیو باشد.
+%   برای $y\in A$ و $0\ne n\in\mathbb Z$ باید $x\in A$ بیابیم که $y=nx$.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: f on (n), additive map and extension by injectivity
+% \begin{frame}[t]{گسترش همریختی از ایده‌آلِ $(n)$}
+%   \label{lec18:injective-divisible-extension}
+%   تعریف کنید
+%   \[
+%     f:(n)\longrightarrow A,\qquad kn\longmapsto ky.
+%   \]
+%   این نگاشت یک $\mathbb Z$-همریختی است؛ جمع را حفظ می‌کند.
+%   از انژکتیو بودنِ $A$، همریختیِ $g$ وجود دارد که نمودار زیر جابجایی است:
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& (n) \arrow[r,hook] \arrow[d,"f"']
+%         \& \mathbb Z \arrow[dl,"g"] \\
+%       \& A \&
+%     \end{tikzcd}
+%     \qquad g|_{(n)}=f.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 1 | item: g(n)=ng(1), marked x, and source why-f-alone question
+% \begin{frame}[t]{یافتن عنصرِ مورد نیاز}
+%   \label{lec18:injective-divisible-element}
+%   چون $g$ گسترشِ $f$ است،
+%   \[
+%     g(n)=f(n)=y.
+%   \]
+%   از طرفی $g$ یک $\mathbb Z$-همریختی است، پس
+%   \[
+%     y=g(n)=n\,g(1).
+%   \]
+%   با انتخابِ $x=g(1)$، داریم $y=nx$؛ بنابراین $A$ بخش‌پذیر است.
+%   \hfill$\qed$
+%   \medskip
+% 
+%   \alert{پرسشِ خودِ جزوه: چرا این کار فقط با $f$ انجام نمی‌شد؟}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: converse, ideal I=(n), f(n)=y=nx, g(k)=kx
+% % AMBIGUITY[L18-Q02]: source omits I=0; transcription of this argument is restricted to n != 0 and does not supply the missing case.
+% \begin{frame}[t]{از بخش‌پذیری به گسترش همریختی}
+%   \label{lec18:divisible-injective-setup}
+%   فرض کنید $A$ بخش‌پذیر، $I$ ایده‌آلی از $\mathbb Z$ و
+%   $f:I\to A$ یک $\mathbb Z$-همریختی باشد.
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& I \arrow[r,hook] \arrow[d,"f"'] \& \mathbb Z \\
+%       \& A \&
+%     \end{tikzcd}
+%   \]
+%   جزوه می‌نویسد $I=(n)$. در حالتِ $n\ne0$، اگر $f(n)=y$،
+%   از بخش‌پذیری عنصری مانند $x\in A$ هست که $y=nx$.
+%   اکنون تعریف می‌کنیم
+%   \[
+%     g:\mathbb Z\longrightarrow A,\qquad k\longmapsto kx.
+%   \]
+%   \alert{\lr{L18-Q02}: حالتِ $I=0$ در این برهانِ منبع تصریح نشده است.}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: restriction calculation and injectivity conclusion by ideal-extension criterion
+% % AMBIGUITY[L18-Q02]: zero ideal case of the source proof remains explicitly deferred.
+% \begin{frame}[t]{بررسیِ گسترش روی ایده‌آلِ ناصفر}
+%   \label{lec18:divisible-injective-restriction}
+%   نگاشتِ $g(k)=kx$ یک $\mathbb Z$-همریختی است.
+%   اگر $m\in(n)$، آنگاه $m=kn$ و
+%   \[
+%     \begin{aligned}
+%       g(m)&=mx=knx=k(nx)\\
+%           &=ky=f(kn)=f(m).
+%     \end{aligned}
+%   \]
+%   پس $g|_{(n)}=f$ و نمودار جابجایی است.
+%   \begin{alertblock}{بخشِ موکول به بازبینی: \lr{L18-Q02}}
+%     جزوه از این محاسبه، انژکتیو بودنِ $A$ را نتیجه می‌گیرد.
+%     این محاسبه برای ایده‌آل ناصفر رونویسی شده است؛ تکمیلِ حالتِ ایده‌آل صفر
+%     و در نتیجه تکمیل این جهت از اثبات، برای بازبینی بعدی ثبت شده است.
+%   \end{alertblock}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 2 | item: two prove-that exercises on projective abelian groups and PID modules
+% \begin{frame}[t]{دو تمرین دربارهٔ مدول‌های پروژکتیو}
+%   \label{lec18:projective-free-exercises}
+%   ثابت کنید:
+%   \begin{exercise}
+%     یک گروه آبلی پروژکتیو است اگر و تنها اگر آزاد باشد.
+%   \end{exercise}
+%   \begin{exercise}
+%     اگر $R$ یک دامنهٔ ایده‌آل اصلی \lr{(PID)} و $M$ یک $R$-مدول باشد، آنگاه
+%     $M$ پروژکتیو است اگر و تنها اگر آزاد باشد.
+%   \end{exercise}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: injectivity iff every short exact sequence beginning in J splits
+% \begin{frame}[t]{معیار شکافته شدن برای مدول انژکتیو}
+%   \label{lec18:injective-splitting-theorem}
+%   \begin{theorem}
+%     فرض کنید $R$ یک حلقه و $J$ یک $R$-مدول باشد.
+%     شرط‌های زیر معادل‌اند:
+%     \begin{enumerate}
+%       \item $J$ انژکتیو است.
+%       \item هر رشتهٔ دقیق کوتاه به شکل
+%         \[
+%           0\longrightarrow J\longrightarrow B\longrightarrow C\longrightarrow0
+%         \]
+%         شکافته می‌شود.
+%     \end{enumerate}
+%   \end{theorem}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: forward implication, identity map and retraction g phi = 1_J
+% \begin{frame}[t]{انژکتیو بودن، رشته را می‌شکافد}
+%   \label{lec18:injective-splitting-forward}
+%   \textbf{اثباتِ $(1)\Rightarrow(2)$.}
+%   کافی است نمودار زیر را بنویسیم:
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& J \arrow[r,"\varphi"] \arrow[d,"1_J"']
+%         \& B \arrow[r] \arrow[dl,"g"] \& C \arrow[r] \& 0 \\
+%       \& J \& \& \&
+%     \end{tikzcd}
+%   \]
+%   از انژکتیو بودن، $g:B\to J$ وجود دارد به طوری که
+%   \[
+%     g\varphi=1_J.
+%   \]
+%   پس رشته شکافته می‌شود.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: reverse implication initial extension problem
+% \begin{frame}[t]{جهت عکس: مسئلهٔ گسترش}
+%   \label{lec18:splitting-injective-problem}
+%   \textbf{اثباتِ $(2)\Rightarrow(1)$.}
+%   نمودار زیر را در نظر بگیرید؛ $g$ یک‌به‌یک است:
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
+%         \& B \arrow[dl,dashed,"\theta\;?"] \\
+%       \& J \&
+%     \end{tikzcd}
+%   \]
+%   می‌خواهیم همریختیِ $\theta:B\to J$ بیابیم که
+%   \[
+%     \theta g=f.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 3 | item: W submodule of J direct sum B and quotient M
+% \begin{frame}[t]{ساخت یک مدول خارج‌قسمتی}
+%   \label{lec18:pushout-quotient}
+%   ابتدا $J\oplus B$ را در نظر بگیرید و بگذارید
+%   \[
+%     W=\{(f(a),-g(a))\mid a\in A\}\subseteq J\oplus B.
+%   \]
+%   در این صورت $W$ زیرمدولی از $J\oplus B$ است.
+%   سپس تعریف می‌کنیم
+%   \[
+%     M=\frac{J\oplus B}{W}.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: maps T and S with canonical inclusion annotations
+% \begin{frame}[t]{دو همریختی به مدولِ $M$}
+%   \label{lec18:pushout-maps}
+%   دو $R$-همریختیِ زیر را در نظر بگیرید:
+%   \[
+%     \begin{aligned}
+%       T:J&\longrightarrow M=\frac{J\oplus B}{W},\\
+%       j&\longmapsto(j,0)+W=i_J(j)+W,
+%     \end{aligned}
+%   \]
+%   \[
+%     \begin{aligned}
+%       S:B&\longrightarrow M=\frac{J\oplus B}{W},\\
+%       b&\longmapsto(0,b)+W=i_B(b)+W.
+%     \end{aligned}
+%   \]
+%   در این‌جا $i_J$ و $i_B$ تزریق‌های طبیعی به جمع مستقیم‌اند.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: square with Sg=Tf
+% \begin{frame}[t]{نمودارِ حاصل از خارج‌قسمت}
+%   \label{lec18:pushout-square}
+%   نمودار زیر جابجایی است:
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
+%         \& B \arrow[d,"S"] \\
+%       \& J \arrow[r,"T"'] \& M=(J\oplus B)/W
+%     \end{tikzcd}
+%   \]
+%   یعنی
+%   \[
+%     Sg=Tf.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 4 | item: coset calculation proving Sg=Tf
+% \begin{frame}[t]{بررسیِ جابجاییِ نمودار}
+%   \label{lec18:pushout-commutativity}
+%   برای هر $a\in A$ داریم
+%   \[
+%     \begin{aligned}
+%       Sg(a)&=S(g(a))=(0,g(a))+W\\
+%        &=(0,g(a))+(f(a),-g(a))+W\\
+%        &=(f(a),0)+W\\
+%        &=T(f(a))=Tf(a).
+%     \end{aligned}
+%   \]
+%   در گام دوم از $(f(a),-g(a))\in W$ استفاده شده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF pages: 4-5 | item: T injective via g injective
+% \begin{frame}[t]{یک‌به‌یک بودنِ $T$}
+%   \label{lec18:pushout-monomorphism}
+%   اگر $T(j)=0$، آنگاه
+%   \[
+%     (j,0)+W=W.
+%   \]
+%   پس عنصری مانند $a\in A$ هست که
+%   \[
+%     (j,0)=(f(a),-g(a)).
+%   \]
+%   از $-g(a)=0$ و یک‌به‌یک بودنِ $g$ نتیجه می‌شود $a=0$.
+%   بنابراین
+%   \[
+%     j=f(a)=0.
+%   \]
+%   پس $T$ یک‌به‌یک است.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: short exact sequence with T and quotient by Im T; retraction U
+% \begin{frame}[t]{استفاده از فرضِ شکافته شدن}
+%   \label{lec18:pushout-retraction}
+%   اکنون رشتهٔ دقیق کوتاهِ زیر را در نظر بگیرید:
+%   \[
+%     0\longrightarrow J\xrightarrow{\ T\ }M
+%     \xrightarrow{\text{طبیعی}}M/\operatorname{Im}T\longrightarrow0.
+%   \]
+%   بنابر فرض، این رشته شکافته می‌شود. بنابراین همریختیِ
+%   \[
+%     U:M\longrightarrow J
+%   \]
+%   وجود دارد به طوری که
+%   \[
+%     UT=1_J.
+%   \]
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: return to square, theta=US and extension conclusion
+% \begin{frame}[t]{ساختِ گسترش و پایان اثبات}
+%   \label{lec18:pushout-extension}
+%   به نمودار قبلی بازمی‌گردیم:
+%   \[
+%     \begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+%       0 \arrow[r] \& A \arrow[r,"g"] \arrow[d,"f"']
+%         \& B \arrow[d,"S"] \\
+%       \& J \arrow[r,shift left,"T"]
+%         \& M \arrow[l,shift left,"U"]
+%     \end{tikzcd}
+%   \]
+%   از $Sg=Tf$ و $UT=1_J$ داریم
+%   \[
+%     USg=(UT)f=1_Jf=f.
+%   \]
+%   با تعریف $\theta=US:B\to J$، رابطهٔ $\theta g=f$ برقرار است.
+%   پس $J$ انژکتیو است.\hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 5 | item: product of injective modules iff each factor injective
+% \begin{frame}[t]{حاصل‌ضرب مدول‌های انژکتیو}
+%   \label{lec18:product-injectives}
+%   \begin{remark}
+%     برای خانوادهٔ $\{J_\alpha\}_{\alpha\in I}$ از $R$-مدول‌ها، حاصل‌ضربِ
+%     \[
+%       \prod_{\alpha\in I}J_\alpha
+%     \]
+%     انژکتیو است اگر و تنها اگر برای هر $\alpha\in I$، مدولِ $J_\alpha$ انژکتیو باشد.
+%   \end{remark}
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: unital R semisimple iff every module semisimple iff every module projective
+% \begin{frame}[t]{مشخصه‌ای برای حلقه‌های نیمه‌ساده}
+%   \label{lec18:semisimple-equivalences}
+%   \begin{theorem}
+%     فرض کنید $R$ حلقه‌ای یکدار باشد. شرط‌های زیر معادل‌اند:
+%     \begin{enumerate}
+%       \item $R$ نیمه‌ساده است.
+%       \item هر $R$-مدول نیمه‌ساده است.
+%       \item هر $R$-مدول پروژکتیو است.
+%     \end{enumerate}
+%   \end{theorem}
+%   \textbf{اثبات.} هم‌ارزیِ $(1)$ و $(2)$ قبلاً ثابت شده است.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: 2=>3, arbitrary P, exact sequence, complementary submodule B'
+% \begin{frame}[t]{از نیمه‌سادگیِ همهٔ مدول‌ها به پروژکتیو بودن}
+%   \label{lec18:semisimple-projective-complement}
+%   \textbf{اثباتِ $(2)\Rightarrow(3)$.}
+%   فرض کنید $P$ یک $R$-مدول دلخواه باشد. نشان می‌دهیم هر رشتهٔ دقیقِ
+%   \[
+%     0\longrightarrow A\xrightarrow{\ f\ }B
+%       \xrightarrow{\ g\ }P\longrightarrow0
+%   \]
+%   شکافته می‌شود.
+%   چون $B$ نیمه‌ساده است، $f(A)\leqslant B$ مکملی دارد. \alert{چرا؟}
+%   پس زیرمدولی مانند $B'\leqslant B$ وجود دارد که
+%   \[
+%     B=f(A)\oplus B'.
+%   \]
+%   بنابراین هر $b\in B$ نمایش یکتایی به شکل $b=f(a)+b'$ دارد.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 6 | item: h:B=>A, well-definedness prompt, hf=1_A and splitting
+% \begin{frame}[t]{ساختِ بازگشت به $A$}
+%   \label{lec18:semisimple-projective-retraction}
+%   تعریف کنید
+%   \[
+%     h:B\longrightarrow A,\qquad f(a)+b'\longmapsto a.
+%   \]
+%   چون $f$ یک‌به‌یک است، $h$ خوش‌تعریف است. \alert{چرا؟}
+%   \medskip
+% 
+%   برای هر $a\in A$،
+%   \[
+%     hf(a)=h(f(a))=h(f(a)+0)=a.
+%   \]
+%   پس $hf=1_A$ و رشته شکافته می‌شود. بنابراین $P$ پروژکتیو است.
+%   \hfill$\qed$
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: 3=>1, arbitrary submodule I of R, R/I projective, splitting and external decomposition
+% \begin{frame}[t]{از پروژکتیو بودنِ همهٔ مدول‌ها به نیمه‌سادگی}
+%   \label{lec18:projective-semisimple-splitting}
+%   \textbf{اثباتِ $(3)\Rightarrow(1)$.}
+%   طبق فرض، $R$ به عنوان $R$-مدول پروژکتیو است.
+%   اگر $I$ یک زیرمدول دلخواه از $R$ باشد، رشتهٔ
+%   \[
+%     0\longrightarrow I\lhook\joinrel\longrightarrow R
+%       \longrightarrow R/I\longrightarrow0
+%   \]
+%   دقیق است. چون $R/I$ پروژکتیو است، این رشته شکافته می‌شود؛ بنابراین
+%   \[
+%     R\cong I\oplus R/I.
+%   \]
+%   یک یکریختی مانند $\theta:R\longrightarrow I\oplus R/I$ در نظر بگیرید.
+% \end{frame}
+% 
+% % Source: sources/lectures/18 Injective and Projective Modules 2.pdf | PDF page: 7 | item: literal theta inverse decomposition and complement conclusion
+% % AMBIGUITY[L18-Q03]: source does not specify theta's compatibility with I; theta^{-1}(R/I) also suppresses the summand embedding. The complement inference is deferred rather than silently repaired.
+% \begin{frame}[t]{گامِ مکمل‌پذیری؛ موکول به بازبینی}
+%   \label{lec18:projective-semisimple-complement-pending}
+%   جزوه پس از انتخابِ $\theta:R\to I\oplus R/I$ می‌نویسد
+%   \[
+%     R\cong I\oplus\theta^{-1}(R/I),
+%   \]
+%   و نتیجه می‌گیرد که $R$ مکمل‌پذیر و در نتیجه نیمه‌ساده است.
+%   \begin{alertblock}{گامِ موکول به بازبینی: \lr{L18-Q03}}
+%     تزریقِ عاملِ $R/I$ به جمع مستقیم و سازگاریِ $\theta$ با زیرمدولِ
+%     مشخصِ $I\subseteq R$ در منبع تصریح نشده‌اند.
+%     گذار از یکریختیِ خارجی به مکملِ همین $I$، در این رونویسی به عنوان
+%     گامی کامل‌شده تأیید نشده است.
+%   \end{alertblock}
+% \end{frame}
