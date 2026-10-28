@@ -180,9 +180,23 @@ the reviewed milestone. Further substantive edits would reopen review.
 
 ### Stable handoff fingerprint (2026-10-26)
 
-- Section SHA-256: `7a8e4ad3444f3513fb51fe91d584eb91d285be9d3b14c0832b5b5ab7130d2791`.
+- Section SHA-256: `8a4f286867ea55b8acea12eddc9a924743a62a8c0b9984e97199b24ab0ab65ad`.
 - PDF SHA-256: `2379df55d29b9d5e378fc307f80213af25ba589e0ea0b6ec1639ad4a143bcff3`.
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`.
 - Reproduce build: `make lecture LECTURE=04`; log `build/lecture-04.log`, command output `build/author04-build.txt`.
 - Render evidence: `build/visual/lecture04/manifest.json`, `page-01.png` through `page-35.png`, `sheet-01.png` through `sheet-06.png`.
 - Reviewed export remains pending separate approval. No original reference-edition output was altered.
+
+
+### Coordinator-authorized inactive archive preservation (2026-10-28)
+
+The complete frozen baseline is now encoded directly as percent-space comments
+from `git show` bytes, preserving original trailing spaces and EOF exactly.
+The previous archive contained only the historical comment tail; the archive now
+also preserves all originally active baseline frames and every original comment.
+The prefix before the archive remains byte-identical, with 33 active frames
+and 34 labels unchanged. Build and exported PDF bytes are unchanged;
+no rebuild or mathematical edit was made. See `docs/preservation-audit.md` for
+the before/after source hashes and unchanged prefix/PDF hashes. The separate
+reviewer/coordinator must rebind the existing approval to the new section hash;
+this preservation operation is not a new final review.

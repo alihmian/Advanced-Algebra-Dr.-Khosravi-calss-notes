@@ -5,7 +5,7 @@
 - Author agent: `/root/course_audit` (different from reviewer).
 - Review date: 2026-10-26.
 - Baseline commit: `5db5b6e74bdf618a9a5e45bb3ddb9bbb53ca50d2`.
-- Section SHA-256: `b24092c69b97d5bf976f218896b486d34dc2ab6c700923103003755662ff5c05`
+- Section SHA-256: `36c8f248f4e9eb433c78f35e9930cf6ada54610823df40b70cb5836493590d72`
 - PDF SHA-256: `c2d1e82debdfc4612190f88d6bbd91ddcc8e7a229249b022d3dc93fb710a9c95`
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`
 - Preview: `build/lecture-02.pdf`; log: `build/lecture-02.log`.
@@ -130,3 +130,22 @@ or missing glyph was found. Source coverage and editorial additions agree.
 Conclusion: **approved** for the exact fingerprinted section, PDF and shared
 configuration above. Coordinator may mark lecture 02 `reviewed` and export the
 teaching PDF. Later substantive changes reopen the affected review.
+
+
+## Archival fingerprint rebind — 2026-10-28
+
+Independently checked the coordinator-authorized inactive-comment repair in
+lecture02. The pre-repair HEAD section hash `b24092c69b97d5bf976f218896b486d34dc2ab6c700923103003755662ff5c05` matches the
+exact draft approved above. All source bytes through the last active frame
+are unchanged; both old and new tails contain only comments/blank lines, and
+no percent-catcode change precedes the archive. The new percent-prefixed
+archive contains the complete frozen baseline byte-for-byte, including its
+original trailing spaces and EOF. The only differences are in this inactive
+historical region.
+
+Rebound ONLY the Section SHA-256 field to `36c8f248f4e9eb433c78f35e9930cf6ada54610823df40b70cb5836493590d72`. Build and exported PDF
+bytes still match the approved PDF SHA-256 above; common configuration is
+unchanged. No rebuild or repeated mathematics/visual approval was needed,
+because active TeX and the actual reviewed PDF are unchanged. The existing
+approval therefore remains in force for this archival rebind. See
+`docs/preservation-audit.md` for the coordinated preservation record.

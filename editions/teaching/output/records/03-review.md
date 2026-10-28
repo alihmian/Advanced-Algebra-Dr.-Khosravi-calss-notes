@@ -5,7 +5,7 @@
 - Author agent: `/root/author04` (different from reviewer).
 - Review date: 2026-10-26.
 - Baseline commit: `5db5b6e74bdf618a9a5e45bb3ddb9bbb53ca50d2`.
-- Section SHA-256: `6a5633b079f7c3fd10261e3278323fe8f091e8d662f4c2a7ece211aedbb821d7`
+- Section SHA-256: `877f08d06f0e610712d2168535eb650cba5c765e09322f04204fc25903ac91af`
 - PDF SHA-256: `b1fb7b8dd233e761fdf212447144b7ff785a58222e7ca3f563225d8bf9dc0c15`
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`
 - Preview: `build/lecture-03.pdf`; log: `build/lecture-03.log`.
@@ -85,3 +85,22 @@ Conclusion: **approved** after one correction round for the exact section, PDF
 and shared configuration fingerprinted above. Coordinator may mark lecture 03
 `reviewed` and export the teaching PDF. A later substantive change reopens the
 affected review. No unverified mathematical limitation remains.
+
+
+## Archival fingerprint rebind — 2026-10-28
+
+Independently checked the coordinator-authorized inactive-comment repair in
+lecture03. The pre-repair HEAD section hash `6a5633b079f7c3fd10261e3278323fe8f091e8d662f4c2a7ece211aedbb821d7` matches the
+exact draft approved above. All source bytes through the last active frame
+are unchanged; both old and new tails contain only comments/blank lines, and
+no percent-catcode change precedes the archive. The new percent-prefixed
+archive contains the complete frozen baseline byte-for-byte, including its
+original trailing spaces and EOF. The only differences are in this inactive
+historical region.
+
+Rebound ONLY the Section SHA-256 field to `877f08d06f0e610712d2168535eb650cba5c765e09322f04204fc25903ac91af`. Build and exported PDF
+bytes still match the approved PDF SHA-256 above; common configuration is
+unchanged. No rebuild or repeated mathematics/visual approval was needed,
+because active TeX and the actual reviewed PDF are unchanged. The existing
+approval therefore remains in force for this archival rebind. See
+`docs/preservation-audit.md` for the coordinated preservation record.

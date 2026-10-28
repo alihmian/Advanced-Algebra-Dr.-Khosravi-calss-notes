@@ -163,7 +163,7 @@ checked, and final revised PDF pages 3, 13 and 16 were additionally inspected
 individually. Cover/divider and every content frame are legible, within page
 bounds, and free of overlap. The full page images and manifest remain there.
 
-- Section SHA-256: `b24092c69b97d5bf976f218896b486d34dc2ab6c700923103003755662ff5c05`
+- Section SHA-256: `36c8f248f4e9eb433c78f35e9930cf6ada54610823df40b70cb5836493590d72`
 - PDF SHA-256: `c2d1e82debdfc4612190f88d6bbd91ddcc8e7a229249b022d3dc93fb710a9c95`
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`
 
@@ -173,3 +173,16 @@ all 17 rendered pages and four diagrams. No changes were requested. The report
 is `docs/reviews/02.md`; all three fingerprints above remain unchanged.
 The author has kept the reviewed slides frozen. The coordinator owns final
 export and the reviewed milestone commit.
+
+
+### Coordinator-authorized inactive archive preservation (2026-10-28)
+
+The complete frozen baseline is now encoded directly as percent-space comments
+from `git show` bytes, preserving original trailing spaces and EOF exactly.
+This removes the archive-only added terminal LF from the newline-less original.
+The prefix before the archive remains byte-identical, with 15 active frames
+and 15 labels unchanged. Build and exported PDF bytes are unchanged;
+no rebuild or mathematical edit was made. See `docs/preservation-audit.md` for
+the before/after source hashes and unchanged prefix/PDF hashes. The separate
+reviewer/coordinator must rebind the existing approval to the new section hash;
+this preservation operation is not a new final review.

@@ -5,7 +5,7 @@
 - Author agent: `/root/author04` (different from reviewer).
 - Review date: 2026-10-26.
 - Baseline commit: `5db5b6e74bdf618a9a5e45bb3ddb9bbb53ca50d2`.
-- Section SHA-256: `7a8e4ad3444f3513fb51fe91d584eb91d285be9d3b14c0832b5b5ab7130d2791`
+- Section SHA-256: `8a4f286867ea55b8acea12eddc9a924743a62a8c0b9984e97199b24ab0ab65ad`
 - PDF SHA-256: `2379df55d29b9d5e378fc307f80213af25ba589e0ea0b6ec1639ad4a143bcff3`
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`
 - Preview PDF: `build/lecture-04.pdf`; build log: `build/lecture-04.log`.
@@ -142,3 +142,22 @@ Conclusion: **approved** for the exact fingerprinted lecture and configuration
 above. Coordinator may mark lecture 04 `reviewed` and export its teaching PDF.
 Any later substantive slide or shared-configuration change requires an affected
 review/re-render before retaining this approval.
+
+
+## Archival fingerprint rebind — 2026-10-28
+
+Independently checked the coordinator-authorized inactive-comment repair in
+lecture04. The pre-repair HEAD section hash `7a8e4ad3444f3513fb51fe91d584eb91d285be9d3b14c0832b5b5ab7130d2791` matches the
+exact draft approved above. All source bytes through the last active frame
+are unchanged; both old and new tails contain only comments/blank lines, and
+no percent-catcode change precedes the archive. The new percent-prefixed
+archive contains the complete frozen baseline byte-for-byte, including its
+original trailing spaces and EOF. The only differences are in this inactive
+historical region.
+
+Rebound ONLY the Section SHA-256 field to `8a4f286867ea55b8acea12eddc9a924743a62a8c0b9984e97199b24ab0ab65ad`. Build and exported PDF
+bytes still match the approved PDF SHA-256 above; common configuration is
+unchanged. No rebuild or repeated mathematics/visual approval was needed,
+because active TeX and the actual reviewed PDF are unchanged. The existing
+approval therefore remains in force for this archival rebind. See
+`docs/preservation-audit.md` for the coordinated preservation record.

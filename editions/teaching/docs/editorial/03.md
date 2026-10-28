@@ -152,7 +152,7 @@ and author slide edits are paused until the independent report is returned.
 - All 18 pages inspected in three numbered sheets at 110 dpi; individual full-size views checked pages 3, 7, 8, 9, 10, 14, 16 and 18 (all diagrams and dense/boundary frames). Final page 3 rechecked after the explicit `R^×` notation definition. No clipping, overlap, wrong math direction, unreadable diagram or missing glyph found.
 - Render evidence: `build/visual/lecture03/manifest.json`, `page-01.png` through `page-18.png`, `sheet-01.png` through `sheet-03.png`.
 - All 16 active content frames have unique `lec03:` labels, exact source comments and matching editorial IDs.
-- Section SHA-256: `6a5633b079f7c3fd10261e3278323fe8f091e8d662f4c2a7ece211aedbb821d7`.
+- Section SHA-256: `877f08d06f0e610712d2168535eb650cba5c765e09322f04204fc25903ac91af`.
 - PDF SHA-256: `b1fb7b8dd233e761fdf212447144b7ff785a58222e7ca3f563225d8bf9dc0c15`.
 - Configuration SHA-256: `743e5d6cf1cd1678622115e055189842f267cbbf6d80fcfd6f862ccd4aee20aa`.
 
@@ -178,3 +178,16 @@ PDF page 15 and neighbors 14/16, and confirmed no unrelated source change.
 The three current fingerprints above match `docs/reviews/03.md`. No substantive
 finding remains. The next step is coordinator export and milestone commit;
 any later substantive edit reopens review.
+
+
+### Coordinator-authorized inactive archive preservation (2026-10-28)
+
+The complete frozen baseline is now encoded directly as percent-space comments
+from `git show` bytes, preserving original trailing spaces and EOF exactly.
+This restores four spaces on frozen line 211 and the original lack of final LF.
+The prefix before the archive remains byte-identical, with 16 active frames
+and 16 labels unchanged. Build and exported PDF bytes are unchanged;
+no rebuild or mathematical edit was made. See `docs/preservation-audit.md` for
+the before/after source hashes and unchanged prefix/PDF hashes. The separate
+reviewer/coordinator must rebind the existing approval to the new section hash;
+this preservation operation is not a new final review.
