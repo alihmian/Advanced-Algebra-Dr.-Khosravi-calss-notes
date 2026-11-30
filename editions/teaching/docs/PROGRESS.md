@@ -1,5 +1,10 @@
 # Teaching-edition work queue
 
+Current revision (2026-10-28): the user requested removal of visible frame
+titles. The local presentation template is being rebuilt and independently
+rechecked for all20 lectures; mathematical sources are unchanged. Previous
+acceptance below records the prior presentation until the new hashes are bound.
+
 Lecture sources began as independent copies of the frozen transcription
 baseline. The table records actual authoring and independent approval.
 Pilot lecture 04 first; calibrate depth and diagrams internally, then process
@@ -7,26 +12,26 @@ Pilot lecture 04 first; calibrate depth and diagrams internally, then process
 
 | Lecture | Topic | Status | Editorial record | Independent final review |
 | --- | --- | --- | --- | --- |
-| 01 | Introduction | `reviewed` | [author](editorial/01.md) | [final review](reviews/01.md) |
-| 02 | Zorn's Lemma | `reviewed` | [author](editorial/02.md) | [final review](reviews/02.md) |
-| 03 | Introduction, continued | `reviewed` | [author](editorial/03.md) | [final review](reviews/03.md) |
-| 04 | Modules | `reviewed` | [author](editorial/04.md) | [final review](reviews/04.md) |
-| 05 | Maximal Submodules | `reviewed` | [author](editorial/05.md) | [final review](reviews/05.md) |
-| 06 | Simple and Semisimple Modules | `reviewed` | [author](editorial/06.md) | [final review](reviews/06.md) |
-| 07 | Homomorphisms | `reviewed` | [author](editorial/07.md) | [final review](reviews/07.md) |
-| 08 | Direct Sums | `reviewed` | [author](editorial/08.md) | [final review](reviews/08.md) |
-| 09 | Free Modules | `reviewed` | [author](editorial/09.md) | [final review](reviews/09.md) |
-| 10 | Noetherian and Artinian Modules | `reviewed` | [author](editorial/10.md) | [final review](reviews/10.md) |
-| 11 | Noetherian and Artinian Modules, continued | `reviewed` | [author](editorial/11.md) | [final review](reviews/11.md) |
-| 12 | Noetherian and Artinian Rings | `reviewed` | [author](editorial/12.md) | [final review](reviews/12.md) |
-| 13 | Length of a Module | `reviewed` | [author](editorial/13.md) | [final review](reviews/13.md) |
-| 14 | Primitive Rings | `reviewed` | [author](editorial/14.md) | [final review](reviews/14.md) |
-| 15 | Jacobson Radical | `reviewed` | [author](editorial/15.md) | [final review](reviews/15.md) |
-| 16 | Nakayama's Lemma and Exact Sequences | `reviewed` | [author](editorial/16.md) | [final review](reviews/16.md) |
-| 17 | Injective and Projective Modules | `reviewed` | [author](editorial/17.md) | [final review](reviews/17.md) |
-| 18 | Injective and Projective Modules, continued | `reviewed` | [author](editorial/18.md) | [final review](reviews/18.md) |
-| 19 | Tensor Products | `reviewed` | [author](editorial/19.md) | [final review](reviews/19.md) |
-| 20 | Tensor Products, continued | `reviewed` | [author](editorial/20.md) | [final review](reviews/20.md) |
+| 01 | Introduction | `ready-for-review` | [author](editorial/01.md) | [final review](reviews/01.md) |
+| 02 | Zorn's Lemma | `ready-for-review` | [author](editorial/02.md) | [final review](reviews/02.md) |
+| 03 | Introduction, continued | `ready-for-review` | [author](editorial/03.md) | [final review](reviews/03.md) |
+| 04 | Modules | `ready-for-review` | [author](editorial/04.md) | [final review](reviews/04.md) |
+| 05 | Maximal Submodules | `ready-for-review` | [author](editorial/05.md) | [final review](reviews/05.md) |
+| 06 | Simple and Semisimple Modules | `ready-for-review` | [author](editorial/06.md) | [final review](reviews/06.md) |
+| 07 | Homomorphisms | `ready-for-review` | [author](editorial/07.md) | [final review](reviews/07.md) |
+| 08 | Direct Sums | `ready-for-review` | [author](editorial/08.md) | [final review](reviews/08.md) |
+| 09 | Free Modules | `ready-for-review` | [author](editorial/09.md) | [final review](reviews/09.md) |
+| 10 | Noetherian and Artinian Modules | `ready-for-review` | [author](editorial/10.md) | [final review](reviews/10.md) |
+| 11 | Noetherian and Artinian Modules, continued | `ready-for-review` | [author](editorial/11.md) | [final review](reviews/11.md) |
+| 12 | Noetherian and Artinian Rings | `ready-for-review` | [author](editorial/12.md) | [final review](reviews/12.md) |
+| 13 | Length of a Module | `ready-for-review` | [author](editorial/13.md) | [final review](reviews/13.md) |
+| 14 | Primitive Rings | `ready-for-review` | [author](editorial/14.md) | [final review](reviews/14.md) |
+| 15 | Jacobson Radical | `ready-for-review` | [author](editorial/15.md) | [final review](reviews/15.md) |
+| 16 | Nakayama's Lemma and Exact Sequences | `ready-for-review` | [author](editorial/16.md) | [final review](reviews/16.md) |
+| 17 | Injective and Projective Modules | `ready-for-review` | [author](editorial/17.md) | [final review](reviews/17.md) |
+| 18 | Injective and Projective Modules, continued | `ready-for-review` | [author](editorial/18.md) | [final review](reviews/18.md) |
+| 19 | Tensor Products | `ready-for-review` | [author](editorial/19.md) | [final review](reviews/19.md) |
+| 20 | Tensor Products, continued | `ready-for-review` | [author](editorial/20.md) | [final review](reviews/20.md) |
 
 Statuses: `copied-not-edited` -> `authoring` -> `ready-for-review` ->
 `changes-requested` / `reviewed`. The coordinator alone updates this index and
